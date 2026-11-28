@@ -5,14 +5,19 @@
  "summary": "Morphs y = f(x) into y = a f(b(x - h)) + k so stretches and shifts can be seen.",
  "use": "Transformations of graphs: stretch, reflect, shift.",
  "keywords": [
-  "transformation",
-  "transform",
-  "shift",
-  "stretch",
-  "reflect",
-  "translate",
+  "function",
+  "gradient",
   "graph",
-  "function"
+  "intercept",
+  "linear",
+  "reciprocal",
+  "reflect",
+  "shift",
+  "straight line",
+  "stretch",
+  "transform",
+  "transformation",
+  "translate"
  ],
  "version": 1,
  "outputs": [
@@ -24,8 +29,10 @@
    "function": {
     "type": "string",
     "enum": [
+     "x",
      "x^2",
      "x^3",
+     "1/x",
      "sin",
      "cos",
      "exp",

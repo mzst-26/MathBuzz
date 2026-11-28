@@ -22,11 +22,19 @@ def squareRoot(x):
     return math.sqrt(x)
 
 
+def linear(x):
+    return x
+
+
+def reciprocal(x):
+    return 1 / x
+
+
 baseFunctions = {"x^2": square, "x^3": cube, "sin": math.sin, "cos": math.cos, "exp": math.exp, "ln": naturalLog,
-                 "abs": abs, "sqrt": squareRoot}
+                 "abs": abs, "sqrt": squareRoot, "x": linear, "1/x": reciprocal}
 #the text shown for each function
 baseNames = {"x^2": "x²", "x^3": "x³", "sin": "sin x", "cos": "cos x", "exp": "eˣ", "ln": "ln x", "abs": "|x|",
-             "sqrt": "√x"}
+             "sqrt": "√x", "x": "x", "1/x": "1/x"}
 
 
 #the params of this run, written by the runner and checked against the schema

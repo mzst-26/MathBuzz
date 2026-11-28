@@ -81,6 +81,10 @@ def contentFeatures(text, kinds=()):
             "equation": "eq" in kinds or hasEquation(t), "table": table}
 
 
+#an unknown in an equation or a term like 2x, the step is algebra rather than a sum code computes
+algebraPattern = re.compile(r"\b\d+[xyn]\b|\b[xy]\s*[-+=]|[-+=]\s*\d*[xy]\b|\b[xy]\s*\^")
+
+
 #true when the content mentions the topic of a recipe
 def onTopic(recipeId, low):
     return bool(re.search(topicWords[recipeId], low))
@@ -99,6 +103,9 @@ def precondition(recipeId, text, feats=None):
     if recipeId == "table-read":
         return f["table"]
     if recipeId == "worked-calc":
+        #solving for an unknown (2x + 3 = 11) is algebra, a small model then writes "2x - 3" as arithmetic
+        if algebraPattern.search(str(text or "")):
+            return False
         return f["calc"] or f["numbers"] >= 2
     if recipeId == "discounted-return":
         return onTopic(recipeId, low) and (f["calc"] or f["numbers"] >= 1)

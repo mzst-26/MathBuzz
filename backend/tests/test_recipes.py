@@ -153,6 +153,10 @@ class TestValidation(unittest.TestCase):
         self.assertFalse(hasText(issues, "must end with a full stop"))
         self.assertEqual(clean["say_main"], "α(r minus Q) is the step.")
 
+    def testAlgebraStepsDoNotGetTheArithmeticRecipe(self):
+        self.assertNotIn("worked-calc", R.allowedRecipes("To solve 2x + 3 = 11, subtract 3 from both sides."))
+        self.assertIn("worked-calc", R.allowedRecipes("20% of 150: multiply 150 by 0.2 to get 30."))
+
     def testTidyKeepsTheRepairForRealMistakes(self):
         s = good("key-point")
         s["say_main"] = "the gradient = 4/2 = 2"
