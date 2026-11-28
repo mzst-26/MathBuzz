@@ -62,7 +62,7 @@ class DataTests(unittest.TestCase):
             for p in s["prereqs"]:
                 self.assertLess(position[p], position[s["id"]])
             self.assertGreaterEqual(len(s["questions"]), 4)
-            self.assertIn(s["widget"]["kind"], ("function", "fraction", "numberline"))
+            self.assertIn(s["widget"]["kind"], ("function", "fraction", "numberline", "vectors3d", "surface3d"))
             self.assertTrue(s["tasks"])
             for lang in ("en", "es"):
                 self.assertTrue(s["title"][lang] and s["idea"][lang])
@@ -357,7 +357,7 @@ class FundamentalsModuleTests(AppTestCase, unittest.TestCase):
         m = self.unitsOf()
         self.assertEqual(m["title"], "Maths fundamentals")
         self.assertEqual(m["status"], "ready")
-        self.assertEqual(len(m["units"]), 12)
+        self.assertEqual(len(m["units"]), 13)
         self.assertEqual(m["units"][0]["title"], diagnostic.skillsById()["arithmetic"]["title"]["en"])
         for u in m["units"]:
             self.assertEqual([s["nav"] for s in u["sections"]], ["The idea", "Try it", "Worked example", "Check yourself"])
@@ -374,11 +374,11 @@ class FundamentalsModuleTests(AppTestCase, unittest.TestCase):
         fm.ensure(ctx.db)
         fm.ensure(ctx.db)
         self.assertEqual(ctx.db.one("SELECT COUNT(*) AS n FROM spaces WHERE id='fundamentals'")["n"], 1)
-        self.assertEqual(ctx.db.one("SELECT COUNT(*) AS n FROM units WHERE space_id='fundamentals'")["n"], 12)
+        self.assertEqual(ctx.db.one("SELECT COUNT(*) AS n FROM units WHERE space_id='fundamentals'")["n"], 13)
         self.assertEqual(ctx.db.one("SELECT studied FROM units WHERE id='fundamentals-arithmetic'")["studied"], 1)
         with makeClient(self.settings, self.provider) as again:
             m = again.get("/api/modules/fundamentals").json()
-            self.assertEqual(len(m["units"]), 12)
+            self.assertEqual(len(m["units"]), 13)
             cards = [c for c in again.get("/api/modules").json() if c["id"] == "fundamentals"]
             self.assertEqual(len(cards), 1)
 

@@ -127,6 +127,8 @@ blockSchema = objectOf({
     "terms": nullable(listOf(objectOf({"term": text(), "meaning": text()}, ["term", "meaning"]), False)),
     "question": nullable(publicQuestionSchema),
     "lang": nullable(text()),
+    #the MathBuzz skill a mathbuzz-widget or mathbuzz-quiz block shows
+    "skill": nullable(text()),
     "code": nullable(text()),
     "highlight": nullable(listOf({"type": "integer"}, False)),
     "notes": nullable(listOf(objectOf({"lines": listOf({"type": "integer"}, False), "text": text()},

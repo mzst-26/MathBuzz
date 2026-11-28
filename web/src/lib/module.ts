@@ -45,7 +45,7 @@ export interface Visual {
 }
 
 // ---------------------------------------------------------------- blocks inside a step
-export type BlockType = "md" | "equation" | "worked" | "check" | "code" | "note" | "warn" | "goal" | "table" | "visual" | "exercise" | "experience";
+export type BlockType = "md" | "equation" | "worked" | "check" | "code" | "note" | "warn" | "goal" | "table" | "visual" | "exercise" | "experience" | "mathbuzz-widget" | "mathbuzz-quiz";
 /** A coding exercise as served to the browser (no solution, no hidden tests). */
 export interface PublicExercise {
   id: string; title: string; prompt: string;      // markdown task description
@@ -79,6 +79,7 @@ export interface Block {
   columns?: string[]; rows?: string[][];       // table
   visual?: Visual;          // visual (inline figure)
   experience?: { kind: string; spec: Record<string, unknown>; ask?: string };  // experience: an interactive widget (experiences/)
+  skill?: string;           // mathbuzz-widget / mathbuzz-quiz: the MathBuzz skill id
   exercise?: PublicExercise; // exercise: "now write it yourself" in a small code editor, checked by the server
 }
 

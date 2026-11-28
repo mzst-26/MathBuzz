@@ -8,6 +8,7 @@ import { displayCode, remapLines, unescapeFlat } from "../lib/codeformat";
 import { Md, mdHtml, texHtml, texToSpeech } from "./md";
 import { MdTable, VisualView } from "./visuals";
 import { ExperienceView } from "../experiences/Experience";
+import { MathBuzzQuizBlock, MathBuzzWidgetBlock } from "../mathbuzz/UnitBlocks";
 
 const cleanId = (s: string) => s.replace(/[^A-Za-z0-9_-]/g, "");
 const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -366,6 +367,8 @@ export function BlockView({ b, onChanged }: { b: Block; onChanged?: () => void }
     case "visual": return b.visual ? <VisualView v={b.visual} place="inline" /> : null;
     case "exercise": return b.exercise ? <Exercise x={b.exercise} onChanged={onChanged} /> : null;
     case "experience": return b.experience ? <ExperienceView e={b.experience} /> : null;
+    case "mathbuzz-widget": return b.skill ? <MathBuzzWidgetBlock skillId={b.skill} /> : null;
+    case "mathbuzz-quiz": return b.skill ? <MathBuzzQuizBlock skillId={b.skill} /> : null;
     default: return b.text ? <Md text={b.text} /> : null;
   }
 }
@@ -383,6 +386,8 @@ export function blocksText(blocks: Block[]): string {
       case "visual": return b.visual ? `[Figure: ${b.visual.title}]` : "";
       case "exercise": return b.exercise ? `Exercise: ${b.exercise.title}\n${b.exercise.prompt}` : "";
       case "experience": return b.experience ? `Interactive (${b.experience.kind}): ${b.experience.ask ?? ""}` : "";
+      case "mathbuzz-widget": return `Interactive widget for the skill ${b.skill ?? ""}`;
+      case "mathbuzz-quiz": return `Short quiz for the skill ${b.skill ?? ""}`;
       default: return b.text ?? "";
     }
   }).filter(Boolean).join("\n\n");

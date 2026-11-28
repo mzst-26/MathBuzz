@@ -13,6 +13,7 @@ from ..orchestrator import explain_tiny as tiny
 from .grounding import recordEvent
 from .common import BadInput
 from .common import Conflict
+from .common import profileOf
 from .common import NotFound
 from .common import findStep
 from .common import idPattern
@@ -35,6 +36,8 @@ class StudentActions:
     #rewrite one section, it joins the front of the queue and stays visible until replaced, or the whole unit
     async def regenerate(self, unitId, instructions="", sectionId=None):
         u = self.unit(unitId)
+        if profileOf(self.space(u["space_id"])).get("builtin"):
+            raise Conflict("This built-in module is never rewritten.")
         instructions = (instructions or "").strip()[:2000]
         if sectionId:
             await self.requestSection(u, sectionId, instructions=instructions, rewrite=True)

@@ -80,7 +80,7 @@ def anyHolds(texts, piece):
 #a new module from a small notes file, returns its id
 def createModule(client):
     files = [("files", ("rl.md", notes, "text/markdown"))]
-    data = {"request": "I want to learn reinforcement learning for my coursework",
+    data = {"request": "I want to learn the maths of reinforcement learning (probability and expected value) for my coursework",
             "prefs": json.dumps({"code_language": "python"})}
     response = client.post("/api/modules", data=data, files=files)
     assert response.status_code == 200, response.text
