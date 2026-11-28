@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 
 export type Route =
   | { name: "home" }
+  | { name: "mathbuzz" }
+  | { name: "learn"; skillId: string }
   | { name: "dashboard"; id: string }
   | { name: "unit"; id: string; unitId: string }
   | { name: "map"; id: string }
@@ -21,8 +23,10 @@ const dec = (s: string) => { try { return decodeURIComponent(s); } catch { retur
 /** Parse a pathname (no query or hash) into a route. */
 export function parseRoute(pathname: string): Route {
   const clean = pathname.replace(/\/{2,}/g, "/").replace(/\/+$/, "") || "/";
-  if (clean === "/" || clean === "/index.html") return { name: "home" };
+  if (clean === "/" || clean === "/index.html") return { name: "mathbuzz" };
+  if (clean === "/modules") return { name: "home" };
   const p = clean.split("/").slice(1).map(dec);
+  if (p[0] === "learn" && p[1] && p.length === 2) return { name: "learn", skillId: p[1] };
   if (clean === "/import") return { name: "import" };
   if (clean === "/installs") return { name: "installs" };
   if (p[0] === "s" && p[1] && p.length === 2) return { name: "redirect", to: `/m/${encodeURIComponent(p[1])}` };
@@ -43,7 +47,9 @@ export function parseRoute(pathname: string): Route {
 
 /** Build paths (always encoded). */
 export const paths = {
-  home: () => "/",
+  home: () => "/modules",
+  mathbuzz: () => "/",
+  learn: (skillId: string) => `/learn/${encodeURIComponent(skillId)}`,
   dashboard: (id: string) => `/m/${encodeURIComponent(id)}`,
   unit: (id: string, unitId: string, anchor?: string) => `/m/${encodeURIComponent(id)}/u/${encodeURIComponent(unitId)}${anchor ? `#${anchor}` : ""}`,
   map: (id: string) => `/m/${encodeURIComponent(id)}/map`,
