@@ -18,3 +18,8 @@ docs/context/owner-uploads/
 HANDOFF.md
 TASKS.md
 WORKLOG.md
+
+# mathbuzz lora experiment
+distill/mathbuzz/adapters/
+distill/mathbuzz/.venv/
+distill/mathbuzz/results_*.json
