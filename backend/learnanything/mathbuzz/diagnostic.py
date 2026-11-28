@@ -86,6 +86,7 @@ class Diagnostic:
         self.relevant = relevantSkills(self.goal)
         self.mastery = {s: bkt.prior for s in skills}
         self.asked = []
+        self.direct = {}
         self.current = None
         self.rng = random.Random(seed)
 
@@ -133,7 +134,7 @@ class Diagnostic:
     def answer(self, questionId, correct):
         q = questionsById()[questionId]
         self.asked.append(questionId)
-        bkt.observe(skillsById(), self.mastery, q["skill"], correct, q["kind"])
+        bkt.observe(skillsById(), self.mastery, q["skill"], correct, q["kind"], self.direct)
         return self.nextQuestion()
 
     def progress(self):

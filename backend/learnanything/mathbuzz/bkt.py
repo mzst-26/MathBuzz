@@ -41,16 +41,27 @@ def descendants(skills, skill):
     return {s: d for s, d in ((s, ancestors(skills, s).get(skill)) for s in skills) if d}
 
 
-#answer a question about a skill and spread the evidence over the graph
-def observe(skills, mastery, skill, correct, kind="number"):
+#answer a question about a skill and spread weaker evidence over the graph
+#direct counts answers given on the skill itself, propagation never overrides them
+def observe(skills, mastery, skill, correct, kind="number", direct=None):
+    if direct is None:
+        direct = {}
+    counts = direct.setdefault(skill, [0, 0])
+    counts[0 if correct else 1] += 1
     mastery[skill] = update(mastery[skill], correct, kind)
     if correct:
         #knowing a skill means its prerequisites are probably known too
         for q, d in ancestors(skills, skill).items():
-            mastery[q] = max(mastery[q], mastery[q] + (1 - mastery[q]) * 0.9 * decay ** (d - 1))
+            mastery[q] = mastery[q] + (1 - mastery[q]) * 0.6 * decay ** (d - 1)
     else:
         for q, d in descendants(skills, skill).items():
-            mastery[q] = min(mastery[q], mastery[q] * (1 - 0.6 * decay ** (d - 1)))
+            mastery[q] = mastery[q] * (1 - 0.4 * decay ** (d - 1))
+    #evidence about a skill itself keeps it on its own side of 0.5 against propagated evidence
+    for q, (right, wrong) in direct.items():
+        if right > wrong:
+            mastery[q] = max(mastery[q], 0.5 + 0.1 * min(right - wrong, 3) if q != skill else mastery[q], 0.5)
+        elif wrong > right and q != skill:
+            mastery[q] = min(mastery[q], 0.5)
     for key in mastery:
         mastery[key] = min(0.99, max(0.01, mastery[key]))
     return mastery

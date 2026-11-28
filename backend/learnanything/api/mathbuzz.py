@@ -83,7 +83,7 @@ async def answerDiagnostic(request):
     else:
         out["path"] = session.result()
         out["mastery"] = {k: round(v, 3) for k, v in session.mastery.items()}
-        store.save({"mastery": session.mastery, "goal": session.goal})
+        store.save({"mastery": session.mastery, "goal": session.goal, "direct": session.direct})
         sessions.pop(session.id, None)
     return JSONResponse(out)
 
@@ -124,7 +124,8 @@ async def checkAnswer(request):
     correct = grade.isCorrect(body["answer"], q["answer"], q["kind"])
     state = store.load()
     mastery = fullMastery(state)
-    bkt.observe(diagnostic.skillsById(), mastery, q["skill"], correct, q["kind"])
+    direct = state.setdefault("direct", {})
+    bkt.observe(diagnostic.skillsById(), mastery, q["skill"], correct, q["kind"], direct)
     state["mastery"] = mastery
     store.save(state)
     return JSONResponse({"correct": correct, "mastery": mastery,
