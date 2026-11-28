@@ -70,7 +70,7 @@ export function ModuleCardView({ c, onChanged }: { c: ModuleCard; onChanged?: ()
 }
 
 export function SystemLine({ sys, failed }: { sys: SystemInfo | null; failed: boolean }) {
-  if (failed) return <p className="small mute la-sys"><span className="la-dot bad" aria-hidden="true" /> The Learn Anything server isn't answering. Start it with <code>./start</code> in the project folder, then reload.</p>;
+  if (failed) return <p className="small mute la-sys"><span className="la-dot bad" aria-hidden="true" /> The MathBuzz server isn't answering. Start it with <code>./start</code> in the project folder, then reload.</p>;
   if (!sys) return null;
   if (sys.fake) return <p className="small mute la-sys"><span className="la-dot ok" aria-hidden="true" /> {sys.provider === "mock" ? "Mock mode: demo data, nothing is sent to a model." : "Demo model: answers are canned. Install Ollama for real tutoring."}</p>;
   const ex = sys.exercises && sys.exercises.mode === "review" && !/self-test running/i.test(sys.exercises.detail)
@@ -95,7 +95,7 @@ export function Home() {
   const [sysFailed, setSysFailed] = useState(false);
   const head = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { document.title = "Learn Anything"; }, []);
+  useEffect(() => { document.title = "MathBuzz"; }, []);
   useEffect(() => {
     let alive = true;
     const load = () => mapi.list().then((c) => alive && setCards(c)).catch(() => alive && setCards((c) => c ?? []));
@@ -130,7 +130,7 @@ export function Home() {
         <div className="page-head" ref={head}><div className="wrap">
           <div className="la-dash-head">
             <div className="la-dash-title">
-              <h1>Learn Anything</h1>
+              <h1>MathBuzz</h1>
               <p className="lead">Say what you want to learn, add slides or notes if you have them, and get a full course that adapts to you. Everything runs on this computer.</p>
             </div>
             <div className="la-dash-tools"><span className="la-dash-listen"><Listen label="Listen" target={() => head.current} /></span></div>

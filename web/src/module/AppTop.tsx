@@ -11,7 +11,7 @@ export function AppTop({ here }: { here?: "installs" | "import" | string }) {
     <header className="hub-top la-apptop">
       <a className="brand" href="/">MathBuzz</a>
       <div className="crumbs">{crumb ? <span>{crumb}</span> : null}</div>
-      <nav className="la-topgroup la-applinks" aria-label="Learn Anything">
+      <nav className="la-topgroup la-applinks" aria-label="MathBuzz">
         <a href={paths.home()} aria-current={!here ? "page" : undefined}>Modules</a>
         <a href={paths.import()} aria-current={here === "import" ? "page" : undefined}>Import</a>
         <a href={paths.installs()} aria-current={here === "installs" ? "page" : undefined}>Installs</a>
