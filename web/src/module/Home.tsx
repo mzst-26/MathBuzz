@@ -122,7 +122,7 @@ export function Home() {
   const modules = (
     <section className="sec" id="modules" data-title="Your modules" key="modules"><div className="wrap">
       <div className="la-sec-head"><h2>{has ? "Continue learning" : "Your modules"}</h2>
-        {has && <p className="la-sec-sum">{list!.length} {list!.length === 1 ? "module" : "modules"} on this computer</p>}</div>
+        {list !== null && <p className="la-sec-sum">{list.length} {list.length === 1 ? "module" : "modules"} on this computer</p>}</div>
       <div>
         {list === null ? <p className="small mute">Loading…</p> : has ? (
           <div className="cards la-mcards">{list.map((c) => <ModuleCardView key={c.id} c={c} onChanged={() => setCards((l) => (l ?? []).filter((x) => x.id !== c.id))} />)}</div>
