@@ -1,5 +1,5 @@
 // The create flow of a module: what to learn, then "How do you want to learn?" (replaces the composer form of Home).
-import { useRef, useState, type DragEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type DragEvent, type FormEvent } from "react";
 import type { SystemInfo } from "../../lib/api";
 import { errText, mapi } from "../client";
 import { navigate, paths } from "../router";
@@ -24,6 +24,28 @@ export function buildPrefs(lang: string, level: string, deadline: string, learni
   return prefs;
 }
 
+/** The box's placeholder types out each example, then erases it; a still first example under reduced motion. */
+function useTypedPlaceholder(examples: readonly string[], on: boolean): string {
+  const [shown, setShown] = useState(examples[0] ?? "");
+  useEffect(() => {
+    const still = typeof window.matchMedia !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!on || still || !examples.length) { setShown(examples[0] ?? ""); return; }
+    let i = 0, n = 0, dir = 1, timer = 0;
+    const tick = () => {
+      const full = examples[i % examples.length];
+      n += dir;
+      setShown(full.slice(0, n));
+      let wait = dir > 0 ? 38 + Math.random() * 40 : 16;
+      if (dir > 0 && n >= full.length) { dir = -1; wait = 2200; }
+      else if (dir < 0 && n <= 0) { dir = 1; i += 1; wait = 350; }
+      timer = window.setTimeout(tick, wait);
+    };
+    timer = window.setTimeout(tick, 600);
+    return () => window.clearTimeout(timer);
+  }, [examples, on]);
+  return shown;
+}
+
 interface Props {
   sys: SystemInfo | null;
   prefsApi?: PrefsApi;
@@ -46,6 +68,8 @@ export function CreateForm({ sys, prefsApi, onCreated = (id) => navigate(paths.d
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const pick = useRef<HTMLInputElement>(null);
+  const [focused, setFocused] = useState(false);
+  const typed = useTypedPlaceholder(examples, !text && !focused);
 
   const add = (list: FileList | File[] | null) => {
     if (!list) return;
@@ -87,7 +111,7 @@ export function CreateForm({ sys, prefsApi, onCreated = (id) => navigate(paths.d
           <label htmlFor="la-q" className="la-q-label">What do you want to learn?</label>
           <div className="la-qbox">
             <textarea id="la-q" value={text} onChange={(e) => setText(e.target.value)} rows={3}
-              placeholder="e.g. Eigenvalues and eigenvectors, from scratch"
+              placeholder={`e.g. ${typed}`} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
               onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) next(); }} />
             {files.length > 0 && (
               <ul className="la-pills" aria-label="Attached files">
