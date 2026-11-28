@@ -171,7 +171,29 @@
       ]
      }
     }
-   ]
+   ],
+   "lesson": {
+    "en": {
+     "hook": "Calculators, spreadsheets and tills all follow the same order of operations, so everyone gets the same answer for the same bill.",
+     "steps": [
+      "Do brackets first, then powers. In $3 + 4 \\times 2^2$, work out $2^2 = 4$ before anything else.",
+      "Next do multiplication and division, working left to right: $4 \\times 4 = 16$.",
+      "Last do addition and subtraction, working left to right: $3 + 16 = 19$."
+     ],
+     "misconception": "$-3^2 = -9$, not $9$: the power applies to the $3$ before the minus sign. Write $(-3)^2 = 9$ if you want the minus squared too.",
+     "example": "$3 + 4 \\times 2^2 = 3 + 4 \\times 4 = 3 + 16 = 19$"
+    },
+    "es": {
+     "hook": "Las calculadoras, las hojas de cálculo y las cajas registradoras siguen el mismo orden de operaciones, así que todos obtienen el mismo resultado para la misma cuenta.",
+     "steps": [
+      "Haz primero los paréntesis y luego las potencias. En $3 + 4 \\times 2^2$, calcula $2^2 = 4$ antes que nada.",
+      "Después multiplica y divide, de izquierda a derecha: $4 \\times 4 = 16$.",
+      "Al final suma y resta, de izquierda a derecha: $3 + 16 = 19$."
+     ],
+     "misconception": "$-3^2 = -9$, no $9$: la potencia se aplica al $3$ antes del signo menos. Escribe $(-3)^2 = 9$ si quieres elevar también el signo.",
+     "example": "$3 + 4 \\times 2^2 = 3 + 4 \\times 4 = 3 + 16 = 19$"
+    }
+   }
   },
   {
    "id": "fractions",
@@ -340,7 +362,29 @@
       ]
      }
     }
-   ]
+   ],
+   "lesson": {
+    "en": {
+     "hook": "Recipes, discounts and splitting a bill all use fractions, like $\\frac{3}{4}$ of a pizza.",
+     "steps": [
+      "A fraction $\\frac{a}{b}$ means a whole cut into $b$ equal parts, of which you take $a$.",
+      "To add fractions the pieces must be the same size, so rewrite both with a common denominator. For $\\frac{1}{2}$ and $\\frac{1}{3}$ use $6$: $\\frac{1}{2} = \\frac{3}{6}$ and $\\frac{1}{3} = \\frac{2}{6}$.",
+      "Now add the numerators and keep the denominator: $\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$."
+     ],
+     "misconception": "$\\frac{1}{2} + \\frac{1}{3} \\neq \\frac{2}{5}$: never add the denominators. Make them equal first, then add only the numerators.",
+     "example": "$\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$"
+    },
+    "es": {
+     "hook": "Las recetas, los descuentos y repartir una cuenta usan fracciones, como $\\frac{3}{4}$ de una pizza.",
+     "steps": [
+      "Una fracción $\\frac{a}{b}$ es un entero cortado en $b$ partes iguales, de las que tomas $a$.",
+      "Para sumar fracciones las partes deben ser del mismo tamaño, así que reescribe ambas con un denominador común. Para $\\frac{1}{2}$ y $\\frac{1}{3}$ usa $6$: $\\frac{1}{2} = \\frac{3}{6}$ y $\\frac{1}{3} = \\frac{2}{6}$.",
+      "Ahora suma los numeradores y conserva el denominador: $\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$."
+     ],
+     "misconception": "$\\frac{1}{2} + \\frac{1}{3} \\neq \\frac{2}{5}$: nunca sumes los denominadores. Primero hazlos iguales y luego suma solo los numeradores.",
+     "example": "$\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$"
+    }
+   }
   },
   {
    "id": "negatives",
@@ -511,7 +555,29 @@
       ]
      }
     }
-   ]
+   ],
+   "lesson": {
+    "en": {
+     "hook": "Freezing temperatures, bank overdrafts and basement floors in a lift are all negative numbers.",
+     "steps": [
+      "On the number line, negatives sit to the left of $0$. Adding moves you right and subtracting moves you left.",
+      "Subtracting a negative reverses direction, so it acts like adding: $5 - (-3) = 5 + 3 = 8$.",
+      "For multiplying, same signs give a positive and different signs give a negative: $(-4) \\times (-2) = 8$ but $(-4) \\times 2 = -8$."
+     ],
+     "misconception": "$5 - (-3) = 8$, not $2$: two minus signs in a row cancel to a plus.",
+     "example": "$5 - (-3) + (-4) \\times (-2) = 5 + 3 + 8 = 16$"
+    },
+    "es": {
+     "hook": "Las temperaturas bajo cero, los descubiertos bancarios y los sótanos en un ascensor son números negativos.",
+     "steps": [
+      "En la recta numérica, los negativos están a la izquierda del $0$. Sumar te mueve a la derecha y restar a la izquierda.",
+      "Restar un negativo invierte el sentido, así que funciona como sumar: $5 - (-3) = 5 + 3 = 8$.",
+      "Al multiplicar, signos iguales dan positivo y signos distintos dan negativo: $(-4) \\times (-2) = 8$ pero $(-4) \\times 2 = -8$."
+     ],
+     "misconception": "$5 - (-3) = 8$, no $2$: dos signos menos seguidos se convierten en un más.",
+     "example": "$5 - (-3) + (-4) \\times (-2) = 5 + 3 + 8 = 16$"
+    }
+   }
   },
   {
    "id": "expressions",
@@ -704,7 +770,29 @@
       ]
      }
     }
-   ]
+   ],
+   "lesson": {
+    "en": {
+     "hook": "Spreadsheet formulas and pricing rules are algebraic expressions, and simplifying them makes them shorter and faster to use.",
+     "steps": [
+      "A letter stands for a number. Like terms have the same letter part, so $3x + 2x = 5x$, but $3x + 2$ cannot be combined.",
+      "To expand a bracket, multiply every term inside by the number outside: $2(x + 4) = 2x + 8$.",
+      "After expanding, collect like terms: $2(x + 4) + 3x = 2x + 8 + 3x = 5x + 8$."
+     ],
+     "misconception": "$2(x + 4) \\neq 2x + 4$: the $2$ multiplies every term inside the bracket, so the answer is $2x + 8$.",
+     "example": "$3(x + 2) + 2x = 3x + 6 + 2x = 5x + 6$"
+    },
+    "es": {
+     "hook": "Las fórmulas de las hojas de cálculo y las reglas de precios son expresiones algebraicas, y simplificarlas las hace más cortas y rápidas de usar.",
+     "steps": [
+      "Una letra representa un número. Los términos semejantes tienen la misma parte literal, así que $3x + 2x = 5x$, pero $3x + 2$ no se puede combinar.",
+      "Para desarrollar un paréntesis, multiplica cada término de dentro por el número de fuera: $2(x + 4) = 2x + 8$.",
+      "Después de desarrollar, agrupa los términos semejantes: $2(x + 4) + 3x = 2x + 8 + 3x = 5x + 8$."
+     ],
+     "misconception": "$2(x + 4) \\neq 2x + 4$: el $2$ multiplica a todos los términos del paréntesis, así que el resultado es $2x + 8$.",
+     "example": "$3(x + 2) + 2x = 3x + 6 + 2x = 5x + 6$"
+    }
+   }
   },
   {
    "id": "linear-equations",
@@ -900,7 +988,29 @@
       ]
      }
     }
-   ]
+   ],
+   "lesson": {
+    "en": {
+     "hook": "Working out how many hours of work cover a fixed bill, or when two phone plans cost the same, means solving a linear equation.",
+     "steps": [
+      "An equation is a balance: whatever you do to one side, you must do to the other.",
+      "Undo the operations in reverse order: first remove the added or subtracted number, then divide by the number multiplying $x$.",
+      "For $2x + 5 = 17$: subtract $5$ from both sides to get $2x = 12$, then divide both sides by $2$ to get $x = 6$. Check: $2(6) + 5 = 17$."
+     ],
+     "misconception": "Changing only one side breaks the balance. If you subtract $5$ on the left, subtract $5$ on the right too.",
+     "example": "$2x + 5 = 17 \\Rightarrow 2x = 12 \\Rightarrow x = 6$"
+    },
+    "es": {
+     "hook": "Calcular cuántas horas de trabajo cubren una factura fija, o cuándo dos planes de teléfono cuestan lo mismo, es resolver una ecuación lineal.",
+     "steps": [
+      "Una ecuación es una balanza: lo que hagas a un lado, debes hacerlo al otro.",
+      "Deshaz las operaciones en orden inverso: primero quita el número que se suma o resta y luego divide entre el número que multiplica a $x$.",
+      "Para $2x + 5 = 17$: resta $5$ en ambos lados para obtener $2x = 12$ y divide ambos lados entre $2$ para obtener $x = 6$. Comprueba: $2(6) + 5 = 17$."
+     ],
+     "misconception": "Cambiar solo un lado rompe el equilibrio. Si restas $5$ a la izquierda, resta $5$ también a la derecha.",
+     "example": "$2x + 5 = 17 \\Rightarrow 2x = 12 \\Rightarrow x = 6$"
+    }
+   }
   },
   {
    "id": "straight-lines",
@@ -1096,7 +1206,29 @@
       ]
      }
     }
-   ]
+   ],
+   "lesson": {
+    "en": {
+     "hook": "A road sign saying 10% gradient and the slope of a wheelchair ramp both measure how steep a straight line is.",
+     "steps": [
+      "The gradient is rise over run: $m = \\frac{y_2 - y_1}{x_2 - x_1}$. It tells you how much $y$ goes up for each step right.",
+      "A line $y = mx + c$ has gradient $m$ and crosses the $y$-axis at $c$, where $x = 0$.",
+      "For the points $(1, 3)$ and $(3, 7)$: $m = \\frac{7 - 3}{3 - 1} = 2$. Then $3 = 2(1) + c$ gives $c = 1$, so $y = 2x + 1$."
+     ],
+     "misconception": "Rise goes on top, not the run, and you must subtract the points in the same order on top and bottom. $\\frac{3 - 1}{7 - 3}$ is upside down.",
+     "example": "$(1,3),(3,7)$: $m = \\frac{7-3}{3-1} = 2$, $3 = 2(1) + c \\Rightarrow c = 1$, so $y = 2x + 1$"
+    },
+    "es": {
+     "hook": "Una señal de tráfico de pendiente del 10% y la inclinación de una rampa para sillas de ruedas miden lo empinada que es una recta.",
+     "steps": [
+      "La pendiente es lo que sube entre lo que avanza: $m = \\frac{y_2 - y_1}{x_2 - x_1}$. Dice cuánto sube $y$ por cada paso a la derecha.",
+      "Una recta $y = mx + c$ tiene pendiente $m$ y corta el eje $y$ en $c$, donde $x = 0$.",
+      "Para los puntos $(1, 3)$ y $(3, 7)$: $m = \\frac{7 - 3}{3 - 1} = 2$. Luego $3 = 2(1) + c$ da $c = 1$, así que $y = 2x + 1$."
+     ],
+     "misconception": "Lo que sube va arriba, no lo que avanza, y debes restar los puntos en el mismo orden arriba y abajo. $\\frac{3 - 1}{7 - 3}$ está al revés.",
+     "example": "$(1,3),(3,7)$: $m = \\frac{7-3}{3-1} = 2$, $3 = 2(1) + c \\Rightarrow c = 1$, así que $y = 2x + 1$"
+    }
+   }
   },
   {
    "id": "functions",
@@ -1287,7 +1419,29 @@
       ]
      }
     }
-   ]
+   ],
+   "lesson": {
+    "en": {
+     "hook": "A vending machine or a currency converter is a function: you put one thing in and get exactly one thing out.",
+     "steps": [
+      "A function $f$ is a rule. The input is $x$ and the output is $f(x)$, and each input gives exactly one output.",
+      "To evaluate, replace every $x$ in the rule by the input, in brackets. If $f(x) = 3x - 2$, then $f(4) = 3(4) - 2$.",
+      "Finish the arithmetic: $3 \\times 4 - 2 = 12 - 2 = 10$, so $f(4) = 10$."
+     ],
+     "misconception": "$f(x)$ does not mean $f$ times $x$. It means 'apply the rule $f$ to the input $x$'.",
+     "example": "$f(x) = 3x - 2 \\Rightarrow f(4) = 3(4) - 2 = 10$"
+    },
+    "es": {
+     "hook": "Una máquina expendedora o un conversor de divisas es una función: entra una cosa y sale exactamente una.",
+     "steps": [
+      "Una función $f$ es una regla. La entrada es $x$ y la salida es $f(x)$, y cada entrada da exactamente una salida.",
+      "Para evaluar, sustituye cada $x$ de la regla por la entrada, entre paréntesis. Si $f(x) = 3x - 2$, entonces $f(4) = 3(4) - 2$.",
+      "Termina la cuenta: $3 \\times 4 - 2 = 12 - 2 = 10$, así que $f(4) = 10$."
+     ],
+     "misconception": "$f(x)$ no significa $f$ por $x$. Significa 'aplica la regla $f$ a la entrada $x$'.",
+     "example": "$f(x) = 3x - 2 \\Rightarrow f(4) = 3(4) - 2 = 10$"
+    }
+   }
   },
   {
    "id": "quadratics",
@@ -1489,7 +1643,29 @@
       ]
      }
     }
-   ]
+   ],
+   "lesson": {
+    "en": {
+     "hook": "A thrown ball and a bridge arch both follow a parabola, and the roots tell you where it meets the ground.",
+     "steps": [
+      "A quadratic $ax^2 + bx + c$ draws a U-shaped curve called a parabola. Its roots are the $x$-values where $y = 0$.",
+      "To factorise $x^2 + 5x + 6$, find two numbers that multiply to $6$ and add to $5$. They are $2$ and $3$, so it equals $(x + 2)(x + 3)$.",
+      "A product is zero only if one factor is zero, so $x + 2 = 0$ or $x + 3 = 0$. That gives $x = -2$ or $x = -3$."
+     ],
+     "misconception": "The root of $(x + 2)$ is $x = -2$, not $2$: set the bracket equal to zero and solve.",
+     "example": "$x^2 + 5x + 6 = 0 \\Rightarrow (x + 2)(x + 3) = 0 \\Rightarrow x = -2$ or $x = -3$"
+    },
+    "es": {
+     "hook": "Una pelota lanzada y el arco de un puente siguen una parábola, y las raíces indican dónde toca el suelo.",
+     "steps": [
+      "Una cuadrática $ax^2 + bx + c$ dibuja una curva en forma de U llamada parábola. Sus raíces son los valores de $x$ donde $y = 0$.",
+      "Para factorizar $x^2 + 5x + 6$, busca dos números que multipliquen $6$ y sumen $5$. Son $2$ y $3$, así que es $(x + 2)(x + 3)$.",
+      "Un producto es cero solo si un factor es cero, así que $x + 2 = 0$ o $x + 3 = 0$. Eso da $x = -2$ o $x = -3$."
+     ],
+     "misconception": "La raíz de $(x + 2)$ es $x = -2$, no $2$: iguala el paréntesis a cero y resuelve.",
+     "example": "$x^2 + 5x + 6 = 0 \\Rightarrow (x + 2)(x + 3) = 0 \\Rightarrow x = -2$ o $x = -3$"
+    }
+   }
   },
   {
    "id": "transformations",
@@ -1681,7 +1857,29 @@
       ]
      }
     }
-   ]
+   ],
+   "lesson": {
+    "en": {
+     "hook": "Photo editors and games slide shapes up, down and sideways, and graphs move in exactly the same way.",
+     "steps": [
+      "Adding a number outside the function moves the graph up: $y = f(x) + k$ shifts it up by $k$.",
+      "Replacing $x$ by $x - h$ moves the graph right by $h$: $y = f(x - h)$.",
+      "Take $y = x^2$, with its lowest point at $(0, 0)$. Then $y = (x - 3)^2 + 1$ is the same curve moved right $3$ and up $1$, with its lowest point at $(3, 1)$."
+     ],
+     "misconception": "$f(x - 3)$ moves the graph right, not left: $x$ must be $3$ bigger to give the same output as before.",
+     "example": "$y = x^2 \\to y = (x - 3)^2 + 1$: lowest point $(0, 0) \\to (3, 1)$"
+    },
+    "es": {
+     "hook": "Los editores de fotos y los videojuegos desplazan formas hacia arriba, abajo y a los lados, y las gráficas se mueven exactamente igual.",
+     "steps": [
+      "Sumar un número fuera de la función sube la gráfica: $y = f(x) + k$ la desplaza $k$ unidades hacia arriba.",
+      "Reemplazar $x$ por $x - h$ mueve la gráfica $h$ unidades a la derecha: $y = f(x - h)$.",
+      "Toma $y = x^2$, con su punto más bajo en $(0, 0)$. Entonces $y = (x - 3)^2 + 1$ es la misma curva movida $3$ a la derecha y $1$ hacia arriba, con su punto más bajo en $(3, 1)$."
+     ],
+     "misconception": "$f(x - 3)$ mueve la gráfica a la derecha, no a la izquierda: $x$ debe ser $3$ unidades mayor para dar la misma salida de antes.",
+     "example": "$y = x^2 \\to y = (x - 3)^2 + 1$: punto más bajo $(0, 0) \\to (3, 1)$"
+    }
+   }
   },
   {
    "id": "indices",
@@ -1888,7 +2086,29 @@
       ]
      }
     }
-   ]
+   ],
+   "lesson": {
+    "en": {
+     "hook": "Computer memory sizes such as $2^{10}$ bytes and very large or small numbers in science are written with powers.",
+     "steps": [
+      "A power $a^n$ means $n$ copies of $a$ multiplied together: $2^3 = 2 \\times 2 \\times 2 = 8$.",
+      "Multiplying the same base adds the indices, because you are just counting more copies: $2^3 \\times 2^4 = 2^7$. Dividing subtracts them: $\\frac{2^7}{2^3} = 2^4$.",
+      "Dividing $2^3$ by $2^3$ gives $1$, and also $2^{3-3} = 2^0$, so $a^0 = 1$. Likewise $2^{-1} = \\frac{1}{2}$."
+     ],
+     "misconception": "$2^3 \\times 2^4 = 2^7$, not $4^7$ or $2^{12}$: keep the base and add the indices.",
+     "example": "$\\frac{2^3 \\times 2^4}{2^5} = 2^{3+4-5} = 2^2 = 4$"
+    },
+    "es": {
+     "hook": "Los tamaños de memoria como $2^{10}$ bytes y los números muy grandes o muy pequeños en ciencia se escriben con potencias.",
+     "steps": [
+      "Una potencia $a^n$ significa $n$ copias de $a$ multiplicadas: $2^3 = 2 \\times 2 \\times 2 = 8$.",
+      "Multiplicar la misma base suma los exponentes, porque solo cuentas más copias: $2^3 \\times 2^4 = 2^7$. Dividir los resta: $\\frac{2^7}{2^3} = 2^4$.",
+      "Dividir $2^3$ entre $2^3$ da $1$, y también $2^{3-3} = 2^0$, así que $a^0 = 1$. Del mismo modo $2^{-1} = \\frac{1}{2}$."
+     ],
+     "misconception": "$2^3 \\times 2^4 = 2^7$, no $4^7$ ni $2^{12}$: conserva la base y suma los exponentes.",
+     "example": "$\\frac{2^3 \\times 2^4}{2^5} = 2^{3+4-5} = 2^2 = 4$"
+    }
+   }
   },
   {
    "id": "exponentials",
@@ -2107,7 +2327,29 @@
       ]
      }
     }
-   ]
+   ],
+   "lesson": {
+    "en": {
+     "hook": "Compound interest, a virus spreading and a doubling bacteria colony all multiply by the same factor at every step.",
+     "steps": [
+      "An exponential has the form $y = a \\cdot b^x$: you start at $a$ and multiply by $b$ for each step of $x$.",
+      "If $b > 1$ it grows, and if $0 < b < 1$ it shrinks. A colony of $100$ bacteria that doubles every hour follows $y = 100 \\cdot 2^x$.",
+      "After $3$ hours: $y = 100 \\cdot 2^3 = 100 \\times 8 = 800$ bacteria."
+     ],
+     "misconception": "$100 \\cdot 2^3 \\neq (100 \\cdot 2)^3$: the power applies only to the $2$, and it is done before multiplying by $100$.",
+     "example": "$y = 100 \\cdot 2^x,\\ x = 3 \\Rightarrow y = 100 \\times 8 = 800$"
+    },
+    "es": {
+     "hook": "El interés compuesto, un virus que se propaga y una colonia de bacterias que se duplica multiplican por el mismo factor en cada paso.",
+     "steps": [
+      "Una exponencial tiene la forma $y = a \\cdot b^x$: empiezas en $a$ y multiplicas por $b$ en cada paso de $x$.",
+      "Si $b > 1$ crece, y si $0 < b < 1$ decrece. Una colonia de $100$ bacterias que se duplica cada hora sigue $y = 100 \\cdot 2^x$.",
+      "Tras $3$ horas: $y = 100 \\cdot 2^3 = 100 \\times 8 = 800$ bacterias."
+     ],
+     "misconception": "$100 \\cdot 2^3 \\neq (100 \\cdot 2)^3$: la potencia se aplica solo al $2$, y se hace antes de multiplicar por $100$.",
+     "example": "$y = 100 \\cdot 2^x,\\ x = 3 \\Rightarrow y = 100 \\times 8 = 800$"
+    }
+   }
   },
   {
    "id": "simultaneous-equations",
@@ -2300,7 +2542,29 @@
       ]
      }
     }
-   ]
+   ],
+   "lesson": {
+    "en": {
+     "hook": "Comparing two phone plans asks when they cost the same, which is the point where two lines cross.",
+     "steps": [
+      "Each equation is a line, and the solution is the one point that lies on both lines.",
+      "Combine the equations to remove one letter. For $x + y = 7$ and $x - y = 1$, adding them cancels $y$: $2x = 8$, so $x = 4$.",
+      "Put $x = 4$ back into $x + y = 7$ to get $y = 3$. Check in the other equation: $4 - 3 = 1$."
+     ],
+     "misconception": "Stopping after finding $x$ leaves the answer half done. Substitute back to find $y$, then check both equations.",
+     "example": "$x + y = 7,\\ x - y = 1 \\Rightarrow 2x = 8 \\Rightarrow x = 4,\\ y = 3$"
+    },
+    "es": {
+     "hook": "Comparar dos planes de teléfono pregunta cuándo cuestan lo mismo, que es el punto donde se cruzan dos rectas.",
+     "steps": [
+      "Cada ecuación es una recta, y la solución es el único punto que está en ambas.",
+      "Combina las ecuaciones para eliminar una letra. Con $x + y = 7$ y $x - y = 1$, al sumarlas se cancela $y$: $2x = 8$, así que $x = 4$.",
+      "Sustituye $x = 4$ en $x + y = 7$ y obtienes $y = 3$. Comprueba en la otra ecuación: $4 - 3 = 1$."
+     ],
+     "misconception": "Parar al hallar $x$ deja la respuesta a medias. Sustituye para hallar $y$ y comprueba ambas ecuaciones.",
+     "example": "$x + y = 7,\\ x - y = 1 \\Rightarrow 2x = 8 \\Rightarrow x = 4,\\ y = 3$"
+    }
+   }
   }
  ]
 }
