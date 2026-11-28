@@ -126,3 +126,30 @@ def ensure(db):
                        (uid, moduleId, i + 1, name, name[:32], english(skill["idea"])[:400], page, t, t))
     for uid in have - wanted:
         db.execute("DELETE FROM units WHERE id=?", (uid,))
+    ensureConcepts(db, skills, order, t)
+
+
+#the concept map of the fundamentals: one concept per skill, linked to its unit, prerequisite edges from skills.json
+def ensureConcepts(db, skills, order, t):
+    depth = {}
+    for sid in order:
+        prereqs = skills[sid].get("prereqs", [])
+        depth[sid] = 1 + max((depth.get(p, 0) for p in prereqs), default=0)
+    deepest = max(depth.values(), default=1)
+    for i, sid in enumerate(order):
+        skill = skills[sid]
+        cid = "fund-" + sid
+        row = (english(skill["title"]), english(skill["idea"])[:400], round(depth[sid] / deepest, 2), i + 1, unitId(sid))
+        if db.one("SELECT id FROM concepts WHERE id=?", (cid,)):
+            db.execute("UPDATE concepts SET name=?, summary=?, difficulty=?, position=?, unit_id=?, status='active' "
+                       "WHERE id=?", row + (cid,))
+        else:
+            db.execute("INSERT INTO concepts(id, space_id, name, key, summary, difficulty, position, unit_id, origin, "
+                       "status, created_at) VALUES (?,?,?,?,?,?,?,?, 'builtin', 'active', ?)",
+                       (cid, moduleId, row[0], sid, row[1], row[2], row[3], row[4], t))
+    db.execute("DELETE FROM concept_edges WHERE space_id=?", (moduleId,))
+    for sid in order:
+        for p in skills[sid].get("prereqs", []):
+            if p in skills:
+                db.execute("INSERT OR IGNORE INTO concept_edges(space_id, src, dst, kind, weight) VALUES (?,?,?, 'prereq', 1)",
+                           (moduleId, "fund-" + p, "fund-" + sid))
