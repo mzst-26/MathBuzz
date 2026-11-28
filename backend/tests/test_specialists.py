@@ -21,6 +21,7 @@ def specialistProfiles():
     for profileId, model in (("maths", "mathbuzz-tiny-maths"), ("statistics", "mathbuzz-tiny-stats"),
                              ("physics", "mathbuzz-tiny-physics")):
         profiles[profileId]["model"] = model
+        profiles[profileId].pop("modelRoles", None)
     return profiles
 
 
@@ -96,6 +97,39 @@ class TestSpecialists(AppTestCase, unittest.TestCase):
         plain = copy.deepcopy(self.profiles)
         del plain["physics"]["model"]
         self.assertEqual(specialists.team(pick, plain), ["maths", "statistics"])
+
+    def realProfiles(self):
+        profiles = copy.deepcopy(loadProfiles())
+        for profileId, model in (("calculus", "mathbuzz-tiny-calculus"),
+                                 ("linear-algebra", "mathbuzz-tiny-linear-algebra")):
+            profiles[profileId]["model"] = model
+            profiles[profileId]["modelRoles"] = ["tutor", "summary"]
+        return profiles
+
+    def testMlRequestTeamHasCalculusAndLinearAlgebra(self):
+        from learnanything.assistants.select import pickProfile
+        profiles = self.realProfiles()
+        request = "Calculus and linear algebra for machine learning: derivatives, gradients, matrices and eigenvectors"
+        pick = pickProfile(request, "", ["Introduction to Derivatives", "Matrices"], [], profiles=profiles,
+                           mathsOnly=True)
+        members = specialists.team(pick, profiles)
+        self.assertIn("calculus", members)
+        self.assertIn("linear-algebra", members)
+        installed = ["mathbuzz-tiny-calculus", "mathbuzz-tiny-linear-algebra"]
+        team = [{"id": i, "name": i, "model": profiles[i]["model"]} for i in members
+                if profiles[i].get("model") in installed]
+        self.assertEqual(specialists.bestMember(team, "Introduction to Derivatives", profiles)["id"], "calculus")
+
+    def testSectionUsesDefaultModelTutorUsesSpecialist(self):
+        self.profiles["maths"]["modelRoles"] = ["tutor", "summary"]
+        with self.pick(fakePick("maths", None, {"maths": 20})):
+            out = self.run_("section", {"id": "u1", "title": "Algebra"})
+            tutor = self.run_("tutor", {"id": "u1", "title": "Algebra"})
+        self.assertEqual(out["route"], ["qwen3:1.7b"])
+        self.assertEqual(tutor["route"], ["mathbuzz-tiny-maths"])
+        first = self.events()[0]
+        self.assertEqual((first["specialist"], first["outcome"], first["model"]), ("maths", "ok", "qwen3:1.7b"))
+        self.assertEqual(first["note"], "default model for section")
 
     def testFallbackRecordedAndHandoff(self):
         with self.pick(fakePick("maths", "statistics", {"maths": 20, "statistics": 12})):
