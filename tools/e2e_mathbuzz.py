@@ -51,6 +51,8 @@ def run_step(name: str, fn) -> None:
 def step_diagnostic(page: Page, state: dict) -> str:
     page.goto(BASE_URL, wait_until="domcontentloaded")
     page.get_by_role("button", name=re.compile("I don't know where to start")).click()
+    # the diagnostic route loads its first question asynchronously
+    page.wait_for_selector('input[placeholder="Your answer"]', timeout=TIMEOUT)
 
     answered = 0
     for _ in range(MAX_DIAG_ROUNDS):
@@ -138,15 +140,15 @@ def step_test_and_hint(page: Page, state: dict) -> str:
     inp.fill("999")
     inp.press("Enter")
 
-    feedback = page.locator(".mb-fb")
+    feedback = page.locator(".mb-fbcard")
     page.wait_for_function(
-        "() => { const f = document.querySelector('.mb-fb'); return f && f.textContent.includes('Not quite'); }",
+        "() => { const f = document.querySelector('.mb-fbcard'); return f && f.textContent.includes('Not quite'); }",
         timeout=TIMEOUT,
     )
     check("Not quite" in feedback.inner_text(), f"feedback was {feedback.inner_text()!r}")
 
     page.locator(".mb-quizacts").get_by_role("button", name="Hint", exact=True).click()
-    hint = page.locator("p.mb-hint")
+    hint = page.locator(".mb-fbsec p")
     try:
         hint.first.wait_for(state="visible", timeout=30_000)
     except PWTimeout as exc:
