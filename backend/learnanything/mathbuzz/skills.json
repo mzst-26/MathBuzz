@@ -2565,6 +2565,215 @@
      "example": "$x + y = 7,\\ x - y = 1 \\Rightarrow 2x = 8 \\Rightarrow x = 4,\\ y = 3$"
     }
    }
+  },
+  {
+   "id": "vectors",
+   "title": {
+    "en": "Vectors in 3D",
+    "es": "Vectores en 3D"
+   },
+   "idea": {
+    "en": "A vector is an arrow with a length and a direction; its dot product tells you how aligned two arrows are.",
+    "es": "Un vector es una flecha con longitud y dirección; su producto escalar dice cuán alineadas están dos flechas."
+   },
+   "prereqs": [
+    "straight-lines"
+   ],
+   "widget": {
+    "kind": "vectors3d",
+    "vectors": [
+     {
+      "name": "u",
+      "x": 1,
+      "y": 2,
+      "z": 2
+     },
+     {
+      "name": "v",
+      "x": 2,
+      "y": 0,
+      "z": -1
+     }
+    ],
+    "show": [
+     "sum",
+     "plane"
+    ]
+   },
+   "tasks": [
+    {
+     "text": {
+      "en": "Make u = (3, 4, 0) and read its length.",
+      "es": "Haz que u = (3, 4, 0) y lee su longitud."
+     },
+     "target": {
+      "vector": "u",
+      "equals": [
+       3,
+       4,
+       0
+      ]
+     }
+    },
+    {
+     "text": {
+      "en": "Make u and v perpendicular (u·v = 0).",
+      "es": "Haz que u y v sean perpendiculares (u·v = 0)."
+     },
+     "target": {
+      "dot": 0
+     }
+    }
+   ],
+   "questions": [
+    {
+     "id": "vectors-1",
+     "skill": "vectors",
+     "difficulty": 1,
+     "prompt": {
+      "en": "Find the magnitude $|\\mathbf{u}|$ of $\\mathbf{u} = (3, 4, 12)$.",
+      "es": "Halla el módulo $|\\mathbf{u}|$ de $\\mathbf{u} = (3, 4, 12)$."
+     },
+     "answer": "13",
+     "kind": "number",
+     "hint": {
+      "en": "Square each component, add, then take the square root.",
+      "es": "Eleva al cuadrado cada componente, suma y saca la raíz cuadrada."
+     },
+     "steps": {
+      "en": [
+       "$3^2 + 4^2 + 12^2 = 9 + 16 + 144 = 169$.",
+       "$\\sqrt{169} = 13$."
+      ],
+      "es": [
+       "$3^2 + 4^2 + 12^2 = 9 + 16 + 144 = 169$.",
+       "$\\sqrt{169} = 13$."
+      ]
+     }
+    },
+    {
+     "id": "vectors-2",
+     "skill": "vectors",
+     "difficulty": 1,
+     "prompt": {
+      "en": "Find the dot product $\\mathbf{u}\\cdot\\mathbf{v}$ for $\\mathbf{u} = (1, 2, 3)$ and $\\mathbf{v} = (4, 5, 6)$.",
+      "es": "Halla el producto escalar $\\mathbf{u}\\cdot\\mathbf{v}$ de $\\mathbf{u} = (1, 2, 3)$ y $\\mathbf{v} = (4, 5, 6)$."
+     },
+     "answer": "32",
+     "kind": "number",
+     "hint": {
+      "en": "Multiply matching components, then add.",
+      "es": "Multiplica las componentes que se corresponden y suma."
+     },
+     "steps": {
+      "en": [
+       "$1\\cdot 4 + 2\\cdot 5 + 3\\cdot 6 = 4 + 10 + 18$.",
+       "So $\\mathbf{u}\\cdot\\mathbf{v} = 32$."
+      ],
+      "es": [
+       "$1\\cdot 4 + 2\\cdot 5 + 3\\cdot 6 = 4 + 10 + 18$.",
+       "Así $\\mathbf{u}\\cdot\\mathbf{v} = 32$."
+      ]
+     }
+    },
+    {
+     "id": "vectors-3",
+     "skill": "vectors",
+     "difficulty": 2,
+     "prompt": {
+      "en": "For $\\mathbf{u} = (2, -1, 3)$ and $\\mathbf{v} = (1, 4, -2)$, find the $z$-component of $\\mathbf{u} + \\mathbf{v}$.",
+      "es": "Para $\\mathbf{u} = (2, -1, 3)$ y $\\mathbf{v} = (1, 4, -2)$, halla la componente $z$ de $\\mathbf{u} + \\mathbf{v}$."
+     },
+     "answer": "1",
+     "kind": "number",
+     "hint": {
+      "en": "Vectors add component by component.",
+      "es": "Los vectores se suman componente a componente."
+     },
+     "steps": {
+      "en": [
+       "The $z$-components are $3$ and $-2$.",
+       "$3 + (-2) = 1$."
+      ],
+      "es": [
+       "Las componentes $z$ son $3$ y $-2$.",
+       "$3 + (-2) = 1$."
+      ]
+     }
+    },
+    {
+     "id": "vectors-4",
+     "skill": "vectors",
+     "difficulty": 2,
+     "prompt": {
+      "en": "Find $k$ so that $(k, 2, 1)$ is perpendicular to $(3, 1, -5)$.",
+      "es": "Halla $k$ para que $(k, 2, 1)$ sea perpendicular a $(3, 1, -5)$."
+     },
+     "answer": "1",
+     "kind": "number",
+     "hint": {
+      "en": "Perpendicular vectors have dot product $0$.",
+      "es": "Los vectores perpendiculares tienen producto escalar $0$."
+     },
+     "steps": {
+      "en": [
+       "Set the dot product to zero: $3k + 2 - 5 = 0$.",
+       "$3k = 3$, so $k = 1$."
+      ],
+      "es": [
+       "Iguala el producto escalar a cero: $3k + 2 - 5 = 0$.",
+       "$3k = 3$, así $k = 1$."
+      ]
+     }
+    },
+    {
+     "id": "vectors-5",
+     "skill": "vectors",
+     "difficulty": 3,
+     "prompt": {
+      "en": "Find $|\\mathbf{u} + \\mathbf{v}|$ for $\\mathbf{u} = (1, 2, 1)$ and $\\mathbf{v} = (1, 4, 2)$.",
+      "es": "Halla $|\\mathbf{u} + \\mathbf{v}|$ para $\\mathbf{u} = (1, 2, 1)$ y $\\mathbf{v} = (1, 4, 2)$."
+     },
+     "answer": "7",
+     "kind": "number",
+     "hint": {
+      "en": "Add the vectors first, then find the magnitude of the result.",
+      "es": "Primero suma los vectores y después halla el módulo del resultado."
+     },
+     "steps": {
+      "en": [
+       "$\\mathbf{u} + \\mathbf{v} = (2, 6, 3)$.",
+       "$\\sqrt{4 + 36 + 9} = \\sqrt{49} = 7$."
+      ],
+      "es": [
+       "$\\mathbf{u} + \\mathbf{v} = (2, 6, 3)$.",
+       "$\\sqrt{4 + 36 + 9} = \\sqrt{49} = 7$."
+      ]
+     }
+    }
+   ],
+   "lesson": {
+    "en": {
+     "hook": "A drone flies 3 m east, 4 m north and 12 m up; how far is it from where it started, in a straight line?",
+     "steps": [
+      "A vector $(x, y, z)$ is an arrow from the origin; add vectors by adding matching components, which is the diagonal of the parallelogram.",
+      "Its length is $|\\mathbf{u}| = \\sqrt{x^2 + y^2 + z^2}$, the 2D Pythagoras theorem extended once.",
+      "The dot product $\\mathbf{u}\\cdot\\mathbf{v} = u_xv_x + u_yv_y + u_zv_z$ is $0$ exactly when the arrows are perpendicular."
+     ],
+     "misconception": "The dot product is a single number, not a vector. Multiply matching components, then add them all up.",
+     "example": "$|(3, 4, 12)| = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13$"
+    },
+    "es": {
+     "hook": "Un dron vuela 3 m al este, 4 m al norte y 12 m hacia arriba; ¿a qué distancia en línea recta está de donde salió?",
+     "steps": [
+      "Un vector $(x, y, z)$ es una flecha desde el origen; se suman vectores sumando las componentes que se corresponden, que es la diagonal del paralelogramo.",
+      "Su longitud es $|\\mathbf{u}| = \\sqrt{x^2 + y^2 + z^2}$, el teorema de Pitágoras de 2D extendido una vez.",
+      "El producto escalar $\\mathbf{u}\\cdot\\mathbf{v} = u_xv_x + u_yv_y + u_zv_z$ vale $0$ justo cuando las flechas son perpendiculares."
+     ],
+     "misconception": "El producto escalar es un solo número, no un vector. Multiplica las componentes que se corresponden y suma todo.",
+     "example": "$|(3, 4, 12)| = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13$"
+    }
+   }
   }
  ]
 }

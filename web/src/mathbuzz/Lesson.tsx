@@ -1,11 +1,10 @@
 // A lesson: the one-sentence idea, the interactive widget, then the test; all inside study mode.
+import { WIDGETS } from "./widgetRegistry";
 import { navigate, paths } from "../module/router";
-import { FunctionWidget } from "./FunctionWidget";
 import { useLang } from "./i18n";
 import { M } from "./Math";
 import { MathStudy } from "./MathStudy";
 import { Quiz } from "./Quiz";
-import { FractionWidget, NumberLineWidget } from "./SimpleWidgets";
 import type { Skill } from "./api";
 
 // Skills that have a pre-rendered Manim clip in web/public/mathbuzz/clips/<id>.mp4.
@@ -13,10 +12,9 @@ const CLIPS = ["straight-lines", "quadratics", "fractions", "linear-equations", 
 
 /** The widget of a skill with its goals, shared by the lesson page and the unit block. */
 export function SkillWidget({ skill }: { skill: Skill }) {
-  const w = skill.widget;
-  return w.kind === "function" ? <FunctionWidget spec={w} tasks={skill.tasks} />
-    : w.kind === "fraction" ? <FractionWidget spec={w} tasks={skill.tasks} />
-    : <NumberLineWidget spec={w} tasks={skill.tasks} />;
+  // one registry maps every widget kind (2D and 3D) to its component
+  const C = WIDGETS[skill.widget.kind] ?? WIDGETS.numberline;
+  return <C spec={skill.widget as never} tasks={skill.tasks} />;
 }
 
 export function Lesson({ skillId, skills, testing }: { skillId: string; skills: Skill[]; testing: boolean }) {

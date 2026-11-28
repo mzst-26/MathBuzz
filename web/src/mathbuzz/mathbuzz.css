@@ -96,3 +96,4 @@ body.study-mode .mb-main{padding-top:56px}
 /* small text-style buttons for export and delete of progress */
 .mb-linkbtn { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.9em; }
 .mb-linkbtn.mb-danger { color: var(--red); }
+.mb-vec{border:1px solid var(--line2);border-radius:8px;padding:6px 10px;display:grid;gap:4px;margin:0}.mb-vec legend{font-family:var(--f-head);padding:0 4px}
