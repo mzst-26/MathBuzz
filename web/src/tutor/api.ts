@@ -35,6 +35,7 @@ export interface CompareBody extends AskExtra { text: string; concept_id: string
 /** Events of the tutor streams beyond lib/api StreamEvent: memory commands and the two Compare sides. */
 export type TutorEvent =
   | Exclude<StreamEvent, { type: "token" } | { type: "done" }>
+  | { type: "stage"; id: string; text: string; model?: string; device?: string }
   | { type: "memory_saved"; ok: boolean; text: string; id?: string }
   | { type: "compare_side"; side: "A" | "B" }
   | { type: "side_done"; side: "A" | "B" }

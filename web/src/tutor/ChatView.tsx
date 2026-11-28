@@ -8,11 +8,12 @@ import type { AskWithSelection } from "../unit/selection";
 import { tutorApi, type ChartSpec, type Chip, type TutorEvent } from "./api";
 import { CompareView, type CompareItem } from "./CompareView";
 import { DrawIt } from "./DrawIt";
+import { TutorProgress, type Progress } from "./TutorProgress";
 import { ToolActions } from "./ToolActions";
 import { FeedbackBar } from "./FeedbackBar";
 import { DEFAULT_CHIPS, SEL_ACTIONS, drawFocus, nextQuizMode, quoteOf, type SelAction } from "./quickActions";
 
-interface BotItem { id: number; kind: "bot"; text: string; sources?: SourceRef[]; error?: string; streaming?: boolean; messageId?: string | null; chart?: ChartSpec }
+interface BotItem { id: number; kind: "bot"; text: string; sources?: SourceRef[]; error?: string; streaming?: boolean; messageId?: string | null; chart?: ChartSpec; progress?: Progress }
 type Item = { id: number; kind: "me"; text: string } | { id: number; kind: "div"; text: string } | { id: number; kind: "saved"; text: string } | BotItem | CompareItem;
 
 let n = 0;
@@ -88,6 +89,7 @@ export function ChatView({ spaceId, about, aboutKey, open, page, model, compare,
       selection: selected ? { ...selected, action } : null };
     const onEvent = (e: TutorEvent) => {
       if (e.type === "status") setStatus(e.text);
+      else if (e.type === "stage") update(target.id, (b) => ({ ...b, progress: { stage: e.text, model: e.model ?? (b as BotItem).progress?.model, device: e.device ?? (b as BotItem).progress?.device } }));
       else if (e.type === "sources") update(target.id, (b) => ({ ...b, sources: e.sources }));
       else if (e.type === "memory_saved") {
         const line: Item = { id: ++n, kind: "saved", text: e.ok ? `Saved to memory: "${e.text}"` : "I could not save that to memory." };
@@ -153,7 +155,7 @@ export function ChatView({ spaceId, about, aboutKey, open, page, model, compare,
               <span className="vh">Tutor: </span>
               {it.chart && <DrawIt spec={it.chart} id={String(it.id)} />}
               <div className="tt-body" onClick={(e) => { const c = (e.target as HTMLElement).closest<HTMLElement>("[data-cite]"); if (c) cite(it, Number(c.dataset.cite)); }}>
-                {it.text ? <Md text={it.text} citations={it.sources?.length ?? 0} /> : null}
+                {it.text ? <Md text={it.text} citations={it.sources?.length ?? 0} /> : it.streaming && it.progress ? <TutorProgress progress={it.progress} /> : null}
               </div>
               {it.error && <p className="tt-stopped" role="alert">{it.error}</p>}
               {it.messageId && !it.streaming && !it.error ? <FeedbackBar spaceId={spaceId} messageId={it.messageId} text={it.text} onRated={onRated} /> : null}

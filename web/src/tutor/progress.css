@@ -1,0 +1,6 @@
+/* live progress of a tutor turn */
+.tt-progress{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 0}
+.tt-pulse{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.7;animation:tt-pulse 1.2s ease-in-out infinite}
+.tt-pcap{flex-basis:100%;padding-left:16px}
+@keyframes tt-pulse{50%{opacity:.2;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.tt-pulse{animation:none}}

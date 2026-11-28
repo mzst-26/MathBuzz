@@ -36,6 +36,17 @@ class TestTutorApi(AppTestCase, unittest.TestCase):
         self.assertEqual(len(done), 1, events)
         return done[0]
 
+    def testStageEventsComeBeforeTheFirstToken(self):
+        events = self.ask("Why does the derivative of x squared equal 2x?")
+        kinds = [event["type"] for event in events]
+        first = kinds.index("token")
+        stages = [event for event in events[:first] if event["type"] == "stage"]
+        self.assertEqual([stage["id"] for stage in stages], ["reading", "context", "model", "writing"])
+        self.assertNotIn("stage", kinds[first:])
+        self.assertIn("is reading your question", stages[0]["text"])
+        self.assertTrue(stages[2]["model"])
+        self.assertIn(stages[2]["device"], ("GPU", "CPU"))
+
     def testModelListLeavesOutEmbeddingModels(self):
         data = self.client.get("/api/tutor/models").json()
         ids = []
