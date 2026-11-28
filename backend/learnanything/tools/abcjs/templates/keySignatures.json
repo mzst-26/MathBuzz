@@ -1,0 +1,94 @@
+{
+ "id": "keySignatures",
+ "file": "keySignatures.spec.json",
+ "title": "Key signatures",
+ "summary": "One to eight key signatures side by side, each labelled with its keys.",
+ "use": "Learning key signatures, relative major and minor, the circle of fifths order of sharps and flats.",
+ "keywords": [
+  "key signature",
+  "sharps",
+  "flats",
+  "circle of fifths",
+  "relative minor",
+  "keys"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "keys": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "C",
+      "G",
+      "D",
+      "A",
+      "E",
+      "B",
+      "F#",
+      "Gb",
+      "Db",
+      "Ab",
+      "Eb",
+      "Bb",
+      "F",
+      "Am",
+      "Em",
+      "Bm",
+      "F#m",
+      "C#m",
+      "G#m",
+      "Ebm",
+      "Bbm",
+      "Fm",
+      "Cm",
+      "Gm",
+      "Dm"
+     ]
+    },
+    "minItems": 1,
+    "maxItems": 8
+   },
+   "clef": {
+    "type": "string",
+    "enum": [
+     "treble",
+     "bass",
+     "alto",
+     "tenor"
+    ],
+    "default": "treble"
+   },
+   "showRelative": {
+    "type": "boolean",
+    "default": true
+   },
+   "hideNames": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [
+   "keys"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "keys": [
+   "G",
+   "D",
+   "A",
+   "F",
+   "Bb",
+   "Eb"
+  ],
+  "clef": "treble",
+  "showRelative": true,
+  "hideNames": false
+ }
+}

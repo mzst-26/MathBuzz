@@ -1,0 +1,170 @@
+{
+ "id": "networkGraph",
+ "file": "networkGraph.py",
+ "title": "Network graph",
+ "summary": "Nodes joined by optional weighted edges, laid out as a network or circle.",
+ "use": "Graph theory (paths, Dijkstra, spanning trees), social or transport networks.",
+ "keywords": [
+  "network",
+  "graph",
+  "weighted",
+  "edge",
+  "vertex",
+  "vertices",
+  "path",
+  "dijkstra",
+  "shortest path",
+  "spanning tree"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "nodes": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "id"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 40
+   },
+   "edges": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "a": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "b": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "weight": {
+       "type": "number",
+       "minimum": -1000,
+       "maximum": 1000,
+       "default": 0
+      }
+     },
+     "required": [
+      "a",
+      "b"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 100
+   },
+   "directed": {
+    "type": "boolean",
+    "default": false
+   },
+   "showWeights": {
+    "type": "boolean",
+    "default": true
+   },
+   "layout": {
+    "type": "string",
+    "enum": [
+     "neato",
+     "circo",
+     "dot"
+    ],
+    "default": "neato"
+   },
+   "highlight": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 40,
+    "default": []
+   }
+  },
+  "required": [
+   "nodes",
+   "edges"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Road map",
+  "nodes": [
+   {
+    "id": "A"
+   },
+   {
+    "id": "B"
+   },
+   {
+    "id": "C"
+   },
+   {
+    "id": "D"
+   }
+  ],
+  "edges": [
+   {
+    "a": "A",
+    "b": "B",
+    "weight": 4
+   },
+   {
+    "a": "A",
+    "b": "C",
+    "weight": 2
+   },
+   {
+    "a": "C",
+    "b": "B",
+    "weight": 1
+   },
+   {
+    "a": "B",
+    "b": "D",
+    "weight": 5
+   }
+  ],
+  "directed": false,
+  "showWeights": true,
+  "layout": "neato",
+  "highlight": [
+   "A",
+   "C",
+   "B",
+   "D"
+  ]
+ }
+}

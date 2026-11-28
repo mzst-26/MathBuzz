@@ -1,0 +1,27 @@
+{
+  "id": "manim",
+  "name": "Manim Community",
+  "licence": "MIT",
+  "homepage": "https://www.manim.community",
+  "summary": "animated maths videos: graphs, derivatives, integrals, vectors, matrices, algorithms, probability trees",
+  "adds": "Short 3Blue1Brown-style animations from 12 vetted scenes: function transformations, derivative as slope, integral as area, vector addition, matrix transformations, sorting algorithms, gradient descent, probability trees, the unit circle, a neural network forward pass, equation steps and projectile motion.",
+  "detect": {"commands": [{"name": "manim", "paths": [], "versionArgs": ["--version"], "pattern": "v?([0-9]+[.][0-9.]+)"}], "python": []},
+  "install": {"mac": "brew install cairo pkg-config && uv pip install manim", "linux": "sudo apt install libcairo2-dev libpango1.0-dev && uv pip install manim", "notes": "LaTeX is optional: without it formulas are drawn as plain text and axis numbers are hidden. For LaTeX install TinyTeX or MacTeX."},
+  "cost": "medium",
+  "sandbox": "preferred",
+  "heavy": true,
+  "subjects": ["maths", "physics", "computer science", "statistics", "machine learning"],
+  "keywords": ["animation", "animate", "video", "show", "visualise", "visualize", "motion", "movie"],
+  "outputs": ["mp4", "video", "animation"],
+  "actions": [
+    {
+      "id": "animate",
+      "summary": "render a short animation from one of 12 vetted scenes",
+      "keywords": ["animate", "animation", "video", "show how", "watch", "movie", "step by step"],
+      "outputs": ["mp4", "video", "animation"],
+      "cost": "medium",
+      "finalCost": "slow",
+      "templates": ["functionTransform", "derivativeTangent", "riemannSum", "vectorAddition", "matrixTransform", "sortingAlgorithm", "gradientDescent", "probabilityTree", "unitCircle", "neuralForward", "equationSteps", "projectileMotion"]
+    }
+  ]
+}

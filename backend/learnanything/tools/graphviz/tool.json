@@ -1,0 +1,28 @@
+{
+  "id": "graphviz",
+  "name": "Graphviz",
+  "licence": "EPL-1.0",
+  "homepage": "https://graphviz.org",
+  "summary": "draws diagrams from structure: concept maps, flowcharts, trees, state machines, networks (SVG, PNG)",
+  "adds": "Clean auto-laid-out diagrams: concept maps, flowcharts, decision trees, hierarchies, state machines, binary trees, networks, prerequisite graphs, cause and effect, food webs and neural network layers. Fast (under a second) and exportable.",
+  "detect": {
+    "commands": [{"name": "dot", "paths": ["/opt/homebrew/bin/dot", "/usr/local/bin/dot", "/usr/bin/dot"], "versionArgs": ["-V"], "pattern": "version ([0-9][0-9.]*)"}],
+    "python": []
+  },
+  "install": {"mac": "brew install graphviz", "linux": "sudo apt install graphviz", "notes": "Only the dot command is needed."},
+  "cost": "fast",
+  "sandbox": "none",
+  "heavy": false,
+  "subjects": ["computer science", "biology", "history", "business", "machine learning", "maths", "geography", "all"],
+  "keywords": ["diagram", "draw", "chart", "map", "tree", "graph", "flowchart", "concept", "network", "structure"],
+  "outputs": ["svg", "png", "image", "diagram"],
+  "actions": [
+    {
+      "id": "draw",
+      "summary": "draw a diagram from nodes and links chosen from 11 vetted templates",
+      "keywords": ["draw", "diagram", "show", "visualise", "visualize", "sketch", "map", "picture"],
+      "outputs": ["svg", "png", "image", "diagram"],
+      "templates": ["conceptMap", "flowchart", "decisionTree", "hierarchy", "stateMachine", "binaryTree", "networkGraph", "dependencyGraph", "causeEffect", "foodWeb", "neuralNet"]
+    }
+  ]
+}

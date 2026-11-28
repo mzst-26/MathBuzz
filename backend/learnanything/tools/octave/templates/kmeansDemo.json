@@ -1,0 +1,76 @@
+{
+ "id": "kmeansDemo",
+ "file": "kmeansDemo.m",
+ "title": "k-means demo",
+ "summary": "k-means written out by hand: clusters, centroids and an elbow plot.",
+ "use": "Understand k-means and choosing k on a parallel example.",
+ "keywords": [
+  "k-means",
+  "kmeans",
+  "clustering",
+  "cluster",
+  "centroid",
+  "elbow",
+  "unsupervised"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "dataset": {
+    "type": "string",
+    "enum": [
+     "twoBlobs",
+     "threeBlobs",
+     "elongated",
+     "moons"
+    ],
+    "default": "twoBlobs"
+   },
+   "n": {
+    "type": "integer",
+    "minimum": 20,
+    "maximum": 400,
+    "default": 100
+   },
+   "k": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 8,
+    "default": 3
+   },
+   "maxK": {
+    "type": "integer",
+    "minimum": 2,
+    "maximum": 10,
+    "default": 6
+   },
+   "iterations": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 50,
+    "default": 15
+   },
+   "seed": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 99999,
+    "default": 1
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "dataset": "threeBlobs",
+  "n": 80,
+  "k": 3,
+  "maxK": 6,
+  "iterations": 15,
+  "seed": 1
+ }
+}

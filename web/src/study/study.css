@@ -1,0 +1,97 @@
+/* Study mode (docs/STUDY_MODE.md). Tokens only. */
+/* the ready, check and summary screens: the page dark and blurred behind one card */
+body:is(.study-ready,.study-check,.study-done) :is(.hub-shell,.hub-top){filter:blur(8px);pointer-events:none;user-select:none}
+.st-veil{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(10,9,8,.62);animation:st-fade .25s ease}
+.st-card{width:min(30rem,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);border:1px solid var(--line2);border-radius:16px;padding:24px 26px;box-shadow:0 24px 60px rgba(0,0,0,.35);font-family:var(--f-ui);animation:st-up .3s cubic-bezier(.2,.7,.2,1)}
+.st-small{width:min(24rem,100%);text-align:center}
+.st-card h2{margin:0 0 8px;font-size:1.5rem}
+.st-k{margin:0 0 4px;font-size:0.75rem;font-weight:600;color:var(--mute)}
+.st-unit{margin:0;font-size:1.0625rem}
+.st-goal{margin:4px 0 0;font-size:0.875rem;color:var(--mute)}
+.st-topics{margin:12px 0;padding:10px 14px 10px 30px;background:var(--bg2);border-radius:10px;font-size:0.875rem;max-height:12rem;overflow:auto}
+.st-topics li{margin:2px 0}
+.st-row{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--panel2);margin:12px 0}
+.st-row button{flex:1;min-height:34px;padding:2px;border:0;border-radius:8px;background:transparent;color:var(--mute);font-size:0.8125rem}
+.st-row button[aria-checked=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px var(--shadow)}
+.st-sw{display:flex;align-items:center;gap:8px;font-size:0.875rem;margin:6px 0}
+.st-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.st-small .st-acts{justify-content:center}
+.st-count{font-size:0.8125rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.st-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.st-sum div{background:var(--bg2);border-radius:10px;padding:8px}
+.st-sum dt{font-size:0.75rem;color:var(--mute)}
+.st-sum dd{margin:0;font-size:1.125rem;font-weight:650;font-variant-numeric:tabular-nums}
+.st-sum dd[data-f=low]{color:var(--red)}.st-sum dd[data-f=good]{color:var(--green)}
+
+/* while studying: no sidebars, no top bar, the lesson gets the room; one small floating pill */
+body.study-mode .hub-top,body.study-mode .hub-side,body.study-mode .hub-rail,body.study-mode .hub-scrim{display:none!important}
+body.study-mode .hub-shell{grid-template-columns:minmax(0,1fr)!important}
+body.study-mode .la-unit .page-head{padding-top:64px}
+.st-pill{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border:1px solid var(--line2);border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);box-shadow:0 8px 24px var(--shadow);font-family:var(--f-ui);font-size:0.8125rem;opacity:.55;transition:opacity .2s}
+.st-pill:hover,.st-pill:focus-within{opacity:1}
+.st-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:la-pulse 1.8s ease-in-out infinite}.st-dot.off{background:var(--edge);animation:none}
+.st-time{font-variant-numeric:tabular-nums}.st-of{color:var(--mute)}
+.st-bar{width:70px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.st-bar i{display:block;height:100%;background:var(--accent)}
+.st-doneflag{color:var(--green);font-weight:600}
+.st-pill button{min-height:30px;padding:2px 10px;border-radius:999px;border-color:transparent;background:transparent;font-size:0.8125rem}
+.st-pill button:hover{background:var(--panel)}
+.st-pill .st-end{color:var(--red)}
+@keyframes st-fade{from{opacity:0}}
+@keyframes st-up{from{opacity:0;transform:translateY(12px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){.st-veil,.st-card,.st-dot{animation:none}}
+
+/* figures: text and figure side by side, the figure sticky; Bigger figure puts it full width above the text, so the
+   text is never squeezed */
+.la-unit .wrap{max-width:86rem}
+.la-unit .sec>.wrap:not(.two){max-width:60rem}
+.la-unit .wrap.two{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+body.fig-big .la-unit .wrap.two{display:flex;flex-direction:column-reverse;gap:20px}
+body.fig-big .la-unit .wrap.two>.panel{position:static}
+.la-figbtn{float:right;display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:2px 10px;margin:-4px -4px 4px 8px;border-radius:999px;font-size:0.75rem;background:var(--bg);border-color:var(--line2)}
+.la-figbtn:hover{border-color:var(--accent)}
+.la-figbtn-inline{display:none}
+
+/* study mode reads one section at a time: no long scroll, Previous and Next in the pill */
+body.study-mode .la-unit section.sec:not([data-on]){display:none}
+body.study-mode .la-unit[data-page]:not([data-page="0"]) .page-head{display:none}
+body.study-mode .la-unit section.sec[data-on]{animation:st-page .3s cubic-bezier(.2,.7,.2,1);min-height:calc(100vh - 120px)}
+@keyframes st-page{from{opacity:0;transform:translateX(18px)}}
+.st-pill .st-page{font-variant-numeric:tabular-nums;color:var(--mute)}
+.st-pill .st-next{background:var(--blue);color:var(--onacc)}
+.st-pill .st-next:hover{background:color-mix(in srgb,var(--blue) 88%,var(--ink))}
+
+/* outside study mode a unit is a preview: the head stays clear, the lesson is blurred behind one button */
+body:not(.study-mode) .la-unit .sec{filter:blur(7px);opacity:.75;pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(#000 0,#000 60%,transparent);mask-image:linear-gradient(#000 0,#000 60%,transparent)}
+body:not(.study-mode) .la-unit .sec:first-of-type{filter:blur(3px)}
+.st-gate{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 20px;border-radius:16px;
+  background:var(--ink);color:var(--bg);box-shadow:0 16px 40px rgba(0,0,0,.3);font-family:var(--f-ui);animation:st-up .3s cubic-bezier(.2,.7,.2,1)}
+.st-gate b{font-size:0.9375rem}.st-gate span{font-size:0.8125rem;opacity:.75}
+.st-gate .pri{border-radius:10px}
+@media(max-width:600px){.st-gate{flex-wrap:wrap;width:calc(100% - 24px);justify-content:center;text-align:center}}
+
+/* studying: only Pause and End, in the corner; nothing that leaves the page */
+.st-pill{left:auto;right:14px;transform:none}
+body.study-mode :is(.hub-pager,.la-drawer){display:none!important}
+body.study-mode .la-unit a[href]:not([href^="#"]){pointer-events:none;color:inherit;text-decoration:none}
+.st-pill{top:auto;bottom:16px}
+.st-wait{display:grid;gap:8px;margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--hl);color:var(--lvl-m-ink);font-size:0.8125rem}
+.st-wait button{justify-self:start;min-height:32px;font-size:0.8125rem}
+
+/* the tutor works in study mode: a panel on the right that never blurs the lesson; after you go back to the lesson it
+   folds to a slim tab (click it to open again) */
+body.study-mode .tt:not([hidden]){position:fixed!important;top:12px!important;right:12px!important;bottom:76px!important;left:auto!important;width:min(380px,40vw)!important;height:auto!important;max-height:none!important;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+body.study-mode .hub-shell{filter:none!important;pointer-events:auto!important}
+/* one reservation for the tutor: the body padding of the docked tutor is replaced by ours, and dropped when folded */
+body.study-mode.tt-docked{padding-right:0}
+body.study-mode:has(.tt:not([hidden])):not(.tt-mini) .la-unit{padding-right:min(400px,42vw)}
+body.study-mode .tt:not([hidden]){transform:none!important;margin:0!important;z-index:44!important;inset:12px 12px 76px auto!important}
+body.study-mode.tt-mini .tt:not([hidden]){transform:translateX(calc(100% - 34px))!important;cursor:pointer}
+body.study-mode.tt-mini .tt:not([hidden])::before{content:"Tutor";position:absolute;left:0;top:0;bottom:0;width:34px;z-index:5;display:grid;place-items:center;writing-mode:vertical-rl;font-family:var(--f-ui);font-size:0.8125rem;font-weight:600;color:var(--blue);background:var(--bg2);border-right:1px solid var(--line)}
+body.study-mode .tt-modes,body.study-mode .tt-grip,body.study-mode .tt-dockgrip{display:none!important}
+body.fig-big .la-unit .wrap.two>.panel,body.fig-big .la-unit .wrap.two>.lesson{width:100%;max-width:none}
+/* while the tutor panel is open the lesson keeps its width: figures wait until the tutor folds */
+body.study-mode:has(.tt:not([hidden])):not(.tt-mini) .la-unit .wrap.two{grid-template-columns:minmax(0,1fr)}
+body.study-mode:has(.tt:not([hidden])):not(.tt-mini) .la-unit .wrap.two>.panel{display:none}
+body.study-mode.tt-mini .tt:not([hidden])::before{z-index:100;box-shadow:-4px 0 12px var(--shadow)}
+body.study-mode.tt-mini .tt:not([hidden])>*{visibility:hidden}

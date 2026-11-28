@@ -1,0 +1,88 @@
+{
+ "id": "equationSteps",
+ "file": "equationSteps.py",
+ "title": "Equation steps",
+ "summary": "Each line of a derivation morphs into the next, with an optional short reason.",
+ "use": "Worked algebra: solving or rearranging step by step.",
+ "keywords": [
+  "equation",
+  "steps",
+  "algebra",
+  "rearrange",
+  "solve",
+  "derivation",
+  "worked example",
+  "working"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "steps": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "tex": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300
+      },
+      "plain": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 120
+      },
+      "reason": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "tex",
+      "plain"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 8
+   },
+   "pause": {
+    "type": "number",
+    "minimum": 0.5,
+    "maximum": 3,
+    "default": 1
+   }
+  },
+  "required": [
+   "steps"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "steps": [
+   {
+    "tex": "2x + 3 = 11",
+    "plain": "2x + 3 = 11",
+    "reason": ""
+   },
+   {
+    "tex": "2x = 8",
+    "plain": "2x = 8",
+    "reason": "subtract 3"
+   },
+   {
+    "tex": "x = 4",
+    "plain": "x = 4",
+    "reason": "divide by 2"
+   }
+  ],
+  "pause": 1
+ }
+}

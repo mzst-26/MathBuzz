@@ -1,0 +1,20 @@
+# %%
+import numpy as np
+import matplotlib.pyplot as plt
+rng = np.random.default_rng(params["seed"])
+x = np.linspace(-1, 1, params["n"])
+truth = 1 + 2 * x - 1.5 * x ** 2
+y = truth + rng.normal(0, params["noise"], params["n"])
+# %%
+coefficients = np.polyfit(x, y, params["degree"])
+fit = np.polyval(coefficients, x)
+mse = float(np.mean((y - fit) ** 2))
+print("degree", params["degree"], "mean squared error", round(mse, 4))
+print("coefficients", [round(float(c), 3) for c in coefficients])
+# %%
+plt.figure(figsize=(6, 3.5))
+plt.scatter(x, y, s=14, color="#64748b", label="data")
+plt.plot(x, fit, color="#b91c1c", label="fit")
+plt.legend()
+plt.title("Polynomial fit, degree " + str(params["degree"]))
+plt.show()

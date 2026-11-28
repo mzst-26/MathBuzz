@@ -1,0 +1,63 @@
+{
+ "id": "matrixTransform",
+ "file": "matrixTransform.py",
+ "title": "Matrix as a transformation",
+ "summary": "The grid and the basis vectors move under a 2x2 matrix; eigenvector lines stay on their span.",
+ "use": "Linear maps, determinants as area change, eigenvectors.",
+ "keywords": [
+  "matrix",
+  "linear transformation",
+  "linear map",
+  "eigenvector",
+  "eigenvalue",
+  "basis",
+  "determinant",
+  "shear",
+  "rotation"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "matrix": {
+    "type": "array",
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": -4,
+      "maximum": 4
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "showEigen": {
+    "type": "boolean",
+    "default": true
+   }
+  },
+  "required": [
+   "matrix"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "matrix": [
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "showEigen": true
+ }
+}

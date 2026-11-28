@@ -1,0 +1,111 @@
+{
+ "id": "regionHighlight",
+ "file": "regionHighlight.spec.json",
+ "title": "Highlight countries",
+ "summary": "Chosen countries coloured in groups with a legend.",
+ "use": "Alliances, trade blocs, empires today, countries that share a feature.",
+ "keywords": [
+  "highlight",
+  "countries",
+  "region",
+  "alliance",
+  "bloc",
+  "member states",
+  "group of countries"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "groups": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 40,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "colour": {
+       "type": "string",
+       "pattern": "^#[0-9a-fA-F]{6}$"
+      },
+      "countries": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+       },
+       "minItems": 1,
+       "maxItems": 60
+      }
+     },
+     "required": [
+      "name",
+      "colour",
+      "countries"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 6
+   },
+   "focus": {
+    "type": "string",
+    "enum": [
+     "Africa",
+     "Asia",
+     "Europe",
+     "North America",
+     "Oceania",
+     "South America",
+     "World"
+    ]
+   }
+  },
+  "required": [
+   "groups"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Allies and Central Powers, 1914",
+  "focus": "Europe",
+  "groups": [
+   {
+    "name": "Allies",
+    "colour": "#2e86c1",
+    "countries": [
+     "GBR",
+     "FRA",
+     "RUS",
+     "SRB",
+     "BEL"
+    ]
+   },
+   {
+    "name": "Central Powers",
+    "colour": "#cb4335",
+    "countries": [
+     "DEU",
+     "AUT",
+     "HUN",
+     "TUR",
+     "BGR"
+    ]
+   }
+  ]
+ }
+}

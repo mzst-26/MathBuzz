@@ -1,0 +1,24 @@
+{
+ "kind": "scale",
+ "tonic": {
+  "$param": "tonic"
+ },
+ "mode": {
+  "$param": "mode"
+ },
+ "octaves": {
+  "$param": "octaves"
+ },
+ "direction": {
+  "$param": "direction"
+ },
+ "clef": {
+  "$param": "clef"
+ },
+ "showSteps": {
+  "$param": "showSteps"
+ },
+ "tempo": {
+  "$param": "tempo"
+ }
+}

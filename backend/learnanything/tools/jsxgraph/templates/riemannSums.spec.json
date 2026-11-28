@@ -1,0 +1,21 @@
+{
+ "kind": "riemann",
+ "function": {
+  "$param": "function"
+ },
+ "a": {
+  "$param": "a"
+ },
+ "b": {
+  "$param": "b"
+ },
+ "n": {
+  "$param": "n"
+ },
+ "rule": {
+  "$param": "rule"
+ },
+ "window": {
+  "$param": "window"
+ }
+}

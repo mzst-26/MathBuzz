@@ -1,0 +1,65 @@
+{
+ "id": "tangentLine",
+ "file": "tangentLine.py",
+ "title": "Tangent line at a point",
+ "summary": "The slope and tangent line of a function at a point, with a plot.",
+ "use": "Derivative as the slope of the tangent; equation of a tangent line.",
+ "keywords": [
+  "tangent",
+  "tangent line",
+  "slope",
+  "gradient",
+  "point",
+  "derivative at",
+  "touches"
+ ],
+ "version": 1,
+ "outputs": [
+  "json",
+  "svg"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "expression": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "variable": {
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$",
+    "default": "x"
+   },
+   "at": {
+    "type": "number",
+    "minimum": -1000,
+    "maximum": 1000
+   },
+   "xMin": {
+    "type": "number",
+    "minimum": -1000,
+    "maximum": 1000,
+    "default": -5
+   },
+   "xMax": {
+    "type": "number",
+    "minimum": -1000,
+    "maximum": 1000,
+    "default": 5
+   }
+  },
+  "required": [
+   "expression",
+   "at"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "expression": "x^2",
+  "variable": "x",
+  "at": 1,
+  "xMin": -3,
+  "xMax": 3
+ }
+}

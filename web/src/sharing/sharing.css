@@ -1,0 +1,38 @@
+/* Share dialog and Import page. Study Hub tokens only (hub.css), so presets and dark mode follow. */
+.sh-overlay{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,var(--ink) 38%,transparent);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.sh-dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:12px;box-shadow:var(--shadow);width:min(640px,100%);padding:16px 18px 14px;font-family:var(--f-ui);font-size:0.9375rem}
+.sh-dialog:focus{outline:none}
+.sh-head{display:flex;align-items:flex-start;gap:12px}.sh-head h3{margin:0;flex:1;font-size:1.15rem}
+button.sh-x{min-height:36px;padding:2px 12px;font-size:1.2rem;line-height:1}
+.sh-page{max-width:760px;margin:0 auto;padding:16px 12px;font-family:var(--f-ui)}
+.sh-block{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.sh-block h3,.sh-block h4{margin:0 0 6px}
+.sh-note{color:var(--mute);margin:4px 0 8px}
+.sh-err{color:var(--neg);margin:6px 0}
+.sh-ok{color:var(--green);margin:6px 0}
+.sh-bad{border-color:var(--neg)}
+.sh-warn{background:var(--bg2);border-radius:8px;padding:8px 10px;margin:8px 0}
+.sh-lan{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.sh-lan a{overflow-wrap:anywhere}
+.sh-qr{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;max-width:100%;height:auto}
+.sh-file{display:flex;flex-direction:column;gap:4px;margin:12px 0}
+.sh-units{margin:6px 0;padding-left:20px}
+.sh-checks{list-style:none;margin:0;padding:0}
+.sh-checks li{min-height:var(--tap);display:flex;align-items:center;gap:8px}
+.sh-pass::before{content:"\2713";color:var(--green);font-weight:var(--w-strong)}
+.sh-fail::before{content:"\2717";color:var(--neg);font-weight:var(--w-strong)}
+.sh-choice{border:1px solid var(--line)}
+.sh-opt{display:flex;gap:8px;align-items:flex-start;min-height:var(--tap);padding:4px;border-radius:6px;cursor:pointer}
+.sh-opt:hover{background:var(--bg2)}
+.sh-opt small{color:var(--mute)}
+.sh-replace{margin:6px 0 0 26px;display:flex;flex-direction:column;gap:6px}
+.sh-replace select{min-height:var(--tap);max-width:100%}
+.sh-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+@media (max-width:480px){.sh-dialog{padding:12px}.sh-lan{flex-direction:column}}
+
+/* the course file picker as one large drop area */
+.sh-file{display:flex;align-items:center;gap:14px;padding:22px 24px;border:1.5px dashed var(--line2);border-radius:14px;background:var(--bg2);cursor:pointer;max-width:34rem;transition:border-color .15s,background-color .15s}
+.sh-file:hover,.sh-file:focus-within{border-color:var(--accent);background:var(--cwbg)}
+.sh-file input{position:absolute;opacity:0;width:1px;height:1px}
+.sh-file b{display:block;font-size:1rem}.sh-file small{color:var(--mute)}
+.sh-drop-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);font-size:1.1rem}

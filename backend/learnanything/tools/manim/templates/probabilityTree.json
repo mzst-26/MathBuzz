@@ -1,0 +1,135 @@
+{
+ "id": "probabilityTree",
+ "file": "probabilityTree.py",
+ "title": "Probability tree",
+ "summary": "A two-stage tree with probabilities on branches; one path is highlighted and multiplied out.",
+ "use": "Conditional probability, independent events, Bayes.",
+ "keywords": [
+  "probability",
+  "tree",
+  "probability tree",
+  "conditional",
+  "bayes",
+  "branch",
+  "independent",
+  "events",
+  "outcome"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "first": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 20,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+      },
+      "p": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "required": [
+      "label",
+      "p"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 3
+   },
+   "second": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 20,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+      },
+      "p": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "minItems": 2,
+       "maxItems": 3
+      }
+     },
+     "required": [
+      "label",
+      "p"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 3
+   },
+   "highlight": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2
+    },
+    "minItems": 2,
+    "maxItems": 2,
+    "default": [
+     0,
+     0
+    ]
+   }
+  },
+  "required": [
+   "first",
+   "second"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "first": [
+   {
+    "label": "Rain",
+    "p": 0.3
+   },
+   {
+    "label": "Dry",
+    "p": 0.7
+   }
+  ],
+  "second": [
+   {
+    "label": "Late",
+    "p": [
+     0.4,
+     0.1
+    ]
+   },
+   {
+    "label": "On time",
+    "p": [
+     0.6,
+     0.9
+    ]
+   }
+  ],
+  "highlight": [
+   0,
+   0
+  ]
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "id": "intervals",
+ "file": "intervals.spec.json",
+ "title": "Intervals",
+ "summary": "Intervals above one root, melodic or harmonic, labelled and playable.",
+ "use": "Naming intervals, interval quality (major, minor, perfect), consonance and dissonance.",
+ "keywords": [
+  "interval",
+  "intervals",
+  "major third",
+  "perfect fifth",
+  "semitones",
+  "harmonic interval"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "root": {
+    "type": "string",
+    "pattern": "^[A-G](##|bb|#|b)?[1-7]$"
+   },
+   "intervals": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "P1",
+      "m2",
+      "M2",
+      "m3",
+      "M3",
+      "P4",
+      "A4",
+      "d5",
+      "P5",
+      "m6",
+      "M6",
+      "m7",
+      "M7",
+      "P8"
+     ]
+    },
+    "minItems": 1,
+    "maxItems": 12
+   },
+   "harmonic": {
+    "type": "boolean",
+    "default": false
+   },
+   "showNames": {
+    "type": "boolean",
+    "default": true
+   },
+   "clef": {
+    "type": "string",
+    "enum": [
+     "treble",
+     "bass",
+     "alto",
+     "tenor"
+    ],
+    "default": "treble"
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 40,
+    "maximum": 200,
+    "default": 90
+   }
+  },
+  "required": [
+   "root",
+   "intervals"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "root": "C4",
+  "intervals": [
+   "M2",
+   "M3",
+   "P4",
+   "P5",
+   "M6",
+   "M7",
+   "P8"
+  ],
+  "harmonic": false,
+  "showNames": true,
+  "clef": "treble",
+  "tempo": 90
+ }
+}

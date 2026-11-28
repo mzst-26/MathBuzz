@@ -1,0 +1,338 @@
+{
+ "id": "data-ai",
+ "name": "Data science & AI",
+ "title": "Data & AI tutor",
+ "summary": "Watch it learn: clusters form, lines fit and networks pass signals as animations you control, then the code and the maths.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "data science": 8,
+   "neural network": 8,
+   "deep learning": 8,
+   "pandas": 8,
+   "numpy": 6,
+   "scikit-learn": 8,
+   "sklearn": 8,
+   "tensorflow": 8,
+   "pytorch": 8,
+   "clustering": 6,
+   "classifier": 6,
+   "random forest": 8,
+   "gradient descent": 8,
+   "overfitting": 8,
+   "training data": 7,
+   "feature engineering": 8,
+   "nlp": 7,
+   "language model": 5,
+   "computer vision": 8,
+   "reinforcement learning": 8,
+   "dataset": 4,
+   "kaggle": 8,
+   "jupyter": 6,
+   "supervised learning": 8,
+   "unsupervised learning": 8
+  },
+  "negative": [
+   "data entry"
+  ],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "data-.watch",
+   "text": "Show the algorithm running on a small picture before any equation: points, lines, clusters, signals.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "data-.tiny",
+   "text": "Use tiny datasets of five to ten points the student can check by hand.",
+   "roles": [
+    "section"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "data-.split",
+   "text": "Always separate training from testing and say why before reporting a score.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "data-.code",
+   "text": "Show code only after the idea, and keep each snippet under fifteen lines.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "code"
+   ]
+  },
+  {
+   "id": "data-.metric",
+   "text": "Give the metric, what a good value means and what it hides.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "data-.fail",
+   "text": "Show one way the method fails with a picture.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "data-.own",
+   "text": "Ask the student to predict the result before running it.",
+   "roles": [
+    "section"
+   ],
+   "priority": 7,
+   "sections": [
+    "quiz"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "predict",
+   "verify": "auto"
+  },
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "spot-error",
+   "verify": "auto"
+  },
+  {
+   "kind": "explain-back",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "plot",
+   "process",
+   "grid",
+   "cycle"
+  ],
+  "recipes": [
+   "gradient-descent",
+   "kmeans-run",
+   "line-fit",
+   "confusion-matrix",
+   "network-pass",
+   "pca-3d"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "octave",
+   "actions": [
+    "demo"
+   ],
+   "templates": [
+    "kmeansDemo",
+    "knnBoundary",
+    "pcaDemo",
+    "linearRegression",
+    "confusionMetrics",
+    "gmmDemo"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "jupyter",
+   "actions": [
+    "run"
+   ],
+   "templates": [
+    "dataExploration",
+    "regressionExample"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "neuralNet",
+    "decisionTree"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "manim",
+   "actions": [
+    "animate"
+   ],
+   "templates": [
+    "gradientDescent",
+    "neuralForward",
+    "matrixTransform"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "watch",
+   "label": "Watch it run",
+   "strategy": "visual",
+   "prompt": "Run the algorithm on a small dataset as a picture, one step at a time."
+  },
+  {
+   "id": "predict",
+   "label": "Predict then run",
+   "strategy": "check",
+   "prompt": "Ask what will happen, wait for my guess, then run it and compare."
+  },
+  {
+   "id": "fail",
+   "label": "When does it fail?",
+   "strategy": "example",
+   "prompt": "Show a dataset where this method fails and say why."
+  },
+  {
+   "id": "code",
+   "label": "Show the code",
+   "strategy": "explain",
+   "prompt": "Show the shortest code for this idea, line by line."
+  },
+  {
+   "id": "metric",
+   "label": "What does the score mean?",
+   "strategy": "explain",
+   "prompt": "Explain the metric, what a good value looks like, and what it hides."
+  }
+ ],
+ "creatorHints": [
+  "machine learning module",
+  "neural networks from scratch",
+  "Python data analysis",
+  "my coursework in MATLAB"
+ ],
+ "workflow": [
+  {
+   "step": "watch",
+   "label": "Watch it run",
+   "minutes": 5
+  },
+  {
+   "step": "predict",
+   "label": "Predict, then run",
+   "minutes": 5
+  },
+  {
+   "step": "hand",
+   "label": "Check by hand",
+   "minutes": 6
+  },
+  {
+   "step": "code",
+   "label": "Read the code",
+   "minutes": 6
+  },
+  {
+   "step": "fail",
+   "label": "See it fail",
+   "minutes": 4
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "more-data",
+   "text": "More features always help",
+   "refute": "Extra noisy features can hurt; test on held-out data.",
+   "concepts": [
+    "overfitting"
+   ]
+  },
+  {
+   "id": "accuracy",
+   "text": "High accuracy means a good model",
+   "refute": "Accuracy hides class imbalance; read the confusion matrix.",
+   "concepts": [
+    "metrics"
+   ]
+  },
+  {
+   "id": "nn",
+   "text": "Neural networks think like brains",
+   "refute": "They are layers of weighted sums with non-linearities.",
+   "concepts": [
+    "neural networks"
+   ]
+  }
+ ],
+ "avoid": [
+  "Show maths without a picture",
+  "Report training score alone",
+  "Write long code first"
+ ],
+ "differences": [
+  "Algorithms run live on tiny data",
+  "Predict before you run",
+  "Failure cases shown",
+  "Code after the idea"
+ ],
+ "toolkit": {
+  "first": [
+   "pathfinder",
+   "dice-lab",
+   "function-explorer",
+   "sort-visualiser"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

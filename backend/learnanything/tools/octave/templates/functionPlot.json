@@ -1,0 +1,59 @@
+{
+ "id": "functionPlot",
+ "file": "functionPlot.m",
+ "title": "Plot a function",
+ "summary": "Plots a named function (sin, cos, exp, log, sigmoid, gaussian, relu, tanh, x^2) over a range.",
+ "use": "Quick plot of a common function in Octave.",
+ "keywords": [
+  "plot",
+  "function",
+  "sigmoid",
+  "relu",
+  "tanh",
+  "graph"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "function": {
+    "type": "string",
+    "enum": [
+     "sin",
+     "cos",
+     "exp",
+     "log",
+     "sigmoid",
+     "gaussian",
+     "relu",
+     "tanh",
+     "square"
+    ],
+    "default": "sin"
+   },
+   "xMin": {
+    "type": "number",
+    "minimum": -100,
+    "maximum": 100,
+    "default": -5
+   },
+   "xMax": {
+    "type": "number",
+    "minimum": -100,
+    "maximum": 100,
+    "default": 5
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "function": "sigmoid",
+  "xMin": -6,
+  "xMax": 6
+ }
+}

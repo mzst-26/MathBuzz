@@ -1,0 +1,87 @@
+{
+ "id": "spaceFilling",
+ "file": "spaceFilling.spec.json",
+ "title": "Space filling model",
+ "summary": "Atoms drawn at their van der Waals size, showing how much room a molecule takes.",
+ "use": "Molecular size and shape, why molecules pack or fit together.",
+ "keywords": [
+  "space filling",
+  "van der waals",
+  "size",
+  "spheres",
+  "cpk"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "molecule": {
+    "type": "string",
+    "enum": [
+     "ammonia",
+     "aspirin",
+     "benzene",
+     "bromoethane",
+     "butan1ol",
+     "butane",
+     "butanoicAcid",
+     "caffeine",
+     "carbonDioxide",
+     "chloromethane",
+     "cisBut2ene",
+     "cyclohexane",
+     "dAlanine",
+     "dimethylEther",
+     "ethanal",
+     "ethanamide",
+     "ethane",
+     "ethanoicAcid",
+     "ethanol",
+     "ethene",
+     "ethylEthanoate",
+     "ethylamine",
+     "ethyne",
+     "glucose",
+     "glycine",
+     "hydrogenPeroxide",
+     "lAlanine",
+     "methanal",
+     "methane",
+     "methanoicAcid",
+     "methanol",
+     "methylamine",
+     "methylpropane",
+     "paracetamol",
+     "pentane",
+     "phenol",
+     "propan1ol",
+     "propan2ol",
+     "propane",
+     "propanoicAcid",
+     "propanone",
+     "propene",
+     "rLacticAcid",
+     "sLacticAcid",
+     "transBut2ene",
+     "urea",
+     "water"
+    ]
+   },
+   "spin": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [
+   "molecule"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "molecule": "caffeine",
+  "spin": false
+ }
+}

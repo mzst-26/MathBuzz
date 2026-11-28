@@ -1,0 +1,14 @@
+{
+ "kind": "molecule",
+ "molecules": [
+  {
+   "$param": "molecule"
+  }
+ ],
+ "style": "stick",
+ "labels": false,
+ "spin": false,
+ "surface": {
+  "$param": "opacity"
+ }
+}

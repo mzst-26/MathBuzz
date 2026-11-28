@@ -1,0 +1,90 @@
+{
+  "id": "kiwix",
+  "name": "Kiwix",
+  "licence": "GPL-3.0",
+  "homepage": "https://kiwix.org",
+  "summary": "searches and reads an offline Wikipedia or other ZIM library, no internet needed",
+  "adds": "Search an offline encyclopedia the student downloaded as a ZIM file and read an article as plain text, to use as a cited source. Works without internet.",
+  "detect": {
+    "commands": [
+      {
+        "name": "kiwix-serve",
+        "paths": [
+          "/opt/homebrew/bin/kiwix-serve",
+          "/usr/local/bin/kiwix-serve",
+          "/usr/bin/kiwix-serve"
+        ],
+        "versionArgs": [
+          "--version"
+        ],
+        "pattern": "kiwix-serve ([0-9]+[.][0-9.]+)"
+      }
+    ],
+    "python": []
+  },
+  "install": {
+    "mac": "download kiwix-tools for macOS from download.kiwix.org/release/kiwix-tools and put kiwix-serve on the PATH",
+    "linux": "sudo apt install kiwix-tools",
+    "notes": "Also download a ZIM file (for example wikipedia_en_top) into the zim folder of the app data from library.kiwix.org."
+  },
+  "cost": "medium",
+  "sandbox": "none",
+  "heavy": false,
+  "subjects": [
+    "all",
+    "history",
+    "science",
+    "geography",
+    "humanities"
+  ],
+  "keywords": [
+    "kiwix",
+    "wikipedia",
+    "encyclopedia",
+    "offline",
+    "zim",
+    "article",
+    "lookup",
+    "source"
+  ],
+  "outputs": [
+    "json"
+  ],
+  "actions": [
+    {
+      "id": "search",
+      "summary": "search the offline encyclopedia",
+      "keywords": [
+        "search",
+        "find",
+        "look up",
+        "wikipedia",
+        "encyclopedia",
+        "offline"
+      ],
+      "outputs": [
+        "json"
+      ],
+      "templates": [
+        "searchArticles"
+      ]
+    },
+    {
+      "id": "read",
+      "summary": "read one article as plain text",
+      "keywords": [
+        "read",
+        "article",
+        "page",
+        "source",
+        "wikipedia"
+      ],
+      "outputs": [
+        "json"
+      ],
+      "templates": [
+        "readArticle"
+      ]
+    }
+  ]
+}

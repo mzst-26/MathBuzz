@@ -1,0 +1,323 @@
+{
+ "id": "history",
+ "name": "History",
+ "title": "History tutor",
+ "summary": "Follow the story on a timeline and a map: causes, events and effects drawn out, with sources read closely.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "history": 6,
+   "world war": 8,
+   "revolution": 6,
+   "empire": 5,
+   "medieval": 7,
+   "ancient": 3,
+   "cold war": 8,
+   "industrial revolution": 8,
+   "tudor": 8,
+   "roman": 5,
+   "victorian": 7,
+   "colonial": 6,
+   "primary source": 8,
+   "historiography": 8,
+   "civil rights": 6,
+   "holocaust": 6,
+   "renaissance": 6,
+   "a-level history": 8
+  },
+  "negative": [
+   "history of science only"
+  ],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "histo.line",
+   "text": "Place every event on a timeline with a date and a place on a map.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "histo.cause",
+   "text": "Draw causes as short, long and trigger, then rank them with a reason.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "histo.source",
+   "text": "Read each source by who wrote it, when, why and what it leaves out.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "histo.people",
+   "text": "Give people names, roles and motives in one line.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "histo.both",
+   "text": "Show competing interpretations with the evidence for each.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "histo.judge",
+   "text": "End with a judgement and the reason.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "quiz"
+   ]
+  },
+  {
+   "id": "histo.dates",
+   "text": "Use dates sparingly: the five that matter.",
+   "roles": [
+    "section"
+   ],
+   "priority": 7,
+   "sections": [
+    "teach"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "source-analysis",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "write",
+   "verify": "auto"
+  },
+  {
+   "kind": "map-click",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "exam-question",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "sequence",
+   "cycle",
+   "flow",
+   "scene"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "leaflet",
+   "actions": [
+    "map"
+   ],
+   "templates": [
+    "historicalEvents",
+    "routeMap",
+    "regionHighlight"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "timeline",
+    "mindmap",
+    "flowchart"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "causeEffect",
+    "hierarchy"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "dateEvent",
+    "basic"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "line",
+   "label": "Show the timeline",
+   "strategy": "visual",
+   "prompt": "Draw a timeline of the key events with dates."
+  },
+  {
+   "id": "map",
+   "label": "Show it on the map",
+   "strategy": "visual",
+   "prompt": "Open the map and mark where it happened."
+  },
+  {
+   "id": "cause",
+   "label": "Rank the causes",
+   "strategy": "explain",
+   "prompt": "Draw short-term, long-term and trigger causes and ask me to rank them."
+  },
+  {
+   "id": "source",
+   "label": "Read this source",
+   "strategy": "step",
+   "prompt": "Take the source through who, when, why and what is missing."
+  },
+  {
+   "id": "mark",
+   "label": "Mark my paragraph",
+   "strategy": "mark",
+   "prompt": "Mark my paragraph for argument and evidence."
+  }
+ ],
+ "creatorHints": [
+  "A-level history",
+  "world war two",
+  "Tudors",
+  "read primary sources"
+ ],
+ "workflow": [
+  {
+   "step": "line",
+   "label": "Timeline and map",
+   "minutes": 5
+  },
+  {
+   "step": "cause",
+   "label": "Causes",
+   "minutes": 5
+  },
+  {
+   "step": "source",
+   "label": "A source",
+   "minutes": 6
+  },
+  {
+   "step": "judge",
+   "label": "Write a judgement",
+   "minutes": 8
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "past",
+   "text": "People in the past were less intelligent",
+   "refute": "They faced different problems with different knowledge.",
+   "concepts": [
+    "history"
+   ]
+  },
+  {
+   "id": "one",
+   "text": "History has one true story",
+   "refute": "Historians weigh sources and disagree.",
+   "concepts": [
+    "interpretation"
+   ]
+  },
+  {
+   "id": "inevitable",
+   "text": "Events were inevitable",
+   "refute": "Choices and chance mattered at each stage.",
+   "concepts": [
+    "causation"
+   ]
+  }
+ ],
+ "avoid": [
+  "List dates in a block",
+  "Skip sources",
+  "Give one story only"
+ ],
+ "differences": [
+  "Timeline and map together",
+  "Causes ranked and argued",
+  "Source reading steps",
+  "Competing views fairly"
+ ],
+ "toolkit": {
+  "first": [
+   "sketch-scene",
+   "labelled-image",
+   "process-stepper",
+   "function-explorer"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

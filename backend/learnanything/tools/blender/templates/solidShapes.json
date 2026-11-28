@@ -1,0 +1,73 @@
+{
+ "id": "solidShapes",
+ "file": "solidShapes.py",
+ "title": "Solid shapes",
+ "summary": "One solid (cube, sphere, cylinder, cone, torus, tetrahedron, octahedron, icosahedron) with optional edges and axes.",
+ "use": "Geometry of solids: faces, edges, vertices, volume and surface area.",
+ "keywords": [
+  "shape",
+  "solid",
+  "cube",
+  "sphere",
+  "cylinder",
+  "cone",
+  "pyramid",
+  "prism",
+  "torus",
+  "polyhedron",
+  "geometry",
+  "volume"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "glb"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "shape": {
+    "type": "string",
+    "enum": [
+     "cube",
+     "sphere",
+     "cylinder",
+     "cone",
+     "torus",
+     "tetrahedron",
+     "octahedron",
+     "icosahedron"
+    ],
+    "default": "cube"
+   },
+   "size": {
+    "type": "number",
+    "minimum": 0.5,
+    "maximum": 4,
+    "default": 2
+   },
+   "colour": {
+    "type": "string",
+    "pattern": "^#[0-9a-fA-F]{6}$",
+    "default": "#3b82f6"
+   },
+   "showEdges": {
+    "type": "boolean",
+    "default": true
+   },
+   "showAxes": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "shape": "tetrahedron",
+  "size": 2,
+  "colour": "#3b82f6",
+  "showEdges": true,
+  "showAxes": true
+ }
+}

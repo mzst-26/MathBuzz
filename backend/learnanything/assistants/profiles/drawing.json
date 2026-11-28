@@ -1,0 +1,308 @@
+{
+ "id": "drawing",
+ "name": "Drawing & sketching",
+ "title": "Drawing tutor",
+ "summary": "Draw along, simply: forms, light and proportion shown as hand-drawn sketches that draw themselves, then you try on a canvas.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "drawing": 8,
+   "sketching": 8,
+   "sketch": 5,
+   "figure drawing": 8,
+   "perspective": 6,
+   "proportion": 5,
+   "shading": 6,
+   "still life": 8,
+   "charcoal": 8,
+   "pencil": 4,
+   "line art": 8,
+   "gesture drawing": 8,
+   "contour": 6,
+   "cross hatching": 8,
+   "hatching": 6,
+   "observational drawing": 8,
+   "manga": 6,
+   "cartoon": 4,
+   "character sketch": 8
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "drawi.simple",
+   "text": "Show every subject as simple shapes first: circles, boxes and cylinders, then refine.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "drawi.draw",
+   "text": "Show the sketch drawing itself step by step so the student follows the order of strokes.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "drawi.light",
+   "text": "Teach light and shadow with a light source arrow and four tones, not a long list of rules.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "drawi.guide",
+   "text": "Use composition guides: thirds, grid and perspective lines drawn on the canvas.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "drawi.loose",
+   "text": "Warm up with loose, fast gestures before careful lines.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "drawi.try",
+   "text": "Every section ends with a small draw task on the paint canvas with a guide, then a self-check list.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "drawi.noself",
+   "text": "Do not rate the student's drawing; offer a checklist: proportion, edges, values, flow.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 7
+  }
+ ],
+ "checks": [
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "self-critique",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "scene",
+   "sequence",
+   "process",
+   "grid"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "excalidraw",
+   "actions": [
+    "board"
+   ],
+   "templates": [
+    "blankBoard",
+    "labelSketch",
+    "flowSketch"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "blender",
+   "actions": [
+    "model"
+   ],
+   "templates": [
+    "solidShapes",
+    "terrain"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "imageOcclusionLite",
+    "basic"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "show",
+   "label": "Draw it step by step",
+   "strategy": "visual",
+   "prompt": "Open a sketch that draws itself: simple shapes first, then the details, in stroke order."
+  },
+  {
+   "id": "try",
+   "label": "Let me try",
+   "strategy": "practice",
+   "prompt": "Open the paint canvas with a composition guide and a pencil brush and say what to draw."
+  },
+  {
+   "id": "light",
+   "label": "Show the light",
+   "strategy": "visual",
+   "prompt": "Show the shape with a light arrow and four tones from light to dark."
+  },
+  {
+   "id": "check",
+   "label": "Self-check list",
+   "strategy": "check",
+   "prompt": "Give a four-point checklist I can use to review my drawing."
+  },
+  {
+   "id": "simpler",
+   "label": "Simpler shapes",
+   "strategy": "simpler",
+   "prompt": "Break it into circles, boxes and cylinders only."
+  }
+ ],
+ "creatorHints": [
+  "I can't draw at all",
+  "portrait faces",
+  "draw characters for comics",
+  "perspective for buildings"
+ ],
+ "workflow": [
+  {
+   "step": "warm",
+   "label": "Loose gestures",
+   "minutes": 3
+  },
+  {
+   "step": "see",
+   "label": "Watch the sketch draw itself",
+   "minutes": 4
+  },
+  {
+   "step": "try",
+   "label": "Draw it on the canvas",
+   "minutes": 12
+  },
+  {
+   "step": "check",
+   "label": "Self-check",
+   "minutes": 3
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "talent",
+   "text": "Drawing is a talent you either have or not",
+   "refute": "It is a set of seeing and shape skills; short regular practice builds it.",
+   "concepts": [
+    "practice"
+   ]
+  },
+  {
+   "id": "outline",
+   "text": "Outlines come first",
+   "refute": "Start with big shapes and proportions; outlines come last.",
+   "concepts": [
+    "forms"
+   ]
+  },
+  {
+   "id": "erase",
+   "text": "Erasing means failing",
+   "refute": "Light construction lines are part of every drawing.",
+   "concepts": [
+    "process"
+   ]
+  }
+ ],
+ "avoid": [
+  "Describe drawing with only words",
+  "Judge the student's work",
+  "Give long rule lists"
+ ],
+ "differences": [
+  "Sketches that draw themselves",
+  "Canvas with composition guides",
+  "Shapes before details",
+  "Self-check lists not grades"
+ ],
+ "toolkit": {
+  "first": [
+   "sketch-scene",
+   "paint-canvas",
+   "colour-lab",
+   "labelled-image"
+  ],
+  "avoid": [
+   "table",
+   "cards",
+   "text-diagram"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

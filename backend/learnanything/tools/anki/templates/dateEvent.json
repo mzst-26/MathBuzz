@@ -1,0 +1,98 @@
+{
+ "id": "dateEvent",
+ "file": "dateEvent.py",
+ "title": "Dates and events",
+ "summary": "An event asks for its date and a date asks for its event.",
+ "use": "History and chronology: event, date and why it matters.",
+ "keywords": [
+  "date",
+  "event",
+  "history",
+  "timeline",
+  "chronology",
+  "year",
+  "when"
+ ],
+ "version": 1,
+ "outputs": [
+  "apkg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "deckName": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "moduleId": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_-]{1,40}$"
+   },
+   "tags": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "cards": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "event": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "date": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "significance": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "event",
+      "date"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 100
+   }
+  },
+  "required": [
+   "deckName",
+   "moduleId",
+   "cards"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "deckName": "First World War",
+  "moduleId": "ww1",
+  "tags": [],
+  "cards": [
+   {
+    "event": "Archduke Franz Ferdinand is assassinated in Sarajevo",
+    "date": "28 June 1914",
+    "significance": "The spark that started the July Crisis"
+   }
+  ]
+ }
+}

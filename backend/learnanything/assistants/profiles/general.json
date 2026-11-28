@@ -1,0 +1,284 @@
+{
+  "id": "general",
+  "name": "General",
+  "title": "General tutor",
+  "summary": "The all-round assistant: simple to hard, a quick check every step or two, worked then faded examples, explain it back, and sources tagged.",
+  "kind": "fallback",
+  "version": 1,
+  "detect": {
+    "keywords": {},
+    "negative": [],
+    "minScore": 40
+  },
+  "teaching": [
+    {
+      "id": "gen.simplehard",
+      "text": "Go from simple to hard: plain words first, then an example, then the formal version; headings state the point.",
+      "roles": [
+        "section",
+        "outline",
+        "improver",
+        "video"
+      ],
+      "sections": [
+        "teach",
+        "toolkit",
+        "connections"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "gen.checks",
+      "text": "Put a quick check every one or two steps, with wrong options built from real misconceptions.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 2,
+      "lint": "checkEveryTwoSteps"
+    },
+    {
+      "id": "gen.mcq",
+      "text": "Give feedback on every wrong option that names the misconception behind it.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "priority": 3,
+      "lint": "mcqFeedback"
+    },
+    {
+      "id": "gen.faded",
+      "text": "Use a worked example, then a faded one with the last steps left for the student.",
+      "roles": [
+        "section"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "gen.sources",
+      "text": "Tag claims with their source in the materials and mark anything else as beyond your materials.",
+      "roles": [
+        "section",
+        "tutor",
+        "creator"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "gen.tutor.ask",
+      "text": "Ask the student to try or explain before you explain; give hints before answers.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "gen.tutor.switch",
+      "text": "If the subject clearly fits a specialised assistant, suggest switching to it once.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 4
+    }
+  ],
+  "checks": [
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    },
+    {
+      "kind": "numeric",
+      "verify": "auto"
+    },
+    {
+      "kind": "short",
+      "verify": "model"
+    },
+    {
+      "kind": "order",
+      "verify": "auto"
+    },
+    {
+      "kind": "explain-back",
+      "verify": "model"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "cards",
+      "flow",
+      "table"
+    ],
+    "recipes": [
+      "analogy",
+      "key-point",
+      "pipeline",
+      "compare-two",
+      "hierarchy",
+      "myth-fact"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "mermaid",
+      "actions": [
+        "diagram"
+      ],
+      "templates": [
+        "mindmap",
+        "timeline"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "graphviz",
+      "actions": [
+        "draw"
+      ],
+      "templates": [
+        "conceptMap",
+        "dependencyGraph"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "anki",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "basic",
+        "cloze"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    },
+    {
+      "tool": "obsidian",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "unitNote",
+        "conceptNote",
+        "moduleIndex"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "pandoc",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "handout",
+        "revisionSheet"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "kiwix",
+      "actions": [
+        "search"
+      ],
+      "templates": [
+        "searchArticles"
+      ],
+      "roles": [
+        "tutor",
+        "creator",
+        "section"
+      ]
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "simpler",
+      "label": "Explain more simply",
+      "strategy": "simpler",
+      "prompt": "Explain this again in plain everyday words with one familiar comparison, in at most five sentences."
+    },
+    {
+      "id": "numeric-example",
+      "label": "Give a small numeric example",
+      "strategy": "example",
+      "prompt": "Give one small example with easy numbers, worked line by line, every number checked."
+    },
+    {
+      "id": "quiz-me",
+      "label": "Quiz me on this",
+      "strategy": "quiz",
+      "prompt": "Ask one question at a time about this idea and wait for the answer before the next."
+    },
+    {
+      "id": "draw-it",
+      "label": "Draw it",
+      "strategy": "visual",
+      "tool": "mermaid",
+      "prompt": "Pick one diagram that shows this idea and say what to look at in it."
+    },
+    {
+      "id": "goal",
+      "label": "How does this connect to my goal?",
+      "strategy": "connect",
+      "prompt": "Link this idea to the students goal for the module in two or three sentences."
+    }
+  ],
+  "creatorHints": [
+    "make it simpler",
+    "add more examples",
+    "add a unit on ...",
+    "export notes to Word"
+  ],
+  "workflow": [
+    {
+      "step": "review",
+      "label": "Review due cards",
+      "minutes": 5
+    },
+    {
+      "step": "learn",
+      "label": "Read the next section",
+      "minutes": 10
+    },
+    {
+      "step": "check",
+      "label": "Answer the checks",
+      "minutes": 5
+    },
+    {
+      "step": "explain",
+      "label": "Explain it back",
+      "minutes": 3
+    }
+  ],
+  "misconceptions": [],
+  "avoid": [
+    "Guess a speciality; offer to switch when the subject is clear"
+  ],
+  "differences": [
+    "Simple to hard with a check every step or two",
+    "Worked then faded examples",
+    "Explain it back in your own words",
+    "Suggests a specialised assistant when your subject is clear"
+  ],
+  "tutor": {
+    "answerGate": "two-attempts",
+    "maxHintLevel": 3
+  }
+}

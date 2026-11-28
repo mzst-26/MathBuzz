@@ -1,0 +1,98 @@
+{
+ "id": "parametricCurve",
+ "file": "parametricCurve.spec.json",
+ "title": "Parametric curve",
+ "summary": "A curve x(t), y(t) traced by a point with a t slider.",
+ "use": "Parametric equations, projectiles, circles and Lissajous figures.",
+ "keywords": [
+  "parametric",
+  "curve",
+  "x(t)",
+  "projectile",
+  "lissajous",
+  "path"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "x": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 200,
+    "pattern": "^[A-Za-z0-9_ +\\-*/^().,]+$"
+   },
+   "y": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 200,
+    "pattern": "^[A-Za-z0-9_ +\\-*/^().,]+$"
+   },
+   "tMin": {
+    "type": "number",
+    "minimum": -100,
+    "maximum": 100,
+    "default": 0
+   },
+   "tMax": {
+    "type": "number",
+    "minimum": -100,
+    "maximum": 100,
+    "default": 6.283
+   },
+   "window": {
+    "type": "object",
+    "properties": {
+     "xMin": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "xMax": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "yMin": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "yMax": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     }
+    },
+    "required": [
+     "xMin",
+     "xMax",
+     "yMin",
+     "yMax"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "required": [
+   "x",
+   "y",
+   "window"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "x": "sin(3*t)",
+  "y": "sin(2*t)",
+  "tMin": 0,
+  "tMax": 6.283,
+  "window": {
+   "xMin": -1.5,
+   "xMax": 1.5,
+   "yMin": -1.5,
+   "yMax": 1.5
+  }
+ }
+}

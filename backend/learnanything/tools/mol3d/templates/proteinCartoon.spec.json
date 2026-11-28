@@ -1,0 +1,13 @@
+{
+ "kind": "protein",
+ "protein": {
+  "$param": "protein"
+ },
+ "colour": {
+  "$param": "colour"
+ },
+ "spin": {
+  "$param": "spin"
+ },
+ "highlight": []
+}

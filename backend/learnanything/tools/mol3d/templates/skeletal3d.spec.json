@@ -1,0 +1,15 @@
+{
+ "kind": "molecule",
+ "molecules": [
+  {
+   "$param": "molecule"
+  }
+ ],
+ "style": {
+  "$param": "style"
+ },
+ "labels": false,
+ "spin": {
+  "$param": "spin"
+ }
+}

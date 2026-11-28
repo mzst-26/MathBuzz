@@ -1,0 +1,295 @@
+{
+  "id": "exam",
+  "name": "Exam coach",
+  "title": "Exam coach",
+  "summary": "Stacks on your subject assistant when an exam is coming: revision becomes mostly questions, mixed across units, spaced towards the date, marked like an examiner.",
+  "kind": "overlay",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "exam": 6,
+      "exams": 6,
+      "examination": 6,
+      "revision": 5,
+      "revise": 5,
+      "past paper": 7,
+      "past papers": 7,
+      "finals": 5,
+      "a-level": 6,
+      "a level": 6,
+      "a-levels": 6,
+      "gcse": 6,
+      "gcses": 6,
+      "ielts": 6,
+      "toefl": 6,
+      "act prep": 5,
+      "test prep": 6,
+      "jlpt": 3,
+      "hsk": 3,
+      "dele": 3,
+      "ib diploma": 5,
+      "leaving cert": 6,
+      "abrsm": 3,
+      "grade 5 theory": 3,
+      "bar exam": 7,
+      "usmle": 7,
+      "sat prep": 6,
+      "mock exam": 6,
+      "mock exams": 6
+    },
+    "negative": [
+      "exam room design",
+      "medical examination of",
+      "revision control",
+      "revision history",
+      "version control"
+    ],
+    "minScore": 5
+  },
+  "teaching": [
+    {
+      "id": "exam.retrieval",
+      "text": "Make every revision session mostly questions, not rereading.",
+      "roles": [
+        "section",
+        "outline",
+        "tutor"
+      ],
+      "sections": [
+        "quiz",
+        "cheatsheet",
+        "toolkit"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "exam.mix",
+      "text": "Mix question types across units; never a block of one type once three units are known.",
+      "roles": [
+        "section",
+        "outline"
+      ],
+      "sections": [
+        "quiz"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "exam.command",
+      "text": "Teach command words such as state, explain, evaluate and compare, and what each needs for full marks.",
+      "roles": [
+        "section",
+        "tutor"
+      ],
+      "sections": [
+        "teach",
+        "toolkit",
+        "quiz"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "exam.marks",
+      "text": "Show marks on every question and mark answers against a mark scheme, point by point.",
+      "roles": [
+        "section",
+        "tutor",
+        "improver"
+      ],
+      "sections": [
+        "quiz",
+        "toolkit"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "exam.timed",
+      "text": "Use timed practice only in the last three weeks; untimed before that.",
+      "roles": [
+        "outline",
+        "tutor"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "exam.honest",
+      "text": "Never call generated questions past paper questions or predict what the exam will contain.",
+      "roles": [
+        "tutor",
+        "creator",
+        "section"
+      ],
+      "sections": [
+        "quiz",
+        "cheatsheet"
+      ],
+      "priority": 1
+    }
+  ],
+  "checks": [
+    {
+      "kind": "exam-question",
+      "verify": "rubric"
+    },
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "table",
+      "bars",
+      "grid"
+    ],
+    "recipes": [
+      "check-question"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "anki",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "basic",
+        "cloze",
+        "misconception"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    },
+    {
+      "tool": "typst",
+      "actions": [
+        "render"
+      ],
+      "templates": [
+        "formulaCard",
+        "workedExample"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "pandoc",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "examPaper"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "tesseract",
+      "actions": [
+        "ocr"
+      ],
+      "templates": [
+        "pageText",
+        "singleBlock"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "mixed-quiz",
+      "label": "Make me a mixed quiz",
+      "strategy": "quiz",
+      "prompt": "Give five questions mixed across the units studied, one at a time, each with its marks."
+    },
+    {
+      "id": "mark-examiner",
+      "label": "Mark my answer like an examiner",
+      "strategy": "mark",
+      "prompt": "Mark the answer against the mark scheme points one by one, say which earned marks, and name what was missing."
+    },
+    {
+      "id": "command-word",
+      "label": "What does evaluate need?",
+      "strategy": "explain",
+      "prompt": "Explain what this command word asks for and what a full-mark answer contains, with a short parallel example."
+    },
+    {
+      "id": "revise-today",
+      "label": "What should I revise today?",
+      "strategy": "plan",
+      "prompt": "Use the due reviews, the weakest topics and the days left to suggest todays plan within the students daily time."
+    },
+    {
+      "id": "timed",
+      "label": "Timed question",
+      "strategy": "practice",
+      "prompt": "Give one exam-style question with marks and a time limit of about one minute per mark."
+    },
+    {
+      "id": "my-mistake",
+      "label": "Explain my mistake",
+      "strategy": "check",
+      "prompt": "Classify the mistake as knowledge, misread, method or time, explain it, and add it to the error log."
+    }
+  ],
+  "creatorHints": [
+    "exam on 12 Jan",
+    "past papers attached",
+    "only topics 3 to 6",
+    "I have 30 minutes a day"
+  ],
+  "workflow": [
+    {
+      "step": "diagnose",
+      "label": "Diagnostic mixed quiz",
+      "minutes": 15
+    },
+    {
+      "step": "plan",
+      "label": "Plan to the exam date",
+      "minutes": 5
+    },
+    {
+      "step": "daily",
+      "label": "Daily: due reviews, one mixed set, one timed question",
+      "minutes": 25
+    },
+    {
+      "step": "mark",
+      "label": "Mark against the scheme and log errors",
+      "minutes": 5
+    },
+    {
+      "step": "mock",
+      "label": "Weekly mock and an exam wrapper reflection",
+      "minutes": 60
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "reread",
+      "text": "Rereading notes is good revision",
+      "refute": "Testing yourself beats rereading on delayed tests; rereading feels fluent but fades fast.",
+      "concepts": []
+    }
+  ],
+  "avoid": [
+    "Call generated questions past paper questions",
+    "Predict what will be on the exam",
+    "Make a plan longer than the stated daily time"
+  ],
+  "differences": [
+    "Revision is mostly questions, mixed across units",
+    "Answers marked point by point like an examiner",
+    "Reviews spaced towards your exam date",
+    "An error log for every wrong answer"
+  ]
+}

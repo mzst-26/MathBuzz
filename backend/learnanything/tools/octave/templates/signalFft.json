@@ -1,0 +1,72 @@
+{
+ "id": "signalFft",
+ "file": "signalFft.m",
+ "title": "Signal and spectrum",
+ "summary": "A sum of sine waves with noise and its amplitude spectrum from the FFT.",
+ "use": "Fourier transform, frequency content, noise.",
+ "keywords": [
+  "fft",
+  "fourier",
+  "frequency",
+  "spectrum",
+  "signal",
+  "sine wave",
+  "noise",
+  "sampling"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "components": {
+    "type": "array",
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 500
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "minItems": 1,
+    "maxItems": 4
+   },
+   "noise": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 2,
+    "default": 0.2
+   },
+   "sampleRate": {
+    "type": "integer",
+    "minimum": 50,
+    "maximum": 4000,
+    "default": 1000
+   }
+  },
+  "required": [
+   "components"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "components": [
+   [
+    50,
+    1
+   ],
+   [
+    120,
+    0.5
+   ]
+  ],
+  "noise": 0.2,
+  "sampleRate": 1000
+ }
+}

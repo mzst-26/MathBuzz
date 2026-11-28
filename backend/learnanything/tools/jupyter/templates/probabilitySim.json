@@ -1,0 +1,55 @@
+{
+ "id": "probabilitySim",
+ "file": "probabilitySim.cells.txt",
+ "title": "Probability simulation",
+ "summary": "A Monte Carlo experiment that settles to its probability.",
+ "use": "The law of large numbers.",
+ "keywords": [
+  "probability",
+  "simulation",
+  "monte carlo",
+  "coin",
+  "dice",
+  "random",
+  "law of large numbers"
+ ],
+ "version": 1,
+ "outputs": [
+  "ipynb",
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "experiment": {
+    "type": "string",
+    "enum": [
+     "coin",
+     "dice",
+     "twoDice"
+    ],
+    "default": "coin"
+   },
+   "trials": {
+    "type": "integer",
+    "minimum": 10,
+    "maximum": 200000,
+    "default": 5000
+   },
+   "seed": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 99999,
+    "default": 1
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "experiment": "coin",
+  "trials": 5000,
+  "seed": 1
+ }
+}

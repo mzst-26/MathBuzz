@@ -1,0 +1,905 @@
+{
+ "about": "Whole-video lesson plans for Lectures 1 to 3 of COMP3003 (introduction; regression and gradient descent with Lab 2; Bayesian classification and naive Bayes with Lab 3 and the Bayesian statistics notes). Each plan is what the director model should output for one typical page section: the learner's question, the key insight, a common mistake, the section's own example, a spoken hook, 3 to 6 scenes in teaching order (problem or picture, mechanism, worked numbers, notation last) with a recipe each, and three spoken takeaways.",
+ "plans": [
+  {
+   "id": "l01-plan-what-is-learning",
+   "topic": "what is machine learning Samuel Mitchell experience task performance E T P spam filter definition",
+   "lecture": "L01",
+   "section": "Defines learning as getting better at a task with experience. Gives Samuel's 1959 definition, learning without being explicitly programmed, and Mitchell's testable version with experience E, task T and performance P, applied to a spam filter.",
+   "plan": {
+    "learner_question": "What does it actually mean for a computer program to learn?",
+    "key_insight": "A program learns when its performance P on a task T improves with experience E; if you cannot name all three, the problem is not yet defined.",
+    "misconception": "Thinking that any program that gives the right answer has learned, even if a person typed in the rules.",
+    "example": "The spam filter: labelled emails are E, sorting emails into folders is T, and the percentage classified correctly is P.",
+    "hook": "A spam filter has to keep up with spammers who change their wording every week. Could a program learn to do that, rather than being told the rules?",
+    "scenes": [
+     {
+      "title": "How should a filter learn",
+      "move": "question",
+      "recipe": "problem-hook",
+      "idea": "Set up the spam problem and three ways to build the filter, without choosing one yet.",
+      "uses": []
+     },
+     {
+      "title": "Learning without explicit programming",
+      "move": "picture",
+      "recipe": "key-point",
+      "idea": "Samuel's idea: the program finds the rules from experience instead of being given them.",
+      "uses": []
+     },
+     {
+      "title": "Experience, task and performance",
+      "move": "mechanism",
+      "recipe": "inside-parts",
+      "idea": "Mitchell's definition splits the spam filter into E, T and P.",
+      "uses": []
+     },
+     {
+      "title": "Measuring performance",
+      "move": "numbers",
+      "recipe": "count-to-prob",
+      "idea": "P is a number: emails classified correctly divided by all test emails.",
+      "uses": []
+     },
+     {
+      "title": "Check yourself",
+      "move": "summary",
+      "recipe": "check-question",
+      "idea": "Ask which letter the percentage classified correctly belongs to.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A program learns when its performance on a task improves with experience.",
+     "Experience is the data you collect, the task is the decision, and performance is the number you compute.",
+     "If you cannot name all three, the learning problem is not yet well defined."
+    ]
+   }
+  },
+  {
+   "id": "l01-plan-types-of-learning",
+   "topic": "types of machine learning supervised unsupervised reinforcement labels no labels rewards classification regression clustering",
+   "lecture": "L01",
+   "section": "Sorts every method into three types by the feedback the learner gets: labels for supervised learning, nothing for unsupervised learning, and rewards for reinforcement learning. Supervised learning splits into classification and regression.",
+   "plan": {
+    "learner_question": "How do I tell whether a problem is supervised, unsupervised or reinforcement learning?",
+    "key_insight": "The type of learning is set by the feedback: correct labels, no labels at all, or rewards after acting.",
+    "misconception": "Thinking the topic decides the type, when it is really the data you have; the same spam problem is supervised only once emails are labelled.",
+    "example": "Iris species with labels for supervised learning, customer groups nobody has defined for unsupervised learning, and a mobile robot rewarded for reaching a goal for reinforcement learning.",
+    "hook": "Three learners each get a different kind of help: one is told the right answers, one is told nothing, and one only hears whether it did well. Which kind of learning is each?",
+    "scenes": [
+     {
+      "title": "Three kinds of learning",
+      "move": "picture",
+      "recipe": "hierarchy",
+      "idea": "Machine learning splits into supervised, unsupervised and reinforcement learning, each with examples.",
+      "uses": []
+     },
+     {
+      "title": "Labels or no labels",
+      "move": "compare",
+      "recipe": "compare-two",
+      "idea": "Supervised learning gets inputs and labels; unsupervised learning gets inputs only and finds hidden structure.",
+      "uses": []
+     },
+     {
+      "title": "Learning from rewards",
+      "move": "mechanism",
+      "recipe": "agent-loop",
+      "idea": "A reinforcement learning agent acts, gets a new state and a reward, and improves by trial and error.",
+      "uses": []
+     },
+     {
+      "title": "Classification or regression",
+      "move": "compare",
+      "recipe": "compare-two",
+      "idea": "Supervised outputs are either a class from a fixed set or a continuous number.",
+      "uses": []
+     },
+     {
+      "title": "Which type is it",
+      "move": "summary",
+      "recipe": "check-question",
+      "idea": "Classify the customer segmentation problem using the three questions.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Supervised learning is given the right answers, unsupervised learning is given none, and reinforcement learning gets rewards.",
+     "Classification predicts a class from a fixed set, while regression predicts a number.",
+     "The data you have, not the topic, decides the type of learning."
+    ]
+   }
+  },
+  {
+   "id": "l01-plan-dataset-table",
+   "topic": "dataset table samples rows features columns label Iris notation n x i y i y hat prediction new flower",
+   "lecture": "L01",
+   "section": "Shows a dataset as a table: one sample per row, one feature per column and the label in the last column, using Fisher's Iris data with 150 samples, 4 features and 3 classes. Introduces the symbols n, x i, y i and y hat, and asks for the species of a flower the model has never seen.",
+   "plan": {
+    "learner_question": "What exactly is a dataset, and what do the letters in later lectures refer to?",
+    "key_insight": "A dataset is a table: each row is a sample with a feature vector x i and a label y i, and a model learns to predict y hat for rows it has never seen.",
+    "misconception": "Mixing up features and labels, for example treating the species column as just another input.",
+    "example": "Fisher's Iris data: 150 flowers, four measurements in centimetres, three species; the new flower measures 5.6, 2.4, 4.0 and 1.3.",
+    "hook": "A botanist has measured 150 flowers and knows every species. When a new flower arrives, how could a program use her table to name it?",
+    "scenes": [
+     {
+      "title": "Which species is this",
+      "move": "question",
+      "recipe": "problem-hook",
+      "idea": "Pose the new flower with its four measurements and the three possible species.",
+      "uses": []
+     },
+     {
+      "title": "Reading the Iris table",
+      "move": "example",
+      "recipe": "table-read",
+      "idea": "Each row is a flower, each column a feature, and the last column is the label.",
+      "uses": []
+     },
+     {
+      "title": "Features in, species out",
+      "move": "mechanism",
+      "recipe": "black-box",
+      "idea": "A trained model maps the four features of a flower to one of the three species.",
+      "uses": []
+     },
+     {
+      "title": "The table in symbols",
+      "move": "notation",
+      "recipe": "words-to-symbols",
+      "idea": "Name n, x i, y i and y hat, and say that learning makes y hat close to y i.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Each row of a dataset is one sample, and each column is one feature.",
+     "The label is the right answer for a row, written y i, and the prediction is y hat.",
+     "A useful model predicts well on rows it has never seen."
+    ]
+   }
+  },
+  {
+   "id": "l01-plan-train-test",
+   "topic": "training set test set split unseen data memorising performance evaluation cross-validation learning process pipeline",
+   "lecture": "L01",
+   "section": "Explains the workflow behind every lab: split the data, train on the training set, and judge the model on the unseen test set. A perfect training score can come from memorising, and repeating the split gives a more trustworthy estimate.",
+   "plan": {
+    "learner_question": "Why can't I just test my model on the data I trained it on?",
+    "key_insight": "Performance must be measured on unseen test data, because a model can score perfectly on its training data just by memorising it.",
+    "misconception": "Reporting training accuracy as the model's performance.",
+    "example": "Five random splits of the Iris data giving test accuracies of 93, 98, 91, 96 and 95 per cent, with a mean of 94.6.",
+    "hook": "A model scores 100 per cent on the flowers it was trained on. Does that mean it will name new flowers correctly?",
+    "scenes": [
+     {
+      "title": "Training and testing like exams",
+      "move": "picture",
+      "recipe": "analogy",
+      "idea": "Past papers are the training set, the new exam is the test set, and memorising is not learning.",
+      "uses": []
+     },
+     {
+      "title": "Train on one part only",
+      "move": "mechanism",
+      "recipe": "pipeline",
+      "idea": "Split, train on the training set, predict the test set and count the percentage correct.",
+      "uses": []
+     },
+     {
+      "title": "A perfect training score",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "A 100 per cent training score can come from memorising; only test accuracy counts.",
+      "uses": []
+     },
+     {
+      "title": "Averaging five test scores",
+      "move": "numbers",
+      "recipe": "running-mean",
+      "idea": "Repeating the split and averaging gives a steadier estimate than one lucky or unlucky split.",
+      "uses": []
+     },
+     {
+      "title": "How much data to train on",
+      "move": "compare",
+      "recipe": "spectrum",
+      "idea": "Too little training data and the model cannot learn; too little test data and the score is noisy.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Train on the training set and report the score on the unseen test set.",
+     "A perfect training score can simply mean the model has memorised the data.",
+     "Repeating the split and averaging gives a more trustworthy measure of performance."
+    ]
+   }
+  },
+  {
+   "id": "l01-plan-deep-learning",
+   "topic": "deep learning neural networks learn features 28 by 28 image 784 features AlexNet GAN generator discriminator shallow deep",
+   "lecture": "L01",
+   "section": "Deep learning is a family of models, deep neural networks, that can be used in all three types of learning and that learn their own features. A 28 by 28 image becomes 784 input features, AlexNet won ImageNet in 2012, and a GAN pits a generator against a discriminator.",
+   "plan": {
+    "learner_question": "What is deep learning, and how is it different from the three types of learning?",
+    "key_insight": "Deep learning is not a fourth type of learning: it is a kind of model, with many layers, that learns its own features from raw data such as pixels.",
+    "misconception": "Thinking deep learning is a fourth type of learning alongside supervised, unsupervised and reinforcement learning.",
+    "example": "A 28 by 28 digit image is a vector of 784 features fed to a network with ten outputs, one per digit.",
+    "hook": "How can a computer read a handwritten digit when all it receives is a grid of pixels?",
+    "scenes": [
+     {
+      "title": "An image becomes 784 numbers",
+      "move": "picture",
+      "recipe": "before-after",
+      "idea": "Unrolling a 28 by 28 image gives a feature vector of 784 numbers.",
+      "uses": []
+     },
+     {
+      "title": "A network reads a digit",
+      "move": "mechanism",
+      "recipe": "network-pass",
+      "idea": "Pixels enter the input layer, hidden layers learn features, and one output per digit gives the prediction.",
+      "uses": []
+     },
+     {
+      "title": "Deep is not a type",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "Deep networks can be used inside supervised, unsupervised and reinforcement learning.",
+      "uses": []
+     },
+     {
+      "title": "Two networks in competition",
+      "move": "mechanism",
+      "recipe": "inside-parts",
+      "idea": "A GAN has a generator that makes fakes and a discriminator that spots them.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A deep network learns its own features instead of having them designed by hand.",
+     "A 28 by 28 image is simply a vector of 784 features.",
+     "Deep learning is a kind of model that fits inside all three types of learning."
+    ]
+   }
+  },
+  {
+   "id": "l02-plan-the-line",
+   "topic": "linear regression straight line slope m intercept c prediction y hat residual error at one point house price",
+   "lecture": "L02",
+   "section": "Regression predicts a continuous number, such as a house price, from an input. The model is the straight line y hat equals m x plus c, with two learnable parameters, and the error at one point is the vertical gap between the true y and the prediction.",
+   "plan": {
+    "learner_question": "What does linear regression actually learn, and how do we say how wrong it is at one point?",
+    "key_insight": "A straight line has just two numbers to learn, the slope m and the intercept c, and its error at each point is the vertical gap, the residual.",
+    "misconception": "Thinking x and y are what the model learns, when they are the data; the parameters are m and c.",
+    "example": "The four points one, three; two, five; three, six; and four, nine, with the line y hat equals two x plus one, which misses only the third point, by minus one.",
+    "hook": "An estate agent knows the floor area and price of every past sale. How can she predict the price of a house that has just come on the market?",
+    "scenes": [
+     {
+      "title": "What will it sell for",
+      "move": "question",
+      "recipe": "problem-hook",
+      "idea": "Pose the house-price problem and three ways to make a prediction.",
+      "uses": []
+     },
+     {
+      "title": "The best straight line",
+      "move": "example",
+      "recipe": "line-fit",
+      "idea": "Show the data points, the best line through them and a prediction read off the line.",
+      "uses": []
+     },
+     {
+      "title": "A line as a model",
+      "move": "mechanism",
+      "recipe": "black-box",
+      "idea": "The input x goes in, is multiplied by m and added to c, and y hat comes out.",
+      "uses": []
+     },
+     {
+      "title": "Residuals point by point",
+      "move": "example",
+      "recipe": "table-read",
+      "idea": "Work out the prediction and residual for each of the four points.",
+      "uses": []
+     },
+     {
+      "title": "The line, term by term",
+      "move": "notation",
+      "recipe": "equation-parts",
+      "idea": "Read y hat equals m x plus c one term at a time.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Linear regression predicts a number with the line y hat equals m x plus c.",
+     "The data give x and y; learning means choosing the slope m and the intercept c.",
+     "The residual at a point is the true y minus the prediction."
+    ]
+   }
+  },
+  {
+   "id": "l02-plan-mse",
+   "topic": "mean squared error cost function why square the errors residuals cancel cost as a function of m and c bowl",
+   "lecture": "L02",
+   "section": "The mean squared error turns how wrong a line is into one number: square each residual, add them up and divide by n. Squaring stops positive and negative errors cancelling and makes big misses count more, and with the data fixed the cost depends only on m and c, forming a bowl.",
+   "plan": {
+    "learner_question": "How do we score a whole line against all the data at once, and why square the errors?",
+    "key_insight": "The mean squared error averages the squared residuals; squaring stops errors cancelling, so the best line is the bottom of a bowl in m and c.",
+    "misconception": "Believing a line fits well if its residuals add up to zero.",
+    "example": "For the four points, the line two x plus one has MSE 0.25, while the flat line at 5.75 has residuals summing to zero but MSE about 4.69.",
+    "hook": "Two lines are drawn through the same four points. How can one number tell us which line fits better?",
+    "scenes": [
+     {
+      "title": "Each point leaves an error",
+      "move": "example",
+      "recipe": "line-fit",
+      "idea": "Every point sits above or below the line, and the vertical gap is its residual.",
+      "uses": []
+     },
+     {
+      "title": "Why the errors are squared",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "Residuals can sum to zero for a poor line, so they are squared before adding.",
+      "uses": []
+     },
+     {
+      "title": "Squared residuals averaged",
+      "move": "numbers",
+      "recipe": "table-read",
+      "idea": "For the line two x plus one the squared residuals are 0, 0, 1 and 0, so the MSE is a quarter.",
+      "uses": []
+     },
+     {
+      "title": "The error as a bowl",
+      "move": "picture",
+      "recipe": "curve-walk",
+      "idea": "With the data fixed, the MSE plotted against m is a bowl with one bottom.",
+      "uses": []
+     },
+     {
+      "title": "Mean squared error, term by term",
+      "move": "notation",
+      "recipe": "equation-parts",
+      "idea": "Read e equals one over n times the sum of squared residuals.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "The mean squared error is the average of the squared residuals.",
+     "Squaring stops positive and negative errors cancelling, and makes big misses count more.",
+     "With the data fixed, the error depends only on m and c, and the best line sits at the bottom of the bowl."
+    ]
+   }
+  },
+  {
+   "id": "l02-plan-gradient-descent",
+   "topic": "gradient descent update rule learning rate step against the gradient iteration partial derivatives m c convergence",
+   "lecture": "L02",
+   "section": "Gradient descent finds m and c by repeatedly stepping against the gradient of the mean squared error, scaled by the learning rate. The section works one full iteration with numbers and shows how to choose the learning rate and when to stop.",
+   "plan": {
+    "learner_question": "How does gradient descent actually move m and c towards the best line?",
+    "key_insight": "Each step changes every parameter by minus the learning rate times its gradient, so the error falls until the gradients are close to zero.",
+    "misconception": "Updating m first and then using the new m to compute the gradient for c, instead of updating both from the old values.",
+    "example": "Four points, starting at m and c equal to zero with learning rate 0.05: the gradients are minus 33.5 and minus 11.5, and one step gives m equal to 1.675 and c equal to 0.575.",
+    "hook": "Standing somewhere on the error bowl, how do you know which way to move m and c, and how far?",
+    "scenes": [
+     {
+      "title": "Walking down into a valley",
+      "move": "picture",
+      "recipe": "analogy",
+      "idea": "Feeling the slope is the gradient, stride length is the learning rate, and the valley floor is the smallest error.",
+      "uses": []
+     },
+     {
+      "title": "Stepping down the slope",
+      "move": "mechanism",
+      "recipe": "gradient-descent",
+      "idea": "Each step moves against the slope by the learning rate times the slope, and the steps shrink near the bottom.",
+      "uses": []
+     },
+     {
+      "title": "One step with numbers",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "Compute both gradients from the old values, then update m and c together.",
+      "uses": []
+     },
+     {
+      "title": "Update both at once",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "Updating m first and then using the new m for the gradient of c is a different algorithm; both gradients come from the old values.",
+      "uses": []
+     },
+     {
+      "title": "The update rule, term by term",
+      "move": "notation",
+      "recipe": "equation-parts",
+      "idea": "Read theta becomes theta minus alpha times the partial derivative.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Gradient descent moves each parameter a small step against its gradient.",
+     "The learning rate sets the step size, and both parameters are updated from their old values.",
+     "Repeat until the error stops falling: that is convergence."
+    ]
+   }
+  },
+  {
+   "id": "l02-plan-learning-rate",
+   "topic": "choosing the learning rate too small too large overshoot diverge error curve when to stop Lab 2",
+   "lecture": "L02",
+   "section": "Lab 2 asks how to find a suitable learning rate and how to know when the task is finished. Plotting the error after every update shows a rate that is too small, a good one, one that overshoots and one that diverges; stop when the error stops changing.",
+   "plan": {
+    "learner_question": "How do I pick a learning rate, and how do I know when gradient descent has finished?",
+    "key_insight": "Keep the largest learning rate whose error curve still falls smoothly, and stop when the error stops changing between updates.",
+    "misconception": "Thinking a larger learning rate always gets to the answer faster.",
+    "example": "On the Lab 2 data: 0.001 falls very slowly, 0.01 falls fast, 0.09 swings but still falls, and 0.11 grows without limit.",
+    "hook": "Gradient descent needs a step size. What happens if you choose it too small, or too large?",
+    "scenes": [
+     {
+      "title": "When the step is too small",
+      "move": "mechanism",
+      "recipe": "gradient-descent",
+      "idea": "With a tiny learning rate each step barely moves, so many iterations are needed.",
+      "uses": []
+     },
+     {
+      "title": "Trying four learning rates",
+      "move": "example",
+      "recipe": "table-read",
+      "idea": "On the Lab 2 data, the error falls slowly, fast, with swings, or grows without limit.",
+      "uses": []
+     },
+     {
+      "title": "Turning the learning rate up",
+      "move": "compare",
+      "recipe": "spectrum",
+      "idea": "Low rates are slow, high rates diverge, and the middle falls fast and smoothly.",
+      "uses": []
+     },
+     {
+      "title": "Watching the error fall",
+      "move": "picture",
+      "recipe": "curve-walk",
+      "idea": "A healthy error curve drops steeply, then flattens; when it stops changing the task is finished.",
+      "uses": []
+     },
+     {
+      "title": "Keep or reduce the rate",
+      "move": "compare",
+      "recipe": "choice-split",
+      "idea": "Read the error curve: keep the rate if it falls smoothly, reduce it if it swings or grows.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A learning rate that is too small wastes iterations, and one that is too large never settles.",
+     "Plot the error after every update to judge the learning rate.",
+     "Stop when the error stops changing, with a maximum number of iterations as a safety net."
+    ]
+   }
+  },
+  {
+   "id": "l02-plan-derivatives",
+   "topic": "gradient of a straight line rise over run gradient of a curve derivative power rule chain rule local minimum",
+   "lecture": "L02",
+   "section": "Builds the gradient from a straight line, where it is rise over run, to a curve, where the derivative changes from point to point. The power rule and the chain rule give the derivatives that gradient descent needs, and a wiggly curve can trap gradient descent in a local minimum.",
+   "plan": {
+    "learner_question": "What is a gradient, and how do I work one out for a curve?",
+    "key_insight": "The derivative is the slope of the curve at one point; its sign says which way is uphill, so stepping the opposite way goes downhill.",
+    "misconception": "Assuming a point where the gradient is zero must be the lowest point anywhere, when it may be only a local minimum.",
+    "example": "The slide's two curves: four x squared has derivative eight x and ten x squared has derivative twenty x, so at x equals three the slopes are 24 and 60.",
+    "hook": "On a straight line the slope is the same everywhere. On a curve it keeps changing, so how do we measure it at one point?",
+    "scenes": [
+     {
+      "title": "Walking down into a valley",
+      "move": "picture",
+      "recipe": "analogy",
+      "idea": "Step against the slope to go downhill; a real landscape may have several dips.",
+      "uses": []
+     },
+     {
+      "title": "The error as a bowl",
+      "move": "mechanism",
+      "recipe": "curve-walk",
+      "idea": "The gradient is negative on the left of a bowl, zero at the bottom and positive on the right.",
+      "uses": []
+     },
+     {
+      "title": "Slopes from the power rule",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "Four times two times three gives 24 for the blue curve, and ten times two times three gives 60 for the red.",
+      "uses": []
+     },
+     {
+      "title": "The gradient for the slope",
+      "move": "notation",
+      "recipe": "formula-callouts",
+      "idea": "The chain rule gives the derivative of the mean squared error with respect to m.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "The gradient is the slope of a curve at one point.",
+     "Its sign tells you which way is uphill, so gradient descent steps the opposite way.",
+     "The power rule and the chain rule give the derivatives of the mean squared error."
+    ]
+   }
+  },
+  {
+   "id": "l02-plan-polynomial",
+   "topic": "polynomial regression quadratic basis linear in the parameters regress overfitting underfitting degree test error Lab 2",
+   "lecture": "L02",
+   "section": "Lab 2 fits a quadratic with the same linear least squares tool by adding an x squared input column: a curve is still linear regression if it is linear in the parameters. Adding ever more powers lowers the training error but can raise the error on unseen points, which is overfitting.",
+   "plan": {
+    "learner_question": "How can linear regression fit a curve, and why not just keep adding more powers of x?",
+    "key_insight": "A model is linear regression if it is linear in its parameters, but extra terms can fit the noise, so the degree must be chosen by test error.",
+    "misconception": "Choosing the model with the lowest training error.",
+    "example": "Lab 2's quadratic, y equals 1.6 x squared plus 2.5 x plus 6, plus noise with standard deviation 5, fitted with a straight-line basis and a quadratic basis.",
+    "hook": "Lab 2's data form a U shape, and no straight line can follow it. Can linear regression still fit a curve?",
+    "scenes": [
+     {
+      "title": "Adding an x squared column",
+      "move": "picture",
+      "recipe": "before-after",
+      "idea": "A new input column holding x squared lets the same least squares fit bend.",
+      "uses": []
+     },
+     {
+      "title": "A curve as a weighted sum",
+      "move": "numbers",
+      "recipe": "weighted-sum",
+      "idea": "At x equals two, the quadratic is a weighted sum of x squared, x and one, giving 17.4.",
+      "uses": []
+     },
+     {
+      "title": "Too simple and too complex",
+      "move": "mechanism",
+      "recipe": "curve-walk",
+      "idea": "Test error is high for a model that is too simple, lowest at the right complexity, and rises again when it chases noise.",
+      "uses": []
+     },
+     {
+      "title": "Lower training error misleads",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "Extra powers always lower the training error, but only the test error shows whether the model got better.",
+      "uses": []
+     },
+     {
+      "title": "Turning the degree up",
+      "move": "compare",
+      "recipe": "spectrum",
+      "idea": "Degree one underfits, a high degree overfits, and degree two matches Lab 2's data.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A curve is still linear regression when the model is linear in its parameters.",
+     "Adding an x squared column lets least squares fit a quadratic.",
+     "Choose the degree by error on test data, never by training error alone."
+    ]
+   }
+  },
+  {
+   "id": "l03-plan-probability-rules",
+   "topic": "probability rules union intersection sum rule joint probability conditional probability marginalisation independence",
+   "lecture": "L03",
+   "section": "Builds the four probability rules that Bayes' rule needs: union and intersection, the sum rule and joint probabilities, conditional probability and the product rule, and marginalisation. Independence means the joint probability equals the product of the single probabilities.",
+   "plan": {
+    "learner_question": "Which probability rules do I need before Bayes' rule makes sense?",
+    "key_insight": "Conditional probability divides the joint by the probability of what we know, and independence holds only when the joint equals the product.",
+    "misconception": "Confusing P of A given B with P of B given A.",
+    "example": "Ten equally likely outcomes split into four cells with counts 1, 4, 2 and 3, so P of A is 0.5, P of B is 0.3 and P of A and B is 0.1.",
+    "hook": "If you know that B has happened, how should your belief in A change?",
+    "scenes": [
+     {
+      "title": "A joint table from counts",
+      "move": "example",
+      "recipe": "count-to-prob",
+      "idea": "Turn the four cell counts into joint probabilities that add up to one.",
+      "uses": []
+     },
+     {
+      "title": "Three probability rules",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "Compute A or B, A given B, and the independence check from the table.",
+      "uses": []
+     },
+     {
+      "title": "Given changes the divisor",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "P of A given B is 0.1 over 0.3, a third, but P of B given A is 0.1 over 0.5, a fifth.",
+      "uses": []
+     },
+     {
+      "title": "Check yourself",
+      "move": "summary",
+      "recipe": "check-question",
+      "idea": "Ask which part of Bayes' rule a conditional probability plays.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "The joint probabilities of all the cells add up to one.",
+     "P of A given B divides the joint probability by P of B.",
+     "Two events are independent only when their joint probability equals the product of their probabilities."
+    ]
+   }
+  },
+  {
+   "id": "l03-plan-bayes-rule",
+   "topic": "Bayes rule prior likelihood evidence posterior COVID test sensitivity specificity prevalence marginalisation rare disease",
+   "lecture": "L03",
+   "section": "Bayes' rule turns the probability of a test result given a disease into the probability of the disease given the result. With 95 per cent sensitivity, 99 per cent specificity and 1 per cent prevalence, a positive COVID test gives only about a 49 per cent chance of having COVID.",
+   "plan": {
+    "learner_question": "If a good test comes back positive, how likely is it that I really have the disease?",
+    "key_insight": "The posterior depends on the prior as well as the test: when a condition is rare, false positives from the large healthy group can outnumber the true positives.",
+    "misconception": "Assuming a positive result from a 95 or 99 per cent accurate test means the disease is 95 or 99 per cent likely.",
+    "example": "The lecture's COVID test: sensitivity 0.95, false-positive rate 0.01, prevalence 0.01, giving a posterior of 0.49; in whole people, 95 true positives out of 194.",
+    "hook": "A COVID test is positive for 95 per cent of people who have the virus, and your result is positive. How worried should you be?",
+    "scenes": [
+     {
+      "title": "A positive test result",
+      "move": "question",
+      "recipe": "problem-hook",
+      "idea": "Pose the COVID test and three possible answers: about 95, 50 or 1 per cent.",
+      "uses": []
+     },
+     {
+      "title": "Counting the positive tests",
+      "move": "example",
+      "recipe": "count-to-prob",
+      "idea": "Of 10,000 people, 95 true positives and 99 false positives give 95 out of 194.",
+      "uses": []
+     },
+     {
+      "title": "Updating after a positive test",
+      "move": "numbers",
+      "recipe": "bayes-update",
+      "idea": "Prior times likelihood for each hypothesis, then normalise, gives a posterior of 0.49.",
+      "uses": []
+     },
+     {
+      "title": "An accurate test can mislead",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "For a 1 in 10,000 disease, even a 99 per cent accurate test gives only about a 1 per cent posterior.",
+      "uses": []
+     },
+     {
+      "title": "Where the evidence comes from",
+      "move": "notation",
+      "recipe": "formula-callouts",
+      "idea": "The denominator adds prior times likelihood over every hypothesis.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Bayes' rule combines the prior with the likelihood of the evidence.",
+     "The evidence on the bottom is the sum of prior times likelihood over every hypothesis.",
+     "When a condition is rare, a positive test can still leave the posterior far below the test's accuracy."
+    ]
+   }
+  },
+  {
+   "id": "l03-plan-naive-bayes",
+   "topic": "Bayesian classification naive Bayes conditional independence given the class product of likelihoods TV survey young old argmax",
+   "lecture": "L03",
+   "section": "A Bayes classifier picks the class with the largest posterior. The full classifier needs the probability of every combination of features, so naive Bayes assumes the features are independent given the class and multiplies one likelihood per feature, as in the lecture's TV survey.",
+   "plan": {
+    "learner_question": "How does Bayes' rule become a classifier when there are many features?",
+    "key_insight": "Naive Bayes multiplies the prior by one likelihood per feature, which is only valid because it assumes the features are independent given the class.",
+    "misconception": "Saying naive Bayes assumes the features are independent overall, rather than independent within each class.",
+    "example": "The TV survey: given Young, 80, 5 and 20 per cent like channels one, two and three; given Old, 10, 90 and 40 per cent; 80 per cent are Old. A viewer who likes channels one and three and dislikes two is Young with posterior 0.905.",
+    "hook": "A new viewer likes channels one and three but not channel two, and most viewers in the survey are old. Is she young or old?",
+    "scenes": [
+     {
+      "title": "The TV survey likelihoods",
+      "move": "example",
+      "recipe": "table-read",
+      "idea": "Read the chance of liking each channel for Young and Old viewers.",
+      "uses": []
+     },
+     {
+      "title": "Features in, class out",
+      "move": "mechanism",
+      "recipe": "black-box",
+      "idea": "The viewer's three answers go in; the classifier multiplies the prior by one likelihood per answer for each class and outputs the larger.",
+      "uses": []
+     },
+     {
+      "title": "Young or old viewer",
+      "move": "numbers",
+      "recipe": "bayes-update",
+      "idea": "The likelihoods 0.152 and 0.004 overturn the prior of 0.8 for Old, giving 0.905 for Young.",
+      "uses": []
+     },
+     {
+      "title": "Independent given the class",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "The assumption is conditional independence given the class, not independence overall.",
+      "uses": []
+     },
+     {
+      "title": "Full Bayes versus naive Bayes",
+      "move": "compare",
+      "recipe": "compare-two",
+      "idea": "The full classifier needs every combination of features; naive Bayes needs each feature on its own.",
+      "uses": []
+     },
+     {
+      "title": "The naive product, term by term",
+      "move": "notation",
+      "recipe": "equation-parts",
+      "idea": "The joint likelihood of all features given a class is the product of single-feature likelihoods.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A Bayes classifier predicts the class with the largest posterior.",
+     "Naive Bayes assumes the features are independent given the class, so their likelihoods multiply.",
+     "Strong likelihoods can overturn a prior, as the Young viewer shows."
+    ]
+   }
+  },
+  {
+   "id": "l03-plan-gaussian-naive-bayes",
+   "topic": "Gaussian naive Bayes continuous features mean variance per class Gaussian density likelihood adult or child weight 55 kg",
+   "lecture": "L03",
+   "section": "When features are continuous, Gaussian naive Bayes replaces counts with bell curves: training estimates a mean and a variance for each feature in each class, plus the priors, and the Gaussian density at a value is used as its likelihood. The lecture asks whether a 55 kilogram newcomer is an adult or a child.",
+   "plan": {
+    "learner_question": "How does naive Bayes work when the features are measurements like weight and height?",
+    "key_insight": "Training Gaussian naive Bayes is just estimating a mean and a variance per feature per class, and the density at a value plays the part of the likelihood.",
+    "misconception": "Thinking a density above one is impossible because probabilities cannot exceed one; only areas under the curve must be at most one.",
+    "example": "20 adults and 10 children; suppose the adult weights have mean 62 and standard deviation 8, and the child weights mean 30 and standard deviation 10; a newcomer weighs 55 kilograms.",
+    "hook": "A newcomer weighs 55 kilograms. Using the weights of 20 adults and 10 children, how could a classifier decide whether this is an adult or a child?",
+    "scenes": [
+     {
+      "title": "The adult weight curve",
+      "move": "picture",
+      "recipe": "bell-curve",
+      "idea": "A bell curve centred on the class mean, with about two thirds within one standard deviation.",
+      "uses": []
+     },
+     {
+      "title": "Mean and variance by hand",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "From five weights, compute the mean, the variance dividing by N, and the standard deviation.",
+      "uses": []
+     },
+     {
+      "title": "Inside a naive Bayes classifier",
+      "move": "mechanism",
+      "recipe": "inside-parts",
+      "idea": "Priors, one Gaussian per feature per class, and a decision that picks the largest score.",
+      "uses": []
+     },
+     {
+      "title": "Is 55 kilograms an adult",
+      "move": "numbers",
+      "recipe": "bayes-update",
+      "idea": "Prior times density for adult and for child, then normalise, gives about 0.97 for adult.",
+      "uses": []
+     },
+     {
+      "title": "Inside the Gaussian formula",
+      "move": "notation",
+      "recipe": "formula-callouts",
+      "idea": "Mu sets the centre, sigma the spread, and the squared distance makes the height fall away.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Gaussian naive Bayes fits a bell curve to each feature in each class.",
+     "Training means estimating a mean, a variance and a prior; nothing more.",
+     "The density at a value is used as its likelihood in Bayes' rule."
+    ]
+   }
+  },
+  {
+   "id": "l03-plan-lab3",
+   "topic": "Lab 3 naive Bayes from first principles GenerateGaussianData correlated classes diagonal covariance decision boundary classification errors",
+   "lecture": "L03",
+   "section": "Lab 3 generates two tilted Gaussian classes, estimates naive Bayes statistics from first principles, regenerates the data as naive Bayes sees it, and classifies a test set. Because naive Bayes ignores the correlation between features, its boundary misplaces the points where the tilted clouds cross it.",
+   "plan": {
+    "learner_question": "What does Lab 3 ask me to build, and why does naive Bayes make the errors it makes there?",
+    "key_insight": "Naive Bayes keeps only a variance per feature, so on Lab 3's tilted, correlated clouds its boundary is in the wrong place for points near where the clouds cross.",
+    "misconception": "Thinking more training samples would remove Lab 3's errors, when the cause is the independence assumption itself.",
+    "example": "Means three, minus one and minus three, minus one, both with covariance matrix two, four; four, ten. In one simulated run about 98 per cent of test points are classified correctly.",
+    "hook": "Lab 3's two classes are long, tilted clouds. What happens when a classifier that cannot see the tilt tries to separate them?",
+    "scenes": [
+     {
+      "title": "Lab 3 step by step",
+      "move": "mechanism",
+      "recipe": "pipeline",
+      "idea": "Generate data, estimate means and variances, classify each test point, and plot the labels.",
+      "uses": []
+     },
+     {
+      "title": "How naive Bayes sees Lab 3",
+      "move": "picture",
+      "recipe": "before-after",
+      "idea": "Dropping the covariances turns the tilted clouds into upright ones.",
+      "uses": []
+     },
+     {
+      "title": "Scoring the Lab 3 classifier",
+      "move": "numbers",
+      "recipe": "confusion-matrix",
+      "idea": "Most points are right; the few errors sit where the tilted clouds cross the boundary.",
+      "uses": []
+     },
+     {
+      "title": "The shape of the boundary",
+      "move": "summary",
+      "recipe": "key-point",
+      "idea": "Equal spreads give a straight boundary; different spreads curve it.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Lab 3 builds naive Bayes from first principles, without a built-in function.",
+     "Naive Bayes keeps a variance per feature and throws away the correlation.",
+     "On tilted, correlated classes this puts the boundary in the wrong place for some points."
+    ]
+   }
+  },
+  {
+   "id": "l03-plan-evaluating-classifiers",
+   "topic": "evaluating a classifier confusion matrix accuracy precision true positives false positives rare class COVID",
+   "lecture": "L03",
+   "section": "A classifier's results can be laid out in a confusion matrix, with the true class in the rows and the prediction in the columns. Accuracy counts all correct answers, while precision asks what share of the positive predictions were right; for a rare class the two can tell very different stories.",
+   "plan": {
+    "learner_question": "Why is accuracy alone not enough to judge a classifier?",
+    "key_insight": "Accuracy can look excellent when one class is rare, while precision shows how many of the positive predictions are actually right.",
+    "misconception": "Treating a high accuracy as proof that every positive prediction can be trusted.",
+    "example": "10,000 people tested for COVID: 95 caught, 5 missed, 99 false alarms and 9801 correctly cleared, giving accuracy 0.99 but precision only 0.49.",
+    "hook": "A test is right for 99 out of every 100 people. Can you trust it when it says positive?",
+    "scenes": [
+     {
+      "title": "Counting the positive tests",
+      "move": "example",
+      "recipe": "count-to-prob",
+      "idea": "Of 194 positive tests, only 95 are real cases.",
+      "uses": []
+     },
+     {
+      "title": "High accuracy, low precision",
+      "move": "numbers",
+      "recipe": "confusion-matrix",
+      "idea": "Lay out all four outcomes, then compute accuracy and precision.",
+      "uses": []
+     },
+     {
+      "title": "Updating after a positive test",
+      "move": "numbers",
+      "recipe": "bayes-update",
+      "idea": "Bayes' rule gives the same 0.49 as the precision of the matrix.",
+      "uses": []
+     },
+     {
+      "title": "Check yourself",
+      "move": "summary",
+      "recipe": "check-question",
+      "idea": "Ask which part of Bayes' rule the share of spam containing a word is.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Rows of a confusion matrix are the true class, and columns are the prediction.",
+     "Accuracy can be high when one class is rare, even if most positive predictions are wrong.",
+     "Precision, the share of positives that are right, matches the posterior from Bayes' rule."
+    ]
+   }
+  }
+ ]
+}

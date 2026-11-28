@@ -1,0 +1,12 @@
+{
+ "kind": "tangent",
+ "function": {
+  "$param": "function"
+ },
+ "x0": {
+  "$param": "x0"
+ },
+ "window": {
+  "$param": "window"
+ }
+}

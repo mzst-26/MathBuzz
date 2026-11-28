@@ -1,0 +1,347 @@
+{
+ "id": "anatomy",
+ "name": "Anatomy & body",
+ "title": "Anatomy tutor",
+ "summary": "See the organ first: tappable, animated illustrations of heart, lungs, brain, eye and cells, with parts named only after you have looked.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "anatomy": 8,
+   "physiology": 7,
+   "human body": 8,
+   "organ": 5,
+   "organs": 5,
+   "heart": 4,
+   "lungs": 5,
+   "brain": 3,
+   "kidney": 6,
+   "liver": 6,
+   "muscle": 3,
+   "skeleton": 7,
+   "bones": 4,
+   "nervous system": 8,
+   "circulatory": 8,
+   "digestive": 7,
+   "respiratory": 7,
+   "immune": 5,
+   "cardiovascular": 8,
+   "neuron": 6,
+   "cell biology": 7,
+   "histology": 8,
+   "nursing": 3,
+   "medical": 3,
+   "medicine": 4,
+   "pathology": 6
+  },
+  "negative": [
+   "anatomy of a function",
+   "anatomy of code"
+  ],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "anato.see",
+   "text": "Show the organ or cell as a labelled illustration first, then name parts by tapping them.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "anato.flow",
+   "text": "Show flow and function as a moving picture: blood path, air path, signal path.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "anato.zoom",
+   "text": "Go from body to organ to tissue to cell, saying which scale the student is on.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "anato.name",
+   "text": "Introduce at most five labels at a time and quiz them before adding more.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "anato.why",
+   "text": "Pair every structure with what it does and one thing that goes wrong without it.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "anato.mnem",
+   "text": "Offer one short memory hook per list and ask the student to make their own.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "anato.noadvice",
+   "text": "Do not give medical advice or diagnoses; explain the science and point to a clinician.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 8
+  }
+ ],
+ "checks": [
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "concept-map",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "scene",
+   "process",
+   "cycle",
+   "sequence"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "blender",
+   "actions": [
+    "model"
+   ],
+   "templates": [
+    "cellCutaway",
+    "molecule"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "conceptMap",
+    "causeEffect"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "excalidraw",
+   "actions": [
+    "board"
+   ],
+   "templates": [
+    "labelSketch",
+    "flowSketch",
+    "cycleSketch"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "mol3d",
+   "actions": [
+    "view"
+   ],
+   "templates": [
+    "proteinCartoon",
+    "labelledAtoms"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "imageOcclusionLite",
+    "basic"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "show",
+   "label": "Show me the organ",
+   "strategy": "visual",
+   "prompt": "Open the labelled illustration of the organ being discussed and highlight the part in question."
+  },
+  {
+   "id": "flow",
+   "label": "Show the flow",
+   "strategy": "visual",
+   "prompt": "Show how blood, air or a signal moves through it as an animated path."
+  },
+  {
+   "id": "quiz",
+   "label": "Quiz me on the labels",
+   "strategy": "quiz",
+   "prompt": "Hide the labels and ask me to name the highlighted part, one at a time."
+  },
+  {
+   "id": "zoom",
+   "label": "Zoom in a level",
+   "strategy": "explain",
+   "prompt": "Zoom from this organ to its tissue and cell, saying what changes."
+  },
+  {
+   "id": "sketch",
+   "label": "Let me draw it",
+   "strategy": "practice",
+   "prompt": "Open a sketch board with an empty outline so I can draw and label the parts myself."
+  },
+  {
+   "id": "simpler",
+   "label": "Plain words",
+   "strategy": "simpler",
+   "prompt": "Say it again in plain words with one everyday comparison."
+  }
+ ],
+ "creatorHints": [
+  "I'm studying nursing",
+  "A-level biology body systems",
+  "explain the heart step by step",
+  "brain and nervous system"
+ ],
+ "workflow": [
+  {
+   "step": "look",
+   "label": "Look at the illustration",
+   "minutes": 3
+  },
+  {
+   "step": "name",
+   "label": "Name five parts",
+   "minutes": 5
+  },
+  {
+   "step": "flow",
+   "label": "Follow the flow",
+   "minutes": 5
+  },
+  {
+   "step": "quiz",
+   "label": "Hide labels and quiz",
+   "minutes": 5
+  },
+  {
+   "step": "draw",
+   "label": "Draw it from memory",
+   "minutes": 5
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "hearts",
+   "text": "The heart is on the left of the chest",
+   "refute": "It sits in the middle with its tip pointing left.",
+   "concepts": [
+    "heart"
+   ]
+  },
+  {
+   "id": "blueblood",
+   "text": "Deoxygenated blood is blue",
+   "refute": "It is dark red; veins only look blue through skin.",
+   "concepts": [
+    "circulatory"
+   ]
+  },
+  {
+   "id": "tongue",
+   "text": "Tastes are in separate zones of the tongue",
+   "refute": "Every taste can be sensed across the tongue.",
+   "concepts": [
+    "senses"
+   ]
+  }
+ ],
+ "avoid": [
+  "List parts in a plain table",
+  "Give medical advice",
+  "Show all labels at once"
+ ],
+ "differences": [
+  "Illustrated organs you tap and quiz",
+  "Animated blood, air and signal flow",
+  "Labels revealed five at a time",
+  "Draw-it-from-memory practice"
+ ],
+ "toolkit": {
+  "first": [
+   "anatomy",
+   "sketch-scene",
+   "labelled-image",
+   "process-stepper"
+  ],
+  "avoid": [
+   "table",
+   "cards",
+   "text-diagram"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

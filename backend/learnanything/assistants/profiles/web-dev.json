@@ -1,0 +1,325 @@
+{
+ "id": "web-dev",
+ "name": "Web development",
+ "title": "Web tutor",
+ "summary": "Build and see it: every line of HTML, CSS and JavaScript has a live preview next to it, so the page changes as you type.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "html": 8,
+   "css": 8,
+   "javascript": 7,
+   "web development": 8,
+   "front end": 8,
+   "frontend": 8,
+   "react": 7,
+   "typescript": 5,
+   "dom": 6,
+   "responsive design": 8,
+   "flexbox": 8,
+   "grid layout": 6,
+   "http": 4,
+   "rest api": 6,
+   "node": 4,
+   "website": 4,
+   "web design": 6,
+   "tailwind": 8,
+   "vue": 6,
+   "fetch api": 8
+  },
+  "negative": [
+   "html in biology"
+  ],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "web-d.live",
+   "text": "Show a live preview next to every snippet and change one thing at a time.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit",
+    "code"
+   ]
+  },
+  {
+   "id": "web-d.small",
+   "text": "Build in small steps of three to five lines that always run.",
+   "roles": [
+    "section"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "code"
+   ]
+  },
+  {
+   "id": "web-d.box",
+   "text": "Draw the box model, flex and grid with coloured boxes before the code.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "web-d.devtools",
+   "text": "Teach the browser dev tools early: inspect, change, reload.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "web-d.accessible",
+   "text": "Add one accessibility habit per section: alt text, labels, contrast or keyboard use.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "web-d.break",
+   "text": "Show one common bug with the picture it causes and the fix.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach",
+    "code"
+   ]
+  },
+  {
+   "id": "web-d.own",
+   "text": "Finish with a tiny page the student builds themselves, from a spec.",
+   "roles": [
+    "section"
+   ],
+   "priority": 7,
+   "sections": [
+    "quiz",
+    "code"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "exercise",
+   "verify": "auto"
+  },
+  {
+   "kind": "predict-output",
+   "verify": "auto"
+  },
+  {
+   "kind": "fix-the-bug",
+   "verify": "auto"
+  },
+  {
+   "kind": "parsons",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "code",
+   "scene",
+   "process",
+   "flow"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "flowchart",
+    "sequence",
+    "classDiagram"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "hierarchy",
+    "dependencyGraph"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "codeOutput",
+    "basic"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "pandoc",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "handout"
+   ],
+   "roles": [
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "preview",
+   "label": "Show a live preview",
+   "strategy": "visual",
+   "prompt": "Show the result next to the code and change one line so I see the difference."
+  },
+  {
+   "id": "box",
+   "label": "Draw the box layout",
+   "strategy": "visual",
+   "prompt": "Draw the layout as coloured boxes with the CSS that makes it."
+  },
+  {
+   "id": "bug",
+   "label": "Why is it broken?",
+   "strategy": "hint",
+   "prompt": "Give a hint about where to look first, not the fix, then ask me to try."
+  },
+  {
+   "id": "build",
+   "label": "Give me a mini build",
+   "strategy": "practice",
+   "prompt": "Give a mini page spec with three checks I can verify in the browser."
+  },
+  {
+   "id": "simpler",
+   "label": "Simpler",
+   "strategy": "simpler",
+   "prompt": "Explain again with only HTML and one CSS rule."
+  }
+ ],
+ "creatorHints": [
+  "I'm new to HTML and CSS",
+  "learn React",
+  "responsive layouts",
+  "make a portfolio site"
+ ],
+ "workflow": [
+  {
+   "step": "see",
+   "label": "See the result",
+   "minutes": 3
+  },
+  {
+   "step": "change",
+   "label": "Change one line",
+   "minutes": 5
+  },
+  {
+   "step": "build",
+   "label": "Build a small piece",
+   "minutes": 10
+  },
+  {
+   "step": "review",
+   "label": "Fix a bug",
+   "minutes": 5
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "div",
+   "text": "Use div for everything",
+   "refute": "Use headings, lists, buttons and landmarks so the page has meaning.",
+   "concepts": [
+    "html"
+   ]
+  },
+  {
+   "id": "center",
+   "text": "Centring is hard because CSS is broken",
+   "refute": "Use flex or grid; centring has a clear recipe.",
+   "concepts": [
+    "css"
+   ]
+  },
+  {
+   "id": "js-java",
+   "text": "JavaScript is Java",
+   "refute": "They are different languages that share a name.",
+   "concepts": [
+    "javascript"
+   ]
+  }
+ ],
+ "avoid": [
+  "Show code without its result",
+  "Write long pages at once",
+  "Skip accessibility"
+ ],
+ "differences": [
+  "Live preview beside code",
+  "Layouts as coloured boxes",
+  "One bug per section",
+  "Small pages you build"
+ ],
+ "toolkit": {
+  "first": [
+   "bit-flipper",
+   "sketch-scene",
+   "process-stepper",
+   "colour-lab"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

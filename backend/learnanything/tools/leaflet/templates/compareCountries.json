@@ -1,0 +1,102 @@
+{
+ "id": "compareCountries",
+ "file": "compareCountries.spec.json",
+ "title": "Compare countries",
+ "summary": "Two to six countries highlighted with a table of up to four facts.",
+ "use": "Side by side comparison: case studies of development, climate, economy.",
+ "keywords": [
+  "compare",
+  "comparison",
+  "case study",
+  "versus",
+  "side by side"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "metrics": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 30,
+     "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+    },
+    "minItems": 1,
+    "maxItems": 4
+   },
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "iso3": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$"
+      },
+      "values": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20,
+        "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+       },
+       "minItems": 1,
+       "maxItems": 4
+      }
+     },
+     "required": [
+      "iso3",
+      "values"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 6
+   }
+  },
+  "required": [
+   "metrics",
+   "rows"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Two development case studies",
+  "metrics": [
+   "Population (m)",
+   "GDP per person (USD)",
+   "Main export"
+  ],
+  "rows": [
+   {
+    "iso3": "KEN",
+    "values": [
+     "54",
+     "2,100",
+     "Tea"
+    ]
+   },
+   {
+    "iso3": "NOR",
+    "values": [
+     "5.5",
+     "106,000",
+     "Oil and gas"
+    ]
+   }
+  ]
+ }
+}

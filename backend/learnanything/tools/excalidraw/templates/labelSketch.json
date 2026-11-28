@@ -1,0 +1,65 @@
+{
+ "id": "labelSketch",
+ "file": "labelSketch.spec.json",
+ "title": "Label the parts",
+ "summary": "A central box with empty label boxes around it and leader lines.",
+ "use": "Labelling a diagram from memory: parts of a cell, an engine, a flower.",
+ "keywords": [
+  "label",
+  "parts",
+  "annotate",
+  "label the diagram",
+  "structure"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "prompt": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 160,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "centre": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 40,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+   },
+   "labels": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 0,
+     "maxLength": 40,
+     "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+     "default": ""
+    },
+    "minItems": 2,
+    "maxItems": 8
+   }
+  },
+  "required": [
+   "centre",
+   "labels"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "prompt": "Fill in each label and say what the part does.",
+  "centre": "Flower",
+  "labels": [
+   "Petal",
+   "",
+   "Stamen",
+   "",
+   "Sepal",
+   ""
+  ]
+ }
+}

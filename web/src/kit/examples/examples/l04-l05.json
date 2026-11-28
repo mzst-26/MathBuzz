@@ -1,0 +1,2865 @@
+{
+ "about": "Reference examples for Lecture 4 (clustering: k-means, Gaussian mixtures, EM), Lecture 5 (PCA, and the KNN and metrics deck), Lab 4 (k-means), Lab 5 (GMM and KNN) and the PCA lab. Numbers come from the slides, the labs and the worked examples on the Study Hub pages l04-clustering and l05-pca; code computes every placeholder. Nothing here uses the assessed coursework's data or tasks.",
+ "examples": [
+  {
+   "id": "l04-analogy-ice-cream-vans",
+   "recipe": "analogy",
+   "topic": "k-means analogy assign nearest centre update centre mean converge ice-cream vans beach",
+   "lecture": "L04",
+   "title": "K-means as ice-cream vans",
+   "slots": {
+    "life_pic": "ice-cream",
+    "life": "ice-cream vans",
+    "ml_pic": "bullseye",
+    "ml": "k-means centres",
+    "pairs": [
+     {
+      "life": "walk to nearest van",
+      "ml": "assign to nearest",
+      "say": "Each sunbather walks to the nearest van, just as each point is assigned to its nearest centre."
+     },
+     {
+      "life": "van drives to middle",
+      "ml": "centre moves to mean",
+      "say": "Each van then drives to the middle of its customers, just as each centre moves to the mean of its points."
+     },
+     {
+      "life": "nobody switches van",
+      "ml": "no point changes",
+      "say": "When nobody switches to another van, the vans stop moving, and k-means has converged."
+     }
+    ],
+    "say_intro": "K-means works like K ice-cream vans parked on a beach full of sunbathers.",
+    "say_end": "The analogy stops at one point: someone must decide how many vans to send, just as k-means must be given K in advance."
+   }
+  },
+  {
+   "id": "l05-analogy-pen-photo",
+   "recipe": "analogy",
+   "topic": "PCA principal component direction of most spread variance viewing angle analogy pen photograph",
+   "lecture": "L05",
+   "title": "PCA as choosing a camera angle",
+   "slots": {
+    "life_pic": "camera",
+    "life": "photo of a pen",
+    "ml_pic": "magnifying-glass-tilted-left",
+    "ml": "finding PC1",
+    "pairs": [
+     {
+      "life": "end-on view",
+      "ml": "low-variance axis",
+      "say": "From the end, the pen looks like a dot, which is like a direction in which the data hardly vary."
+     },
+     {
+      "life": "side view",
+      "ml": "first component",
+      "say": "From the side you see its whole length, which is like the direction of greatest spread, the first principal component."
+     },
+     {
+      "life": "keep the best photo",
+      "ml": "keep the top PCs",
+      "say": "If you could keep only one photo, you would keep the side view, just as PCA keeps the components with the most variance."
+     }
+    ],
+    "say_intro": "Finding principal components is like choosing the best angle from which to photograph a long, thin pen.",
+    "say_end": "The analogy stops at one point: PCA does not throw the other views away, it ranks them all, and you choose how many to keep."
+   }
+  },
+  {
+   "id": "l05-analogy-knn-neighbours",
+   "recipe": "analogy",
+   "topic": "k-nearest neighbours KNN classifier majority vote nearest neighbours similar analogy newcomer street",
+   "lecture": "L05",
+   "title": "KNN as asking the neighbours",
+   "slots": {
+    "life_pic": "houses",
+    "life": "asking neighbours",
+    "ml_pic": "label",
+    "ml": "KNN classifier",
+    "pairs": [
+     {
+      "life": "a newcomer arrives",
+      "ml": "a new test point",
+      "say": "A newcomer to the street is like a new point whose class we do not know."
+     },
+     {
+      "life": "ask the k nearest",
+      "ml": "find k nearest",
+      "say": "They ask the few households nearest to them, just as KNN finds the k training points closest to the new one."
+     },
+     {
+      "life": "follow the majority",
+      "ml": "majority vote",
+      "say": "They follow what most of those neighbours do, just as KNN gives the new point the most common class among its neighbours."
+     }
+    ],
+    "say_intro": "The k-nearest neighbours classifier works like a newcomer who copies what most of the nearest households do.",
+    "say_end": "The analogy rests on the same assumption as KNN itself: things that are near each other tend to be similar."
+   }
+  },
+  {
+   "id": "l04-hook-merged-data",
+   "recipe": "problem-hook",
+   "topic": "unsupervised learning clustering no labels Lab 4 merged dataset find groups without labels",
+   "lecture": "L04",
+   "title": "Finding groups without labels",
+   "slots": {
+    "who_pic": "detective",
+    "who": "a data analyst",
+    "question": "Two thousand points, no colours. Which ones belong together?",
+    "options": [
+     {
+      "pic": "eyes",
+      "label": "group by eye",
+      "say": "You could draw the groups by eye, but that stops working once there are many features."
+     },
+     {
+      "pic": "straight-ruler",
+      "label": "draw fixed lines",
+      "say": "You could split the plane with lines you choose yourself, but you would have to guess where they go."
+     },
+     {
+      "pic": "magnet",
+      "label": "let points gather",
+      "say": "Or you could let the points gather round a few centres that move until they fit the data."
+     }
+    ],
+    "say_who": "In Lab 4, two Gaussian clouds of a thousand points each are merged into a single dataset.",
+    "say_question": "Once they are merged, every point is drawn in the same colour. How can a computer find the groups again without any labels?",
+    "say_end": "Keep your choice in mind. This section builds a method that finds the groups from distances alone."
+   }
+  },
+  {
+   "id": "l04-hook-overlap",
+   "recipe": "problem-hook",
+   "topic": "hard versus soft clustering overlapping clusters point belongs to which cluster Gaussian mixture",
+   "lecture": "L04",
+   "title": "A point in the overlap",
+   "slots": {
+    "who_pic": "thinking-face",
+    "who": "a student",
+    "question": "A point sits where two clusters overlap. Where does it belong?",
+    "options": [
+     {
+      "pic": "red-circle",
+      "label": "the left cluster",
+      "say": "You could give it entirely to the left cluster."
+     },
+     {
+      "pic": "blue-circle",
+      "label": "the right cluster",
+      "say": "You could give it entirely to the right cluster."
+     },
+     {
+      "pic": "balance-scale",
+      "label": "a bit of both",
+      "say": "Or you could say it belongs partly to each, with a probability for each one."
+     }
+    ],
+    "say_who": "Picture two clusters that spread into each other, like the slightly overlapping clouds in the labs.",
+    "say_question": "One point lies right in the overlap. Should it belong to one cluster, or to both?",
+    "say_end": "K-means and Gaussian mixtures answer this differently. Decide which answer seems more honest before you go on."
+   }
+  },
+  {
+   "id": "l04-hook-choose-k",
+   "recipe": "problem-hook",
+   "topic": "how to choose K number of clusters k-means elbow WCSS model selection",
+   "lecture": "L04",
+   "title": "How many clusters are there?",
+   "slots": {
+    "who_pic": "thinking-face",
+    "who": "a data analyst",
+    "question": "K-means needs K before it starts. How should we choose it?",
+    "options": [
+     {
+      "pic": "eyes",
+      "label": "judge by eye",
+      "say": "You could look at a plot and count the blobs, but that fails when there are many features."
+     },
+     {
+      "pic": "chart-decreasing",
+      "label": "lowest WCSS wins",
+      "say": "You could pick the K that gives the smallest total squared distance to the centres."
+     },
+     {
+      "pic": "balance-scale",
+      "label": "trade fit for size",
+      "say": "Or you could look for the K after which extra clusters stop helping much."
+     }
+    ],
+    "say_who": "K-means needs the number of clusters, K, before it starts, but nobody has told the analyst what it is.",
+    "say_question": "The slides ask exactly this question: how should we choose K?",
+    "say_end": "One of these plans always gives the wrong answer. This section shows which one, and why."
+   }
+  },
+  {
+   "id": "l05-hook-47-features",
+   "recipe": "problem-hook",
+   "topic": "high dimensional data dimensionality reduction PCA visualise 47 diet features NHANES",
+   "lecture": "L05",
+   "title": "Too many features to see",
+   "slots": {
+    "who_pic": "woman-scientist",
+    "who": "a researcher",
+    "question": "Forty-seven features per person. How can we see the data?",
+    "options": [
+     {
+      "pic": "bar-chart",
+      "label": "plot every pair",
+      "say": "You could plot every pair of features, but that is more than a thousand plots."
+     },
+     {
+      "pic": "scissors",
+      "label": "drop most features",
+      "say": "You could throw most features away, but you might throw away the important ones."
+     },
+     {
+      "pic": "compass",
+      "label": "find new axes",
+      "say": "Or you could build a few new axes that carry most of the spread of all the features."
+     }
+    ],
+    "say_who": "The lab's diet survey has eight hundred people, each described by forty-seven diet features.",
+    "say_question": "Nobody can look at forty-seven axes at once. How can we see the shape of this data?",
+    "say_end": "Think about which plan loses the least information. This section builds a method that answers that question."
+   }
+  },
+  {
+   "id": "l04-myth-lowest-wcss",
+   "recipe": "myth-fact",
+   "topic": "choosing K lowest WCSS within-cluster sum of squares always falls elbow mistake",
+   "lecture": "L04",
+   "title": "Lowest WCSS is not best K",
+   "slots": {
+    "pic": "chart-decreasing",
+    "myth": "The K with the lowest WCSS is the best K",
+    "fact": "WCSS always falls as K grows",
+    "why": "With one cluster per point, every distance and WCSS is zero",
+    "say_myth": "A common mistake is to choose the number of clusters that gives the smallest within-cluster sum of squares.",
+    "say_fact": "In fact this sum keeps falling as K grows, so it would always pick the largest K.",
+    "say_why": "If every point had its own centre, every distance would be zero. So look for where the fall levels off instead."
+   }
+  },
+  {
+   "id": "l05-myth-k-same",
+   "recipe": "myth-fact",
+   "topic": "k in KNN versus K in k-means number of neighbours number of clusters supervised unsupervised mistake",
+   "lecture": "L05",
+   "title": "Two different meanings of k",
+   "slots": {
+    "pic": "thinking-face",
+    "myth": "The k in KNN is the K in k-means",
+    "fact": "In KNN, k is the number of neighbours that vote",
+    "why": "In k-means K counts clusters; KNN needs labels, k-means does not",
+    "say_myth": "Students often think the k in k-nearest neighbours means the same as the K in k-means.",
+    "say_fact": "In fact, in KNN it is the number of labelled neighbours that vote on a new point.",
+    "say_why": "In k-means, K is the number of clusters to find. KNN is supervised and needs labels, while k-means works without any."
+   }
+  },
+  {
+   "id": "l05-myth-pca-labels",
+   "recipe": "myth-fact",
+   "topic": "PCA unsupervised does not use class labels ovarian cancer genes mistake",
+   "lecture": "L05",
+   "title": "PCA never sees the labels",
+   "slots": {
+    "pic": "dna",
+    "myth": "PCA uses the class labels to choose its axes",
+    "fact": "PCA looks only at how the features vary together",
+    "why": "In the cancer example, labels only colour the plot afterwards",
+    "say_myth": "A common mistake is to think PCA uses the class labels, such as cancer or normal, to choose its components.",
+    "say_fact": "In fact PCA is unsupervised: it looks only at how the feature values vary together.",
+    "say_why": "In the lab's ovarian cancer example, the labels are used only afterwards, to colour the patients in the plot of the first two components."
+   }
+  },
+  {
+   "id": "l05-myth-sign-flip",
+   "recipe": "myth-fact",
+   "topic": "PCA sign of principal component arbitrary flip eigenvector negative same axis mistake",
+   "lecture": "L05",
+   "title": "A flipped component is fine",
+   "slots": {
+    "pic": "left-right-arrow",
+    "myth": "A flipped component means the PCA is wrong",
+    "fact": "A component and its negative are the same axis",
+    "why": "Any multiple of an eigenvector is still an eigenvector",
+    "say_myth": "Students often think their PCA is wrong when a component points the opposite way to a friend's.",
+    "say_fact": "In fact a component and its negative describe the same axis, so both answers are correct.",
+    "say_why": "Any multiple of an eigenvector is still an eigenvector, and the slides say that PCA may rotate or flip the data."
+   }
+  },
+  {
+   "id": "l04-before-after-merge",
+   "recipe": "before-after",
+   "topic": "Lab 4 concatenate datasets labels lost unsupervised clustering merged data",
+   "lecture": "L04",
+   "title": "Merging the two clouds",
+   "slots": {
+    "before_pic": "artist-palette",
+    "before": "two coloured sets",
+    "before_sub": "each point knows its source",
+    "op_icon": "merge",
+    "op": "join into one set",
+    "after_pic": "white-circle",
+    "after": "one dataset",
+    "after_sub": "every point the same colour",
+    "gain": "Now the task is truly unsupervised, as with real data",
+    "say_before": "Lab 4 starts with two sets of points, drawn in two colours, so we know which Gaussian made each one.",
+    "say_op": "The two sets are then joined, one after the other, into a single dataset.",
+    "say_after": "Now every point is plotted in the same colour, because the information about where it came from is gone.",
+    "say_gain": "This is the real clustering problem: k-means must find the groups without being told."
+   }
+  },
+  {
+   "id": "l05-before-after-standardise",
+   "recipe": "before-after",
+   "topic": "standardise z-score features different units before PCA mean zero standard deviation one",
+   "lecture": "L05",
+   "title": "Standardising before PCA",
+   "slots": {
+    "before_pic": "straight-ruler",
+    "before": "raw features",
+    "before_sub": "income dwarfs age",
+    "op_icon": "sliders",
+    "op": "divide by each sd",
+    "after_pic": "balance-scale",
+    "after": "z-scores",
+    "after_sub": "mean 0, sd 1 for each",
+    "gain": "No feature dominates just because of its units",
+    "say_before": "Before PCA, one feature may be income in pounds and another age in years, so the income numbers are far bigger.",
+    "say_op": "Standardising subtracts each feature's mean and divides by its standard deviation.",
+    "say_after": "Every feature now has mean zero and standard deviation one, whatever its original units.",
+    "say_gain": "Both lab examples do this first, so the first component is not simply the feature with the biggest numbers."
+   }
+  },
+  {
+   "id": "l05-before-after-project",
+   "recipe": "before-after",
+   "topic": "PCA projection onto first principal component dimensionality reduction scores two features to one",
+   "lecture": "L05",
+   "title": "From two numbers to one",
+   "slots": {
+    "before_pic": "chart-increasing",
+    "before": "2 features a point",
+    "before_sub": "five points in a plane",
+    "op_icon": "focus",
+    "op": "project onto PC1",
+    "after_pic": "straight-ruler",
+    "after": "1 score a point",
+    "after_sub": "positions along PC1",
+    "gain": "Half the numbers, yet 90% of the variance is kept",
+    "say_before": "Our five example points each have two features, x and y.",
+    "say_op": "We project every centred point onto the first principal component.",
+    "say_after": "Now each point is described by one number, its score along that direction.",
+    "say_gain": "We store half as many numbers but keep ninety percent of the variance, because the first eigenvalue is 4.5 out of a total of five."
+   }
+  },
+  {
+   "id": "p05-before-after-hard-labels",
+   "recipe": "before-after",
+   "topic": "Gaussian mixture soft membership posterior to hard labels MATLAB cluster function largest posterior",
+   "lecture": "P05",
+   "title": "From probabilities to labels",
+   "slots": {
+    "before_pic": "balance-scale",
+    "before": "soft memberships",
+    "before_sub": "a probability per cluster",
+    "op_icon": "sort",
+    "op": "take the largest",
+    "after_pic": "label",
+    "after": "hard labels",
+    "after_sub": "one cluster per point",
+    "gain": "Labels to plot, but the uncertainty is thrown away",
+    "say_before": "A fitted Gaussian mixture gives every point a probability of belonging to each component.",
+    "say_op": "MATLAB's cluster function picks, for each point, the component with the largest posterior probability.",
+    "say_after": "Each point now has one cluster index, just like the output of k-means.",
+    "say_gain": "Hard labels can be plotted with one colour per cluster, but the information about uncertain points is lost."
+   }
+  },
+  {
+   "id": "l04-inside-estep",
+   "recipe": "inside-parts",
+   "topic": "inside the E-step Gaussian mixture densities times mixing weights normalise posterior responsibility",
+   "lecture": "L04",
+   "title": "Inside the E-step",
+   "slots": {
+    "outer_pic": "bar-chart",
+    "outer": "the E-step",
+    "zone": "for one point",
+    "parts": [
+     {
+      "icon": "graph",
+      "label": "densities",
+      "sub": "each Gaussian at the point",
+      "say": "First, each component's Gaussian is evaluated at the point, using that component's mean and variance."
+     },
+     {
+      "icon": "sliders",
+      "label": "times weights",
+      "sub": "density times its weight",
+      "say": "Each density is multiplied by its component's mixing weight, the prior P of a or P of b."
+     },
+     {
+      "icon": "calculator",
+      "label": "normalise",
+      "sub": "divide by their sum",
+      "say": "Dividing every product by their sum gives probabilities that add up to one."
+     }
+    ],
+    "link": "densities, then weighted, then scaled to add to one",
+    "say_outer": "Open up the E-step for a single point, and three small calculations happen in order.",
+    "say_end": "The result is one row of the lab's matrix W: the probability that this point came from each component."
+   }
+  },
+  {
+   "id": "l05-inside-pca-output",
+   "recipe": "inside-parts",
+   "topic": "MATLAB pca outputs coeff score reconstruction score times coeff transpose centred data Lab 6",
+   "lecture": "L05",
+   "title": "From coeff to reconstruction",
+   "slots": {
+    "outer_pic": "laptop",
+    "outer": "MATLAB pca",
+    "zone": "what its outputs do",
+    "parts": [
+     {
+      "icon": "map",
+      "label": "coeff",
+      "sub": "the PC directions",
+      "say": "Coeff holds the principal component directions, one column per component, sorted by variance."
+     },
+     {
+      "icon": "data",
+      "label": "score",
+      "sub": "centred data times coeff",
+      "say": "Multiplying the centred data by coeff gives score, the data rewritten in the new axes."
+     },
+     {
+      "icon": "layers",
+      "label": "reconstruction",
+      "sub": "score times coeff'",
+      "say": "Multiplying score by the transpose of coeff turns the scores back into the centred data."
+     }
+    ],
+    "link": "each product turns one output into the next",
+    "say_outer": "In the lab, one call to the pca function returns the new axes and the data in them.",
+    "say_end": "Keep only the first few columns of score and coeff, and the same product gives the best approximation with fewer components."
+   }
+  },
+  {
+   "id": "l05-inside-knn",
+   "recipe": "inside-parts",
+   "topic": "KNN classifier stores training data distance to every point sort majority vote of k nearest",
+   "lecture": "L05",
+   "title": "Inside a KNN classifier",
+   "slots": {
+    "outer_pic": "robot",
+    "outer": "KNN classifier",
+    "zone": "inside the classifier",
+    "parts": [
+     {
+      "icon": "book",
+      "label": "stored data",
+      "sub": "training points and labels",
+      "say": "Training only stores the feature vectors and class labels of the training samples."
+     },
+     {
+      "icon": "search",
+      "label": "distances",
+      "sub": "test point to every point",
+      "say": "For a test point, it computes the distance to every training point and sorts them from nearest to farthest."
+     },
+     {
+      "icon": "choice",
+      "label": "majority vote",
+      "sub": "among the k nearest",
+      "say": "The k nearest neighbours then vote, and the most common class among them wins."
+     }
+    ],
+    "link": "no fitting step: the work happens at prediction time",
+    "say_outer": "Open up a k-nearest neighbours classifier and there are only three parts.",
+    "say_end": "Because every prediction compares the new point with all the stored points, KNN is quick to train but slow to predict on big datasets."
+   }
+  },
+  {
+   "id": "l05-pipeline-pca",
+   "recipe": "pipeline",
+   "topic": "PCA algorithm steps centre covariance matrix eigenvectors eigenvalues sort project scores",
+   "lecture": "L05",
+   "title": "PCA in four moves",
+   "slots": {
+    "carrier_pic": "page-facing-up",
+    "carrier": "data matrix",
+    "stages": [
+     {
+      "pic": "bullseye",
+      "label": "centre",
+      "sub": "subtract each mean",
+      "say": "First, subtract each feature's mean, so the cloud sits around zero."
+     },
+     {
+      "pic": "abacus",
+      "label": "covariance",
+      "sub": "an n by n matrix",
+      "say": "Next, build the covariance matrix, which has one row and one column per feature."
+     },
+     {
+      "pic": "compass",
+      "label": "eigenvectors",
+      "sub": "directions and variances",
+      "say": "Then find its eigenvectors and eigenvalues: the directions of spread, and the variance along each."
+     },
+     {
+      "pic": "straight-ruler",
+      "label": "project",
+      "sub": "keep the top k scores",
+      "say": "Finally, sort by eigenvalue, keep the first few directions, and project the data onto them."
+     }
+    ],
+    "result": "A few uncorrelated scores per sample instead of n features",
+    "say_intro": "Follow a data matrix, with samples in rows and features in columns, through PCA.",
+    "say_end": "What comes out is a smaller set of new features that keep most of the variance."
+   }
+  },
+  {
+   "id": "l04-pipeline-lab4",
+   "recipe": "pipeline",
+   "topic": "Lab 4 workflow generate Gaussian data concatenate k-means from first principles plot clusters centroids",
+   "lecture": "P04",
+   "title": "The Lab 4 workflow",
+   "slots": {
+    "carrier_pic": "round-pushpin",
+    "carrier": "the points",
+    "stages": [
+     {
+      "pic": "game-die",
+      "label": "generate",
+      "sub": "two Gaussian clouds",
+      "say": "Generate two clouds of a thousand points each, with the lab's means and standard deviations."
+     },
+     {
+      "pic": "package",
+      "label": "concatenate",
+      "sub": "one unlabelled set",
+      "say": "Join them into one dataset, so the colours are lost."
+     },
+     {
+      "pic": "clockwise-vertical-arrows",
+      "label": "k-means",
+      "sub": "assign and update",
+      "say": "Run your own k-means, repeating assign and update until no point changes cluster."
+     },
+     {
+      "pic": "bar-chart",
+      "label": "plot",
+      "sub": "clusters and centroids",
+      "say": "Plot each cluster in its own colour, with the final centroids marked."
+     }
+    ],
+    "result": "Found clusters to compare with the clouds we made",
+    "say_intro": "Lab 4 takes a set of points through four stages.",
+    "say_end": "Because we generated the data ourselves, we can check how well the clusters match the clouds we started with."
+   }
+  },
+  {
+   "id": "p05-pipeline-knn-eval",
+   "recipe": "pipeline",
+   "topic": "KNN evaluation Fisher iris hold out test set fitcknn predict classperf error rate cross-validation",
+   "lecture": "P05",
+   "title": "Testing a KNN classifier",
+   "slots": {
+    "carrier_pic": "tulip",
+    "carrier": "iris data",
+    "stages": [
+     {
+      "pic": "scissors",
+      "label": "split",
+      "sub": "145 train, 5 test",
+      "say": "Hold out five flowers as a test set, and keep the other one hundred and forty-five for training."
+     },
+     {
+      "pic": "books",
+      "label": "fit",
+      "sub": "fitcknn, three neighbours",
+      "say": "Fit a three-nearest-neighbour classifier on the training flowers."
+     },
+     {
+      "pic": "label",
+      "label": "predict",
+      "sub": "label each test flower",
+      "say": "Predict the species of each held-out flower."
+     },
+     {
+      "pic": "clipboard",
+      "label": "score",
+      "sub": "update classperf",
+      "say": "Add the predictions to the performance object, then repeat the whole loop ten times."
+     }
+    ],
+    "result": "Error rate 0.0467 over ten runs: about 95% correct",
+    "say_intro": "Follow Fisher's iris data through the lab's test of a KNN classifier.",
+    "say_end": "The lab reports an error rate of 0.0467, so about ninety-five percent of the test flowers were classified correctly."
+   }
+  },
+  {
+   "id": "l04-cycle-kmeans-lab",
+   "recipe": "cycle",
+   "topic": "k-means from first principles loop distances assign update stopping rule no change max iterations Lab 4",
+   "lecture": "P04",
+   "title": "Writing the k-means loop",
+   "slots": {
+    "steps": [
+     {
+      "icon": "calculator",
+      "label": "distances",
+      "sub": "each point to each centre",
+      "say": "Compute the squared distance from every point to every centre."
+     },
+     {
+      "icon": "sort",
+      "label": "assign",
+      "sub": "nearest centre wins",
+      "say": "Give each point the label of its nearest centre, and add up those distances to get the total for this iteration."
+     },
+     {
+      "icon": "move",
+      "label": "update",
+      "sub": "centre to its points' mean",
+      "say": "Move each centre to the mean of the points now assigned to it."
+     },
+     {
+      "icon": "gauge",
+      "label": "check",
+      "sub": "did any label change?",
+      "say": "Check whether any point changed cluster, and keep a maximum number of iterations as a safety limit."
+     }
+    ],
+    "stop": "stop when no label changes",
+    "say_intro": "Lab 4 asks you to write k-means yourself, as a loop with a sensible way to stop.",
+    "say_stop": "When no point changes cluster, the centres can no longer move, so the loop stops and the clusters are final."
+   }
+  },
+  {
+   "id": "l04-cycle-em",
+   "recipe": "cycle",
+   "topic": "EM algorithm expectation maximisation loop initialise E-step M-step convergence Gaussian mixture",
+   "lecture": "L04",
+   "title": "The EM loop",
+   "slots": {
+    "steps": [
+     {
+      "icon": "calculator",
+      "label": "E-step",
+      "sub": "probability per cluster",
+      "say": "In the E-step, Bayes' rule gives every point a probability of coming from each cluster."
+     },
+     {
+      "icon": "update",
+      "label": "M-step",
+      "sub": "weighted means, spreads",
+      "say": "In the M-step, each cluster's mean, variance and weight are re-estimated from all the points, weighted by those probabilities."
+     },
+     {
+      "icon": "gauge",
+      "label": "check",
+      "sub": "did the means change?",
+      "say": "Then compare the new means with the old ones, to see whether anything is still moving."
+     }
+    ],
+    "stop": "until the means stop changing",
+    "say_intro": "EM fits a Gaussian mixture with a loop much like k-means. Lab 5 starts it from K random data points as means, the variance of all the data for each cluster, and equal weights.",
+    "say_stop": "The lab stops when the means no longer change. The result depends on the start, so the slides warn that EM is sensitive to its starting point."
+   }
+  },
+  {
+   "id": "l04-cycle-restarts",
+   "recipe": "cycle",
+   "topic": "k-means random initialisation local minimum restarts replicates keep lowest WCSS",
+   "lecture": "L04",
+   "title": "Restarting k-means",
+   "slots": {
+    "steps": [
+     {
+      "icon": "target",
+      "label": "random start",
+      "sub": "K points as centres",
+      "say": "Pick K random data points as the starting centres."
+     },
+     {
+      "icon": "update",
+      "label": "run k-means",
+      "sub": "assign, update, converge",
+      "say": "Run assign and update until no point changes cluster."
+     },
+     {
+      "icon": "gauge",
+      "label": "record WCSS",
+      "sub": "total squared distance",
+      "say": "Record the final within-cluster sum of squares for this run."
+     },
+     {
+      "icon": "choice",
+      "label": "keep the best",
+      "sub": "lowest WCSS so far",
+      "say": "Keep this run only if its total is lower than the best one so far."
+     }
+    ],
+    "stop": "repeat for each restart",
+    "say_intro": "K-means can stop in a poor local minimum, so a common fix is to run it from several starts.",
+    "say_stop": "After the last restart you keep the clustering with the lowest total. The lab's solution asks MATLAB's kmeans for five replicates to do this."
+   }
+  },
+  {
+   "id": "p05-black-box-kmeans",
+   "recipe": "black-box",
+   "topic": "MATLAB kmeans function idx centroids squared Euclidean k-means++ toolbox",
+   "lecture": "P05",
+   "title": "MATLAB's kmeans from outside",
+   "slots": {
+    "inputs": [
+     {
+      "pic": "page-facing-up",
+      "label": "data X, n by p"
+     },
+     {
+      "pic": "input-numbers",
+      "label": "k clusters"
+     }
+    ],
+    "model": "kmeans",
+    "model_sub": "squared Euclidean by default",
+    "out_pic": "label",
+    "out": "idx and centroids",
+    "formula": "[\\mathrm{idx}, C] = \\mathrm{kmeans}(X, k)",
+    "say_in": "The function takes a data matrix X, with one row per observation, and the number of clusters k.",
+    "say_model": "By default it uses the squared Euclidean distance, and the k-means plus plus method to choose the starting centres.",
+    "say_out": "It returns idx, a cluster index for every observation, and can also return the centroids.",
+    "say_formula": "In the labs this toolbox function comes only after you have written k-means yourself from first principles."
+   }
+  },
+  {
+   "id": "l05-black-box-pca",
+   "recipe": "black-box",
+   "topic": "MATLAB pca function input data matrix outputs coeff score latent Lab 6",
+   "lecture": "L05",
+   "title": "MATLAB's pca from outside",
+   "slots": {
+    "inputs": [
+     {
+      "pic": "page-facing-up",
+      "label": "data X, N by P"
+     }
+    ],
+    "model": "pca",
+    "model_sub": "eigenvectors of cov(X)",
+    "out_pic": "bar-chart",
+    "out": "coeff and score",
+    "formula": "[\\mathrm{coeff}, \\mathrm{score}, \\mathrm{latent}] = \\mathrm{pca}(X)",
+    "say_in": "The input is a data matrix with N rows of observations and P columns of features.",
+    "say_model": "Inside, the data are centred, and the eigenvectors and eigenvalues of their covariance matrix are found.",
+    "say_out": "Out come the component directions in coeff, and the data in the new axes in score.",
+    "say_formula": "The third output, latent, holds the variance of each component, largest first."
+   }
+  },
+  {
+   "id": "p05-black-box-knn-predict",
+   "recipe": "black-box",
+   "topic": "KNN predict label score posterior votes MATLAB fitcknn five neighbours iris",
+   "lecture": "P05",
+   "title": "Predicting with KNN",
+   "slots": {
+    "inputs": [
+     {
+      "pic": "tulip",
+      "label": "a new flower"
+     },
+     {
+      "pic": "books",
+      "label": "trained model"
+     }
+    ],
+    "model": "predict",
+    "model_sub": "votes of 5 nearest flowers",
+    "out_pic": "label",
+    "out": "label and score",
+    "formula": "\\text{score}_c = \\frac{\\text{votes for } c}{k}",
+    "say_in": "Give the trained five-neighbour model the measurements of a new flower.",
+    "say_model": "It finds the five nearest training flowers and counts their species.",
+    "say_out": "It returns the winning label, and a score for every class.",
+    "say_formula": "Each score is the votes for a class divided by k, so with five neighbours, three votes give a score of 0.6."
+   }
+  },
+  {
+   "id": "p05-black-box-fitgmdist",
+   "recipe": "black-box",
+   "topic": "MATLAB fitgmdist fit Gaussian mixture model EM components GMModel",
+   "lecture": "P05",
+   "title": "Fitting a mixture in MATLAB",
+   "slots": {
+    "inputs": [
+     {
+      "pic": "page-facing-up",
+      "label": "data X"
+     },
+     {
+      "pic": "input-numbers",
+      "label": "k components"
+     }
+    ],
+    "model": "fitgmdist",
+    "model_sub": "runs EM on the data",
+    "out_pic": "bar-chart",
+    "out": "fitted mixture",
+    "formula": "\\mathrm{GMModel} = \\mathrm{fitgmdist}(X, k)",
+    "say_in": "The function takes the data and the number of mixture components, k.",
+    "say_model": "Inside, the expectation maximisation algorithm estimates each component's mean, covariance and mixing proportion.",
+    "say_out": "It returns a fitted Gaussian mixture object, which the lab then draws as contours over the data.",
+    "say_formula": "In the lab, fitgmdist of X and two fits two components to two thousand points."
+   }
+  },
+  {
+   "id": "l04-split-assign",
+   "recipe": "choice-split",
+   "topic": "k-means assignment step nearest centre hard clustering one cluster per point",
+   "lecture": "L04",
+   "title": "Which centre wins?",
+   "slots": {
+    "who_pic": "round-pushpin",
+    "who": "one point",
+    "question": "which centre is nearer?",
+    "a_pic": "red-circle",
+    "a": "cluster 1",
+    "a_when": "centre 1 is nearer",
+    "b_pic": "blue-circle",
+    "b": "cluster 2",
+    "b_when": "centre 2 is nearer",
+    "say_who": "In the assignment step, every point must join exactly one cluster.",
+    "say_question": "It compares its distances to the two centres.",
+    "say_a": "If centre one is nearer, the point joins cluster one.",
+    "say_b": "Otherwise it joins cluster two, even when the two distances are almost equal.",
+    "say_why": "This is hard clustering: a point is either in a cluster or not, with nothing in between, which the slides list as a limitation of k-means."
+   }
+  },
+  {
+   "id": "l04-split-estep",
+   "recipe": "choice-split",
+   "topic": "EM E-step posterior probability cluster a or b no hard selection soft assignment",
+   "lecture": "L04",
+   "title": "Cluster a or cluster b?",
+   "slots": {
+    "who_pic": "balance-scale",
+    "who": "the E-step",
+    "question": "from cluster a or b?",
+    "a_pic": "red-circle",
+    "a": "cluster a",
+    "a_when": "if P(a|x) is larger",
+    "b_pic": "blue-circle",
+    "b": "cluster b",
+    "b_when": "otherwise",
+    "say_who": "In the E-step, every point is weighed up against both clusters.",
+    "say_question": "The question is whether it more likely came from cluster a or from cluster b.",
+    "say_a": "If the probability of a given the point is larger, cluster a is the more likely source.",
+    "say_b": "Otherwise it is more likely from cluster b.",
+    "say_why": "Unlike k-means, EM keeps both probabilities and uses them in the M-step, so no hard choice is made."
+   }
+  },
+  {
+   "id": "l05-split-keep-pc",
+   "recipe": "choice-split",
+   "topic": "how many principal components to keep cumulative explained variance threshold drop components",
+   "lecture": "L05",
+   "title": "Keep a component or drop it",
+   "slots": {
+    "who_pic": "scissors",
+    "who": "each component",
+    "question": "keep it or drop it?",
+    "a_pic": "check-mark",
+    "a": "keep",
+    "a_when": "until 90% is reached",
+    "b_pic": "wastebasket",
+    "b": "drop",
+    "b_when": "low-variance rest",
+    "say_who": "After PCA, each component carries a share of the total variance.",
+    "say_question": "Taking them in order, we decide whether to keep each one or drop it.",
+    "say_a": "With a cumulative threshold, we keep components until their shares add up to a target such as ninety percent.",
+    "say_b": "The remaining components, with the smallest variances, are dropped.",
+    "say_why": "Keeping too few loses information, and keeping all of them reduces nothing, so the threshold balances the two."
+   }
+  },
+  {
+   "id": "p05-split-knn-vote",
+   "recipe": "choice-split",
+   "topic": "KNN majority vote five neighbours versicolor setosa score MATLAB predict",
+   "lecture": "P05",
+   "title": "The neighbours vote",
+   "slots": {
+    "who_pic": "tulip",
+    "who": "a new flower",
+    "question": "versicolor or setosa?",
+    "a_pic": "blossom",
+    "a": "versicolor",
+    "a_when": "3 of 5 votes",
+    "b_pic": "hibiscus",
+    "b": "setosa",
+    "b_when": "2 of 5 votes",
+    "say_who": "A new flower has five nearest neighbours in the training set.",
+    "say_question": "Its label is decided by a vote among them.",
+    "say_a": "Three neighbours are versicolor, so versicolor wins the majority vote.",
+    "say_b": "Two are setosa, so setosa loses, but it still gets a score of 0.4.",
+    "say_why": "The scores, three fifths and two fifths, show how close the vote was, which the label alone hides."
+   }
+  },
+  {
+   "id": "l04-nudge-centre",
+   "recipe": "nudge-update",
+   "topic": "k-means centre update mean of cluster moves when a point joins one over n incremental mean",
+   "lecture": "L04",
+   "title": "A centre shifts towards a newcomer",
+   "slots": {
+    "thing": "centre 1, x value",
+    "old": "1",
+    "target": "2",
+    "rate": "0.3333",
+    "rate_name": "1/3",
+    "formula": "u \\leftarrow u + \\tfrac{1}{n}\\,(x - u)",
+    "say_old": "After the first update, centre one holds two points, and its x value is their mean, one.",
+    "say_target": "In the next assignment, the point with an x value of two joins this cluster.",
+    "say_gap": "The gap between the new point and the old mean is {gap}.",
+    "say_new": "With three points the mean moves one third of the gap, {step}, so the new x value is {new}.",
+    "say_rule": "In words: the new mean is the old mean plus one over n times the new point minus the old mean."
+   }
+  },
+  {
+   "id": "l04-nudge-cluster-mean",
+   "recipe": "nudge-update",
+   "topic": "mean of a cluster updated when a point is added one over n step k-means centroid",
+   "lecture": "L04",
+   "title": "Adding a point to a cluster",
+   "slots": {
+    "thing": "mean of a cluster",
+    "old": "7.5",
+    "target": "9",
+    "rate": "0.3333",
+    "rate_name": "1/3",
+    "formula": "\\bar{x}_{\\text{new}} = \\bar{x}_{\\text{old}} + \\tfrac{1}{n}\\,(x - \\bar{x}_{\\text{old}})",
+    "say_old": "A cluster holds the points seven and eight, so its mean is 7.5.",
+    "say_target": "Then the point nine is assigned to it.",
+    "say_gap": "The new point sits {gap} above the old mean.",
+    "say_new": "With three points, the mean moves one third of the gap, {step}, to a new mean of {new}.",
+    "say_rule": "So a new point pulls the mean one nth of the way towards itself, which is why later points move a centre less."
+   }
+  },
+  {
+   "id": "l04-running-centre",
+   "recipe": "running-mean",
+   "topic": "k-means update step new centroid mean of assigned points worked example cluster 2",
+   "lecture": "L04",
+   "title": "Averaging to find a centre",
+   "slots": {
+    "pic": "round-pushpin",
+    "source": "cluster 2 points",
+    "unit": "x value",
+    "values": [
+     {
+      "v": "2"
+     },
+     {
+      "v": "5"
+     },
+     {
+      "v": "6"
+     },
+     {
+      "v": "5"
+     }
+    ],
+    "say_intro": "After the first assignment, cluster two holds four points, and we want the x value of its new centre.",
+    "say_each": "Taking the points one at a time, the mean of the first alone is {first}.",
+    "say_more": "After all {n} points, the mean x value is {final}, which is where the centre moves.",
+    "say_why": "The same averaging of the y values gives four, so the new centre sits at 4.5 and four."
+   }
+  },
+  {
+   "id": "l05-running-feature-mean",
+   "recipe": "running-mean",
+   "topic": "mean of a feature balance point centring PCA first step five-point example",
+   "lecture": "L05",
+   "title": "The mean of a feature",
+   "slots": {
+    "pic": "abacus",
+    "source": "feature x",
+    "unit": "value",
+    "values": [
+     {
+      "v": "1"
+     },
+     {
+      "v": "2"
+     },
+     {
+      "v": "3"
+     },
+     {
+      "v": "4"
+     },
+     {
+      "v": "5"
+     }
+    ],
+    "say_intro": "Our five-point PCA example has a feature x with the values one to five, and we want its mean.",
+    "say_each": "The first value alone gives a mean of {first}.",
+    "say_more": "After all {n} values, the mean is {final}, the balance point of the feature.",
+    "say_why": "Subtracting this mean from every value centres the feature, which is the first move of PCA."
+   }
+  },
+  {
+   "id": "l04-calc-euclidean",
+   "recipe": "worked-calc",
+   "topic": "Euclidean distance between two points Pythagoras slide 6 worked example",
+   "lecture": "L04",
+   "title": "Distance between two points",
+   "slots": {
+    "lines": [
+     {
+      "left": "x difference",
+      "expr": "3 − 1",
+      "say": "The two points are one, two and three, four, so their x values differ by {r1}."
+     },
+     {
+      "left": "y difference",
+      "expr": "4 − 2",
+      "say": "Their y values also differ by {r2}."
+     },
+     {
+      "left": "sum of squares",
+      "expr": "2^2 + 2^2",
+      "say": "Square both differences and add them, which gives {r3}."
+     },
+     {
+      "left": "distance d",
+      "expr": "8 ^ 0.5",
+      "say": "The square root of that is the distance, about {r4}."
+     }
+    ],
+    "say_end": "This straight-line distance is the hypotenuse of a right-angled triangle, and it is how k-means decides which centre is nearest."
+   }
+  },
+  {
+   "id": "l04-calc-wcss",
+   "recipe": "worked-calc",
+   "topic": "within-cluster sum of squares WCSS objective after assignment k-means worked example six points",
+   "lecture": "L04",
+   "title": "Adding up the objective",
+   "slots": {
+    "lines": [
+     {
+      "left": "points 1 to 3",
+      "expr": "0 + 0 + 1",
+      "say": "The three points near the bottom left have squared distances to their nearest centre that add up to {r1}."
+     },
+     {
+      "left": "points 4 to 6",
+      "expr": "18 + 32 + 34",
+      "say": "The three far points are all nearest the second centre, and their squared distances add up to {r2}."
+     },
+     {
+      "left": "WCSS",
+      "expr": "1 + 84",
+      "say": "So the within-cluster sum of squares after the first assignment is {r3}."
+     }
+    ],
+    "say_end": "After the next update and assignment the total falls to 9.5, and then to four, the falling curve Lab 4 asks you to plot."
+   }
+  },
+  {
+   "id": "l05-calc-covariance",
+   "recipe": "worked-calc",
+   "topic": "mean variance covariance correlation by hand five points n minus one covariance matrix",
+   "lecture": "L05",
+   "title": "Covariance by hand",
+   "slots": {
+    "lines": [
+     {
+      "left": "mean of x",
+      "expr": "(1+2+3+4+5) ÷ 5",
+      "say": "The mean of x is {r1}, and the mean of y is also three."
+     },
+     {
+      "left": "variance of x",
+      "expr": "(4+1+0+1+4) ÷ 4",
+      "say": "The squared deviations of x add up to ten, and dividing by n minus one gives a variance of {r2}."
+     },
+     {
+      "left": "covariance",
+      "expr": "(2+2+0+0+4) ÷ 4",
+      "say": "The products of the x and y deviations add up to eight, so the covariance is {r3}."
+     },
+     {
+      "left": "correlation",
+      "expr": "2 ÷ 2.5",
+      "say": "Dividing by both standard deviations gives a correlation of {r4}."
+     }
+    ],
+    "say_end": "The covariance is positive, so x and y tend to rise together, and the covariance matrix has 2.5 on its diagonal and two off it."
+   }
+  },
+  {
+   "id": "l04-calc-mstep-mean",
+   "recipe": "worked-calc",
+   "topic": "EM M-step weighted mean responsibilities one iteration by hand Gaussian mixture 1D",
+   "lecture": "L04",
+   "title": "The M-step mean by hand",
+   "slots": {
+    "lines": [
+     {
+      "left": "near points",
+      "expr": "0.881 + 0.731 + 0.5",
+      "say": "Of the six points one, two, three, seven, eight and nine, the first three give cluster a responsibilities that add up to {r1}."
+     },
+     {
+      "left": "total weight",
+      "expr": "2.112 + 0.027",
+      "say": "The far points add only 0.027, so the total weight of cluster a is {r2}."
+     },
+     {
+      "left": "weighted sum",
+      "expr": "0.881 + 1.462 + 1.5 + 0.2",
+      "say": "Each point times its responsibility, added up, gives {r3}, of which the far points give only 0.2."
+     },
+     {
+      "left": "new mean",
+      "expr": "4.043 ÷ 2.139",
+      "say": "Dividing the weighted sum by the total weight gives the new mean, about {r4}."
+     }
+    ],
+    "say_end": "The mean moved from one to about 1.89, pulled to the right by the point three, which is still shared equally between the two clusters."
+   }
+  },
+  {
+   "id": "l05-weighted-pc1-score",
+   "recipe": "weighted-sum",
+   "topic": "PCA score projection dot product centred point onto first principal component",
+   "lecture": "L05",
+   "title": "A score is a dot product",
+   "slots": {
+    "inputs": [
+     {
+      "name": "x centred",
+      "x": "2",
+      "w": "0.707"
+     },
+     {
+      "name": "y centred",
+      "x": "2",
+      "w": "0.707"
+     }
+    ],
+    "bias": "0",
+    "act": "none",
+    "out": "PC1 score",
+    "say_inputs": "Point five, at five and five, becomes two and two once the means are subtracted, and the weights are the two parts of the first component, 0.707 each.",
+    "say_sum": "Multiply each coordinate by its weight and add: the score is {z}.",
+    "say_act": "No activation is used here, so the output is simply {y}.",
+    "say_meaning": "This is the point's position along the first principal component, its entry in the first column of MATLAB's score."
+   }
+  },
+  {
+   "id": "l05-weighted-pc2-score",
+   "recipe": "weighted-sum",
+   "topic": "PCA second principal component score projection dot product small variance",
+   "lecture": "L05",
+   "title": "The score on the second component",
+   "slots": {
+    "inputs": [
+     {
+      "name": "x centred",
+      "x": "1",
+      "w": "0.707"
+     },
+     {
+      "name": "y centred",
+      "x": "0",
+      "w": "-0.707"
+     }
+    ],
+    "bias": "0",
+    "act": "none",
+    "out": "PC2 score",
+    "say_inputs": "Point four, at four and three, becomes one and zero once centred, and the weights are the second component, 0.707 and minus 0.707.",
+    "say_sum": "Multiply and add, and the second score is {z}.",
+    "say_act": "With no activation, the output stays {y}.",
+    "say_meaning": "Scores on the second component stay small, because only ten percent of the variance lies along this direction."
+   }
+  },
+  {
+   "id": "p05-bayes-x12",
+   "recipe": "bayes-update",
+   "topic": "Gaussian mixture E-step posterior responsibility Bayes rule Lab 5 example 1 point at 12",
+   "lecture": "P05",
+   "title": "Which cluster made this point?",
+   "slots": {
+    "evidence": "a point at x = 12",
+    "ev_pic": "round-pushpin",
+    "h": [
+     {
+      "pic": "red-circle",
+      "name": "cluster a",
+      "prior": "0.3333",
+      "like": "0.054"
+     },
+     {
+      "pic": "blue-circle",
+      "name": "cluster b",
+      "prior": "0.6667",
+      "like": "0.0038"
+     }
+    ],
+    "say_prior": "In Lab 5, cluster a has a hundred of the three hundred points and cluster b has two hundred, so the priors are one third and two thirds.",
+    "say_evidence": "A point arrives at twelve. Cluster a's Gaussian, with mean ten and standard deviation one, gives it a density of 0.054, and cluster b's gives only 0.0038.",
+    "say_multiply": "Prior times likelihood gives {u1} for cluster a and {u2} for cluster b.",
+    "say_post": "Dividing by their total, the probability of cluster a given the point is {p1}, and of cluster b it is {p2}.",
+    "say_meaning": "Cluster b has the larger prior, but twelve is far less likely under it, so cluster a is the more probable source."
+   }
+  },
+  {
+   "id": "l04-bayes-estep-x1",
+   "recipe": "bayes-update",
+   "topic": "EM E-step responsibility equal priors Gaussian densities one iteration by hand point at 1",
+   "lecture": "L04",
+   "title": "One point's responsibility",
+   "slots": {
+    "evidence": "the point x = 1",
+    "ev_pic": "round-pushpin",
+    "h": [
+     {
+      "pic": "red-circle",
+      "name": "cluster a",
+      "prior": "0.5",
+      "like": "0.1995"
+     },
+     {
+      "pic": "blue-circle",
+      "name": "cluster b",
+      "prior": "0.5",
+      "like": "0.027"
+     }
+    ],
+    "say_prior": "EM starts here with equal weights, so each cluster has a prior of one half.",
+    "say_evidence": "The point one sits on cluster a's mean, where the density is 0.1995, but it is four away from cluster b's mean of five, where the density is only 0.027.",
+    "say_multiply": "Times the priors, these become {u1} and {u2}.",
+    "say_post": "Normalised, the point belongs to cluster a with probability {p1} and to cluster b with {p2}.",
+    "say_meaning": "This responsibility, not a hard label, is what the M-step uses to re-estimate each cluster."
+   }
+  },
+  {
+   "id": "l04-bayes-estep-halfway",
+   "recipe": "bayes-update",
+   "topic": "EM E-step point halfway between two means equal responsibility soft clustering",
+   "lecture": "L04",
+   "title": "A point exactly in between",
+   "slots": {
+    "evidence": "the point x = 3",
+    "ev_pic": "round-pushpin",
+    "h": [
+     {
+      "pic": "red-circle",
+      "name": "cluster a",
+      "prior": "0.5",
+      "like": "0.121"
+     },
+     {
+      "pic": "blue-circle",
+      "name": "cluster b",
+      "prior": "0.5",
+      "like": "0.121"
+     }
+    ],
+    "say_prior": "Both clusters start with the same prior, one half.",
+    "say_evidence": "The point three is exactly two away from both means, one and five, and both clusters have the same spread, so both densities are 0.121.",
+    "say_multiply": "Prior times likelihood gives {u1} for cluster a and {u2} for cluster b.",
+    "say_post": "Normalising gives {p1} and {p2}, an even split.",
+    "say_meaning": "K-means would have to pick one cluster for this point, but EM honestly gives it half to each."
+   }
+  },
+  {
+   "id": "p05-counts-mixing-weights",
+   "recipe": "count-to-prob",
+   "topic": "mixing weights from counts alpha prior of each component Lab 5 example 1 100 and 200 points",
+   "lecture": "P05",
+   "title": "Mixing weights from counts",
+   "slots": {
+    "what": "points in Lab 5 Example 1",
+    "pic": "input-numbers",
+    "items": [
+     {
+      "name": "cluster a",
+      "count": "100"
+     },
+     {
+      "name": "cluster b",
+      "count": "200"
+     }
+    ],
+    "say_counts": "Lab 5's first example draws a hundred points from the first Gaussian and two hundred from the second.",
+    "say_total": "Together that makes {total} points.",
+    "say_divide": "Dividing each count by the total, the first component's share is {p1}.",
+    "say_check": "The two shares add up to one. They are the true mixing weights that EM should recover, written alpha, or P of a and P of b."
+   }
+  },
+  {
+   "id": "p05-counts-knn-votes",
+   "recipe": "count-to-prob",
+   "topic": "KNN votes to scores posterior probabilities MATLAB predict five neighbours iris",
+   "lecture": "P05",
+   "title": "Votes become scores",
+   "slots": {
+    "what": "votes of the 5 neighbours",
+    "pic": "tulip",
+    "items": [
+     {
+      "name": "setosa",
+      "count": "2"
+     },
+     {
+      "name": "versicolor",
+      "count": "3"
+     },
+     {
+      "name": "virginica",
+      "count": "0"
+     }
+    ],
+    "say_counts": "Among the five nearest neighbours of a new flower, two are setosa, three are versicolor and none are virginica.",
+    "say_total": "That is {total} votes in all.",
+    "say_divide": "Dividing by the total, setosa's share is {p1}, and versicolor's is 0.6.",
+    "say_check": "These shares are exactly the scores MATLAB's predict returns for KNN, and the class with the largest score is the label."
+   }
+  },
+  {
+   "id": "l04-counts-mstep-weights",
+   "recipe": "count-to-prob",
+   "topic": "EM M-step update mixing weights P of a sum of responsibilities divided by n effective counts",
+   "lecture": "L04",
+   "title": "New weights from responsibilities",
+   "slots": {
+    "what": "summed responsibilities",
+    "pic": "balance-scale",
+    "items": [
+     {
+      "name": "cluster a",
+      "count": "2.139"
+     },
+     {
+      "name": "cluster b",
+      "count": "3.861"
+     }
+    ],
+    "say_counts": "After the E-step on the six points, cluster a's responsibilities add up to 2.139, and cluster b's to 3.861.",
+    "say_total": "Together they make {total}, the number of data points, because each point's responsibilities add up to one.",
+    "say_divide": "Dividing by the number of points, the new prior of cluster a is {p1}.",
+    "say_check": "The two new weights add up to one, and they act like counts in which every point is shared between the clusters."
+   }
+  },
+  {
+   "id": "p05-counts-example2",
+   "recipe": "count-to-prob",
+   "topic": "true mixing proportions Lab 5 example 2 two-dimensional Gaussians 200 and 100 points",
+   "lecture": "P05",
+   "title": "The true mixing proportions",
+   "slots": {
+    "what": "points in Lab 5 Example 2",
+    "pic": "input-numbers",
+    "items": [
+     {
+      "name": "component 1",
+      "count": "200"
+     },
+     {
+      "name": "component 2",
+      "count": "100"
+     }
+    ],
+    "say_counts": "Lab 5's second example draws two hundred points from the first two-dimensional Gaussian and a hundred from the second.",
+    "say_total": "That is {total} points altogether.",
+    "say_divide": "So the probability that a random point came from the first component is {p1}.",
+    "say_check": "The proportions add up to one. A good EM fit should end with weights close to these two values."
+   }
+  },
+  {
+   "id": "p05-cm-lab-example",
+   "recipe": "confusion-matrix",
+   "topic": "confusion matrix confusionmat Lab 5 example 2 accuracy precision class 1 positive",
+   "lecture": "P05",
+   "title": "The lab's confusion matrix",
+   "slots": {
+    "pos": "class 1",
+    "neg": "class 2",
+    "tp": "2",
+    "fn": "2",
+    "fp": "3",
+    "tn": "1",
+    "say_layout": "Lab 5's second example has eight points in two classes, with class one as the positive class. Rows are the true class and columns the prediction.",
+    "say_right": "The diagonal holds the correct predictions: two points of class one and one of class two.",
+    "say_wrong": "The off-diagonal cells are mistakes: two class one points predicted as class two, and three class two points predicted as class one.",
+    "say_acc": "Accuracy is three right out of eight, {acc}, as the lab finds, and precision for class one is {prec}."
+   }
+  },
+  {
+   "id": "l05-cm-knn-classes",
+   "recipe": "confusion-matrix",
+   "topic": "KNN classifier evaluation confusion matrix accuracy precision recall illustrative numbers",
+   "lecture": "L05",
+   "title": "Scoring a KNN classifier",
+   "slots": {
+    "pos": "class A",
+    "neg": "class B",
+    "tp": "45",
+    "fn": "5",
+    "fp": "10",
+    "tn": "40",
+    "say_layout": "Suppose a KNN classifier labels a hundred test points as class A or class B. Rows are the true class and columns the prediction.",
+    "say_right": "The diagonal shows forty-five A points and forty B points labelled correctly.",
+    "say_wrong": "Off the diagonal, five A points were missed, and ten B points were wrongly predicted to be A points.",
+    "say_acc": "Accuracy is {acc}, and precision for class A is {prec}, because ten of the fifty-five points called A were really B."
+   }
+  },
+  {
+   "id": "l04-curve-wcss-iterations",
+   "recipe": "curve-walk",
+   "topic": "k-means convergence total distance WCSS per iteration plot Lab 4 falls then flattens",
+   "lecture": "P04",
+   "title": "The distance falls each iteration",
+   "slots": {
+    "curve": "decay",
+    "xlabel": "iteration",
+    "ylabel": "total squared distance",
+    "name": "WCSS",
+    "stops": [
+     {
+      "at": "left",
+      "say": "On the first iteration, with random centres, the total distance is large."
+     },
+     {
+      "at": "middle-left",
+      "say": "After the first updates the centres move into the clusters, and the total falls steeply."
+     },
+     {
+      "at": "right",
+      "say": "Later iterations change very little, and once no point changes cluster the curve is flat."
+     }
+    ],
+    "say_intro": "Lab 4 asks you to plot the overall distance of the points from their centres after each iteration."
+   }
+  },
+  {
+   "id": "l04-curve-elbow",
+   "recipe": "curve-walk",
+   "topic": "elbow method choosing K WCSS against number of clusters bend",
+   "lecture": "L04",
+   "title": "Finding the elbow",
+   "slots": {
+    "curve": "decay",
+    "xlabel": "number of clusters K",
+    "ylabel": "WCSS",
+    "name": "best WCSS",
+    "stops": [
+     {
+      "at": "left",
+      "say": "With few clusters, each extra cluster separates two real groups, so the total drops sharply."
+     },
+     {
+      "at": "middle-left",
+      "say": "At the elbow the curve bends, and this K is the natural candidate."
+     },
+     {
+      "at": "right",
+      "say": "Beyond it, extra clusters only split real groups in two, and the drops become small."
+     }
+    ],
+    "say_intro": "Plot the best within-cluster sum of squares against the number of clusters, K."
+   }
+  },
+  {
+   "id": "l05-curve-cumulative",
+   "recipe": "curve-walk",
+   "topic": "cumulative explained variance cumsum explained number of components kept PCA Lab 6",
+   "lecture": "L05",
+   "title": "Adding up explained variance",
+   "slots": {
+    "curve": "growth",
+    "xlabel": "components kept",
+    "ylabel": "cumulative variance %",
+    "name": "cumulative",
+    "stops": [
+     {
+      "at": "left",
+      "say": "The first component alone already explains a large share of the variance."
+     },
+     {
+      "at": "middle",
+      "say": "Each further component adds less, so the curve bends over."
+     },
+     {
+      "at": "right",
+      "say": "With every component kept the curve reaches a hundred percent, but nothing has been reduced."
+     }
+    ],
+    "say_intro": "The lab plots the running total of explained variance against the number of components kept."
+   }
+  },
+  {
+   "id": "l04-curve-loglik",
+   "recipe": "curve-walk",
+   "topic": "EM log-likelihood per iteration convergence Gaussian mixture rises then flattens",
+   "lecture": "L04",
+   "title": "EM climbs the likelihood",
+   "slots": {
+    "curve": "growth",
+    "xlabel": "EM iteration",
+    "ylabel": "log-likelihood",
+    "name": "log-likelihood",
+    "stops": [
+     {
+      "at": "left",
+      "say": "The first E and M steps raise the log-likelihood quickly, as the components move towards the data."
+     },
+     {
+      "at": "middle",
+      "say": "Each later step raises it by less, because the parameters are already nearly right."
+     },
+     {
+      "at": "right",
+      "say": "When the parameters stop changing, the curve is flat and EM has converged."
+     }
+    ],
+    "say_intro": "Track the log-likelihood of the data, the quantity EM maximises, after every iteration."
+   }
+  },
+  {
+   "id": "p05-bell-cluster-a",
+   "recipe": "bell-curve",
+   "topic": "Gaussian building block of mixture Lab 5 example 1 mean 10 sigma 1 one dimension",
+   "lecture": "P05",
+   "title": "One cluster as a bell",
+   "slots": {
+    "what": "x, cluster a",
+    "mean": "10",
+    "sd": "1",
+    "say_shape": "Lab 5's first cluster is a Gaussian: most of its points sit near the middle, and few lie far out.",
+    "say_mean": "Its peak is at the mean, mu, which is {mean}.",
+    "say_spread": "With a standard deviation of one, about two thirds of its points lie between {lo} and {hi}.",
+    "say_use": "A Gaussian mixture uses one bell like this for each cluster, each with its own mean and variance."
+   }
+  },
+  {
+   "id": "p05-bell-cluster-b",
+   "recipe": "bell-curve",
+   "topic": "wide Gaussian cluster Lab 5 example 1 mean 20 sigma 3 variance spread mixture",
+   "lecture": "P05",
+   "title": "A wider cluster",
+   "slots": {
+    "what": "x, cluster b",
+    "mean": "20",
+    "sd": "3",
+    "say_shape": "The second cluster in Lab 5 is wider: two hundred points spread around their centre.",
+    "say_mean": "Its mean is {mean}.",
+    "say_spread": "Its standard deviation is three, so about two thirds of its points fall between {lo} and {hi}.",
+    "say_use": "Because it is so wide, a point at fifteen is far more likely from this cluster than from the narrow one, even though fifteen is exactly halfway between the two means."
+   }
+  },
+  {
+   "id": "l04-bell-lab4-wide",
+   "recipe": "bell-curve",
+   "topic": "Lab 4 Gaussian data generation mean standard deviation 2 different spreads clusters",
+   "lecture": "P04",
+   "title": "The wide Lab 4 cloud",
+   "slots": {
+    "what": "x value, wide cloud",
+    "mean": "3",
+    "sd": "2",
+    "say_shape": "In Lab 4, the x values of the second cloud follow a bell shape.",
+    "say_mean": "Their mean is {mean}.",
+    "say_spread": "With a standard deviation of two, about two thirds of the points have x between {lo} and {hi}.",
+    "say_use": "The first cloud's standard deviation is only 0.75, so the two clouds have very different spreads, which k-means does not take into account."
+   }
+  },
+  {
+   "id": "l04-kmeans-lab4-two",
+   "recipe": "kmeans-run",
+   "topic": "k-means two clusters Lab 4 merged Gaussian clouds assign update converge",
+   "lecture": "P04",
+   "title": "K-means on two clouds",
+   "slots": {
+    "k": "2",
+    "xlabel": "x-value",
+    "ylabel": "y-value",
+    "say_points": "Here are unlabelled points from two clouds, with two starting centres placed in opposite corners.",
+    "say_assign": "Each point takes the colour of the centre it is nearest to.",
+    "say_update": "Each centre then moves to the mean of the points it was given.",
+    "say_repeat": "After a few rounds no point changes colour, and each centre sits in the middle of one cloud."
+   }
+  },
+  {
+   "id": "l04-kmeans-lab4-three",
+   "recipe": "kmeans-run",
+   "topic": "k-means three clusters Lab 4 step 5 three Gaussian datasets",
+   "lecture": "P04",
+   "title": "K-means with three centres",
+   "slots": {
+    "k": "3",
+    "xlabel": "x-value",
+    "ylabel": "y-value",
+    "say_points": "Lab 4's second dataset has three clouds, so we start with three centres.",
+    "say_assign": "In the first assignment, each point joins whichever centre is closest, even if that centre is far from every cloud.",
+    "say_update": "Each centre moves to the mean of its points, which pulls it towards a cloud.",
+    "say_repeat": "Assign and update repeat until nothing changes, and each centre ends up in one of the three clouds."
+   }
+  },
+  {
+   "id": "l04-kmeans-boundary",
+   "recipe": "kmeans-run",
+   "topic": "k-means decision boundary straight line halfway between centroids Lab 4 interpret results",
+   "lecture": "L04",
+   "title": "Where the boundary falls",
+   "slots": {
+    "k": "2",
+    "xlabel": "feature 1",
+    "ylabel": "feature 2",
+    "say_points": "Start with two centres and a set of unlabelled points.",
+    "say_assign": "Every point takes the colour of its nearer centre, so the two colours meet along the straight line halfway between the centres.",
+    "say_update": "When the centres move to their means, that halfway line moves with them.",
+    "say_repeat": "At convergence the two colours are divided by one straight line, whatever the spread of each cloud, which is the decision boundary Lab 4 asks you to comment on."
+   }
+  },
+  {
+   "id": "l05-pca3d-diet",
+   "recipe": "pca-3d",
+   "topic": "PCA three features diet data principal components keep six of 47",
+   "lecture": "L05",
+   "title": "Principal axes of a cloud",
+   "slots": {
+    "x": "nutrient 1",
+    "y": "nutrient 2",
+    "z": "nutrient 3",
+    "say_cloud": "Imagine three of the diet features for each person: the cloud is stretched along one slanting direction.",
+    "say_pc1": "The first principal component points along that direction, where the spread is greatest.",
+    "say_pc2": "The second is at right angles to the first, and captures the most of the spread that is left.",
+    "say_use": "The lab keeps six of the forty-seven components in the same way, because those six carry most of the variance."
+   }
+  },
+  {
+   "id": "l05-pca3d-genes",
+   "recipe": "pca-3d",
+   "topic": "PCA ovarian cancer genes patients first two components hidden patterns Lab 6",
+   "lecture": "L05",
+   "title": "Patients as points in gene space",
+   "slots": {
+    "x": "gene 1",
+    "y": "gene 2",
+    "z": "gene 3",
+    "say_cloud": "Each patient in the ovarian cancer data is a point; here we show only three of its four thousand gene values.",
+    "say_pc1": "The first component is the direction along which the patients differ most.",
+    "say_pc2": "The second is orthogonal to it and holds the next largest variance.",
+    "say_use": "In the lab, just these two scores per patient were enough to partly separate the cancer and normal patients."
+   }
+  },
+  {
+   "id": "l05-pca3d-uncorrelated",
+   "recipe": "pca-3d",
+   "topic": "PCA correlated features uncorrelated components orthogonal rotation redundancy",
+   "lecture": "L05",
+   "title": "Removing the overlap",
+   "slots": {
+    "x": "x",
+    "y": "y",
+    "z": "z",
+    "say_cloud": "This cloud has three features that rise and fall together, so they are strongly correlated.",
+    "say_pc1": "The first component runs along the long axis of the cloud.",
+    "say_pc2": "The second is orthogonal to it, so the scores along the two components are uncorrelated.",
+    "say_use": "Describing each point by its first two scores removes the overlap between the original features and keeps most of the spread."
+   }
+  },
+  {
+   "id": "l04-compare-kmeans-gmm",
+   "recipe": "compare-two",
+   "topic": "k-means versus Gaussian mixture model hard soft clustering centroid mean variance EM",
+   "lecture": "L04",
+   "title": "K-means and mixtures side by side",
+   "slots": {
+    "a_pic": "bullseye",
+    "a": "k-means",
+    "b_pic": "bar-chart",
+    "b": "Gaussian mixture",
+    "rows": [
+     {
+      "aspect": "membership",
+      "a": "hard: 1 or 0",
+      "b": "soft: a probability",
+      "say": "K-means puts each point in exactly one cluster, while a Gaussian mixture gives it a probability for each cluster."
+     },
+     {
+      "aspect": "a cluster is",
+      "a": "a centroid",
+      "b": "mean and variance",
+      "say": "A k-means cluster is just a centroid, while a mixture component also has a variance, so it describes its spread."
+     },
+     {
+      "aspect": "fitted by",
+      "a": "assign and update",
+      "b": "E-step and M-step",
+      "say": "Both are fitted by a similar loop: assign and update for k-means, and the E and M steps for the mixture."
+     }
+    ],
+    "say_intro": "Lecture 4 presents two ways to cluster: k-means and the Gaussian mixture model.",
+    "say_end": "Both start from a random guess and both need the number of clusters in advance; the mixture adds probabilities and spreads."
+   }
+  },
+  {
+   "id": "p05-compare-kmeans-knn",
+   "recipe": "compare-two",
+   "topic": "k-means clustering versus KNN classification labels unsupervised supervised meaning of k",
+   "lecture": "P05",
+   "title": "K-means is not KNN",
+   "slots": {
+    "a_pic": "bullseye",
+    "a": "k-means",
+    "b_pic": "busts-in-silhouette",
+    "b": "KNN",
+    "rows": [
+     {
+      "aspect": "task",
+      "a": "clustering",
+      "b": "classification",
+      "say": "K-means groups points into clusters, while KNN predicts the class of a new point."
+     },
+     {
+      "aspect": "labels",
+      "a": "none needed",
+      "b": "labelled training data",
+      "say": "K-means needs no labels, while KNN needs training points whose classes are known."
+     },
+     {
+      "aspect": "k means",
+      "a": "number of clusters",
+      "b": "neighbours that vote",
+      "say": "In k-means, K is the number of clusters; in KNN, k is the number of neighbours that vote."
+     }
+    ],
+    "say_intro": "Lab 5 puts a clustering method and a classifier side by side, and both have a k.",
+    "say_end": "Both rely on distance, but only KNN predicts a known label for a new point."
+   }
+  },
+  {
+   "id": "l05-compare-centre-standardise",
+   "recipe": "compare-two",
+   "topic": "centring versus standardising data before PCA mean standard deviation units",
+   "lecture": "L05",
+   "title": "Centring or standardising",
+   "slots": {
+    "a_pic": "bullseye",
+    "a": "centring",
+    "b_pic": "balance-scale",
+    "b": "standardising",
+    "rows": [
+     {
+      "aspect": "subtracts",
+      "a": "the mean",
+      "b": "the mean",
+      "say": "Both subtract each feature's mean, so the cloud sits around zero."
+     },
+     {
+      "aspect": "divides by",
+      "a": "nothing",
+      "b": "the standard deviation",
+      "say": "Only standardising also divides by each feature's standard deviation."
+     },
+     {
+      "aspect": "variances",
+      "a": "unchanged",
+      "b": "all become one",
+      "say": "So centring keeps every variance as it was, while standardising makes them all equal to one."
+     }
+    ],
+    "say_intro": "Compare two ways of preparing data for PCA: centring and standardising.",
+    "say_end": "Always centre, and standardise as well when features have different units, as both lab examples do."
+   }
+  },
+  {
+   "id": "l05-compare-cov-shear",
+   "recipe": "compare-two",
+   "topic": "covariance matrix symmetric versus shear mapping eigenvectors orthogonal eigenvalue 1 slide 8",
+   "lecture": "L05",
+   "title": "Two kinds of matrix",
+   "slots": {
+    "a_pic": "abacus",
+    "a": "covariance",
+    "b_pic": "framed-picture",
+    "b": "shear mapping",
+    "rows": [
+     {
+      "aspect": "symmetric?",
+      "a": "yes",
+      "b": "no",
+      "say": "A covariance matrix is symmetric, while the shear mapping on the slides is not."
+     },
+     {
+      "aspect": "eigenvectors",
+      "a": "at right angles",
+      "b": "one fixed direction",
+      "say": "The covariance matrix has eigenvectors at right angles to each other, while the shear leaves only one direction unturned."
+     },
+     {
+      "aspect": "eigenvalues",
+      "a": "variances, zero or more",
+      "b": "1, length unchanged",
+      "say": "The covariance matrix's eigenvalues are variances, while the shear's eigenvector keeps its length, so its eigenvalue is one."
+     }
+    ],
+    "say_intro": "Compare a covariance matrix with the shear mapping from the slides.",
+    "say_end": "Because covariance matrices are symmetric, their eigenvectors always give a full set of perpendicular axes, which is exactly what PCA needs."
+   }
+  },
+  {
+   "id": "l04-table-iteration1",
+   "recipe": "table-read",
+   "topic": "k-means first assignment squared distances to two centroids table worked example bad start",
+   "lecture": "L04",
+   "title": "The first assignment",
+   "slots": {
+    "columns": [
+     {
+      "name": "point"
+     },
+     {
+      "name": "d² to centre 1"
+     },
+     {
+      "name": "d² to centre 2"
+     },
+     {
+      "name": "joins"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "v": "(1, 1)"
+       },
+       {
+        "v": "0"
+       },
+       {
+        "v": "1"
+       },
+       {
+        "v": "cluster 1"
+       }
+      ],
+      "say": "The point one, one is the first centre itself, so its distance to it is zero and it joins cluster one."
+     },
+     {
+      "cells": [
+       {
+        "v": "(2, 1)"
+       },
+       {
+        "v": "1"
+       },
+       {
+        "v": "0"
+       },
+       {
+        "v": "cluster 2"
+       }
+      ],
+      "say": "The point two, one is the second centre, so it joins cluster two."
+     },
+     {
+      "cells": [
+       {
+        "v": "(1, 2)"
+       },
+       {
+        "v": "1"
+       },
+       {
+        "v": "2"
+       },
+       {
+        "v": "cluster 1"
+       }
+      ],
+      "say": "The point one, two is nearer the first centre, one against two, so it joins cluster one."
+     },
+     {
+      "cells": [
+       {
+        "v": "(5, 4)"
+       },
+       {
+        "v": "25"
+       },
+       {
+        "v": "18"
+       },
+       {
+        "v": "cluster 2"
+       }
+      ],
+      "say": "The point five, four has squared distances of twenty-five and eighteen, so it joins cluster two."
+     },
+     {
+      "cells": [
+       {
+        "v": "(6, 5)"
+       },
+       {
+        "v": "41"
+       },
+       {
+        "v": "32"
+       },
+       {
+        "v": "cluster 2"
+       }
+      ],
+      "say": "The point six, five has forty-one and thirty-two, so it also joins cluster two."
+     }
+    ],
+    "say_intro": "The two starting centres happen to be the neighbouring points one, one and two, one. The table shows each point's squared distance to both.",
+    "say_end": "The second centre collects almost every point, which shows how much a bad random start matters."
+   }
+  },
+  {
+   "id": "l05-table-pca-outputs",
+   "recipe": "table-read",
+   "topic": "MATLAB pca outputs coeff score latent explained sizes meaning Lab 6",
+   "lecture": "L05",
+   "title": "Reading pca's outputs",
+   "slots": {
+    "columns": [
+     {
+      "name": "output"
+     },
+     {
+      "name": "size"
+     },
+     {
+      "name": "meaning"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "v": "coeff"
+       },
+       {
+        "v": "P by P"
+       },
+       {
+        "v": "one PC per column"
+       }
+      ],
+      "say": "Coeff is P by P, with one principal component direction in each column."
+     },
+     {
+      "cells": [
+       {
+        "v": "score"
+       },
+       {
+        "v": "N by P"
+       },
+       {
+        "v": "data in PC space"
+       }
+      ],
+      "say": "Score is N by P: every observation rewritten in the new axes."
+     },
+     {
+      "cells": [
+       {
+        "v": "latent"
+       },
+       {
+        "v": "P by 1"
+       },
+       {
+        "v": "each PC's variance"
+       }
+      ],
+      "say": "Latent is a column of P variances, the eigenvalues of the covariance matrix."
+     },
+     {
+      "cells": [
+       {
+        "v": "explained"
+       },
+       {
+        "v": "P by 1"
+       },
+       {
+        "v": "% of variance"
+       }
+      ],
+      "say": "Explained gives each component's percentage of the total variance."
+     }
+    ],
+    "say_intro": "The lab's pca function returns several outputs for a data matrix with N rows of observations and P columns of features.",
+    "say_end": "Coeff and latent describe the new axes, while score holds the data in them."
+   }
+  },
+  {
+   "id": "l05-table-cumulative",
+   "recipe": "table-read",
+   "topic": "explained variance per component cumulative percentage threshold how many components to keep",
+   "lecture": "L05",
+   "title": "How many components to keep",
+   "slots": {
+    "columns": [
+     {
+      "name": "component"
+     },
+     {
+      "name": "explained %"
+     },
+     {
+      "name": "cumulative %"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "v": "PC1"
+       },
+       {
+        "v": "55"
+       },
+       {
+        "v": "55"
+       }
+      ],
+      "say": "The first component explains fifty-five percent on its own."
+     },
+     {
+      "cells": [
+       {
+        "v": "PC2"
+       },
+       {
+        "v": "25"
+       },
+       {
+        "v": "80"
+       }
+      ],
+      "say": "The second adds twenty-five, so two components keep eighty percent."
+     },
+     {
+      "cells": [
+       {
+        "v": "PC3"
+       },
+       {
+        "v": "10"
+       },
+       {
+        "v": "90"
+       }
+      ],
+      "say": "The third adds ten, bringing the total to ninety percent."
+     },
+     {
+      "cells": [
+       {
+        "v": "PC4"
+       },
+       {
+        "v": "5"
+       },
+       {
+        "v": "95"
+       }
+      ],
+      "say": "The fourth adds only five, reaching ninety-five percent."
+     },
+     {
+      "cells": [
+       {
+        "v": "PC5"
+       },
+       {
+        "v": "3"
+       },
+       {
+        "v": "98"
+       }
+      ],
+      "say": "The fifth adds three more, and the sixth would add the last two."
+     }
+    ],
+    "say_intro": "Suppose PCA on six features explains these percentages of the variance.",
+    "say_end": "With a ninety percent target you keep three components, and with a ninety-five percent target you keep four."
+   }
+  },
+  {
+   "id": "l05-table-calinski",
+   "recipe": "table-read",
+   "topic": "evalclusters Calinski-Harabasz criterion optimal number of clusters iris kmeans OptimalK",
+   "lecture": "L05",
+   "title": "Scoring each number of clusters",
+   "slots": {
+    "columns": [
+     {
+      "name": "clusters K"
+     },
+     {
+      "name": "CH score"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "v": "2"
+       },
+       {
+        "v": "513.9"
+       }
+      ],
+      "say": "With two clusters the Calinski-Harabasz score is about 514."
+     },
+     {
+      "cells": [
+       {
+        "v": "3"
+       },
+       {
+        "v": "561.6"
+       }
+      ],
+      "say": "With three it rises to about 562, the highest in the table."
+     },
+     {
+      "cells": [
+       {
+        "v": "4"
+       },
+       {
+        "v": "530.5"
+       }
+      ],
+      "say": "With four it falls back to about 530."
+     },
+     {
+      "cells": [
+       {
+        "v": "5"
+       },
+       {
+        "v": "456.1"
+       }
+      ],
+      "say": "With five it drops to about 456."
+     },
+     {
+      "cells": [
+       {
+        "v": "6"
+       },
+       {
+        "v": "469.5"
+       }
+      ],
+      "say": "With six it rises a little, to about 470, but stays well below the best."
+     }
+    ],
+    "say_intro": "In the lab, evalclusters scores k-means on Fisher's iris flowers for each number of clusters, and a higher Calinski-Harabasz score is better.",
+    "say_end": "The best score is at three clusters, so the lab's OptimalK is three, which matches the three species of iris."
+   }
+  },
+  {
+   "id": "l04-tree-unsupervised",
+   "recipe": "hierarchy",
+   "topic": "unsupervised learning uses clustering dimensionality reduction PCA topic modelling anomaly detection no ground truth",
+   "lecture": "L04",
+   "title": "What unsupervised learning does",
+   "slots": {
+    "root": "unsupervised",
+    "kinds": [
+     {
+      "name": "clustering",
+      "examples": [
+       {
+        "name": "k-means"
+       },
+       {
+        "name": "Gaussian mixture"
+       }
+      ],
+      "say": "Clustering groups similar points, as k-means and Gaussian mixtures do."
+     },
+     {
+      "name": "fewer dimensions",
+      "examples": [
+       {
+        "name": "PCA"
+       }
+      ],
+      "say": "Reducing dimensionality finds fewer features that keep the pattern, as PCA does."
+     },
+     {
+      "name": "other uses",
+      "examples": [
+       {
+        "name": "topic modelling"
+       },
+       {
+        "name": "anomalies"
+       }
+      ],
+      "say": "The lecture also lists topic modelling and anomaly detection."
+     }
+    ],
+    "say_root": "Unsupervised learning has no ground truth: it looks for patterns in data that has no labels.",
+    "say_end": "What these share is that nobody tells the algorithm the right answer."
+   }
+  },
+  {
+   "id": "l04-tree-clustering-kinds",
+   "recipe": "hierarchy",
+   "topic": "hard clustering versus soft clustering k-means Gaussian mixture overlap membership",
+   "lecture": "L04",
+   "title": "Hard and soft clustering",
+   "slots": {
+    "root": "clustering",
+    "kinds": [
+     {
+      "name": "hard clustering",
+      "examples": [
+       {
+        "name": "k-means"
+       }
+      ],
+      "say": "In hard clustering, each point belongs to exactly one cluster, with membership one or zero, as in k-means."
+     },
+     {
+      "name": "soft clustering",
+      "examples": [
+       {
+        "name": "Gaussian mixture"
+       }
+      ],
+      "say": "In soft clustering, clusters may overlap and each point has a probability for every cluster, as in a Gaussian mixture."
+     }
+    ],
+    "say_root": "The lecture divides clustering methods by how they assign points to clusters.",
+    "say_end": "To tell them apart, ask whether a point can belong partly to two clusters at once."
+   }
+  },
+  {
+   "id": "l05-tree-metrics",
+   "recipe": "hierarchy",
+   "topic": "classification metrics confusion matrix accuracy precision recall F1 sensitivity specificity ROC curve",
+   "lecture": "L05",
+   "title": "Ways to score a classifier",
+   "slots": {
+    "root": "classifier metrics",
+    "kinds": [
+     {
+      "name": "confusion matrix",
+      "examples": [
+       {
+        "name": "accuracy"
+       },
+       {
+        "name": "F1 score"
+       }
+      ],
+      "say": "The confusion matrix counts right and wrong predictions, and gives accuracy, recall, precision and the F1 score."
+     },
+     {
+      "name": "rates",
+      "examples": [
+       {
+        "name": "sensitivity"
+       },
+       {
+        "name": "specificity"
+       }
+      ],
+      "say": "Sensitivity, the true positive rate, and specificity, the true negative rate, look at each class separately."
+     },
+     {
+      "name": "ROC curve",
+      "examples": [],
+      "say": "The ROC curve plots the true positive rate against the false positive rate."
+     }
+    ],
+    "say_root": "The KNN lecture lists the main ways to measure how well a classifier works.",
+    "say_end": "Accuracy gives one overall number, while the rates show which class the errors fall in."
+   }
+  },
+  {
+   "id": "l04-eq-kmeans-objective",
+   "recipe": "equation-parts",
+   "topic": "k-means objective argmin sum over clusters sum over points squared distance to mean slide 10",
+   "lecture": "L04",
+   "title": "The k-means objective",
+   "slots": {
+    "terms": [
+     {
+      "sym": "argmin_S",
+      "meaning": "best partition",
+      "say": "Find the partition S"
+     },
+     {
+      "sym": "Σ_i",
+      "meaning": "over clusters",
+      "say": "that makes the sum over all K clusters"
+     },
+     {
+      "sym": "Σ_x∈S_i",
+      "meaning": "over its points",
+      "say": "of the sum over every point in each cluster"
+     },
+     {
+      "sym": "‖x−u_i‖²",
+      "meaning": "squared distance",
+      "say": "of the squared distance from the point to its cluster's mean as small as possible."
+     }
+    ],
+    "say_end": "So k-means looks for the clusters whose points are, in total, as close as possible to their own means."
+   }
+  },
+  {
+   "id": "l05-eq-eigen",
+   "recipe": "equation-parts",
+   "topic": "eigenvector eigenvalue equation A v equals lambda v stretch not turn",
+   "lecture": "L05",
+   "title": "The eigen equation",
+   "slots": {
+    "terms": [
+     {
+      "sym": "A",
+      "meaning": "a square matrix",
+      "say": "The matrix A"
+     },
+     {
+      "sym": "v",
+      "meaning": "eigenvector",
+      "say": "times its eigenvector v"
+     },
+     {
+      "sym": "=",
+      "meaning": "",
+      "say": ""
+     },
+     {
+      "sym": "λ",
+      "meaning": "eigenvalue",
+      "say": "equals the eigenvalue lambda"
+     },
+     {
+      "sym": "v",
+      "meaning": "the same vector",
+      "say": "times the same vector v."
+     }
+    ],
+    "say_end": "So the matrix only stretches its eigenvector by lambda, and never turns it."
+   }
+  },
+  {
+   "id": "l04-eq-mixture",
+   "recipe": "equation-parts",
+   "topic": "Gaussian mixture density weighted sum of Gaussians mixing weights alpha sum to one slide 16",
+   "lecture": "L04",
+   "title": "The mixture density",
+   "slots": {
+    "terms": [
+     {
+      "sym": "f(x)",
+      "meaning": "mixture density",
+      "say": "The density of the mixture at a point"
+     },
+     {
+      "sym": "=",
+      "meaning": "",
+      "say": ""
+     },
+     {
+      "sym": "Σ_p",
+      "meaning": "over components",
+      "say": "is the sum over the K components"
+     },
+     {
+      "sym": "α_p",
+      "meaning": "mixing weight",
+      "say": "of each weight, alpha p"
+     },
+     {
+      "sym": "N_p(x)",
+      "meaning": "its Gaussian",
+      "say": "times that component's normal density, with its own mean and variance."
+     }
+    ],
+    "say_end": "So the mixture is a weighted sum of Gaussians, and the weights add up to one."
+   }
+  },
+  {
+   "id": "l04-eq-responsibility",
+   "recipe": "equation-parts",
+   "topic": "EM E-step posterior P of a given x Bayes rule prior likelihood normalise slide 21",
+   "lecture": "L04",
+   "title": "The E-step equation",
+   "slots": {
+    "terms": [
+     {
+      "sym": "P(a|x)",
+      "meaning": "responsibility",
+      "say": "The probability that point x came from cluster a"
+     },
+     {
+      "sym": "=",
+      "meaning": "",
+      "say": ""
+     },
+     {
+      "sym": "P(a)",
+      "meaning": "prior weight",
+      "say": "equals the prior of cluster a"
+     },
+     {
+      "sym": "P(x|a)",
+      "meaning": "Gaussian density",
+      "say": "times the density of x under a's Gaussian"
+     },
+     {
+      "sym": "÷ P(x)",
+      "meaning": "sum over a and b",
+      "say": "divided by the same product added up over both clusters."
+     }
+    ],
+    "say_end": "So each cluster's share of a point is its prior times its likelihood, scaled so that the shares add up to one."
+   }
+  },
+  {
+   "id": "l04-words-kmeans",
+   "recipe": "words-to-symbols",
+   "topic": "k-means notation data point cluster set mean centroid squared distance objective symbols",
+   "lecture": "L04",
+   "title": "K-means in symbols",
+   "slots": {
+    "pairs": [
+     {
+      "words": "a data point",
+      "sym": "x",
+      "say": "A data point is written x."
+     },
+     {
+      "words": "the points in cluster i",
+      "sym": "S_i",
+      "say": "The set of points in cluster i is S i."
+     },
+     {
+      "words": "the mean of cluster i",
+      "sym": "u_i",
+      "say": "The mean of that cluster, its centroid, is u i."
+     },
+     {
+      "words": "squared distance to it",
+      "sym": "\\lVert x - u_i \\rVert^2",
+      "say": "The squared distance from the point to that mean is the norm of x minus u i, squared."
+     }
+    ],
+    "formula": "\\arg\\min_S \\sum_{i=1}^{k} \\sum_{x \\in S_i} \\lVert x - u_i \\rVert^2",
+    "say_formula": "Put together: choose the clusters S that make the sum, over every cluster and every point in it, of the squared distance to the cluster mean as small as possible."
+   }
+  },
+  {
+   "id": "l05-words-covariance",
+   "recipe": "words-to-symbols",
+   "topic": "covariance matrix notation mean variance covariance symbols x bar s squared",
+   "lecture": "L05",
+   "title": "Spread in symbols",
+   "slots": {
+    "pairs": [
+     {
+      "words": "the mean of feature x",
+      "sym": "\\bar{x}",
+      "say": "The mean of feature x is written x bar."
+     },
+     {
+      "words": "the variance of x",
+      "sym": "s_x^2",
+      "say": "Its variance is s x squared."
+     },
+     {
+      "words": "the covariance of x and y",
+      "sym": "s_{xy}",
+      "say": "The covariance of x and y is s x y."
+     }
+    ],
+    "formula": "\\Sigma = \\begin{pmatrix} s_x^2 & s_{xy} \\\\ s_{xy} & s_y^2 \\end{pmatrix}",
+    "say_formula": "The covariance matrix, capital sigma, holds the two variances on its diagonal and the covariance in both off-diagonal places."
+   }
+  },
+  {
+   "id": "l04-words-mstep",
+   "recipe": "words-to-symbols",
+   "topic": "EM M-step mean update notation responsibility weighted mean mu a slide 23",
+   "lecture": "L04",
+   "title": "The M-step mean in symbols",
+   "slots": {
+    "pairs": [
+     {
+      "words": "chance point i is from a",
+      "sym": "P(a \\mid x_i)",
+      "say": "The probability that point i came from cluster a is P of a given x i."
+     },
+     {
+      "words": "the point itself",
+      "sym": "x_i",
+      "say": "The point itself is x i."
+     },
+     {
+      "words": "the new mean of cluster a",
+      "sym": "\\mu_a",
+      "say": "We write mu a for the new mean of this cluster."
+     }
+    ],
+    "formula": "\\mu_a = \\frac{\\sum_{i=1}^{n} P(a \\mid x_i)\\, x_i}{\\sum_{i=1}^{n} P(a \\mid x_i)}",
+    "say_formula": "Mu a is the sum of each point times its probability of belonging to a, divided by the sum of those probabilities, which makes it a weighted mean."
+   }
+  },
+  {
+   "id": "l04-callouts-gaussian",
+   "recipe": "formula-callouts",
+   "topic": "Gaussian probability density function likelihood of a point under a cluster mean sigma slide 22",
+   "lecture": "L04",
+   "title": "The Gaussian density",
+   "slots": {
+    "formula": "P(x_i \\mid a) = \\frac{1}{\\sigma_a\\sqrt{2\\pi}}\\, e^{-\\frac{(x_i-\\mu_a)^2}{2\\sigma_a^2}}",
+    "parts": [
+     {
+      "icon": "target",
+      "part": "μ_a",
+      "means": "the centre, where the peak sits",
+      "say": "Mu a is the mean of cluster a, where the bell has its peak."
+     },
+     {
+      "icon": "gauge",
+      "part": "σ_a",
+      "means": "the spread, how wide the bell is",
+      "say": "Sigma a, the standard deviation, sets how wide the bell is."
+     },
+     {
+      "icon": "down",
+      "part": "(x_i − μ_a)²",
+      "means": "squared distance from the centre",
+      "say": "The squared distance from the mean sits in the exponent, so the density falls quickly as the point moves away."
+     }
+    ],
+    "say_formula": "This is the Gaussian density of cluster a, which gives the likelihood of each point.",
+    "say_end": "In words: the density is one over sigma times the square root of two pi, times e to the minus the squared distance over two sigma squared."
+   }
+  },
+  {
+   "id": "l04-callouts-mstep-variance",
+   "recipe": "formula-callouts",
+   "topic": "EM M-step variance update weighted squared distance responsibilities slide 23",
+   "lecture": "L04",
+   "title": "The M-step variance",
+   "slots": {
+    "formula": "\\sigma_a^2 = \\frac{\\sum_{i=1}^{n} P(a \\mid x_i)\\,(x_i-\\mu_a)^2}{\\sum_{i=1}^{n} P(a \\mid x_i)}",
+    "parts": [
+     {
+      "icon": "balance",
+      "part": "P(a|x_i)",
+      "means": "how much each point counts",
+      "say": "Each point counts in proportion to how likely it is to belong to this cluster."
+     },
+     {
+      "icon": "target",
+      "part": "(x_i − μ_a)²",
+      "means": "squared gap to the new mean",
+      "say": "Its squared distance from the new mean measures how far out it lies."
+     },
+     {
+      "icon": "divide",
+      "part": "÷ Σ P(a|x_i)",
+      "means": "effective number of points in a",
+      "say": "Dividing by the sum of the probabilities turns the total into an average."
+     }
+    ],
+    "say_formula": "In the M-step, the variance of cluster a is re-estimated from all the points.",
+    "say_end": "In words: the new variance is the weighted average of the squared distances from the new mean, each point weighted by its probability of belonging to the cluster."
+   }
+  },
+  {
+   "id": "l05-callouts-explained",
+   "recipe": "formula-callouts",
+   "topic": "variance explained percentage eigenvalue over sum of eigenvalues MATLAB explained output",
+   "lecture": "L05",
+   "title": "Variance explained",
+   "slots": {
+    "formula": "\\text{explained}_j = 100 \\times \\frac{\\lambda_j}{\\sum_i \\lambda_i}",
+    "parts": [
+     {
+      "icon": "gauge",
+      "part": "λ_j",
+      "means": "variance along component j",
+      "say": "Lambda j is the eigenvalue of component j, the variance along it."
+     },
+     {
+      "icon": "sum",
+      "part": "Σ λ_i",
+      "means": "total variance, the diagonal sum",
+      "say": "The sum of all the eigenvalues is the total variance, equal to the sum of the covariance matrix's diagonal."
+     },
+     {
+      "icon": "percent",
+      "part": "× 100",
+      "means": "turns the share into a percentage",
+      "say": "Multiplying by a hundred turns the share into a percentage."
+     }
+    ],
+    "say_formula": "MATLAB's explained output gives each component's share of the total variance.",
+    "say_end": "In words: explained j is a hundred times lambda j over the sum of all the eigenvalues, which is ninety percent for our first component."
+   }
+  },
+  {
+   "id": "l04-callouts-silhouette",
+   "recipe": "formula-callouts",
+   "topic": "silhouette score choosing K cohesion separation a of i b of i beyond the slides",
+   "lecture": "L04",
+   "title": "The silhouette score",
+   "slots": {
+    "formula": "s(i) = \\frac{b(i) - a(i)}{\\max\\{a(i),\\, b(i)\\}}",
+    "parts": [
+     {
+      "icon": "target",
+      "part": "a(i)",
+      "means": "mean distance inside its own cluster",
+      "say": "A of i is the mean distance from point i to the other points in its own cluster."
+     },
+     {
+      "icon": "balance",
+      "part": "b(i)",
+      "means": "mean distance to the next cluster",
+      "say": "B of i is the mean distance from point i to the points of the nearest other cluster."
+     },
+     {
+      "icon": "divide",
+      "part": "max(a, b)",
+      "means": "keeps s between −1 and 1",
+      "say": "Dividing by the larger of the two keeps the score between minus one and one."
+     }
+    ],
+    "say_formula": "The silhouette score measures how well one point sits in its cluster.",
+    "say_end": "In words: s of i is b minus a, divided by the larger of the two. Near one is good, and near zero means the point lies on a boundary."
+   }
+  },
+  {
+   "id": "l04-spectrum-k",
+   "recipe": "spectrum",
+   "topic": "number of clusters K too few too many WCSS zero choosing K",
+   "lecture": "L04",
+   "title": "Turning K up and down",
+   "slots": {
+    "name": "K in k-means",
+    "low": "1",
+    "high": "n",
+    "low_pic": "package",
+    "low_means": "all points in one cluster",
+    "high_pic": "confetti-ball",
+    "high_means": "every point its own cluster",
+    "mid": "where the gains level off",
+    "say_intro": "K, the number of clusters, is a setting you must choose before k-means runs.",
+    "say_low": "With K equal to one, everything is one cluster and nothing is learned.",
+    "say_high": "With K equal to the number of points, every point is its own cluster and the total distance is zero, but nothing is grouped.",
+    "say_mid": "A sensible K sits in between, where adding another cluster stops reducing the total distance by much."
+   }
+  },
+  {
+   "id": "l05-spectrum-knn-k",
+   "recipe": "spectrum",
+   "topic": "choosing k in KNN small k noise outliers large k other classes grid search hyperparameter",
+   "lecture": "L05",
+   "title": "Choosing k for KNN",
+   "slots": {
+    "name": "k in KNN",
+    "low": "1",
+    "high": "large",
+    "low_pic": "bust-in-silhouette",
+    "low_means": "sensitive to noisy points",
+    "high_pic": "busts-in-silhouette",
+    "high_means": "far points of other classes",
+    "mid": "chosen by grid search",
+    "say_intro": "In KNN, k is the number of neighbours that vote on a new point.",
+    "say_low": "The lecture warns that very small values make the classifier sensitive to noise, such as outliers and mislabelled points.",
+    "say_high": "With large values, the neighbourhood may include points from other classes that are not nearby.",
+    "say_mid": "The best k depends on the data, so the lecture suggests choosing it by a hyperparameter search, such as a grid search."
+   }
+  },
+  {
+   "id": "l05-spectrum-components",
+   "recipe": "spectrum",
+   "topic": "number of principal components to keep dimensionality reduction information lost first few PCs",
+   "lecture": "L05",
+   "title": "How many components to keep",
+   "slots": {
+    "name": "PCs kept",
+    "low": "1",
+    "high": "all n",
+    "low_pic": "feather",
+    "low_means": "smallest, but most is lost",
+    "high_pic": "books",
+    "high_means": "nothing lost, nothing reduced",
+    "mid": "the first few: most variance",
+    "say_intro": "After PCA, you choose how many components to keep.",
+    "say_low": "Keep only one and the data are as small as possible, but much of the variance may be lost.",
+    "say_high": "Keep all of them and nothing is lost, but nothing is reduced either.",
+    "say_mid": "The slides keep the first few, such as three or four, which capture the majority of the variation."
+   }
+  },
+  {
+   "id": "l05-key-eigenvalue-variance",
+   "recipe": "key-point",
+   "topic": "eigenvalue equals variance along principal component scores",
+   "lecture": "L05",
+   "title": "An eigenvalue is a variance",
+   "slots": {
+    "pic": "bar-chart",
+    "headline": "An eigenvalue is a variance",
+    "detail": "4.5 along PC1 and 0.5 along PC2 for our five points",
+    "say_main": "Each eigenvalue of the covariance matrix is the variance of the data along its eigenvector.",
+    "say_detail": "For our five points, the scores along the first component have variance 4.5, exactly the first eigenvalue."
+   }
+  },
+  {
+   "id": "l04-key-local-minimum",
+   "recipe": "key-point",
+   "topic": "k-means always converges local minimum depends on random initialisation",
+   "lecture": "L04",
+   "title": "K-means stops, but not always well",
+   "slots": {
+    "pic": "mountain",
+    "headline": "K-means stops at a local minimum",
+    "detail": "Different random starts can give different clusters",
+    "say_main": "No assign or update step can increase the total squared distance, so k-means always stops.",
+    "say_detail": "But where it stops depends on the random start, so it may settle on a poor clustering; running several starts helps."
+   }
+  },
+  {
+   "id": "p05-key-em-start",
+   "recipe": "key-point",
+   "topic": "EM sensitive to starting point initialisation random means Lab 5",
+   "lecture": "P05",
+   "title": "EM depends on its start",
+   "slots": {
+    "pic": "game-die",
+    "headline": "EM is sensitive to its starting point",
+    "detail": "Lab 5 starts from K random data points as the means",
+    "say_main": "The slides warn that EM is sensitive to its starting point, and k-means shares the same weakness.",
+    "say_detail": "Lab 5 picks K random data points as the starting means, so two runs can end with different fits."
+   }
+  },
+  {
+   "id": "l04-check-assign",
+   "recipe": "check-question",
+   "topic": "k-means assignment check question squared distance nearest centre iteration 2",
+   "lecture": "L04",
+   "title": "Check the next assignment",
+   "slots": {
+    "question": "Centres (1, 1.5) and (4.5, 4): which does the point (2, 1) join?",
+    "options": [
+     {
+      "label": "the first centre"
+     },
+     {
+      "label": "the second centre"
+     },
+     {
+      "label": "neither: points never move"
+     }
+    ],
+    "say_question": "After the first update, the centres are at one and 1.5, and at 4.5 and four. Which centre does the point two, one join next?",
+    "say_think": "Work out the two squared distances, then pause and choose before you go on."
+   }
+  },
+  {
+   "id": "l05-check-pc-orthogonal",
+   "recipe": "check-question",
+   "topic": "second principal component orthogonal to first check question",
+   "lecture": "L05",
+   "title": "Which could be PC2?",
+   "slots": {
+    "question": "PC1 points along (0.6, 0.8). Which could be PC2?",
+    "options": [
+     {
+      "label": "(0.8, −0.6)"
+     },
+     {
+      "label": "(0.6, 0.8)"
+     },
+     {
+      "label": "(0.8, 0.6)"
+     }
+    ],
+    "say_question": "The first component points along 0.6 and 0.8. Which of these could be the second component?",
+    "say_think": "Remember what the slides say about the angle between the two components, then choose one."
+   }
+  },
+  {
+   "id": "l04-check-soft-membership",
+   "recipe": "check-question",
+   "topic": "Gaussian mixture soft membership probabilities ambiguous point overlap check question",
+   "lecture": "L04",
+   "title": "Reading a soft membership",
+   "slots": {
+    "question": "A GMM gives a point 0.52 and 0.48. What does that tell you?",
+    "options": [
+     {
+      "label": "the point is an error"
+     },
+     {
+      "label": "it lies in an overlap"
+     },
+     {
+      "label": "K must be increased"
+     }
+    ],
+    "say_question": "A Gaussian mixture gives one point probabilities of 0.52 and 0.48 for two clusters. What does that tell you?",
+    "say_think": "Pause and decide which answer fits soft clustering before you continue."
+   }
+  },
+  {
+   "id": "p05-check-knn-labels",
+   "recipe": "check-question",
+   "topic": "which method needs labelled data supervised KNN k-means PCA check question",
+   "lecture": "P05",
+   "title": "Which one needs labels?",
+   "slots": {
+    "question": "Which of these methods needs labelled training data?",
+    "options": [
+     {
+      "label": "k-means"
+     },
+     {
+      "label": "KNN"
+     },
+     {
+      "label": "PCA"
+     }
+    ],
+    "say_question": "Which of these three methods needs labelled training data?",
+    "say_think": "Think about which one is supervised, then pause and pick one."
+   }
+  }
+ ]
+}

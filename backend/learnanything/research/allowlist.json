@@ -1,0 +1,24 @@
+{
+  "note": "Sites the research step may read when the learner has switched web research on. Chosen because they are run by universities, standards bodies or the makers of the software, or are open textbooks and encyclopedias. A site is matched by its name and any sub site of it. Edit this list to add or remove sites.",
+  "sites": [
+    {"domain": "wikipedia.org", "name": "Wikipedia", "label": "Open encyclopedia, edited by volunteers", "trust": "established",
+     "search": "https://en.wikipedia.org/w/api.php?action=opensearch&search={q}&limit=3&format=json"},
+    {"domain": "openstax.org", "name": "OpenStax", "label": "Peer reviewed open textbooks", "trust": "established"},
+    {"domain": "khanacademy.org", "name": "Khan Academy", "label": "Nonprofit course library", "trust": "established"},
+    {"domain": "ocw.mit.edu", "name": "MIT OpenCourseWare", "label": "University course materials", "trust": "established"},
+    {"domain": "open.edu", "name": "Open University", "label": "University course materials", "trust": "established"},
+    {"domain": "libretexts.org", "name": "LibreTexts", "label": "Open textbooks from universities", "trust": "established"},
+    {"domain": "docs.python.org", "name": "Python documentation", "label": "Official documentation", "trust": "established"},
+    {"domain": "developer.mozilla.org", "name": "MDN Web Docs", "label": "Official web documentation", "trust": "established"},
+    {"domain": "w3.org", "name": "W3C", "label": "Web standards body", "trust": "established"},
+    {"domain": "learn.microsoft.com", "name": "Microsoft Learn", "label": "Official documentation", "trust": "established"},
+    {"domain": "numpy.org", "name": "NumPy documentation", "label": "Official documentation", "trust": "established"},
+    {"domain": "scikit-learn.org", "name": "scikit-learn documentation", "label": "Official documentation", "trust": "established"},
+    {"domain": "pytorch.org", "name": "PyTorch documentation", "label": "Official documentation", "trust": "established"},
+    {"domain": "go.dev", "name": "Go documentation", "label": "Official documentation", "trust": "established"},
+    {"domain": "rust-lang.org", "name": "Rust documentation", "label": "Official documentation", "trust": "established"},
+    {"domain": "postgresql.org", "name": "PostgreSQL documentation", "label": "Official documentation", "trust": "established"},
+    {"domain": "nih.gov", "name": "US National Institutes of Health", "label": "Government health science", "trust": "established"},
+    {"domain": "nasa.gov", "name": "NASA", "label": "Government space science", "trust": "established"}
+  ]
+}

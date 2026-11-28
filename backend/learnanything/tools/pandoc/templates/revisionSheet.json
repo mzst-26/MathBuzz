@@ -1,0 +1,131 @@
+{
+ "id": "revisionSheet",
+ "file": "revisionSheet.py",
+ "title": "Revision sheet",
+ "summary": "A one or two page summary in columns with key facts and formulas.",
+ "use": "Last minute revision. Keep to 3 to 10 topics.",
+ "keywords": [
+  "revision",
+  "summary",
+  "cheat sheet",
+  "formula sheet",
+  "one page",
+  "exam",
+  "recap"
+ ],
+ "version": 1,
+ "outputs": [
+  "docx",
+  "epub",
+  "html",
+  "md",
+  "pdf"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 100,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "format": {
+    "type": "string",
+    "enum": [
+     "docx",
+     "epub",
+     "html",
+     "md",
+     "pdf"
+    ],
+    "default": "docx"
+   },
+   "date": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 30,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+    "default": ""
+   },
+   "author": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+    "default": ""
+   },
+   "columns": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 2,
+    "default": 2
+   },
+   "topics": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "facts": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+       },
+       "minItems": 1,
+       "maxItems": 10
+      },
+      "formulas": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+       },
+       "minItems": 0,
+       "maxItems": 6,
+       "default": []
+      }
+     },
+     "required": [
+      "name",
+      "facts"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 12
+   }
+  },
+  "required": [
+   "title",
+   "topics"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "format": "pdf",
+  "title": "Mechanics revision",
+  "columns": 2,
+  "topics": [
+   {
+    "name": "Energy",
+    "facts": [
+     "Energy is conserved"
+    ],
+    "formulas": [
+     "E_k = \\frac{1}{2} m v^2"
+    ]
+   }
+  ]
+ }
+}

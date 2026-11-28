@@ -1,0 +1,13 @@
+import type { DiagramSpec } from "./types";
+export type ArtLib = { flat: Record<string, unknown>; "3d": Record<string, unknown> };
+export function findArt(name: string, style?: string): { key?: string; name?: string; miss?: boolean; near?: string[] };
+export function artNames(): string[];
+export function loadArt(): Promise<ArtLib>;
+export function specHasArt(spec: unknown): boolean;
+export function texBox(tex: string): { w: number; h: number; vb: number[]; n: unknown[]; katex: true } | { error: string };
+export function enrichSpec(spec: DiagramSpec, lib: ArtLib | null): string[];
+export const TEX_BAD: RegExp;
+export const TEX_SIZED: Record<string, number>;
+export const TEX_MAX_EM: number;
+export const TEX_UNITS: Record<string, number>;
+export function texSizeIssue(tex: string): string;

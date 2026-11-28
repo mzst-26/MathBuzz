@@ -1,0 +1,45 @@
+/* Subject assistants: the header badge, the picker dialog and the description card. Study Hub tokens only (hub.css),
+   so presets and dark mode follow. */
+.as-badge{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;font-family:var(--f-ui);font-size:0.875rem;color:var(--mute)}
+.as-badge b{color:var(--ink);font-weight:var(--w-strong)}
+.as-badge.as-off{opacity:.75}
+button.as-link{all:unset;color:var(--blue);text-decoration:underline;text-underline-offset:.16em;cursor:pointer;font:inherit}
+button.as-link:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:var(--focus-off);border-radius:3px}
+button.as-link[disabled]{opacity:.6;cursor:default}
+
+.as-overlay{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,var(--ink) 38%,transparent);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.as-dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:12px;box-shadow:var(--shadow);width:min(980px,100%);padding:16px 18px 14px;font-family:var(--f-ui);font-size:0.9375rem}
+.as-dialog:focus{outline:none}
+.as-dhead{display:flex;align-items:flex-start;gap:12px}.as-dhead h3{margin:0;flex:1;font-size:1.15rem}
+button.as-x{min-height:36px;padding:2px 12px;font-size:1.2rem;line-height:1}
+.as-why{color:var(--mute);margin:6px 0 10px}
+.as-err{color:var(--neg);margin:6px 0}
+.as-cols{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:16px}
+@media (max-width:720px){.as-cols{grid-template-columns:1fr}}
+.as-list{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0;max-height:62vh;overflow:auto;min-width:0}
+.as-list legend,.as-exam legend{font-weight:var(--w-ui);padding:0 4px}
+.as-opt{display:flex;gap:8px;align-items:center;min-height:var(--tap);padding:2px 4px;border-radius:6px;cursor:pointer}
+.as-opt:hover{background:var(--bg2)}
+.as-opt small{color:var(--mute)}
+.as-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.as-field{display:flex;flex-direction:column;gap:4px}
+.as-field select{min-height:var(--tap);max-width:100%}
+.as-exam{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.as-exam label{display:inline-flex;gap:6px;align-items:center;min-height:var(--tap)}
+.as-note{color:var(--mute);margin:0}
+.as-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+
+.as-card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg2);min-width:0}
+.as-chead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.as-card h4{margin:0;font-size:1rem}
+.as-card h5{margin:10px 0 4px;font-family:var(--f-ui);font-size:0.8125rem;color:var(--mute);font-weight:var(--w-ui)}
+.as-role{font-size:0.75rem;color:var(--teal);border:1px solid currentColor;border-radius:999px;padding:0 8px}
+.as-sum{margin:4px 0 0;max-width:none}
+.as-diff,.as-flow{margin:0;padding-left:1.2em}
+.as-diff li,.as-flow li{margin:2px 0;overflow-wrap:anywhere}
+.as-flow li{display:flex;justify-content:space-between;gap:10px}
+.as-flow small{color:var(--mute);white-space:nowrap}
+.as-tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.as-tags li{border:1px solid var(--line2);border-radius:999px;padding:1px 9px;font-size:0.8125rem;background:var(--bg)}
+.as-chips li{border-color:color-mix(in srgb,var(--blue) 40%,var(--line2))}
+.as-panel .as-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}

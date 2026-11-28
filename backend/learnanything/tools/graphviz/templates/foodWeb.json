@@ -1,0 +1,133 @@
+{
+ "id": "foodWeb",
+ "file": "foodWeb.py",
+ "title": "Food web",
+ "summary": "Species in rows by trophic level, arrows show energy flowing from food to eater.",
+ "use": "Ecology: food chains and webs, energy flow, producers and consumers.",
+ "keywords": [
+  "food web",
+  "food chain",
+  "ecosystem",
+  "predator",
+  "prey",
+  "energy flow",
+  "trophic",
+  "producer",
+  "consumer"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "species": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+      },
+      "level": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 5
+      }
+     },
+     "required": [
+      "id",
+      "label",
+      "level"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 30
+   },
+   "eats": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "eater": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "eaten": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      }
+     },
+     "required": [
+      "eater",
+      "eaten"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 80
+   }
+  },
+  "required": [
+   "species",
+   "eats"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Pond",
+  "species": [
+   {
+    "id": "algae",
+    "label": "Algae",
+    "level": 1
+   },
+   {
+    "id": "snail",
+    "label": "Snail",
+    "level": 2
+   },
+   {
+    "id": "fish",
+    "label": "Small fish",
+    "level": 3
+   },
+   {
+    "id": "heron",
+    "label": "Heron",
+    "level": 4
+   }
+  ],
+  "eats": [
+   {
+    "eater": "snail",
+    "eaten": "algae"
+   },
+   {
+    "eater": "fish",
+    "eaten": "snail"
+   },
+   {
+    "eater": "heron",
+    "eaten": "fish"
+   }
+  ]
+ }
+}

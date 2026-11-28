@@ -1,0 +1,60 @@
+{
+ "id": "limitSteps",
+ "file": "limitSteps.py",
+ "title": "Limit with method",
+ "summary": "A limit at a point or at infinity, with the form found by substitution and the method used.",
+ "use": "Evaluate limits; indeterminate forms; L'Hopital's rule; limits at infinity.",
+ "keywords": [
+  "limit",
+  "approaches",
+  "tends to",
+  "infinity",
+  "lhopital",
+  "indeterminate",
+  "continuity"
+ ],
+ "version": 1,
+ "outputs": [
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "expression": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "variable": {
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$",
+    "default": "x"
+   },
+   "point": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 40
+   },
+   "direction": {
+    "type": "string",
+    "enum": [
+     "both",
+     "+",
+     "-"
+    ],
+    "default": "both"
+   }
+  },
+  "required": [
+   "expression",
+   "point"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "expression": "sin(x)/x",
+  "variable": "x",
+  "point": "0",
+  "direction": "both"
+ }
+}

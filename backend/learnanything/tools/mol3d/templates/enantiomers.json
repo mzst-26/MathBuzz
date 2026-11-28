@@ -1,0 +1,38 @@
+{
+ "id": "enantiomers",
+ "file": "enantiomers.spec.json",
+ "title": "Enantiomers (mirror images)",
+ "summary": "A chiral molecule next to its mirror image with the stereocentre marked R or S.",
+ "use": "Chirality, optical isomers, R and S labels.",
+ "keywords": [
+  "chirality",
+  "chiral",
+  "enantiomer",
+  "mirror image",
+  "optical isomer",
+  "stereocentre"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "pair": {
+    "type": "string",
+    "enum": [
+     "alanine",
+     "lacticAcid"
+    ]
+   }
+  },
+  "required": [
+   "pair"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "pair": "lacticAcid"
+ }
+}

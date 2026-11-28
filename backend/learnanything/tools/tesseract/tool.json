@@ -1,0 +1,76 @@
+{
+  "id": "tesseract",
+  "name": "Tesseract OCR",
+  "licence": "Apache-2.0",
+  "homepage": "https://github.com/tesseract-ocr/tesseract",
+  "summary": "reads text from scanned pages, photos of notes and screenshots (OCR)",
+  "adds": "Turns an image of printed text into text, with a confidence for the words, so scanned handouts and photos of slides can be used as sources. Language packs are chosen by code.",
+  "detect": {
+    "commands": [
+      {
+        "name": "tesseract",
+        "paths": [
+          "/opt/homebrew/bin/tesseract",
+          "/usr/local/bin/tesseract",
+          "/usr/bin/tesseract"
+        ],
+        "versionArgs": [
+          "--version"
+        ],
+        "pattern": "tesseract ([0-9]+[.][0-9.]+)"
+      }
+    ],
+    "python": []
+  },
+  "install": {
+    "mac": "brew install tesseract tesseract-lang",
+    "linux": "sudo apt install tesseract-ocr",
+    "notes": "brew install tesseract has English only; tesseract-lang adds the other languages."
+  },
+  "cost": "medium",
+  "sandbox": "none",
+  "heavy": false,
+  "subjects": [
+    "all",
+    "languages",
+    "humanities"
+  ],
+  "keywords": [
+    "ocr",
+    "scan",
+    "scanned",
+    "photo",
+    "image",
+    "text recognition",
+    "handwriting",
+    "tesseract"
+  ],
+  "outputs": [
+    "txt",
+    "json"
+  ],
+  "actions": [
+    {
+      "id": "ocr",
+      "summary": "read the text in an image",
+      "keywords": [
+        "ocr",
+        "scan",
+        "read",
+        "photo",
+        "image",
+        "extract",
+        "text"
+      ],
+      "outputs": [
+        "txt",
+        "json"
+      ],
+      "templates": [
+        "pageText",
+        "singleBlock",
+        "sparseText"
+      ]
+    }
+  ]
+}

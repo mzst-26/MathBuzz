@@ -1,0 +1,172 @@
+/* Install buttons and the Installs page. Uses the design tokens of styles/hub.css. */
+
+.la-inst {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--f-ui);
+}
+
+.la-inst-btn,
+.la-inst-cmd button {
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.la-inst-btn:hover,
+.la-inst-cmd button:hover {
+  border-color: var(--teal);
+}
+
+.la-inst-link {
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.la-inst-ok {
+  color: var(--teal);
+  font-size: 0.9rem;
+}
+
+.la-inst-mute {
+  color: var(--mute);
+}
+
+.la-inst-err {
+  color: var(--accent);
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.la-inst-run {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.la-inst-run progress {
+  width: 120px;
+  height: 8px;
+}
+
+.la-inst-admin {
+  display: grid;
+  gap: 6px;
+}
+
+.la-inst-cmd {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.la-inst-cmd code {
+  overflow-wrap: anywhere;
+}
+
+.la-installs {
+  display: grid;
+  gap: 12px;
+  font-family: var(--f-ui);
+}
+
+.la-installs-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.la-installs-top h2 {
+  margin: 0;
+}
+
+.la-inst-starter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px;
+  border: 1px solid var(--teal);
+  border-radius: 10px;
+}
+
+.la-inst-hero{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.la-inst-chip{font-family:var(--f-ui);font-size:0.8125rem;padding:3px 10px;border-radius:999px;background:var(--panel);color:var(--ink)}
+.la-inst-chip.mute{background:none;color:var(--mute)}
+.la-installs .la-inst-starter{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:0;border-radius:14px;background:var(--cwbg);margin-bottom:16px}
+.la-inst-starter div{display:grid}
+.la-inst-starter span{font-size:0.875rem;color:var(--mute)}
+.la-inst-btn.pri{background:var(--blue);color:var(--onacc);border-color:var(--blue);font-weight:600}
+.la-inst-tabs{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--panel2);margin-bottom:14px;overflow-x:auto}
+.la-inst-tabs button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-size:0.875rem}
+.la-inst-tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px var(--shadow)}
+.la-inst-tabs small{font-size:0.6875rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.la-inst-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:10px}
+.la-inst-row{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);animation:la-inst-in .25s ease both}
+.la-inst-row[data-installed=yes]{background:var(--bg2)}
+.la-inst-info{display:grid;gap:4px;min-width:0}
+.la-inst-info strong{display:flex;align-items:center;gap:6px;font-size:0.9375rem}
+.la-inst-tick{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--green);color:var(--onacc);font-size:0.6875rem}
+.la-inst-sum{font-size:0.8125rem;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.la-inst-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.la-inst-size{font-size:0.75rem;color:var(--mute);font-variant-numeric:tabular-nums}
+@keyframes la-inst-in{from{opacity:0;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.la-inst-row{animation:none}}
+
+@media (max-width: 600px) {
+
+  .la-inst-run progress {
+    width: 100%;
+  }
+}
+
+/* card footer: size on the left, the action on the right; a running install takes the whole width */
+.la-inst-foot{flex-wrap:wrap}
+.la-inst-foot .la-inst{margin-left:auto;min-width:0}
+.la-inst-foot .la-inst[data-state=running],.la-inst-foot .la-inst[data-state=error],.la-inst-foot .la-inst[data-state=admin],.la-inst-foot .la-inst[data-state=manual]{flex:1 1 100%;margin-left:0}
+.la-inst-row .la-inst-run{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;width:100%}
+.la-inst-row .la-inst-run progress{grid-column:1 / -1;width:100%;height:6px;accent-color:var(--accent)}
+.la-inst-row .la-inst-run .la-inst-mute{font-size:0.75rem;white-space:nowrap}
+.la-inst-row .la-inst-link{font-size:0.75rem;white-space:nowrap}
+.la-inst-row .la-inst-err,.la-inst-row .la-inst-admin{display:grid;gap:6px;font-size:0.75rem}
+.la-inst-starter progress{display:block;width:min(20rem,60vw);height:6px;margin-top:6px;accent-color:var(--accent)}
+.la-inst-check{display:inline-flex;align-items:center;gap:8px}
+.la-inst-spin{display:none;width:12px;height:12px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:la-spin .8s linear infinite}
+.la-inst-check[aria-busy=true] .la-inst-spin{display:inline-block}
+@media(prefers-reduced-motion:reduce){.la-inst-spin{animation:none}}
+
+/* the check before a download */
+.la-pre{display:grid;gap:8px;width:100%;padding:10px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-family:var(--f-ui);font-size:0.8125rem;animation:la-inst-in .2s ease}
+.la-pre[data-level=warn]{background:var(--hl)}
+.la-pre[data-level=stop]{background:var(--warnbg);border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
+.la-pre-facts{display:flex;flex-wrap:wrap;gap:6px 12px}
+.la-pre-tip{margin:0;color:var(--ink)}
+.la-pre-acts{display:flex;gap:6px;justify-content:flex-end}
+.la-pre-acts button{min-height:32px;padding:2px 12px;font-size:0.8125rem}
+.la-inst-starter .la-pre{max-width:26rem}
+
+/* the Install-all card of the create screen: quiet, one list, one button */
+.la-suggest{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel);display:flex;flex-direction:column;gap:8px;animation:la-suggest-in .25s ease}
+@keyframes la-suggest-in{from{opacity:0;transform:translateY(4px)}}
+.la-suggest-top{display:flex;align-items:baseline;justify-content:space-between;font-size:.9375rem}
+.la-suggest-size{color:var(--mute);font-size:.8125rem}
+.la-suggest ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.la-suggest li{display:flex;align-items:baseline;gap:10px;font-size:.875rem}
+.la-suggest li small{color:var(--mute);font-size:.78rem}
+.la-suggest .pri{align-self:flex-start}

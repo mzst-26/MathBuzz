@@ -1,0 +1,63 @@
+{
+ "id": "toText",
+ "file": "toText.txt",
+ "title": "To plain text",
+ "summary": "The text of a document, also returned in the result.",
+ "use": "Use a document as a source.",
+ "keywords": [
+  "text",
+  "source",
+  "extract",
+  "read",
+  "ingest"
+ ],
+ "version": 1,
+ "outputs": [
+  "txt"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "document": {
+    "type": "object",
+    "properties": {
+     "artifact": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+     },
+     "upload": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}$"
+     }
+    },
+    "additionalProperties": false,
+    "anyOf": [
+     {
+      "required": [
+       "artifact",
+       "name"
+      ]
+     },
+     {
+      "required": [
+       "upload"
+      ]
+     }
+    ]
+   }
+  },
+  "required": [
+   "document"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "document": {
+   "upload": "slides.pptx"
+  }
+ }
+}

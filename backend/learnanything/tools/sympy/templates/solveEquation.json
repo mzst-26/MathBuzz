@@ -1,0 +1,55 @@
+{
+ "id": "solveEquation",
+ "file": "solveEquation.py",
+ "title": "Solve an equation with steps",
+ "summary": "Solves one equation for one variable and shows the main steps (rearrange, factor, formula).",
+ "use": "Find x: linear, quadratic, polynomial, exponential or trig equations.",
+ "keywords": [
+  "solve",
+  "equation",
+  "find",
+  "root",
+  "zero",
+  "quadratic",
+  "linear",
+  "unknown",
+  "rearrange"
+ ],
+ "version": 1,
+ "outputs": [
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "equation": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "variable": {
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$",
+    "default": "x"
+   },
+   "domain": {
+    "type": "string",
+    "enum": [
+     "real",
+     "complex",
+     "integer"
+    ],
+    "default": "real"
+   }
+  },
+  "required": [
+   "equation"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "equation": "2x^2 - 8 = 0",
+  "variable": "x",
+  "domain": "real"
+ }
+}

@@ -1,0 +1,79 @@
+/* Background improvement (docs/MODULE_SYSTEM.md §9): the section-head chip, "a clearer version is ready", the compare
+   dialog and the dashboard panel. Study Hub tokens only (hub.css), so presets and dark mode follow. */
+.rf{flex-basis:100%;margin:0;font-family:var(--f-ui);font-size:0.875rem}
+.rf p{margin:0 0 4px;max-width:none}
+.rf-chip{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;color:var(--mute)}
+.rf-tag{display:inline-flex;align-items:center;gap:2px;padding:1px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--teal) 45%,var(--line2));
+  color:var(--teal);background:color-mix(in srgb,var(--teal) 9%,transparent);font-weight:600;font-size:0.8125rem;white-space:nowrap}
+.rf-chip[data-by=student] .rf-tag{color:var(--mute);border-color:var(--line2);background:var(--bg2)}
+.rf-sum{color:var(--ink);opacity:.85}
+.rf-acts{display:inline-flex;gap:12px;flex-wrap:wrap}
+button.rf-link{all:unset;color:var(--blue);text-decoration:underline;text-underline-offset:.16em;cursor:pointer;font:inherit;min-height:0}
+button.rf-link:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:var(--focus-off);border-radius:3px}
+button.rf-link[disabled]{opacity:.6;cursor:default}
+.rf-ready{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding:6px 12px;border-radius:8px;
+  border:1px solid color-mix(in srgb,var(--blue) 40%,var(--line2));background:color-mix(in srgb,var(--blue) 8%,var(--bg));color:var(--ink);font-weight:500}
+.rf-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:6px;flex:none}
+@media (prefers-reduced-motion:no-preference){.rf-ready .rf-dot,.rf-status[data-state=working] .rf-dot{animation:rf-pulse 1.6s ease-in-out infinite}}
+@keyframes rf-pulse{50%{opacity:.35}}
+
+/* compare dialog */
+.rf-overlay{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,var(--ink) 38%,transparent);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.rf-dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:12px;box-shadow:var(--shadow);width:min(1180px,100%);padding:16px 18px 14px;font-size:0.9375rem}
+.rf-dialog:focus{outline:none}
+.rf-dhead{display:flex;align-items:flex-start;gap:12px}.rf-dhead h3{margin:0;flex:1;font-size:1.15rem}
+button.rf-x{min-height:36px;padding:2px 12px;font-size:1.2rem;line-height:1}
+.rf-pick{align-items:center;gap:8px 12px;margin:10px 0}
+.rf-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.rf-cols{grid-template-columns:1fr}}
+.rf-col{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg2);min-width:0}
+.rf-col h4{margin:0 0 6px;font-family:var(--f-ui);font-size:0.875rem;color:var(--mute);text-transform:none}
+.rf-col .md p,.rf-col p{max-width:none}
+.rf-lead{color:var(--mute);margin:0 0 8px}
+.rf-fig{font-size:.9em;color:var(--mute)}
+.rf-step{border-top:1px solid var(--line);padding:8px 0 4px;position:relative}
+.rf-step.changed{box-shadow:inset 3px 0 0 var(--teal);padding-left:10px;margin-left:-10px}
+.rf-st{display:inline;font-family:var(--f-ui)}
+.rf-badge{margin-left:8px;font-family:var(--f-ui);font-size:0.75rem;color:var(--teal);border:1px solid currentColor;border-radius:999px;padding:0 7px}
+.rf-step .md{font-size:.95em}
+.rf-code{font-family:var(--f-code);font-size:0.8125rem;background:var(--codebg);border-radius:6px;padding:8px 10px;overflow:auto;white-space:pre}
+.rf-eq{overflow-x:auto;margin:.3em 0}
+.rf-figure,.rf-check,.rf-exercise{font-size:.92em}
+.rf-foot{margin:12px 0 0;align-items:center}
+
+/* dashboard panel */
+.rf-panel{margin-top:28px}
+.rf-phead{display:flex;align-items:center;gap:12px}.rf-phead h3{margin:0;flex:1}
+.rf-switch{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-ui);font-size:0.875rem;cursor:pointer}
+.rf-switch input{width:18px;height:18px;accent-color:var(--teal)}
+.rf-why{color:var(--mute);margin:6px 0 10px;max-width:72ch}
+.rf-status{display:flex;align-items:center;margin:0 0 10px;padding:8px 12px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);font-family:var(--f-ui);font-size:0.9375rem}
+.rf-status[data-state=working] .rf-dot{background:var(--teal)}
+.rf-status[data-state=paused] .rf-dot{background:var(--c5,var(--mute))}
+.rf-status[data-state=off] .rf-dot,.rf-status[data-state=idle] .rf-dot{background:var(--line2)}
+.rf-settings fieldset{border:0;padding:0;margin:0 0 8px}
+.rf-settings legend{padding:0;margin-bottom:4px;color:var(--mute)}
+.rf-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.rf-mode{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:baseline;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;cursor:pointer;background:var(--bg)}
+.rf-mode[data-on=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.rf-mode input{grid-row:span 2;accent-color:var(--teal)}
+.rf-mode b{font-family:var(--f-ui);font-size:0.9375rem}
+fieldset:disabled .rf-mode{opacity:.6;cursor:default}
+.rf-mem{align-items:center;gap:8px;margin:6px 0}
+.rf-mem input{width:5.5em}
+.rf-memline{margin:4px 0}
+.rf-whylist{margin:4px 0 0;padding-left:1.2em;color:var(--mute)}
+.rf-h4{margin:16px 0 6px;font-family:var(--f-ui);font-size:0.9375rem}
+.rf-list{list-style:none;margin:0;padding:0}
+.rf-list li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.rf-mark{flex:none;width:1.3em;text-align:center;font-weight:700;color:var(--mute)}
+.rf-list li[data-ok=true] .rf-mark{color:var(--green)}
+.rf-item{min-width:0}
+.rf-what{display:block;color:var(--ink);opacity:.85}
+.rf-note{font-family:var(--f-ui);font-size:0.875rem;color:var(--teal);margin:0 0 8px}
+.rf-note b{font-weight:600}
+.rf-piece{border-radius:5px}
+.rf-col[data-side=new] .rf-piece.fresh{background:color-mix(in srgb,var(--teal) 10%,transparent);box-shadow:-6px 0 0 color-mix(in srgb,var(--teal) 10%,transparent),6px 0 0 color-mix(in srgb,var(--teal) 10%,transparent)}
+.rf-col[data-side=old] .rf-piece.fresh{opacity:.7;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--red) 55%,transparent)}
+.rf-col[data-side=old] .rf-piece.fresh pre{text-decoration:none}
+.rf-panel button.rf-link{font-family:var(--f-ui);font-size:0.875rem}

@@ -1,0 +1,95 @@
+{
+ "id": "triangleCentres",
+ "file": "triangleCentres.spec.json",
+ "title": "Triangle centres",
+ "summary": "A triangle with draggable corners and its centroid, circumcentre, incentre or orthocentre.",
+ "use": "Geometry of triangles, medians, bisectors, the Euler line.",
+ "keywords": [
+  "triangle",
+  "centroid",
+  "circumcentre",
+  "incentre",
+  "orthocentre",
+  "euler line",
+  "median"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "corners": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "x": {
+       "type": "number",
+       "minimum": -100,
+       "maximum": 100
+      },
+      "y": {
+       "type": "number",
+       "minimum": -100,
+       "maximum": 100
+      }
+     },
+     "required": [
+      "x",
+      "y"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 3,
+    "maxItems": 3
+   },
+   "centres": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "centroid",
+      "circumcentre",
+      "incentre",
+      "orthocentre"
+     ]
+    },
+    "minItems": 1,
+    "maxItems": 4
+   },
+   "eulerLine": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [
+   "corners",
+   "centres"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "corners": [
+   {
+    "x": -3,
+    "y": -2
+   },
+   {
+    "x": 4,
+    "y": -1
+   },
+   {
+    "x": 0,
+    "y": 4
+   }
+  ],
+  "centres": [
+   "centroid",
+   "circumcentre",
+   "orthocentre"
+  ],
+  "eulerLine": true
+ }
+}

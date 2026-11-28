@@ -1,0 +1,906 @@
+{
+ "about": "Whole-video lesson plans for Lecture 4 (clustering, k-means, Gaussian mixtures, EM), Lab 4, Lab 5 (GMM code, KNN, metrics), Lecture 5 (PCA and the KNN and metrics deck) and the PCA lab, one per typical page section. Each plan is exactly what the director outputs; facts and numbers come from the module sources and the Study Hub pages l04-clustering and l05-pca. None uses the assessed coursework's data or tasks.",
+ "plans": [
+  {
+   "id": "l04-plan-clustering-distance",
+   "topic": "unsupervised learning clustering no labels Euclidean distance Pythagoras standardise units",
+   "lecture": "L04",
+   "section": "Unsupervised learning has no ground truth, so clustering must find groups from the data alone. Everything rests on measuring how close two points are, with the Euclidean distance of slides 5 and 6, and features on very different scales need standardising first.",
+   "plan": {
+    "learner_question": "How can a computer find groups in data when nobody has labelled it?",
+    "key_insight": "Clustering groups points that are close together, so everything rests on measuring distance, usually the straight-line Euclidean distance.",
+    "misconception": "Distance is fair to every feature whatever its units; in fact a feature measured in large numbers dominates unless the data are standardised.",
+    "example": "Slide 6: A at (1, 2) and B at (3, 4) are the square root of 8, about 2.83, apart.",
+    "hook": "Two thousand points, and not one of them has a label. How could a computer tell which ones belong together?",
+    "scenes": [
+     {
+      "title": "Groups without any labels",
+      "move": "question",
+      "recipe": "problem-hook",
+      "idea": "Unsupervised learning has no ground truth, so the groups must come from the data alone.",
+      "uses": []
+     },
+     {
+      "title": "What unsupervised learning is for",
+      "move": "picture",
+      "recipe": "hierarchy",
+      "idea": "The lecture lists clustering, dimensionality reduction, topic modelling and anomaly detection as uses.",
+      "uses": []
+     },
+     {
+      "title": "Distance between two points",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "Euclidean distance is Pythagoras: square the differences, add them and take the square root, about 2.83 for slide 6.",
+      "uses": []
+     },
+     {
+      "title": "Units can swamp a distance",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "A feature measured in large units dominates every distance unless the features are standardised first.",
+      "uses": []
+     },
+     {
+      "title": "The distance formula",
+      "move": "notation",
+      "recipe": "equation-parts",
+      "idea": "d is the square root of the squared difference in x plus the squared difference in y.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Clustering finds groups in data that has no labels.",
+     "Closeness is measured with the Euclidean distance, the straight-line distance between two points.",
+     "Features on very different scales should be standardised before measuring distance."
+    ]
+   }
+  },
+  {
+   "id": "l04-plan-kmeans-algorithm",
+   "topic": "k-means algorithm steps choose K random centroids assign nearest update mean repeat until convergence",
+   "lecture": "L04",
+   "section": "Slides 4 to 8 give k-means as a recipe: choose K and pick random centroids, then assign every point to its nearest centroid and move each centroid to the mean of its points. The two steps repeat until no point changes cluster or a maximum number of iterations is reached.",
+   "plan": {
+    "learner_question": "How does k-means actually find the clusters, step by step?",
+    "key_insight": "K-means repeats two moves, assign every point to its nearest centre and move every centre to the mean of its points, until no point changes cluster.",
+    "misconception": "K-means works out the number of clusters itself; in fact K must be chosen before it starts.",
+    "example": "Lab 4's two clouds of 1000 points, with means at (-4, -1) and (3, 4), merged into one unlabelled dataset.",
+    "hook": "Drop a few centres onto a cloud of unlabelled points. How could two simple moves, repeated, pull each centre into the middle of a group?",
+    "scenes": [
+     {
+      "title": "Centres that chase their points",
+      "move": "picture",
+      "recipe": "analogy",
+      "idea": "Like ice-cream vans on a beach, each point goes to its nearest centre and each centre moves to the middle of its points.",
+      "uses": []
+     },
+     {
+      "title": "Assign, update, repeat",
+      "move": "mechanism",
+      "recipe": "cycle",
+      "idea": "Choose K and place K random centres, then assign each point to the nearest and move each centre to the mean, until nothing changes.",
+      "uses": []
+     },
+     {
+      "title": "Watching k-means converge",
+      "move": "example",
+      "recipe": "kmeans-run",
+      "idea": "On two clouds, the centres move into the middle of each cloud within a few rounds.",
+      "uses": []
+     },
+     {
+      "title": "K is chosen in advance",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "K-means cannot find K by itself: it needs the number of clusters before it starts.",
+      "uses": []
+     },
+     {
+      "title": "The assignment in symbols",
+      "move": "notation",
+      "recipe": "words-to-symbols",
+      "idea": "The assignment c i is the index j of the centroid u j that makes the squared distance from x i smallest.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "K-means alternates assigning points to the nearest centre and moving each centre to the mean of its points.",
+     "It stops when no point changes cluster, or when a maximum number of iterations is reached.",
+     "The number of clusters, K, must be chosen before it runs."
+    ]
+   }
+  },
+  {
+   "id": "l04-plan-kmeans-worked",
+   "topic": "k-means worked example six points iteration by hand squared distances bad start centroids converge",
+   "lecture": "L04",
+   "section": "A worked example of k-means by hand: six points and a bad random start with both centroids in one corner. Iteration 1 assigns by squared distance and updates the means; in iteration 2 a point switches cluster; the objective falls from 85 to 9.5 to 4 and then stays.",
+   "plan": {
+    "learner_question": "What do the numbers look like when k-means runs on a small example?",
+    "key_insight": "Even from a bad start, two rounds of assign and update separate the six points into their two natural groups, and the total squared distance falls from 85 to 9.5 to 4.",
+    "misconception": "Once a point is assigned it stays in that cluster; in fact points switch clusters when the centres move.",
+    "example": "Six points (1,1), (2,1), (1,2), (5,4), (6,5), (5,6), with starting centres at (1,1) and (2,1).",
+    "hook": "What happens when k-means starts badly, with both centres right next to each other in the same corner?",
+    "scenes": [
+     {
+      "title": "The first assignment",
+      "move": "example",
+      "recipe": "table-read",
+      "idea": "Each point's squared distance to both centres shows that the second centre collects nearly every point.",
+      "uses": []
+     },
+     {
+      "title": "Adding up the objective",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "The smallest squared distances add up to 85 after the first assignment.",
+      "uses": []
+     },
+     {
+      "title": "Averaging to find a centre",
+      "move": "numbers",
+      "recipe": "running-mean",
+      "idea": "Cluster two's centre moves to the mean of its four points, 4.5 and 4.",
+      "uses": []
+     },
+     {
+      "title": "Check the next assignment",
+      "move": "question",
+      "recipe": "check-question",
+      "idea": "Ask which centre the point (2, 1) joins after the update, without giving the answer.",
+      "uses": []
+     },
+     {
+      "title": "A centre shifts towards a newcomer",
+      "move": "numbers",
+      "recipe": "nudge-update",
+      "idea": "When (2, 1) joins cluster one, its mean moves a third of the way towards it, to four thirds.",
+      "uses": []
+     },
+     {
+      "title": "Points can switch clusters",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "An assignment is not final: when the centres move, a point such as (2, 1) can switch to the other cluster.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "The assignment step compares squared distances, and the smallest one wins.",
+     "The update moves each centre to the mean of its points, so points can switch clusters.",
+     "The total squared distance fell from 85 to 9.5 to 4, then stopped changing."
+    ]
+   }
+  },
+  {
+   "id": "l04-plan-objective-local-minimum",
+   "topic": "k-means objective within-cluster sum of squares WCSS convergence local minimum initialisation restarts replicates",
+   "lecture": "L04",
+   "section": "Slide 10 states the k-means objective, the sum over clusters of squared distances to each cluster mean. Neither step can increase it, so k-means always stops, but at a local minimum that depends on the random start; restarts and a clear stopping rule (Lab 4) are the remedies.",
+   "plan": {
+    "learner_question": "What is k-means trying to minimise, and why does it always stop?",
+    "key_insight": "K-means minimises the within-cluster sum of squared distances; no step can increase it, so it must stop, but only at a local minimum that depends on the start.",
+    "misconception": "K-means always finds the best possible clustering; in fact a bad random start can leave it stuck in a poor one.",
+    "example": "The total-distance-per-iteration plot that Lab 4 asks for, and MATLAB's kmeans with five replicates in the lab solution.",
+    "hook": "K-means always stops. But does it always stop at the right answer?",
+    "scenes": [
+     {
+      "title": "The distance falls each iteration",
+      "move": "picture",
+      "recipe": "curve-walk",
+      "idea": "The total squared distance falls steeply and then flattens, which is the plot Lab 4 asks you to draw.",
+      "uses": []
+     },
+     {
+      "title": "Stopping does not mean best",
+      "move": "mistake",
+      "recipe": "key-point",
+      "idea": "No step can increase the total, so k-means stops, but at a local minimum that depends on the random start.",
+      "uses": []
+     },
+     {
+      "title": "Restarting from several starts",
+      "move": "mechanism",
+      "recipe": "cycle",
+      "idea": "Run k-means from several random starts and keep the run with the lowest total.",
+      "uses": []
+     },
+     {
+      "title": "The objective, term by term",
+      "move": "notation",
+      "recipe": "equation-parts",
+      "idea": "The objective adds, over every cluster and every point in it, the squared distance to the cluster mean.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "K-means minimises the within-cluster sum of squared distances.",
+     "Neither step can increase that total, so the loop always stops.",
+     "Where it stops depends on the start, so run several starts and keep the best."
+    ]
+   }
+  },
+  {
+   "id": "l04-plan-choosing-k",
+   "topic": "how to choose K number of clusters elbow method silhouette Calinski-Harabasz evalclusters WCSS always falls",
+   "lecture": "L04",
+   "section": "Slide 9 asks how to choose K. The within-cluster sum of squares always falls as K grows, so it cannot choose K alone; the elbow method and the silhouette score (beyond the slides) and MATLAB's evalclusters with the Calinski-Harabasz criterion (PCA lab) are used instead.",
+   "plan": {
+    "learner_question": "How do I choose the number of clusters when the total distance always gets smaller with more clusters?",
+    "key_insight": "Because the total distance always falls as K grows, choose K where extra clusters stop helping much, or with a score such as the silhouette or Calinski-Harabasz that does not simply improve with K.",
+    "misconception": "Pick the K with the lowest within-cluster sum of squares.",
+    "example": "MATLAB's evalclusters on Fisher's iris data: Calinski-Harabasz scores 513.9, 561.6, 530.5, 456.1 and 469.5 for K from 2 to 6, so OptimalK is 3.",
+    "hook": "Adding another cluster always makes the total distance smaller. So how can we ever know when to stop adding clusters?",
+    "scenes": [
+     {
+      "title": "How many clusters are there",
+      "move": "question",
+      "recipe": "problem-hook",
+      "idea": "K-means needs K in advance, and the slides ask how it should be chosen.",
+      "uses": []
+     },
+     {
+      "title": "Lowest WCSS is a trap",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "The total always falls as K grows and reaches zero with one cluster per point, so it cannot choose K alone.",
+      "uses": []
+     },
+     {
+      "title": "Finding the elbow",
+      "move": "picture",
+      "recipe": "curve-walk",
+      "idea": "Plot the best total against K and look for the bend where the drops become small.",
+      "uses": []
+     },
+     {
+      "title": "Scoring each number of clusters",
+      "move": "example",
+      "recipe": "table-read",
+      "idea": "On the iris data the Calinski-Harabasz score peaks at three clusters, matching the three species.",
+      "uses": []
+     },
+     {
+      "title": "The silhouette score",
+      "move": "notation",
+      "recipe": "formula-callouts",
+      "idea": "s of i compares the mean distance inside a point's own cluster with the mean distance to the nearest other cluster.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "The within-cluster sum of squares always falls as K grows.",
+     "Look for the elbow, where extra clusters stop helping much.",
+     "Support the choice with a score such as the silhouette or the Calinski-Harabasz criterion."
+    ]
+   }
+  },
+  {
+   "id": "l04-plan-gmm-soft",
+   "topic": "Gaussian mixture model soft clustering hard clustering Gaussian density mixing weights Bayes rule posterior",
+   "lecture": "L04",
+   "section": "K-means is hard clustering: each point belongs to exactly one cluster. A Gaussian mixture (slides 14 to 22) models each cluster as a Gaussian with its own mean and variance, mixed with weights that add up to one, and uses Bayes' rule to give each point a probability of belonging to each cluster.",
+   "plan": {
+    "learner_question": "What should we do with points that could belong to more than one cluster?",
+    "key_insight": "A Gaussian mixture models each cluster as a Gaussian with its own mean and variance, and uses Bayes' rule to give every point a probability of belonging to each cluster.",
+    "misconception": "A point must belong to exactly one cluster; in soft clustering it can belong partly to several.",
+    "example": "Lab 5 Example 1: 100 points from a Gaussian with mean 10 and standard deviation 1, 200 with mean 20 and standard deviation 3; a point at 12 is 0.877 likely from the first.",
+    "hook": "A point sits right where two clusters overlap. Should we force it into one of them, or say how likely each one is?",
+    "scenes": [
+     {
+      "title": "A point in the overlap",
+      "move": "question",
+      "recipe": "problem-hook",
+      "idea": "K-means must give a point in the overlap to one cluster, which is the hard clustering limitation.",
+      "uses": []
+     },
+     {
+      "title": "One point, one cluster?",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "A point need not belong to exactly one cluster: in soft clustering it gets a probability for every cluster.",
+      "uses": []
+     },
+     {
+      "title": "One cluster as a bell",
+      "move": "picture",
+      "recipe": "bell-curve",
+      "idea": "Each cluster is a Gaussian, with a mean for its centre and a variance for its spread.",
+      "uses": []
+     },
+     {
+      "title": "Which cluster made this point",
+      "move": "numbers",
+      "recipe": "bayes-update",
+      "idea": "Prior times likelihood, normalised, shows that the point at 12 is 0.877 likely to come from the narrow cluster.",
+      "uses": []
+     },
+     {
+      "title": "The mixture density",
+      "move": "notation",
+      "recipe": "equation-parts",
+      "idea": "The density is a weighted sum of the component Gaussians, with weights that add up to one.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "K-means gives each point one cluster, while a Gaussian mixture gives a probability for each.",
+     "Each component is a Gaussian with its own mean, variance and weight.",
+     "Bayes' rule turns the weights and densities into the probability of each cluster."
+    ]
+   }
+  },
+  {
+   "id": "l04-plan-em",
+   "topic": "EM alternates soft assignment E-step and weighted re-estimation M-step expectation maximisation responsibilities weighted mean variance weights one iteration by hand",
+   "lecture": "L04",
+   "section": "EM (slides 18 to 24) fits a Gaussian mixture by alternating two steps until the parameters converge. The E-step gives every point a probability for each cluster with Bayes' rule, and the M-step re-estimates each cluster's mean, variance and weight as averages weighted by those probabilities.",
+   "plan": {
+    "learner_question": "How does EM fit the means, variances and weights of a Gaussian mixture?",
+    "key_insight": "EM repeats two steps: the E-step gives every point a probability for each cluster, and the M-step re-estimates each cluster's mean, variance and weight as averages weighted by those probabilities.",
+    "misconception": "The M-step moves each mean all the way to its group's centre at once; in fact shared points pull it, so EM needs several iterations.",
+    "example": "Points 1, 2, 3, 7, 8 and 9, starting with means 1 and 5, standard deviations 2 and equal weights: after one iteration the first mean is about 1.89.",
+    "hook": "If we knew which cluster each point came from, fitting the Gaussians would be easy, and if we knew the Gaussians, sorting the points would be easy. How do we get both?",
+    "scenes": [
+     {
+      "title": "The EM loop",
+      "move": "mechanism",
+      "recipe": "cycle",
+      "idea": "After a starting guess, the E-step and the M-step alternate until the means stop changing.",
+      "uses": []
+     },
+     {
+      "title": "One point's responsibility",
+      "move": "numbers",
+      "recipe": "bayes-update",
+      "idea": "With equal priors and equal spreads, the point 1 belongs to cluster a with probability 0.881.",
+      "uses": []
+     },
+     {
+      "title": "The M-step mean by hand",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "Weighted by the responsibilities, the new mean of cluster a is about 1.89, not 2.",
+      "uses": []
+     },
+     {
+      "title": "Why the mean stops short",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "The point 3 is still shared equally between the clusters, so it pulls the new mean, and EM needs several iterations.",
+      "uses": []
+     },
+     {
+      "title": "The M-step mean in symbols",
+      "move": "notation",
+      "recipe": "words-to-symbols",
+      "idea": "Mu a is the sum of each point times its responsibility, divided by the sum of the responsibilities.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "The E-step gives every point a probability for each cluster.",
+     "The M-step re-estimates the means, variances and weights as weighted averages.",
+     "EM repeats until the parameters stop changing, and the result depends on its start."
+    ]
+   }
+  },
+  {
+   "id": "p05-plan-gmm-lab",
+   "topic": "Lab 5 GMM code expectation maximisation 1D example initialise fitgmdist cluster hard labels mixing weights",
+   "lecture": "P05",
+   "section": "Lab 5 generates 300 points from two 1D Gaussians, initialises EM with random data points as means, the overall variance and equal weights, and loops E and M steps until the means stop changing. fitgmdist does the same in one call, and cluster turns the fitted mixture into hard labels.",
+   "plan": {
+    "learner_question": "How does the Lab 5 code fit a Gaussian mixture, and how do MATLAB's functions do the same job?",
+    "key_insight": "The lab code starts from random data points as means and loops E and M steps until the means stop changing; fitgmdist does the same in one call, and cluster turns the result into hard labels.",
+    "misconception": "The hard labels from cluster keep all the information of the fit; in fact they throw away how uncertain each point was.",
+    "example": "Lab 5 Example 1: 100 points from a Gaussian with mean 10 and standard deviation 1 and 200 with mean 20 and standard deviation 3, so the true weights are one third and two thirds.",
+    "hook": "Lab 5 asks you to fit two Gaussians to three hundred points you generated yourself. How will you know whether the fit is right?",
+    "scenes": [
+     {
+      "title": "The true mixing weights",
+      "move": "example",
+      "recipe": "count-to-prob",
+      "idea": "With 100 and 200 points, the weights EM should recover are one third and two thirds.",
+      "uses": []
+     },
+     {
+      "title": "Two clusters of different widths",
+      "move": "picture",
+      "recipe": "bell-curve",
+      "idea": "One cluster has mean 10 and standard deviation 1, the other mean 20 and standard deviation 3.",
+      "uses": []
+     },
+     {
+      "title": "Inside the E-step",
+      "move": "mechanism",
+      "recipe": "inside-parts",
+      "idea": "Each Gaussian is evaluated at the point, multiplied by its weight and normalised, giving one row of the matrix W.",
+      "uses": []
+     },
+     {
+      "title": "Fitting a mixture in MATLAB",
+      "move": "mechanism",
+      "recipe": "black-box",
+      "idea": "fitgmdist runs EM on the data and returns a fitted mixture object.",
+      "uses": []
+     },
+     {
+      "title": "From probabilities to labels",
+      "move": "mistake",
+      "recipe": "before-after",
+      "idea": "cluster picks the most probable component for each point, which gives labels but loses the uncertainty.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "The lab's EM starts from random data points, the overall variance and equal weights.",
+     "MATLAB's fitgmdist fits the whole mixture in one call.",
+     "Hard labels are useful for plots, but the probabilities say how sure each label is."
+    ]
+   }
+  },
+  {
+   "id": "l05-plan-covariance",
+   "topic": "mean variance standard deviation covariance correlation covariance matrix centring standardising by hand",
+   "lecture": "L05",
+   "section": "PCA is built from variances and covariances. On five points, the mean is the balance point, the variance is the average squared deviation (dividing by n minus one), the covariance says whether two features rise together, and the covariance matrix collects them; standardising removes the effect of units.",
+   "plan": {
+    "learner_question": "How do we measure how spread out data are, and whether two features move together?",
+    "key_insight": "Variance measures how far a feature spreads from its mean, covariance measures whether two features rise and fall together, and the covariance matrix collects them all.",
+    "misconception": "Covariance does not depend on units; in fact it changes with the units, which is why features are often standardised first.",
+    "example": "Five points (1,2), (2,1), (3,4), (4,3), (5,5): both means 3, both variances 2.5, covariance 2, correlation 0.8.",
+    "hook": "Five points lie roughly along a rising line. What single number tells us that x and y rise together?",
+    "scenes": [
+     {
+      "title": "Deviations from the mean",
+      "move": "example",
+      "recipe": "table-read",
+      "idea": "For each point, list its x and y deviations from the means and their product.",
+      "uses": []
+     },
+     {
+      "title": "Covariance by hand",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "The variance of x is 10 over 4, 2.5, the covariance is 8 over 4, 2, and the correlation is 0.8.",
+      "uses": []
+     },
+     {
+      "title": "Units change the spread",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "Recording a feature in smaller units makes its variance far larger, so standardise when the units differ.",
+      "uses": []
+     },
+     {
+      "title": "Centring or standardising",
+      "move": "compare",
+      "recipe": "compare-two",
+      "idea": "Centring subtracts the mean; standardising also divides by the standard deviation, so every variance becomes one.",
+      "uses": []
+     },
+     {
+      "title": "Spread in symbols",
+      "move": "notation",
+      "recipe": "words-to-symbols",
+      "idea": "The covariance matrix holds the variances on its diagonal and the covariance off it.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Variance is the average squared distance from the mean, dividing by n minus one.",
+     "Covariance is positive when two features rise together, as they do for our five points.",
+     "The covariance matrix holds the variances on its diagonal and the covariances off it."
+    ]
+   }
+  },
+  {
+   "id": "l05-plan-eigen",
+   "topic": "eigenvector eigenvalue A v equals lambda v characteristic equation determinant shear symmetric matrix",
+   "lecture": "L05",
+   "section": "Slides 4 to 8: a matrix moves arrows, but an eigenvector is only stretched, never turned, and its eigenvalue is the stretch, A v equals lambda v. The eigenvalues solve the determinant of A minus lambda I equals zero; for A with rows 2, 1 and 1, 2 they are 1 and 3.",
+   "plan": {
+    "learner_question": "What are eigenvectors and eigenvalues, and how do we find them?",
+    "key_insight": "An eigenvector is a direction that a matrix only stretches without turning, and its eigenvalue is the stretch factor: A times v equals lambda times v.",
+    "misconception": "Every matrix has a full set of perpendicular eigenvectors; a shear has only one eigen-direction, while symmetric covariance matrices always have perpendicular ones.",
+    "example": "Slides 6 and 7: A with rows 2, 1 and 1, 2 has eigenvalues 1 and 3, with eigenvectors (1, -1) and (1, 1).",
+    "hook": "Most arrows are knocked off course when a matrix acts on them. Are there any directions that stay exactly on their own line?",
+    "scenes": [
+     {
+      "title": "A matrix turns most arrows",
+      "move": "picture",
+      "recipe": "before-after",
+      "idea": "Multiplying the arrow 2, 1 by A gives 5, 4, so the arrow has turned.",
+      "uses": []
+     },
+     {
+      "title": "Finding the eigenvalues",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "The determinant of A minus lambda I gives lambda squared minus 4 lambda plus 3, so lambda is 1 or 3.",
+      "uses": []
+     },
+     {
+      "title": "Check an eigenvector",
+      "move": "question",
+      "recipe": "check-question",
+      "idea": "Ask whether 1, -1 is an eigenvector of A and with which eigenvalue, without giving the answer.",
+      "uses": []
+     },
+     {
+      "title": "Not every matrix is tidy",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "Only symmetric matrices, such as covariance matrices, are sure to have perpendicular eigenvectors; the shear on slide 8 has a single eigen-direction.",
+      "uses": []
+     },
+     {
+      "title": "The eigen equation",
+      "move": "notation",
+      "recipe": "equation-parts",
+      "idea": "A times v equals lambda times v: the matrix only stretches v by lambda.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "An eigenvector keeps its direction, and the matrix only stretches it.",
+     "The eigenvalue is the stretch, found by setting the determinant of A minus lambda I to zero.",
+     "Symmetric matrices, such as covariance matrices, have perpendicular eigenvectors."
+    ]
+   }
+  },
+  {
+   "id": "l05-plan-pca-components",
+   "topic": "principal components eigenvectors of covariance matrix eigenvalue variance projection scores orthogonal unsupervised",
+   "lecture": "L05",
+   "section": "Slides 11 to 16: the eigenvectors of the covariance matrix are the principal components, ordered by eigenvalue, and each eigenvalue is the variance along its component. Projecting a centred point onto a component with the dot product gives its score; the components are orthogonal and the scores uncorrelated.",
+   "plan": {
+    "learner_question": "How do the eigenvectors of the covariance matrix become the new axes of PCA?",
+    "key_insight": "The eigenvectors of the covariance matrix are the principal components, ordered by eigenvalue, and each eigenvalue is the variance of the data along its component.",
+    "misconception": "PCA uses the class labels to find its components; in fact it is unsupervised and looks only at the features.",
+    "example": "Five points with covariance matrix 2.5, 2, 2, 2.5: eigenvalues 4.5 and 0.5, eigenvectors (0.707, 0.707) and (0.707, -0.707); point (5, 5) scores 2.83 on PC1.",
+    "hook": "A cloud of points is stretched along a slanting line. How do we find that line, and how much of the data lies along it?",
+    "scenes": [
+     {
+      "title": "The directions of spread",
+      "move": "picture",
+      "recipe": "pca-3d",
+      "idea": "The first component points along the greatest spread, and the second is at right angles to it.",
+      "uses": []
+     },
+     {
+      "title": "A score is a dot product",
+      "move": "numbers",
+      "recipe": "weighted-sum",
+      "idea": "The centred point 2, 2 times the PC1 weights of 0.707 gives a score of 2.83.",
+      "uses": []
+     },
+     {
+      "title": "An eigenvalue is a variance",
+      "move": "mechanism",
+      "recipe": "key-point",
+      "idea": "The variance of the PC1 scores is 4.5, exactly the first eigenvalue.",
+      "uses": []
+     },
+     {
+      "title": "PCA never sees the labels",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "PCA is unsupervised: in the ovarian cancer example the labels only colour the plot afterwards.",
+      "uses": []
+     },
+     {
+      "title": "Components in symbols",
+      "move": "notation",
+      "recipe": "formula-callouts",
+      "idea": "Sigma U equals lambda U: the columns of U are the directions and lambda holds the variance along each.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "The principal components are the eigenvectors of the covariance matrix.",
+     "Each eigenvalue is the variance of the data along its component.",
+     "A point's score is its centred position projected onto a component."
+    ]
+   }
+  },
+  {
+   "id": "l05-plan-how-many-components",
+   "topic": "how many principal components to keep variance explained scree plot cumulative threshold reconstruction",
+   "lecture": "L05",
+   "section": "Each eigenvalue divided by the sum of all eigenvalues is the share of variance its component explains, MATLAB's explained output. The scree plot and the cumulative curve show how much the first k components keep; a threshold such as 90 percent, or the elbow, gives a rule for choosing k.",
+   "plan": {
+    "learner_question": "How many principal components should I keep?",
+    "key_insight": "Each eigenvalue over the total is the share of variance its component explains; keep enough components for the cumulative share to reach a target, or stop where the scree plot flattens.",
+    "misconception": "Keeping more components is always better; keeping all of them reduces nothing.",
+    "example": "Explained variances of 55, 25, 10, 5, 3 and 2 percent: a 90 percent target keeps three components, and a 95 percent target keeps four.",
+    "hook": "PCA gives as many components as there are features. If you can keep only a few, how do you decide where to stop?",
+    "scenes": [
+     {
+      "title": "How many components to keep",
+      "move": "question",
+      "recipe": "spectrum",
+      "idea": "Keeping one loses information and keeping all reduces nothing; the slides keep the first few.",
+      "uses": []
+     },
+     {
+      "title": "Each component's share",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "For our five points, 4.5 divided by 5 is 0.9, so the first component explains 90 percent.",
+      "uses": []
+     },
+     {
+      "title": "Adding up explained variance",
+      "move": "picture",
+      "recipe": "curve-walk",
+      "idea": "The cumulative curve rises quickly, bends over and reaches 100 percent.",
+      "uses": []
+     },
+     {
+      "title": "Reading the cumulative table",
+      "move": "example",
+      "recipe": "table-read",
+      "idea": "With 55, 25, 10, 5 and 3 percent, a 90 percent target needs three components.",
+      "uses": []
+     },
+     {
+      "title": "More is not always better",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "Keeping every component loses nothing but also reduces nothing, so the point of PCA is lost.",
+      "uses": []
+     },
+     {
+      "title": "Variance explained",
+      "move": "notation",
+      "recipe": "formula-callouts",
+      "idea": "Explained j is 100 times lambda j divided by the sum of all the eigenvalues.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Each component explains its eigenvalue divided by the total variance.",
+     "The cumulative curve shows how much you keep with the first k components.",
+     "State your rule, such as a ninety percent threshold, and the share you keep."
+    ]
+   }
+  },
+  {
+   "id": "l05-plan-pca-lab",
+   "topic": "Lab 6 MATLAB pca coeff score latent explained standardise diet data 47 features ovarian cancer genes reconstruction",
+   "lecture": "L05",
+   "section": "Lab 6 calls pca, which returns coeff, score, latent, tsquared and explained. It standardises the 800 by 47 diet data and keeps 6 components, plots 216 ovarian cancer patients on their first two scores, and reconstructs the centred data with score times coeff transposed.",
+   "plan": {
+    "learner_question": "What does MATLAB's pca return, and how does the lab use it?",
+    "key_insight": "pca returns coeff (the directions), score (the data in the new axes), latent (the variances) and explained (the percentages); the lab standardises first and plots the first scores.",
+    "misconception": "Score times coeff transposed gives back the original data; it gives the centred data, so the mean must be added back.",
+    "example": "Lab 6: diet data with 800 samples and 47 features reduced to 6 components; ovarian data with 216 patients and 4000 genes plotted on PC1 and PC2.",
+    "hook": "One line of MATLAB, a call to pca, returns five outputs. Which one holds your reduced data?",
+    "scenes": [
+     {
+      "title": "Too many features to see",
+      "move": "question",
+      "recipe": "problem-hook",
+      "idea": "The diet survey has 47 features per person, far too many to plot or reason about one by one.",
+      "uses": []
+     },
+     {
+      "title": "Standardising before PCA",
+      "move": "mechanism",
+      "recipe": "before-after",
+      "idea": "Both lab examples subtract each feature's mean and divide by its standard deviation first.",
+      "uses": []
+     },
+     {
+      "title": "MATLAB's pca from outside",
+      "move": "mechanism",
+      "recipe": "black-box",
+      "idea": "Give pca a data matrix with one row per observation; out come coeff, score and latent.",
+      "uses": []
+     },
+     {
+      "title": "Reading pca's outputs",
+      "move": "example",
+      "recipe": "table-read",
+      "idea": "coeff is P by P, score is N by P, and latent and explained are P by 1.",
+      "uses": []
+     },
+     {
+      "title": "Patients as points in gene space",
+      "move": "example",
+      "recipe": "pca-3d",
+      "idea": "Just two scores per patient partly separate the cancer and normal patients.",
+      "uses": []
+     },
+     {
+      "title": "Putting the mean back",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "Score times coeff transposed gives the centred data, so add the mean back to return to the original units.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "MATLAB's pca wants one row per observation and one column per feature.",
+     "Coeff holds the directions, score the data in them, and latent the variances.",
+     "Standardise first when features have different units, as both lab examples do."
+    ]
+   }
+  },
+  {
+   "id": "l05-plan-knn",
+   "topic": "k-nearest neighbours KNN classifier majority vote distance choosing k fitcknn predict score standardise",
+   "lecture": "L05",
+   "section": "Lecture 5 Part 1 and Lab 5: KNN stores the labelled training points, computes the distance from a test point to all of them, and assigns the majority class among the k nearest. Small k is sensitive to noise, large k includes points of other classes, and MATLAB's score is each class's share of the votes.",
+   "plan": {
+    "learner_question": "How does a k-nearest neighbours classifier label a new point, and how should k be chosen?",
+    "key_insight": "KNN stores the labelled training points, finds the k nearest to a new point and takes a majority vote; small k is sensitive to noise and large k pulls in points from other classes.",
+    "misconception": "The k in KNN is the same as the K in k-means; KNN's k counts voting neighbours, and KNN needs labels.",
+    "example": "Lab 5's five-neighbour iris classifier: three versicolor and two setosa neighbours give scores 0.6 and 0.4, so the label is versicolor.",
+    "hook": "A new flower arrives with its measurements but no name. How could its nearest neighbours decide what it is?",
+    "scenes": [
+     {
+      "title": "Asking the neighbours",
+      "move": "picture",
+      "recipe": "analogy",
+      "idea": "Like a newcomer copying the nearest households, KNN gives a new point the most common class among its nearest neighbours.",
+      "uses": []
+     },
+     {
+      "title": "Inside a KNN classifier",
+      "move": "mechanism",
+      "recipe": "inside-parts",
+      "idea": "It stores the training data, computes distances to every training point, and takes a majority vote of the k nearest.",
+      "uses": []
+     },
+     {
+      "title": "Votes become scores",
+      "move": "numbers",
+      "recipe": "count-to-prob",
+      "idea": "Three versicolor and two setosa votes out of five give scores of 0.6 and 0.4.",
+      "uses": []
+     },
+     {
+      "title": "Two different meanings of k",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "In KNN, k is the number of voting neighbours; in k-means, K is the number of clusters, and only KNN needs labels.",
+      "uses": []
+     },
+     {
+      "title": "Choosing k for KNN",
+      "move": "compare",
+      "recipe": "spectrum",
+      "idea": "Small k is sensitive to noise, large k includes far points of other classes, so choose k for the data, for example by grid search.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "KNN labels a new point by a majority vote of its k nearest labelled neighbours.",
+     "MATLAB's score for each class is its share of the votes.",
+     "Choose k for the data: too small is noisy, and too large pulls in other classes."
+    ]
+   }
+  },
+  {
+   "id": "l05-plan-metrics",
+   "topic": "classification metrics confusion matrix accuracy precision recall sensitivity specificity ROC confusionmat Lab 5",
+   "lecture": "L05",
+   "section": "Slides 9 to 11 of Lecture 5 Part 1 and Lab 5: a confusion matrix counts true and false positives and negatives, with rows as the true class and columns as the prediction. Accuracy, recall (sensitivity), precision, specificity and the ROC curve are all read from those counts.",
+   "plan": {
+    "learner_question": "How do I measure how well a classifier did, beyond a single accuracy number?",
+    "key_insight": "A confusion matrix counts right and wrong predictions for each class, and accuracy, precision, recall, specificity and the ROC curve are all read from those counts.",
+    "misconception": "Rows and columns can be read either way round; you must know that rows are the true class before naming false positives and false negatives.",
+    "example": "Lab 5 Example 2: eight points, confusion matrix with rows 2, 2 and 3, 1; accuracy is 3 out of 8, 0.375.",
+    "hook": "A classifier got three of eight points right. Which mistakes did it make, and does it matter which ones?",
+    "scenes": [
+     {
+      "title": "Ways to score a classifier",
+      "move": "picture",
+      "recipe": "hierarchy",
+      "idea": "The lecture lists the confusion matrix with its four metrics, sensitivity and specificity, and the ROC curve.",
+      "uses": []
+     },
+     {
+      "title": "The lab's confusion matrix",
+      "move": "numbers",
+      "recipe": "confusion-matrix",
+      "idea": "Rows are the true class: accuracy is the diagonal, 3, over the total, 8, which is 0.375.",
+      "uses": []
+     },
+     {
+      "title": "Precision and recall by hand",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "With class one positive, precision is 2 over 2 plus 3, 0.4, and recall is 2 over 2 plus 2, 0.5.",
+      "uses": []
+     },
+     {
+      "title": "Rows are the true class",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "With rows as the true class, true 1 predicted 2 is a false negative; the handout swaps the false negative and false positive labels.",
+      "uses": []
+     },
+     {
+      "title": "Which entry is a false negative",
+      "move": "question",
+      "recipe": "check-question",
+      "idea": "Ask which cell of the matrix counts false negatives, without giving the answer.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Rows of the confusion matrix are the true class, and columns are the prediction.",
+     "Accuracy is the diagonal over the total, while precision and recall look at one class.",
+     "Check the layout before naming false positives and false negatives."
+    ]
+   }
+  },
+  {
+   "id": "l04-plan-lab4",
+   "topic": "Lab 4 k-means from first principles generate Gaussian data concatenate stopping rule decision boundary straight line",
+   "lecture": "P04",
+   "section": "Lab 4 generates two uncorrelated Gaussian clouds of 1000 points (means (-4, -1) and (3, 4), standard deviations 0.75 and 2) and merges them into one unlabelled dataset. You cluster them with your own k-means loop, plot the total distance per iteration, and comment on the form of the decision boundary.",
+   "plan": {
+    "learner_question": "What does Lab 4 ask me to build, and what should the results look like?",
+    "key_insight": "Lab 4 merges two Gaussian clouds so the labels are lost, clusters them with your own k-means loop, and the result is split by a straight boundary halfway between the centroids.",
+    "misconception": "The boundary moves towards the wider cloud; in fact it sits halfway between the centroids whatever the spreads, so the wide cloud loses edge points to the tight one.",
+    "example": "Two clouds of 1000 points: mean (-4, -1) with standard deviation 0.75, and mean (3, 4) with standard deviation 2.",
+    "hook": "You generate two clouds yourself, then hide which cloud each point came from. Can your own k-means find them again?",
+    "scenes": [
+     {
+      "title": "The Lab 4 workflow",
+      "move": "picture",
+      "recipe": "pipeline",
+      "idea": "Generate two clouds, concatenate them, run your own k-means and plot the clusters with their centroids.",
+      "uses": []
+     },
+     {
+      "title": "The wide Lab 4 cloud",
+      "move": "picture",
+      "recipe": "bell-curve",
+      "idea": "The second cloud has standard deviation 2, far wider than the first cloud's 0.75.",
+      "uses": []
+     },
+     {
+      "title": "Writing the k-means loop",
+      "move": "mechanism",
+      "recipe": "cycle",
+      "idea": "Compute distances, assign, update, and stop when no label changes, with a maximum number of iterations as a safety limit.",
+      "uses": []
+     },
+     {
+      "title": "The distance falls each iteration",
+      "move": "numbers",
+      "recipe": "curve-walk",
+      "idea": "The total squared distance falls steeply and then flattens as the loop converges.",
+      "uses": []
+     },
+     {
+      "title": "Where the boundary falls",
+      "move": "example",
+      "recipe": "kmeans-run",
+      "idea": "Each point goes to its nearer centroid, so the two clusters meet along a straight line halfway between them.",
+      "uses": []
+     },
+     {
+      "title": "The boundary ignores the spread",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "The straight boundary sits halfway between the centroids, so the wide cloud loses its edge points to the tight one.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Merging the clouds hides the labels, so k-means must find the groups itself.",
+     "Stop the loop when no point changes cluster, with an iteration limit as a safety net.",
+     "The boundary between two k-means clusters is a straight line halfway between the centroids."
+    ]
+   }
+  }
+ ]
+}

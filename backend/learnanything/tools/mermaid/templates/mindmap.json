@@ -1,0 +1,111 @@
+{
+ "id": "mindmap",
+ "file": "mindmap.spec.json",
+ "title": "Mind map",
+ "summary": "One central idea with branches up to three levels deep.",
+ "use": "Topic overviews, revision summaries, brainstorming the parts of a subject.",
+ "keywords": [
+  "mind map",
+  "mindmap",
+  "overview",
+  "summary",
+  "topic",
+  "branches",
+  "brainstorm"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "root": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 40,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+   },
+   "nodes": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 40,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "parent": {
+       "type": "string",
+       "pattern": "^([A-Za-z][A-Za-z0-9_]{0,30})?$",
+       "default": ""
+      }
+     },
+     "required": [
+      "id",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 40
+   }
+  },
+  "required": [
+   "root",
+   "nodes"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "root": "Photosynthesis",
+  "nodes": [
+   {
+    "id": "in",
+    "label": "Inputs",
+    "parent": ""
+   },
+   {
+    "id": "co2",
+    "label": "Carbon dioxide",
+    "parent": "in"
+   },
+   {
+    "id": "h2o",
+    "label": "Water",
+    "parent": "in"
+   },
+   {
+    "id": "light",
+    "label": "Light energy",
+    "parent": "in"
+   },
+   {
+    "id": "out",
+    "label": "Outputs",
+    "parent": ""
+   },
+   {
+    "id": "glu",
+    "label": "Glucose",
+    "parent": "out"
+   },
+   {
+    "id": "o2",
+    "label": "Oxygen",
+    "parent": "out"
+   },
+   {
+    "id": "where",
+    "label": "Chloroplasts",
+    "parent": ""
+   }
+  ]
+ }
+}

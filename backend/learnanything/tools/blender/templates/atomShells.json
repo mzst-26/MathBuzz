@@ -1,0 +1,44 @@
+{
+ "id": "atomShells",
+ "file": "atomShells.py",
+ "title": "Atom shell model",
+ "summary": "A Bohr-style model: the nucleus and electrons placed on shells for elements 1 to 20.",
+ "use": "Electron configuration in shells (2, 8, 8, 2), atomic number, groups and periods.",
+ "keywords": [
+  "atom",
+  "electron",
+  "shell",
+  "bohr",
+  "electron configuration",
+  "nucleus",
+  "proton",
+  "element",
+  "periodic table"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "glb"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "atomicNumber": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 20,
+    "default": 11
+   },
+   "labels": {
+    "type": "boolean",
+    "default": true
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "atomicNumber": 11,
+  "labels": true
+ }
+}

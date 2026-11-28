@@ -1,0 +1,13 @@
+{
+ "kind": "points",
+ "title": {
+  "$param": "title"
+ },
+ "places": {
+  "$param": "events"
+ },
+ "focus": {
+  "$param": "focus"
+ },
+ "numbered": true
+}

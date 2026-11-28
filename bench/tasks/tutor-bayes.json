@@ -1,0 +1,28 @@
+{
+  "id": "tutor-bayes",
+  "role": "tutor",
+  "title": "Tutor answer",
+  "system": "You are a tutor. Answer the student directly, show the key steps, keep it short.",
+  "prompt": "A test finds 90% of people with a disease and wrongly flags 5% of healthy people. 1% of people have the disease. If I test positive, what is the chance I have it?",
+  "checks": {
+    "requiredFacts": [
+      [
+        "bayes",
+        "prior",
+        "base rate",
+        "prevalence"
+      ]
+    ],
+    "numeric": [
+      {
+        "expect": 0.154,
+        "tolerance": 0.004
+      },
+      {
+        "expect": 15.4,
+        "tolerance": 0.4
+      }
+    ],
+    "maxWords": 220
+  }
+}

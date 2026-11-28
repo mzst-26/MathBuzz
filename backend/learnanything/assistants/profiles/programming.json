@@ -1,0 +1,466 @@
+{
+  "id": "programming",
+  "name": "Programming",
+  "title": "Programming tutor",
+  "summary": "Teaches code with Predict, Run, Investigate, Modify, Make: you predict what code does before it runs, then trace, change and finally write it, with tests.",
+  "kind": "subject",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "programming": 6,
+      "coding": 6,
+      "code": 3,
+      "python": 6,
+      "javascript": 6,
+      "typescript": 6,
+      "java": 5,
+      "c programming": 6,
+      "cpp": 6,
+      "csharp": 6,
+      "rust": 5,
+      "golang": 6,
+      "matlab": 4,
+      "octave": 3,
+      "sql": 5,
+      "algorithm": 4,
+      "algorithms": 4,
+      "data structure": 5,
+      "data structures": 5,
+      "function": 1,
+      "loop": 3,
+      "loops": 3,
+      "recursion": 5,
+      "class": 1,
+      "api": 3,
+      "debugging": 5,
+      "debug": 4,
+      "git": 4,
+      "write a program": 6,
+      "software": 4,
+      "web development": 5,
+      "html": 4,
+      "css": 3,
+      "react": 3,
+      "notebook": 2,
+      "jupyter": 4,
+      "script": 2,
+      "compiler": 4,
+      "variable": 2,
+      "machine learning": 2,
+      "data science": 4,
+      "numerical methods": 3,
+      "pandas": 4,
+      "numpy": 4,
+      "lab": 1
+    },
+    "negative": [
+      "code of conduct",
+      "dress code",
+      "postcode",
+      "zip code",
+      "morse code"
+    ],
+    "minScore": 7
+  },
+  "teaching": [
+    {
+      "id": "prog.primm",
+      "text": "Teach each new construct in PRIMM order: predict what it prints, run it, investigate by tracing, modify one value, then make your own.",
+      "roles": [
+        "section",
+        "outline",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "code"
+      ],
+      "priority": 1,
+      "lint": "predictBeforeWrite"
+    },
+    {
+      "id": "prog.stages",
+      "text": "Teach code in 2 to 6 stages; each stage highlights at most 6 lines and explains them in plain words.",
+      "roles": [
+        "section",
+        "improver",
+        "video"
+      ],
+      "sections": [
+        "teach",
+        "code"
+      ],
+      "priority": 2,
+      "lint": "codeStaged"
+    },
+    {
+      "id": "prog.subgoals",
+      "text": "Put sub-goal labels as comments above groups of lines, such as read input or update total.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "code",
+        "toolkit"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "prog.parsons",
+      "text": "Before any write-it-yourself task, give a Parsons problem that orders lines of the same pattern.",
+      "roles": [
+        "section",
+        "outline"
+      ],
+      "sections": [
+        "code",
+        "quiz"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "prog.bug",
+      "text": "Include one debugging task per section: a short program with one planted bug from a named misconception.",
+      "roles": [
+        "section"
+      ],
+      "sections": [
+        "quiz"
+      ],
+      "priority": 5
+    },
+    {
+      "id": "prog.short",
+      "text": "Keep code lines under 80 characters, blocks under 25 lines, one statement per line, descriptive names.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "priority": 2,
+      "lint": "codeLinesShort"
+    },
+    {
+      "id": "prog.tests",
+      "text": "Every exercise has hidden tests that pass on the reference and fail on the starter.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "code",
+        "quiz",
+        "teach"
+      ],
+      "priority": 3,
+      "lint": "codeHasTests"
+    },
+    {
+      "id": "prog.tutor.hint",
+      "text": "Give hints and questions, never the full solution code or corrected program.",
+      "roles": [
+        "tutor",
+        "creator"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "prog.tutor.predict",
+      "text": "Run the students code first, then ask them to predict the value at the failing line before explaining.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "prog.tutor.small",
+      "text": "Explain at most six lines at once and point to line numbers.",
+      "roles": [
+        "tutor",
+        "video"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "prog.tutor.ran",
+      "text": "Only show code the sandbox has run; otherwise say it was checked by reading.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 4
+    }
+  ],
+  "checks": [
+    {
+      "kind": "exercise",
+      "verify": "auto"
+    },
+    {
+      "kind": "parsons",
+      "verify": "auto"
+    },
+    {
+      "kind": "predict-output",
+      "verify": "auto"
+    },
+    {
+      "kind": "trace",
+      "verify": "auto"
+    },
+    {
+      "kind": "fix-the-bug",
+      "verify": "auto"
+    },
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "code",
+      "sequence",
+      "grid",
+      "flow"
+    ],
+    "recipes": [
+      "pipeline",
+      "black-box",
+      "choice-split",
+      "table-read",
+      "hierarchy"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "jupyter",
+      "actions": [
+        "run"
+      ],
+      "templates": [
+        "dataExploration",
+        "plotFunction"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "octave",
+      "actions": [
+        "run",
+        "plot",
+        "demo"
+      ],
+      "templates": [
+        "functionPlot",
+        "gaussianData2d"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "rlang",
+      "actions": [
+        "stats"
+      ],
+      "templates": [
+        "linearModel"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "graphviz",
+      "actions": [
+        "draw"
+      ],
+      "templates": [
+        "binaryTree",
+        "stateMachine",
+        "networkGraph",
+        "dependencyGraph"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "mermaid",
+      "actions": [
+        "diagram"
+      ],
+      "templates": [
+        "sequence",
+        "classDiagram",
+        "erDiagram"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "manim",
+      "actions": [
+        "animate"
+      ],
+      "templates": [
+        "sortingAlgorithm"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "anki",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "codeOutput",
+        "basic"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "explain-line",
+      "label": "Explain this line",
+      "strategy": "explain",
+      "prompt": "Explain the chosen line in plain words: what it reads, what it changes, and why it is needed. At most six lines of context."
+    },
+    {
+      "id": "what-prints",
+      "label": "What will this print?",
+      "strategy": "quiz",
+      "tool": "jupyter",
+      "prompt": "Ask the student to predict the output first. After they answer, run the code in the sandbox and compare."
+    },
+    {
+      "id": "hint-not-code",
+      "label": "Give me a hint, not code",
+      "strategy": "hint",
+      "prompt": "Give the smallest useful hint as a question or a pointer to a line. Do not write solution code."
+    },
+    {
+      "id": "why-fail",
+      "label": "Why does my code fail?",
+      "strategy": "check",
+      "tool": "jupyter",
+      "prompt": "Run the tests, take the first failure, and ask the student what value they expect at the failing line before explaining."
+    },
+    {
+      "id": "trace-it",
+      "label": "Trace it step by step",
+      "strategy": "step",
+      "prompt": "Build a trace table of the variables for the first iterations and let the student fill the next row."
+    },
+    {
+      "id": "smaller-example",
+      "label": "Show a smaller example",
+      "strategy": "example",
+      "prompt": "Show a smaller program with the same pattern, at most eight lines, and ask what it prints."
+    }
+  ],
+  "creatorHints": [
+    "use Java instead",
+    "add a debugging exercise",
+    "more Parsons problems",
+    "make a mini project",
+    "export as notebook (Jupyter)"
+  ],
+  "workflow": [
+    {
+      "step": "warmup",
+      "label": "Predict and run yesterdays code",
+      "minutes": 5
+    },
+    {
+      "step": "walkthrough",
+      "label": "Step through the staged code walkthrough",
+      "minutes": 10
+    },
+    {
+      "step": "parsons",
+      "label": "Order the lines of a Parsons problem",
+      "minutes": 5
+    },
+    {
+      "step": "modify",
+      "label": "Modify the example to do something new",
+      "minutes": 5
+    },
+    {
+      "step": "make",
+      "label": "Write it yourself and pass the tests",
+      "minutes": 15
+    },
+    {
+      "step": "review",
+      "label": "One review card per new construct",
+      "minutes": 2
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "assign-equals",
+      "text": "= compares two values",
+      "refute": "= stores a value; == compares. x = 5 changes x, x == 5 asks a question.",
+      "concepts": [
+        "variables",
+        "conditions"
+      ]
+    },
+    {
+      "id": "box-history",
+      "text": "A variable remembers its old values",
+      "refute": "After x = 3 then x = 7, only 7 is stored. Trace it in a table to see.",
+      "concepts": [
+        "variables"
+      ]
+    },
+    {
+      "id": "off-by-one",
+      "text": "range(1, 5) includes 5",
+      "refute": "range stops before the end value: list(range(1, 5)) is 1, 2, 3, 4.",
+      "concepts": [
+        "loops"
+      ]
+    },
+    {
+      "id": "return-print",
+      "text": "print and return do the same thing",
+      "refute": "print shows text; return hands a value back to the caller. A function that only prints returns None.",
+      "concepts": [
+        "functions"
+      ]
+    },
+    {
+      "id": "base-case",
+      "text": "Recursion stops by itself",
+      "refute": "Without a base case each call makes another call until the stack overflows.",
+      "concepts": [
+        "recursion"
+      ]
+    },
+    {
+      "id": "reference-copy",
+      "text": "b = a copies a list",
+      "refute": "Both names point to one list: append to b and a changes too. Use a.copy().",
+      "concepts": [
+        "lists"
+      ]
+    }
+  ],
+  "avoid": [
+    "Write the students solution or full corrected code",
+    "Show code the sandbox has not run without saying it was checked by reading",
+    "Explain more than about six lines at once",
+    "Use one-letter names in teaching code except loop indices"
+  ],
+  "differences": [
+    "You predict what code prints before it runs",
+    "Code is taught in short highlighted stages",
+    "Parsons problems before writing from scratch",
+    "Hints and questions, never your solution written for you"
+  ],
+  "tutor": {
+    "answerGate": "hint-only",
+    "maxHintLevel": 3
+  }
+}

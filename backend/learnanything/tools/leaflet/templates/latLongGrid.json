@@ -1,0 +1,92 @@
+{
+ "id": "latLongGrid",
+ "file": "latLongGrid.spec.json",
+ "title": "Latitude and longitude grid",
+ "summary": "The world with a labelled grid, the equator, tropics and polar circles.",
+ "use": "Coordinates, reading latitude and longitude, climate belts.",
+ "keywords": [
+  "latitude",
+  "longitude",
+  "coordinates",
+  "grid",
+  "equator",
+  "tropics",
+  "meridian"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "step": {
+    "type": "string",
+    "enum": [
+     "10",
+     "15",
+     "30"
+    ],
+    "default": "30"
+   },
+   "specialLines": {
+    "type": "boolean",
+    "default": true
+   },
+   "places": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 40,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "lat": {
+       "type": "number",
+       "minimum": -85,
+       "maximum": 85
+      },
+      "lon": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "note": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 120,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "name",
+      "lat",
+      "lon"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0,
+    "maxItems": 10,
+    "default": []
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "step": "30",
+  "specialLines": true,
+  "places": [
+   {
+    "name": "Quito",
+    "lat": -0.22,
+    "lon": -78.51,
+    "note": "Almost on the equator"
+   }
+  ]
+ }
+}

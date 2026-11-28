@@ -1,0 +1,59 @@
+{
+ "id": "linearRegression",
+ "file": "linearRegression.m",
+ "title": "Least squares fit",
+ "summary": "Fits a polynomial of degree 1 to 6 to noisy data with residuals and the mean squared error.",
+ "use": "Regression, under and overfitting, residuals.",
+ "keywords": [
+  "regression",
+  "linear regression",
+  "least squares",
+  "fit",
+  "polynomial",
+  "overfitting",
+  "residual",
+  "mse"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "n": {
+    "type": "integer",
+    "minimum": 5,
+    "maximum": 200,
+    "default": 30
+   },
+   "degree": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 6,
+    "default": 2
+   },
+   "noise": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 5,
+    "default": 0.5
+   },
+   "seed": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 99999,
+    "default": 1
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "n": 30,
+  "degree": 2,
+  "noise": 0.5,
+  "seed": 1
+ }
+}

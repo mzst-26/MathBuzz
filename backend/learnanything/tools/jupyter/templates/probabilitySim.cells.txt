@@ -1,0 +1,25 @@
+# %%
+import numpy as np
+import matplotlib.pyplot as plt
+rng = np.random.default_rng(params["seed"])
+trials = params["trials"]
+if params["experiment"] == "coin":
+    outcomes = rng.integers(0, 2, trials)
+    label = "share of heads"
+elif params["experiment"] == "dice":
+    outcomes = (rng.integers(1, 7, trials) == 6).astype(int)
+    label = "share of sixes"
+else:
+    outcomes = (rng.integers(1, 7, trials) + rng.integers(1, 7, trials) == 7).astype(int)
+    label = "share of sevens with two dice"
+running = np.cumsum(outcomes) / np.arange(1, trials + 1)
+print(label, "after", trials, "trials:", round(float(running[-1]), 4))
+# %%
+plt.figure(figsize=(6, 3.5))
+plt.plot(running, color="#1d4ed8")
+plt.xscale("log")
+plt.ylim(0, 1)
+plt.xlabel("trials")
+plt.ylabel(label)
+plt.title("The share settles down as trials grow")
+plt.show()

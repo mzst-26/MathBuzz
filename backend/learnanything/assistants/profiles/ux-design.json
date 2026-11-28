@@ -1,0 +1,314 @@
+{
+ "id": "ux-design",
+ "name": "UX & visual design",
+ "title": "Design tutor",
+ "summary": "Design by looking: layouts, type and colour are sketched and compared side by side, then tested with a quick check.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "ux": 8,
+   "user experience": 8,
+   "ui design": 8,
+   "user interface": 6,
+   "wireframe": 8,
+   "figma": 8,
+   "prototype": 6,
+   "usability": 8,
+   "typography": 7,
+   "layout": 5,
+   "design system": 8,
+   "accessibility": 6,
+   "user research": 8,
+   "graphic design": 7,
+   "branding": 6,
+   "landing page": 6,
+   "visual hierarchy": 8
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "ux-de.compare",
+   "text": "Show good and weak versions side by side before the rule.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "ux-de.sketch",
+   "text": "Sketch the layout as boxes first, then refine.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "ux-de.hierarchy",
+   "text": "Teach hierarchy with three levels: size, weight, colour.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "ux-de.user",
+   "text": "Tie each choice to a user need and a small test.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "ux-de.colour",
+   "text": "Check colour for contrast and meaning together.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "ux-de.access",
+   "text": "Add one accessibility check per section.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "ux-de.noself",
+   "text": "Do not rate the design; ask five usability questions to test it.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 7
+  }
+ ],
+ "checks": [
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "self-critique",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "scene",
+   "grid",
+   "sequence",
+   "flow"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "excalidraw",
+   "actions": [
+    "board"
+   ],
+   "templates": [
+    "blankBoard",
+    "flowSketch",
+    "labelSketch",
+    "compareColumns"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "journey",
+    "flowchart",
+    "quadrant"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "typst",
+   "actions": [
+    "render"
+   ],
+   "templates": [
+    "conceptGrid",
+    "examCover"
+   ],
+   "roles": [
+    "creator"
+   ]
+  },
+  {
+   "tool": "pandoc",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "handout"
+   ],
+   "roles": [
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "compare",
+   "label": "Compare two",
+   "strategy": "visual",
+   "prompt": "Show a weak and a better layout side by side and say what changed."
+  },
+  {
+   "id": "sketch",
+   "label": "Sketch it",
+   "strategy": "practice",
+   "prompt": "Open the sketch canvas and ask me to block the layout in boxes."
+  },
+  {
+   "id": "colour",
+   "label": "Check the colours",
+   "strategy": "visual",
+   "prompt": "Open the colour lab and check contrast and harmony."
+  },
+  {
+   "id": "test",
+   "label": "How do I test it?",
+   "strategy": "step",
+   "prompt": "Give a five-user quick test with questions."
+  },
+  {
+   "id": "simpler",
+   "label": "Simpler",
+   "strategy": "simpler",
+   "prompt": "Explain with one screen and three levels of emphasis."
+  }
+ ],
+ "creatorHints": [
+  "learn UX basics",
+  "design a landing page",
+  "portfolio case study",
+  "accessible design"
+ ],
+ "workflow": [
+  {
+   "step": "compare",
+   "label": "Compare two",
+   "minutes": 4
+  },
+  {
+   "step": "sketch",
+   "label": "Sketch the layout",
+   "minutes": 8
+  },
+  {
+   "step": "colour",
+   "label": "Colour and type",
+   "minutes": 4
+  },
+  {
+   "step": "test",
+   "label": "Quick test",
+   "minutes": 4
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "pretty",
+   "text": "Good design means pretty",
+   "refute": "Good design works for the user first.",
+   "concepts": [
+    "design"
+   ]
+  },
+  {
+   "id": "more",
+   "text": "More features means better",
+   "refute": "Clear focus beats many options.",
+   "concepts": [
+    "ux"
+   ]
+  },
+  {
+   "id": "users",
+   "text": "Everyone is like me",
+   "refute": "Test with real users from your audience.",
+   "concepts": [
+    "research"
+   ]
+  }
+ ],
+ "avoid": [
+  "Rate the design",
+  "Give rules without examples",
+  "Skip accessibility"
+ ],
+ "differences": [
+  "Side-by-side good and weak",
+  "Boxes first, details later",
+  "Contrast checks",
+  "Quick tests"
+ ],
+ "toolkit": {
+  "first": [
+   "colour-lab",
+   "paint-canvas",
+   "sketch-scene",
+   "shape-lab"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

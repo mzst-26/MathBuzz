@@ -1,0 +1,51 @@
+/* The create flow (module/create/CreateForm.tsx and LearningPrefs.tsx): one question box with its toolbar inside,
+   a quiet row of options under it, and the learning style as compact segmented choices. Tokens only. */
+
+/* ---------- step 1: the question box ---------- */
+.la-composer{max-width:52rem}
+.la-composer .la-q-label{font-size:clamp(1.375rem,calc(1.1rem + .5vw*var(--k)),1.875rem);margin-bottom:12px}
+.la-qbox{border:1px solid var(--line2);border-radius:14px;background:var(--bg);transition:border-color .15s ease,box-shadow .15s ease}
+.la-qbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.la-composer.drag .la-qbox{border-style:dashed;border-color:var(--accent);background:var(--cwbg)}
+.la-qbox textarea{display:block;width:100%;box-sizing:border-box;border:0;background:transparent;min-height:5.5rem;padding:14px 16px 6px;resize:vertical;font-size:1.0625rem}
+.la-qbox textarea:focus,.la-qbox textarea:focus-visible{outline:none}
+.la-qbox .la-pills{margin:0;padding:0 12px 6px}
+.la-qbar{display:flex;align-items:center;gap:8px;padding:6px 8px 8px 8px}
+.la-qbar .pri{margin-left:auto;padding-inline:20px;border-radius:10px}
+.la-attach{display:inline-flex;align-items:center;gap:6px;border-color:transparent;background:transparent;color:var(--mute);min-height:38px;padding:4px 10px}
+.la-attach:hover{background:var(--panel);border-color:transparent;color:var(--ink)}
+.la-composer .la-opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
+.la-composer .la-opts label{display:inline-flex;align-items:center;gap:8px;font-size:0.8125rem;font-weight:600;color:var(--mute)}
+.la-composer .la-opts select,.la-composer .la-opts input[type=date]{min-width:0;min-height:36px;padding:4px 10px;font-size:0.875rem}
+.la-more{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 10px;border-color:transparent;background:transparent;color:var(--blue);font-size:0.875rem;font-weight:600}
+.la-more:hover{background:var(--panel);border-color:transparent}
+.la-composer .la-examples{margin-top:14px}
+.la-composer .la-examples button{min-height:32px;font-size:0.8125rem;color:var(--mute);border-color:var(--line)}
+.la-composer .la-examples button:hover{color:var(--ink);border-color:var(--accent)}
+@media(max-width:520px){.la-qbar{flex-wrap:wrap}.la-qbar .pri{width:100%}}
+
+/* ---------- step 2: learning style ---------- */
+.la-learn{display:grid;gap:16px}
+.la-learn-h{margin:0;font-size:clamp(1.25rem,calc(1.05rem + .4vw*var(--k)),1.625rem)}
+.la-learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:16px 28px}
+.la-choice{border:0;margin:0;padding:0;display:grid;gap:6px;align-content:start;min-width:0}
+.la-choice legend,.la-choice-label{padding:0;margin-bottom:6px;font-family:var(--f-ui);font-weight:600;font-size:0.875rem;color:var(--ink)}
+.la-seg{display:flex;padding:3px;gap:2px;border-radius:10px;background:var(--panel2);font-family:var(--f-ui)}
+.la-seg label{flex:1 1 0;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:4px 8px;border-radius:8px;font-size:0.8125rem;font-weight:var(--w-ui);color:var(--mute);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.la-seg label:hover{color:var(--ink)}
+.la-seg label.on{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px var(--shadow)}
+.la-seg input{position:absolute;opacity:0;width:1px;height:1px}
+.la-seg label:focus-within{outline:var(--focus-w) solid var(--focus);outline-offset:1px}
+.la-seg-help{font-family:var(--f-ui);font-size:0.75rem;color:var(--mute);min-height:1.2em}
+.la-choice input[type=range]{width:100%;accent-color:var(--accent)}
+.la-preview{padding:10px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-family:var(--f-ui);font-size:0.875rem}
+.la-steps-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.la-steps-nav .pri{margin-left:auto;padding-inline:22px}
+
+/* step change: a short slide and fade */
+.la-step{animation:la-step-in .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes la-step-in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.la-step{animation:none}}
+.la-composer .la-examples{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.la-composer .la-examples button{flex:none}
+.la-composer .la-opts{gap:8px 20px}

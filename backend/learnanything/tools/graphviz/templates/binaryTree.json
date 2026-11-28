@@ -1,0 +1,76 @@
+{
+ "id": "binaryTree",
+ "file": "binaryTree.py",
+ "title": "Binary tree",
+ "summary": "A binary search tree or heap built from a list of numbers, with optional highlighted values.",
+ "use": "Data structures lessons: BST insertion order, heaps, level order trees.",
+ "keywords": [
+  "binary tree",
+  "bst",
+  "binary search tree",
+  "heap",
+  "tree",
+  "node",
+  "insert",
+  "data structure"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "values": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": -999,
+     "maximum": 999
+    },
+    "minItems": 1,
+    "maxItems": 31
+   },
+   "kind": {
+    "type": "string",
+    "enum": [
+     "bst",
+     "minHeap",
+     "levelOrder"
+    ],
+    "default": "bst"
+   },
+   "highlight": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": -999,
+     "maximum": 999
+    },
+    "minItems": 0,
+    "maxItems": 31,
+    "default": []
+   }
+  },
+  "required": [
+   "values"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "values": [
+   50,
+   30,
+   70,
+   20,
+   40,
+   60,
+   80
+  ],
+  "kind": "bst",
+  "highlight": [
+   40
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "id": "conceptGrid",
+ "file": "conceptGrid.typ",
+ "title": "Comparison grid",
+ "summary": "A table comparing items across the same attributes.",
+ "use": "Compare and contrast.",
+ "keywords": [
+  "compare",
+  "contrast",
+  "table",
+  "grid",
+  "differences",
+  "versus"
+ ],
+ "version": 1,
+ "outputs": [
+  "pdf"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 80,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "columns": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60,
+     "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+    },
+    "minItems": 2,
+    "maxItems": 5
+   },
+   "rows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "cells": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120,
+        "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+       },
+       "minItems": 2,
+       "maxItems": 5
+      }
+     },
+     "required": [
+      "name",
+      "cells"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 12
+   }
+  },
+  "required": [
+   "title",
+   "columns",
+   "rows"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Mitosis and meiosis",
+  "columns": [
+   "Mitosis",
+   "Meiosis"
+  ],
+  "rows": [
+   {
+    "name": "Divisions",
+    "cells": [
+     "one",
+     "two"
+    ]
+   },
+   {
+    "name": "Daughter cells",
+    "cells": [
+     "2",
+     "4"
+    ]
+   }
+  ]
+ }
+}

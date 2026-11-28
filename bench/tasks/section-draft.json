@@ -1,0 +1,52 @@
+{
+  "id": "section-draft",
+  "role": "section",
+  "title": "JSON section draft",
+  "system": "Reply with one JSON object only, no other text.",
+  "prompt": "Draft a short lesson section on the mean as a balance point. Return JSON with title (string), summary (string) and steps (a list of 2 to 4 objects with heading and text).",
+  "schema": {
+    "type": "object",
+    "required": [
+      "title",
+      "summary",
+      "steps"
+    ],
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 3
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 10
+      },
+      "steps": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 4,
+        "items": {
+          "type": "object",
+          "required": [
+            "heading",
+            "text"
+          ],
+          "properties": {
+            "heading": {
+              "type": "string",
+              "minLength": 2
+            },
+            "text": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "requiredFacts": [
+      "mean"
+    ]
+  }
+}

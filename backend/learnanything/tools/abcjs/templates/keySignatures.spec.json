@@ -1,0 +1,15 @@
+{
+ "kind": "keySignatures",
+ "keys": {
+  "$param": "keys"
+ },
+ "clef": {
+  "$param": "clef"
+ },
+ "showRelative": {
+  "$param": "showRelative"
+ },
+ "hideNames": {
+  "$param": "hideNames"
+ }
+}

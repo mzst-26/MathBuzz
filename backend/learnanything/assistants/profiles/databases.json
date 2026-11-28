@@ -1,0 +1,306 @@
+{
+ "id": "databases",
+ "name": "Databases & SQL",
+ "title": "Database tutor",
+ "summary": "Tables you can see: rows move through each query as pictures, then the SQL, then the joins drawn out.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "sql": 8,
+   "database": 7,
+   "databases": 8,
+   "mysql": 8,
+   "postgres": 8,
+   "sqlite": 8,
+   "query": 4,
+   "join": 5,
+   "primary key": 8,
+   "foreign key": 8,
+   "normalisation": 8,
+   "normalization": 8,
+   "er diagram": 8,
+   "nosql": 8,
+   "mongodb": 8,
+   "index": 2,
+   "transaction": 4,
+   "schema": 4
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "datab.rows",
+   "text": "Show a small table of five rows and move the rows through each query step by step.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "datab.join",
+   "text": "Draw joins as two tables with matching keys joined by lines before the SQL.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "datab.order",
+   "text": "Teach the logical order: from, where, group, having, select, order.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "datab.er",
+   "text": "Design with an entity diagram before creating tables.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "datab.predict",
+   "text": "Ask for the result rows before running the query.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "quiz",
+    "teach"
+   ]
+  },
+  {
+   "id": "datab.bug",
+   "text": "Show one wrong result from a wrong join or missing where.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach",
+    "code"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "predict-output",
+   "verify": "auto"
+  },
+  {
+   "kind": "trace",
+   "verify": "auto"
+  },
+  {
+   "kind": "fix-the-bug",
+   "verify": "auto"
+  },
+  {
+   "kind": "parsons",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "code",
+   "grid",
+   "flow",
+   "process"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "erDiagram",
+    "flowchart"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "hierarchy",
+    "dependencyGraph"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "codeOutput",
+    "basic"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "jupyter",
+   "actions": [
+    "run"
+   ],
+   "templates": [
+    "dataExploration"
+   ],
+   "roles": []
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "rows",
+   "label": "Show the rows",
+   "strategy": "visual",
+   "prompt": "Show the rows before and after this query."
+  },
+  {
+   "id": "join",
+   "label": "Draw the join",
+   "strategy": "visual",
+   "prompt": "Draw the two tables and the matching keys for this join."
+  },
+  {
+   "id": "er",
+   "label": "Design with a diagram",
+   "strategy": "step",
+   "prompt": "Draw the entity diagram first, then list the tables."
+  },
+  {
+   "id": "predict",
+   "label": "Predict the result",
+   "strategy": "check",
+   "prompt": "Ask me how many rows come back and why, then run it."
+  },
+  {
+   "id": "simpler",
+   "label": "Simpler",
+   "strategy": "simpler",
+   "prompt": "Explain with a spreadsheet and a lookup."
+  }
+ ],
+ "creatorHints": [
+  "SQL for beginners",
+  "database design module",
+  "joins confuse me",
+  "normalisation"
+ ],
+ "workflow": [
+  {
+   "step": "rows",
+   "label": "See the rows",
+   "minutes": 4
+  },
+  {
+   "step": "predict",
+   "label": "Predict",
+   "minutes": 3
+  },
+  {
+   "step": "write",
+   "label": "Write the query",
+   "minutes": 6
+  },
+  {
+   "step": "bug",
+   "label": "Fix a wrong result",
+   "minutes": 5
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "null",
+   "text": "NULL equals NULL",
+   "refute": "Use IS NULL; NULL means unknown.",
+   "concepts": [
+    "nulls"
+   ]
+  },
+  {
+   "id": "inner",
+   "text": "Join keeps all rows",
+   "refute": "An inner join keeps only matches; a left join keeps all left rows.",
+   "concepts": [
+    "joins"
+   ]
+  },
+  {
+   "id": "key",
+   "text": "A primary key can repeat",
+   "refute": "It must be unique and not null.",
+   "concepts": [
+    "keys"
+   ]
+  }
+ ],
+ "avoid": [
+  "Write queries without a result picture",
+  "Give long queries",
+  "Skip the entity diagram"
+ ],
+ "differences": [
+  "Rows shown moving through queries",
+  "Joins drawn as lines",
+  "Design with diagrams first",
+  "Predict then run"
+ ],
+ "toolkit": {
+  "first": [
+   "process-stepper",
+   "sort-visualiser",
+   "bit-flipper",
+   "sketch-scene"
+  ],
+  "avoid": [
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "id": "skeletal3d",
+ "file": "skeletal3d.spec.json",
+ "title": "Stick model",
+ "summary": "A light stick or line model, good for larger molecules.",
+ "use": "Larger molecules such as glucose or aspirin where balls hide the shape.",
+ "keywords": [
+  "stick",
+  "line",
+  "wireframe",
+  "skeleton"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "molecule": {
+    "type": "string",
+    "enum": [
+     "ammonia",
+     "aspirin",
+     "benzene",
+     "bromoethane",
+     "butan1ol",
+     "butane",
+     "butanoicAcid",
+     "caffeine",
+     "carbonDioxide",
+     "chloromethane",
+     "cisBut2ene",
+     "cyclohexane",
+     "dAlanine",
+     "dimethylEther",
+     "ethanal",
+     "ethanamide",
+     "ethane",
+     "ethanoicAcid",
+     "ethanol",
+     "ethene",
+     "ethylEthanoate",
+     "ethylamine",
+     "ethyne",
+     "glucose",
+     "glycine",
+     "hydrogenPeroxide",
+     "lAlanine",
+     "methanal",
+     "methane",
+     "methanoicAcid",
+     "methanol",
+     "methylamine",
+     "methylpropane",
+     "paracetamol",
+     "pentane",
+     "phenol",
+     "propan1ol",
+     "propan2ol",
+     "propane",
+     "propanoicAcid",
+     "propanone",
+     "propene",
+     "rLacticAcid",
+     "sLacticAcid",
+     "transBut2ene",
+     "urea",
+     "water"
+    ]
+   },
+   "style": {
+    "type": "string",
+    "enum": [
+     "stick",
+     "line"
+    ],
+    "default": "stick"
+   },
+   "spin": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [
+   "molecule"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "molecule": "glucose",
+  "style": "stick",
+  "spin": false
+ }
+}

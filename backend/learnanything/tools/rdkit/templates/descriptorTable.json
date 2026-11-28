@@ -1,0 +1,44 @@
+{
+ "id": "descriptorTable",
+ "file": "descriptorTable.py",
+ "title": "Property table",
+ "summary": "Weight, logP, polar surface area, donors, acceptors and rings for up to 10 molecules.",
+ "use": "Compare properties.",
+ "keywords": [
+  "properties",
+  "table",
+  "weight",
+  "logp",
+  "lipinski",
+  "descriptors"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "smiles": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9@+\\-\\[\\]\\(\\)=#%/\\\\.:*]{1,200}$"
+    },
+    "minItems": 1,
+    "maxItems": 10
+   }
+  },
+  "required": [
+   "smiles"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "smiles": [
+   "CCO",
+   "CC(=O)O"
+  ]
+ }
+}

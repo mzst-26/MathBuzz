@@ -1,0 +1,47 @@
+{
+  "id": "learning-rate",
+  "title": "The learning rate in gradient descent",
+  "kind": "toolkit",
+  "heading": "The learning rate sets how big each step downhill is",
+  "focus": "a step size that is too small is slow and one that is too large overshoots the minimum",
+  "steps": [
+    "a step is the slope times the learning rate",
+    "too small is slow",
+    "too large overshoots"
+  ],
+  "concepts": [
+    {
+      "key": "lr",
+      "name": "Learning rate",
+      "summary": "The size of each update step in gradient descent."
+    }
+  ],
+  "passages": "",
+  "wordsPerStep": 70,
+  "checks": {
+    "requiredFacts": [
+      [
+        "step",
+        "update"
+      ],
+      [
+        "small",
+        "slow"
+      ],
+      [
+        "large",
+        "overshoot",
+        "diverge"
+      ]
+    ],
+    "checkKeys": [
+      [
+        "step",
+        "size",
+        "rate",
+        "overshoot",
+        "slow"
+      ]
+    ]
+  }
+}

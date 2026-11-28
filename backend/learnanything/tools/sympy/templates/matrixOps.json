@@ -1,0 +1,73 @@
+{
+ "id": "matrixOps",
+ "file": "matrixOps.py",
+ "title": "Matrix operations",
+ "summary": "Determinant, inverse, eigenvalues, reduced row echelon form, transpose or rank of a small matrix.",
+ "use": "Linear algebra with exact fractions.",
+ "keywords": [
+  "matrix",
+  "determinant",
+  "inverse",
+  "eigen",
+  "eigenvalue",
+  "eigenvector",
+  "rref",
+  "row reduce",
+  "rank",
+  "transpose",
+  "linear algebra"
+ ],
+ "version": 1,
+ "outputs": [
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "matrix": {
+    "type": "array",
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "minItems": 1,
+     "maxItems": 5
+    },
+    "minItems": 1,
+    "maxItems": 5
+   },
+   "operation": {
+    "type": "string",
+    "enum": [
+     "determinant",
+     "inverse",
+     "eigen",
+     "rref",
+     "transpose",
+     "rank"
+    ],
+    "default": "determinant"
+   }
+  },
+  "required": [
+   "matrix"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "matrix": [
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "operation": "eigen"
+ }
+}

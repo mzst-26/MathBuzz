@@ -1,0 +1,97 @@
+{
+ "id": "rhythmPattern",
+ "file": "rhythmPattern.py",
+ "title": "Rhythm pattern",
+ "summary": "A rhythm on one pitch, bars checked.",
+ "use": "Rhythm reading and clapping.",
+ "keywords": [
+  "rhythm",
+  "bar",
+  "beat",
+  "time signature",
+  "clap",
+  "duration"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "mid",
+  "ly"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "time": {
+    "type": "string",
+    "enum": [
+     "2/4",
+     "3/4",
+     "4/4",
+     "6/8"
+    ],
+    "default": "4/4"
+   },
+   "bars": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 8,
+    "default": 2
+   },
+   "durations": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "1",
+      "2",
+      "4",
+      "8",
+      "16",
+      "2.",
+      "4.",
+      "8.",
+      "r2",
+      "r4",
+      "r8",
+      "r1"
+     ]
+    },
+    "minItems": 1,
+    "maxItems": 64
+   },
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[A-Za-z0-9 .,:'()-]*$",
+    "default": ""
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 30,
+    "maximum": 220,
+    "default": 90
+   }
+  },
+  "required": [
+   "durations"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "time": "4/4",
+  "bars": 2,
+  "durations": [
+   "4",
+   "4",
+   "2",
+   "8",
+   "8",
+   "8",
+   "8",
+   "2"
+  ],
+  "title": "Rhythm 1",
+  "tempo": 80
+ }
+}

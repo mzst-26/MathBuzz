@@ -1,0 +1,15 @@
+{
+ "kind": "vectors",
+ "a": {
+  "$param": "a"
+ },
+ "b": {
+  "$param": "b"
+ },
+ "showDifference": {
+  "$param": "showDifference"
+ },
+ "showComponents": {
+  "$param": "showComponents"
+ }
+}

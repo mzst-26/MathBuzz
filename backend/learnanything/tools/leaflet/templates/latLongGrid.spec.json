@@ -1,0 +1,12 @@
+{
+ "kind": "grid",
+ "step": {
+  "$param": "step"
+ },
+ "specialLines": {
+  "$param": "specialLines"
+ },
+ "places": {
+  "$param": "places"
+ }
+}

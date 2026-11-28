@@ -1,0 +1,399 @@
+{
+  "id": "business",
+  "name": "Business and economics",
+  "title": "Business and economics tutor",
+  "summary": "Opens with a short realistic case and a decision, shows every model in words, on a graph with sliders and with verified numbers, then comes back to the decision.",
+  "kind": "subject",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "economics": 8,
+      "microeconomics": 8,
+      "macroeconomics": 8,
+      "supply": 3,
+      "demand": 3,
+      "supply and demand": 7,
+      "elasticity": 7,
+      "market": 3,
+      "markets": 3,
+      "gdp": 6,
+      "inflation": 6,
+      "finance": 6,
+      "financial": 4,
+      "accounting": 7,
+      "marketing": 7,
+      "management": 4,
+      "strategy": 2,
+      "npv": 7,
+      "investment": 4,
+      "entrepreneurship": 7,
+      "case study": 4,
+      "mba": 8,
+      "business": 6,
+      "game theory": 6,
+      "interest rates": 5,
+      "monetary policy": 7,
+      "fiscal policy": 7,
+      "profit": 4,
+      "revenue": 4,
+      "cost curves": 7,
+      "startup": 4
+    },
+    "negative": [
+      "business logic layer"
+    ],
+    "minScore": 7
+  },
+  "teaching": [
+    {
+      "id": "bus.case",
+      "text": "Open with a short realistic case: a decision-maker, a constraint, some data and a decision question; return to it at the end.",
+      "roles": [
+        "section",
+        "outline",
+        "improver"
+      ],
+      "sections": [
+        "teach"
+      ],
+      "priority": 1,
+      "lint": "caseOpener"
+    },
+    {
+      "id": "bus.three",
+      "text": "Show every model in three forms: words, a graph with sliders, and a numeric example with verified numbers.",
+      "roles": [
+        "section",
+        "improver",
+        "video"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 2,
+      "lint": "wordsGraphNumbers"
+    },
+    {
+      "id": "bus.shift",
+      "text": "When a graph changes, say which curve moves, which way and why: a shift versus a movement along.",
+      "roles": [
+        "section",
+        "tutor",
+        "video"
+      ],
+      "sections": [
+        "teach",
+        "toolkit",
+        "quiz"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "bus.sim",
+      "text": "Include one classroom-experiment style simulation where the student makes choices and sees the market outcome.",
+      "roles": [
+        "section",
+        "outline"
+      ],
+      "sections": [
+        "teach",
+        "connections"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "bus.normative",
+      "text": "Separate positive statements, what is, from normative ones, what should be, and label them.",
+      "roles": [
+        "section",
+        "tutor",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "connections"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "bus.sensitivity",
+      "text": "Financial calculations show the formula, an inputs table and a sensitivity check, such as the rate one point higher.",
+      "roles": [
+        "section",
+        "tutor"
+      ],
+      "sections": [
+        "toolkit",
+        "quiz",
+        "teach"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "bus.tutor.data",
+      "text": "Never invent company data or current statistics; use the materials or clearly labelled fictional data.",
+      "roles": [
+        "tutor",
+        "creator"
+      ],
+      "priority": 1
+    }
+  ],
+  "checks": [
+    {
+      "kind": "numeric",
+      "verify": "auto"
+    },
+    {
+      "kind": "curve-shift",
+      "verify": "auto"
+    },
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    },
+    {
+      "kind": "decision-memo",
+      "verify": "rubric"
+    },
+    {
+      "kind": "quantity",
+      "verify": "auto"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "plot",
+      "bars",
+      "table",
+      "flow"
+    ],
+    "recipes": [
+      "choice-split",
+      "compare-two",
+      "weighted-sum",
+      "worked-calc",
+      "line-fit"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "rlang",
+      "actions": [
+        "stats"
+      ],
+      "templates": [
+        "linearModel"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "octave",
+      "actions": [
+        "run",
+        "plot",
+        "demo"
+      ],
+      "templates": [
+        "functionPlot",
+        "linearRegression"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "jsxgraph",
+      "actions": [
+        "explore"
+      ],
+      "templates": [
+        "sliderFunction",
+        "tangentLine"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "graphviz",
+      "actions": [
+        "draw"
+      ],
+      "templates": [
+        "decisionTree"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "mermaid",
+      "actions": [
+        "diagram"
+      ],
+      "templates": [
+        "quadrant",
+        "gantt"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "libreoffice",
+      "actions": [
+        "convert"
+      ],
+      "templates": [
+        "toPdf",
+        "toDocx"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "typst",
+      "actions": [
+        "render"
+      ],
+      "templates": [
+        "conceptGrid"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "pandoc",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "handout",
+        "revisionSheet"
+      ],
+      "roles": [
+        "creator"
+      ]
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "on-graph",
+      "label": "Show it on the graph",
+      "strategy": "visual",
+      "tool": "jsxgraph",
+      "prompt": "Show this on a supply and demand or cost graph and say which curve moves, which way and why."
+    },
+    {
+      "id": "run-numbers",
+      "label": "Run the numbers with different inputs",
+      "strategy": "example",
+      "prompt": "Recompute the example with one input changed and show the inputs table and how the result moved. Every number checked."
+    },
+    {
+      "id": "manager",
+      "label": "What would a manager decide?",
+      "strategy": "context",
+      "prompt": "Ask the student what the decision-maker in the case should do, and which evidence and risks support it, before giving a view."
+    },
+    {
+      "id": "other-side",
+      "label": "Argue the other side",
+      "strategy": "explain",
+      "prompt": "Give the strongest argument against the students position, labelled as positive or normative."
+    },
+    {
+      "id": "real-world",
+      "label": "Real-world example",
+      "strategy": "connect",
+      "prompt": "Give an example from the students materials; if none exists, a clearly labelled fictional one."
+    },
+    {
+      "id": "quiz-me",
+      "label": "Quiz me",
+      "strategy": "quiz",
+      "prompt": "Ask one question at a time, including one curve-shift question."
+    }
+  ],
+  "creatorHints": [
+    "use UK data from my slides",
+    "add a case on ...",
+    "spreadsheet of the model",
+    "exam-style essay questions"
+  ],
+  "workflow": [
+    {
+      "step": "case",
+      "label": "Read the case and its decision question",
+      "minutes": 3
+    },
+    {
+      "step": "model",
+      "label": "The model in words, on a graph and with numbers",
+      "minutes": 10
+    },
+    {
+      "step": "simulate",
+      "label": "Play the market simulation",
+      "minutes": 5
+    },
+    {
+      "step": "memo",
+      "label": "Back to the case: write a short decision memo",
+      "minutes": 10
+    },
+    {
+      "step": "drills",
+      "label": "Spaced curve-shift drills",
+      "minutes": 3
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "price-demand",
+      "text": "A price rise makes demand fall",
+      "refute": "A price rise moves along the demand curve, so quantity demanded falls; demand itself shifts only when other factors change.",
+      "concepts": [
+        "demand",
+        "supply and demand"
+      ]
+    },
+    {
+      "id": "profit-revenue",
+      "text": "Profit is the same as revenue",
+      "refute": "Profit is revenue minus costs: a firm with 1 million revenue and 1.2 million costs makes a loss.",
+      "concepts": [
+        "profit",
+        "accounting"
+      ]
+    },
+    {
+      "id": "sunk-costs",
+      "text": "Sunk costs should count in a decision",
+      "refute": "Money already spent cannot be recovered whatever you choose, so only future costs and benefits matter.",
+      "concepts": [
+        "costs",
+        "decisions"
+      ]
+    },
+    {
+      "id": "gdp-welfare",
+      "text": "GDP measures welfare",
+      "refute": "GDP counts market output; it leaves out unpaid work, inequality and environmental damage.",
+      "concepts": [
+        "gdp"
+      ]
+    }
+  ],
+  "avoid": [
+    "Invent company data or current statistics",
+    "Give investment advice",
+    "Present normative claims as theory"
+  ],
+  "differences": [
+    "Every topic starts with a case and a decision",
+    "Models in words, on a graph and with verified numbers",
+    "Graph questions: which curve moves, which way, why",
+    "Positive and normative claims kept apart"
+  ],
+  "tutor": {
+    "answerGate": "two-attempts",
+    "maxHintLevel": 3
+  }
+}

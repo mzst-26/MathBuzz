@@ -1,0 +1,43 @@
+{
+ "id": "integrateSteps",
+ "file": "integrateSteps.py",
+ "title": "Integrate with steps",
+ "summary": "An indefinite integral with each rule used (substitution, by parts, power rule...).",
+ "use": "Find an antiderivative and see the method.",
+ "keywords": [
+  "integrate",
+  "integral",
+  "antiderivative",
+  "indefinite",
+  "by parts",
+  "substitution",
+  "primitive"
+ ],
+ "version": 1,
+ "outputs": [
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "expression": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "variable": {
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$",
+    "default": "x"
+   }
+  },
+  "required": [
+   "expression"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "expression": "x sin(x)",
+  "variable": "x"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "kind": "melody",
+ "title": {
+  "$param": "title"
+ },
+ "key": {
+  "$param": "key"
+ },
+ "time": {
+  "$param": "time"
+ },
+ "notes": {
+  "$param": "notes"
+ },
+ "clef": {
+  "$param": "clef"
+ },
+ "tempo": {
+  "$param": "tempo"
+ },
+ "hidden": true
+}

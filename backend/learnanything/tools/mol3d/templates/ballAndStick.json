@@ -1,0 +1,93 @@
+{
+ "id": "ballAndStick",
+ "file": "ballAndStick.spec.json",
+ "title": "Ball and stick model",
+ "summary": "One molecule as balls (atoms) and sticks (bonds), rotatable.",
+ "use": "Showing the 3D shape and bonding of a small molecule.",
+ "keywords": [
+  "ball and stick",
+  "molecule",
+  "3d",
+  "structure",
+  "shape",
+  "bonds"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "molecule": {
+    "type": "string",
+    "enum": [
+     "ammonia",
+     "aspirin",
+     "benzene",
+     "bromoethane",
+     "butan1ol",
+     "butane",
+     "butanoicAcid",
+     "caffeine",
+     "carbonDioxide",
+     "chloromethane",
+     "cisBut2ene",
+     "cyclohexane",
+     "dAlanine",
+     "dimethylEther",
+     "ethanal",
+     "ethanamide",
+     "ethane",
+     "ethanoicAcid",
+     "ethanol",
+     "ethene",
+     "ethylEthanoate",
+     "ethylamine",
+     "ethyne",
+     "glucose",
+     "glycine",
+     "hydrogenPeroxide",
+     "lAlanine",
+     "methanal",
+     "methane",
+     "methanoicAcid",
+     "methanol",
+     "methylamine",
+     "methylpropane",
+     "paracetamol",
+     "pentane",
+     "phenol",
+     "propan1ol",
+     "propan2ol",
+     "propane",
+     "propanoicAcid",
+     "propanone",
+     "propene",
+     "rLacticAcid",
+     "sLacticAcid",
+     "transBut2ene",
+     "urea",
+     "water"
+    ]
+   },
+   "labels": {
+    "type": "boolean",
+    "default": false
+   },
+   "spin": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [
+   "molecule"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "molecule": "ethanol",
+  "labels": true,
+  "spin": false
+ }
+}

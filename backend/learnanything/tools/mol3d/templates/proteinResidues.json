@@ -1,0 +1,54 @@
+{
+ "id": "proteinResidues",
+ "file": "proteinResidues.spec.json",
+ "title": "Protein with highlighted residues",
+ "summary": "A protein cartoon with chosen residues drawn as sticks.",
+ "use": "Active sites, mutations, binding residues.",
+ "keywords": [
+  "residue",
+  "amino acid",
+  "active site",
+  "mutation",
+  "binding"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "protein": {
+    "type": "string",
+    "enum": [
+     "1A8O",
+     "2BEG",
+     "1LCD"
+    ]
+   },
+   "residues": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 2000
+    },
+    "minItems": 1,
+    "maxItems": 20
+   }
+  },
+  "required": [
+   "protein",
+   "residues"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "protein": "1A8O",
+  "residues": [
+   178,
+   179,
+   180
+  ]
+ }
+}

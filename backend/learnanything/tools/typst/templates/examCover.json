@@ -1,0 +1,67 @@
+{
+ "id": "examCover",
+ "file": "examCover.typ",
+ "title": "Exam cover sheet",
+ "summary": "Title, time, marks and instructions for a timed practice.",
+ "use": "Start page of a mock exam.",
+ "keywords": [
+  "exam",
+  "cover",
+  "timed",
+  "mock",
+  "instructions",
+  "marks"
+ ],
+ "version": 1,
+ "outputs": [
+  "pdf"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 80,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "minutes": {
+    "type": "integer",
+    "minimum": 5,
+    "maximum": 240
+   },
+   "marks": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 300
+   },
+   "instructions": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+    },
+    "minItems": 0,
+    "maxItems": 8,
+    "default": []
+   }
+  },
+  "required": [
+   "title",
+   "minutes",
+   "marks"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Biology mock",
+  "minutes": 45,
+  "marks": 40,
+  "instructions": [
+   "Answer all questions.",
+   "Show your working."
+  ]
+ }
+}

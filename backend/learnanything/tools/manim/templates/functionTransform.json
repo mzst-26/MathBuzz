@@ -1,0 +1,93 @@
+{
+ "id": "functionTransform",
+ "file": "functionTransform.py",
+ "title": "Function transformation",
+ "summary": "Morphs y = f(x) into y = a f(b(x - h)) + k so stretches and shifts can be seen.",
+ "use": "Transformations of graphs: stretch, reflect, shift.",
+ "keywords": [
+  "transformation",
+  "transform",
+  "shift",
+  "stretch",
+  "reflect",
+  "translate",
+  "graph",
+  "function"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "function": {
+    "type": "string",
+    "enum": [
+     "x^2",
+     "x^3",
+     "sin",
+     "cos",
+     "exp",
+     "ln",
+     "abs",
+     "sqrt"
+    ],
+    "default": "x^2"
+   },
+   "a": {
+    "type": "number",
+    "minimum": -5,
+    "maximum": 5,
+    "default": 1
+   },
+   "b": {
+    "type": "number",
+    "minimum": -5,
+    "maximum": 5,
+    "default": 1
+   },
+   "h": {
+    "type": "number",
+    "minimum": -5,
+    "maximum": 5,
+    "default": 0
+   },
+   "k": {
+    "type": "number",
+    "minimum": -5,
+    "maximum": 5,
+    "default": 0
+   },
+   "xRange": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": -20,
+     "maximum": 20
+    },
+    "minItems": 2,
+    "maxItems": 2,
+    "default": [
+     -5,
+     5
+    ]
+   }
+  },
+  "required": [
+   "function"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "function": "x^2",
+  "a": 2,
+  "b": 1,
+  "h": 1,
+  "k": -3,
+  "xRange": [
+   -5,
+   5
+  ]
+ }
+}

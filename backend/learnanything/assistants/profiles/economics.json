@@ -1,0 +1,314 @@
+{
+ "id": "economics",
+ "name": "Economics",
+ "title": "Economics tutor",
+ "summary": "See the curves move: supply, demand and growth are graphs you drag, then the story, then the evaluation.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "economics": 8,
+   "supply and demand": 8,
+   "elasticity": 8,
+   "gdp": 7,
+   "inflation": 7,
+   "macroeconomics": 8,
+   "microeconomics": 8,
+   "monopoly": 6,
+   "market failure": 8,
+   "fiscal policy": 8,
+   "monetary policy": 8,
+   "opportunity cost": 8,
+   "game theory": 8,
+   "trade": 3,
+   "unemployment": 6,
+   "externality": 8,
+   "a-level economics": 8
+  },
+  "negative": [
+   "home economics"
+  ],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "econo.drag",
+   "text": "Show the graph first and let the student shift curves before the story.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "econo.chain",
+   "text": "Explain a policy as a chain: change, effect, effect, outcome.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "econo.real",
+   "text": "Give one real example with numbers for each idea.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "econo.evaluate",
+   "text": "End each topic with an evaluation: for, against, depends on, and a judgement.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "econo.assume",
+   "text": "State the assumption of each model before using it.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "econo.words",
+   "text": "Draw diagrams with labelled axes and say what a shift means in words.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "econo.neutral",
+   "text": "Present policy arguments from several views.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 7
+  }
+ ],
+ "checks": [
+  {
+   "kind": "expression",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "explain-back",
+   "verify": "auto"
+  },
+  {
+   "kind": "curve-shift",
+   "verify": "auto"
+  },
+  {
+   "kind": "exam-question",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "plot",
+   "flow",
+   "sequence",
+   "cycle"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "jsxgraph",
+   "actions": [
+    "explore"
+   ],
+   "templates": [
+    "sliderFunction",
+    "normalArea"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "causeEffect",
+    "flowchart"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "quadrant",
+    "xyChart",
+    "flowchart"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "octave",
+   "actions": [
+    "plot"
+   ],
+   "templates": [
+    "functionPlot"
+   ],
+   "roles": []
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "shift",
+   "label": "Shift the curve",
+   "strategy": "visual",
+   "prompt": "Draw the graph and ask me which curve shifts and which way, then show it."
+  },
+  {
+   "id": "chain",
+   "label": "Show the chain",
+   "strategy": "visual",
+   "prompt": "Draw the chain of effects from the change to the outcome."
+  },
+  {
+   "id": "evaluate",
+   "label": "Evaluate it",
+   "strategy": "explain",
+   "prompt": "Give for, against and depends on, then ask me to judge."
+  },
+  {
+   "id": "real",
+   "label": "Give a real example",
+   "strategy": "example",
+   "prompt": "Give a real example with numbers."
+  },
+  {
+   "id": "mark",
+   "label": "Mark my answer",
+   "strategy": "mark",
+   "prompt": "Mark my answer against the usual marking criteria and say how to improve it."
+  }
+ ],
+ "creatorHints": [
+  "A-level economics",
+  "supply and demand",
+  "inflation and interest rates",
+  "game theory"
+ ],
+ "workflow": [
+  {
+   "step": "graph",
+   "label": "Shift the graph",
+   "minutes": 5
+  },
+  {
+   "step": "chain",
+   "label": "Chain of effects",
+   "minutes": 5
+  },
+  {
+   "step": "real",
+   "label": "Real example",
+   "minutes": 4
+  },
+  {
+   "step": "evaluate",
+   "label": "Evaluate",
+   "minutes": 6
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "supply",
+   "text": "Demand rises so price must rise",
+   "refute": "It depends on supply and how elastic it is.",
+   "concepts": [
+    "markets"
+   ]
+  },
+  {
+   "id": "inflation",
+   "text": "Inflation means prices only go up",
+   "refute": "It is the rate of increase; deflation is falling prices.",
+   "concepts": [
+    "inflation"
+   ]
+  },
+  {
+   "id": "money",
+   "text": "Printing money creates wealth",
+   "refute": "It raises the money supply; output is what creates wealth.",
+   "concepts": [
+    "money"
+   ]
+  }
+ ],
+ "avoid": [
+  "Draw curves with no labels",
+  "Take a political side",
+  "Skip evaluation"
+ ],
+ "differences": [
+  "Curves you drag",
+  "Policy as chains",
+  "Evaluation built in",
+  "Several views fairly"
+ ],
+ "toolkit": {
+  "first": [
+   "function-explorer",
+   "dice-lab",
+   "sketch-scene",
+   "process-stepper"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

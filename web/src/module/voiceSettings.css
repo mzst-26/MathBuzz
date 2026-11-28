@@ -1,0 +1,18 @@
+/* Read-aloud settings and the "Install a voice" card (module/VoiceSettings.tsx) */
+.la-voice-engines{border:0;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.la-voice-engines legend{padding:0;margin-bottom:4px}
+.la-voice-engines label{display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.la-voice-row + .la-voice-row{margin-top:8px}
+.la-voice-follow{display:inline-flex;align-items:center;gap:6px}
+.la-install{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.la-install-main{border-color:var(--accent)}
+.la-install h4{margin:0 0 4px;font-size:.95rem}
+.la-install p{margin:0 0 6px}
+.la-install-list{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.la-install-list li{padding-top:8px;border-top:1px solid var(--line)}
+.la-install-list p{margin:0 0 2px;overflow-wrap:anywhere}
+.la-install-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.la-install-prog progress{width:100%;height:10px}
+.la-install-log{margin:6px 0 0;max-height:8.5em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.78rem}
+.la-install-err{color:var(--accent)}
+.la-voice-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}

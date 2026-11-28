@@ -1,0 +1,16 @@
+{
+  "units": [{"id": "u-rl", "short": "RL foundations", "title": "Reinforcement learning foundations", "colour": 0}, {"id": "u-mdp", "short": "MDPs and Bellman", "title": "Markov decision processes", "colour": 1}, {"id": "u-q", "short": "Q-learning", "title": "Q-learning and exploration", "colour": 2}, {"id": "u-deep", "short": "Deep RL", "title": "From tables to deep RL", "colour": 3}],
+  "concepts": [
+    {"id": "c-rl", "name": "Reinforcement learning", "summary": "Learning from rewards by trial and error.", "unit_id": "u-rl", "also_units": [], "state": "mastered", "mastery": 1},
+    {"id": "c-sar", "name": "State, action, reward", "summary": "The three signals of the agent–environment loop.", "unit_id": "u-rl", "also_units": ["u-mdp"], "state": "learning", "mastery": 0.5},
+    {"id": "c-return", "name": "Return and discounting", "summary": "Sum of discounted future rewards.", "unit_id": "u-rl", "also_units": [], "state": "learning", "mastery": 0.4},
+    {"id": "c-mdp", "name": "Markov property and MDPs", "summary": "The future depends only on the present state.", "unit_id": "u-mdp", "also_units": [], "state": "new", "mastery": 0},
+    {"id": "c-bellman", "name": "Bellman equations", "summary": "Value of a state in terms of the next states.", "unit_id": "u-mdp", "also_units": [], "state": "struggling", "mastery": 0.1},
+    {"id": "c-qlearn", "name": "Q-learning", "summary": "Learning action values from experience.", "unit_id": "u-q", "also_units": [], "state": "new", "mastery": 0},
+    {"id": "c-explore", "name": "Explore vs exploit", "summary": "Epsilon-greedy and friends.", "unit_id": "u-q", "also_units": [], "state": "new", "mastery": 0},
+    {"id": "c-dqn", "name": "Deep Q-networks", "summary": "Neural networks approximate Q.", "unit_id": "u-deep", "also_units": [], "state": "new", "mastery": 0}
+  ],
+  "edges": [{"src": "c-rl", "dst": "c-sar", "kind": "prereq"}, {"src": "c-sar", "dst": "c-return", "kind": "prereq"}, {"src": "c-sar", "dst": "c-mdp", "kind": "prereq"}, {"src": "c-mdp", "dst": "c-bellman", "kind": "prereq"}, {"src": "c-return", "dst": "c-bellman", "kind": "prereq"}, {"src": "c-bellman", "dst": "c-qlearn", "kind": "prereq"}, {"src": "c-qlearn", "dst": "c-explore", "kind": "related", "label": "needs"}, {"src": "c-qlearn", "dst": "c-dqn", "kind": "prereq"}],
+  "goals": [{"id": "g-task3", "title": "Build and explain a Q-learning agent", "concept_ids": ["c-qlearn", "c-explore", "c-bellman"], "unit_ids": ["u-rl", "u-mdp", "u-q"]}],
+  "documents": [{"id": "d-l7", "title": "COMP3003 Lecture 7: RL foundations", "filename": "COMP3003-Lecture7.pdf", "unit_ids": ["u-rl", "u-q"], "pages": 30}, {"id": "d-l8", "title": "COMP3003 Lecture 8-1: MDPs", "filename": "COMP3003-Lecture (8-1)Reinforcemet-Learning.pdf", "unit_ids": ["u-mdp"], "pages": 42}]
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "gantt",
+ "title": {
+  "$param": "title"
+ },
+ "startDate": {
+  "$param": "startDate"
+ },
+ "tasks": {
+  "$param": "tasks"
+ }
+}

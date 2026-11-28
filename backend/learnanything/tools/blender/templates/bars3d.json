@@ -1,0 +1,99 @@
+{
+ "id": "bars3d",
+ "file": "bars3d.py",
+ "title": "3D bar chart",
+ "summary": "Bars in rows and columns with heights from your numbers and short row and column labels.",
+ "use": "Comparing values across two categories (year by region, class by test).",
+ "keywords": [
+  "bar chart",
+  "3d bar",
+  "bars",
+  "chart",
+  "data",
+  "compare",
+  "values",
+  "statistics"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "glb"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "values": {
+    "type": "array",
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "minItems": 1,
+     "maxItems": 6
+    },
+    "minItems": 1,
+    "maxItems": 6
+   },
+   "rowLabels": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 24,
+     "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+    },
+    "minItems": 0,
+    "maxItems": 6,
+    "default": []
+   },
+   "colLabels": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 24,
+     "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+    },
+    "minItems": 0,
+    "maxItems": 6,
+    "default": []
+   },
+   "colour": {
+    "type": "string",
+    "pattern": "^#[0-9a-fA-F]{6}$",
+    "default": "#3b82f6"
+   }
+  },
+  "required": [
+   "values"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "values": [
+   [
+    3,
+    5,
+    2
+   ],
+   [
+    4,
+    6,
+    7
+   ]
+  ],
+  "rowLabels": [
+   "2024",
+   "2025"
+  ],
+  "colLabels": [
+   "North",
+   "South",
+   "East"
+  ],
+  "colour": "#3b82f6"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "board",
+ "prompt": {
+  "$param": "prompt"
+ },
+ "layout": "timeline",
+ "marks": {
+  "$param": "marks"
+ }
+}

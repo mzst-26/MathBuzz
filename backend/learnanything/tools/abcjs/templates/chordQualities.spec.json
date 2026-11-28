@@ -1,0 +1,18 @@
+{
+ "kind": "chordQualities",
+ "root": {
+  "$param": "root"
+ },
+ "qualities": {
+  "$param": "qualities"
+ },
+ "hideNames": {
+  "$param": "hideNames"
+ },
+ "clef": {
+  "$param": "clef"
+ },
+ "tempo": {
+  "$param": "tempo"
+ }
+}

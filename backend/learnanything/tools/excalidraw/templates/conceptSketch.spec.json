@@ -1,0 +1,13 @@
+{
+ "kind": "board",
+ "prompt": {
+  "$param": "prompt"
+ },
+ "layout": "grid",
+ "boxes": {
+  "$param": "boxes"
+ },
+ "arrows": {
+  "$param": "arrows"
+ }
+}

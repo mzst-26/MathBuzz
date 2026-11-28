@@ -1,0 +1,94 @@
+{
+ "id": "glossaryNote",
+ "file": "glossaryNote.py",
+ "title": "Glossary note",
+ "summary": "A glossary with one heading per term and aliases.",
+ "use": "The terms of a module in one note. Other notes can link to Glossary#Term.",
+ "keywords": [
+  "glossary",
+  "terms",
+  "definitions",
+  "vocabulary",
+  "alias"
+ ],
+ "version": 1,
+ "outputs": [
+  "zip",
+  "markdown"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "moduleTitle": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 80,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "terms": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "term": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+      },
+      "definition": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 500,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "aliases": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60,
+        "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+       },
+       "minItems": 0,
+       "maxItems": 4,
+       "default": []
+      }
+     },
+     "required": [
+      "term",
+      "definition"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 200
+   },
+   "date": {
+    "type": "string",
+    "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+    "default": ""
+   },
+   "exportTo": {
+    "type": "string",
+    "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}(/[A-Za-z0-9][A-Za-z0-9._ -]{0,59}){0,3}$",
+    "default": ""
+   }
+  },
+  "required": [
+   "moduleTitle",
+   "terms"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "moduleTitle": "Biology 101",
+  "date": "2026-11-21",
+  "terms": [
+   {
+    "term": "Osmosis",
+    "definition": "Movement of water across a membrane toward the higher solute concentration."
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "circleTheorem",
+ "file": "circleTheorem.spec.json",
+ "title": "Angle at the centre",
+ "summary": "A circle where the angle at the centre is twice the angle at the circumference; points are draggable.",
+ "use": "Circle theorems: angle at centre, angles in the same segment, semicircle.",
+ "keywords": [
+  "circle theorem",
+  "angle at the centre",
+  "inscribed angle",
+  "circumference",
+  "semicircle"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "theorem": {
+    "type": "string",
+    "enum": [
+     "centre",
+     "sameSegment",
+     "semicircle"
+    ],
+    "default": "centre"
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "theorem": "centre"
+ }
+}

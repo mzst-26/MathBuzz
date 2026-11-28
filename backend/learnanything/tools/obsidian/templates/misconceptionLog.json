@@ -1,0 +1,100 @@
+{
+ "id": "misconceptionLog",
+ "file": "misconceptionLog.py",
+ "title": "Misconception log",
+ "summary": "The student's mistakes as pairs of callouts: what I thought, what is true and why.",
+ "use": "After the tutor finds confident mistakes. Reread before the next review.",
+ "keywords": [
+  "misconception",
+  "mistake",
+  "error",
+  "wrong",
+  "log",
+  "confusion",
+  "tutor memory"
+ ],
+ "version": 1,
+ "outputs": [
+  "zip",
+  "markdown"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "moduleTitle": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 80,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "wrong": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "correct": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "why": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "unit": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 100,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "wrong",
+      "correct",
+      "why"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 40
+   },
+   "date": {
+    "type": "string",
+    "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+    "default": ""
+   },
+   "exportTo": {
+    "type": "string",
+    "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}(/[A-Za-z0-9][A-Za-z0-9._ -]{0,59}){0,3}$",
+    "default": ""
+   }
+  },
+  "required": [
+   "moduleTitle",
+   "items"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "moduleTitle": "Biology 101",
+  "date": "2026-11-21",
+  "items": [
+   {
+    "wrong": "Plants do not respire",
+    "correct": "Plants respire all the time",
+    "why": "Respiration releases energy in every living cell",
+    "unit": "Cells"
+   }
+  ]
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "id": "flowchart",
+ "file": "flowchart.py",
+ "title": "Flowchart",
+ "summary": "Steps of a process or algorithm with decisions (yes/no branches).",
+ "use": "An algorithm, a method or a procedure with order and choices.",
+ "keywords": [
+  "flowchart",
+  "flow",
+  "process",
+  "algorithm",
+  "procedure",
+  "steps",
+  "decision",
+  "if",
+  "loop",
+  "method"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "steps": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 120,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "start",
+        "step",
+        "decision",
+        "io",
+        "end"
+       ],
+       "default": "step"
+      }
+     },
+     "required": [
+      "id",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 25
+   },
+   "links": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "to": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "from",
+      "to"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 40
+   },
+   "direction": {
+    "type": "string",
+    "enum": [
+     "TB",
+     "LR"
+    ],
+    "default": "TB"
+   }
+  },
+  "required": [
+   "steps",
+   "links"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Is n even",
+  "steps": [
+   {
+    "id": "s",
+    "label": "Start",
+    "kind": "start"
+   },
+   {
+    "id": "read",
+    "label": "Read n",
+    "kind": "io"
+   },
+   {
+    "id": "test",
+    "label": "n mod 2 = 0?",
+    "kind": "decision"
+   },
+   {
+    "id": "even",
+    "label": "Print even",
+    "kind": "io"
+   },
+   {
+    "id": "odd",
+    "label": "Print odd",
+    "kind": "io"
+   },
+   {
+    "id": "e",
+    "label": "End",
+    "kind": "end"
+   }
+  ],
+  "links": [
+   {
+    "from": "s",
+    "to": "read"
+   },
+   {
+    "from": "read",
+    "to": "test"
+   },
+   {
+    "from": "test",
+    "to": "even",
+    "label": "yes"
+   },
+   {
+    "from": "test",
+    "to": "odd",
+    "label": "no"
+   },
+   {
+    "from": "even",
+    "to": "e"
+   },
+   {
+    "from": "odd",
+    "to": "e"
+   }
+  ],
+  "direction": "TB"
+ }
+}

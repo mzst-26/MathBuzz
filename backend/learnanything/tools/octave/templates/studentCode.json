@@ -1,0 +1,40 @@
+{
+ "id": "studentCode",
+ "file": "studentCode.m",
+ "title": "Run the student's code",
+ "summary": "Runs the student's own Octave/MATLAB code in the sandbox and returns its printed output and figures.",
+ "use": "The student asks to run or debug their own MATLAB or Octave code.",
+ "keywords": [
+  "run",
+  "my code",
+  "execute",
+  "matlab",
+  "octave",
+  "debug",
+  "error",
+  "script",
+  "output"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "code": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 20000
+   }
+  },
+  "required": [
+   "code"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "code": "x = linspace(0, 2*pi, 50);\nplot(x, sin(x));\ndisp(max(sin(x)))"
+ }
+}

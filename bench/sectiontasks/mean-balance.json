@@ -1,0 +1,42 @@
+{
+  "id": "mean-balance",
+  "title": "The mean as a balance point",
+  "kind": "teach",
+  "heading": "The mean is the balance point of a list of numbers",
+  "focus": "what the mean is, how to compute it for a small list and why it balances the distances on both sides",
+  "steps": [
+    "what the mean is",
+    "computing the mean of a small list",
+    "why the mean balances the data"
+  ],
+  "concepts": [
+    {
+      "key": "mean",
+      "name": "Mean",
+      "summary": "The sum of the values divided by how many there are."
+    }
+  ],
+  "passages": "[p. 3] stats-notes.pdf - The mean\nThe mean of a list is the sum of its values divided by how many values there are. For the list 2, 4 and 6 the sum is 12, there are 3 values, so the mean is 4.\n\n[p. 4] stats-notes.pdf - Balance\nThe distances of the values below the mean add up to the same total as the distances of the values above it, so the mean is where the list balances.",
+  "wordsPerStep": 70,
+  "checks": {
+    "requiredFacts": [
+      [
+        "sum",
+        "add"
+      ],
+      [
+        "divide",
+        "divided"
+      ],
+      "mean"
+    ],
+    "checkKeys": [
+      [
+        "sum",
+        "divid",
+        "balance",
+        "average"
+      ]
+    ]
+  }
+}

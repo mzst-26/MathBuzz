@@ -1,0 +1,25 @@
+{
+  "id": "summary-bayes",
+  "role": "summary",
+  "title": "Summary",
+  "system": "Summarise faithfully in 2 to 3 sentences. Do not add facts that are not in the text.",
+  "prompt": "Summarise this text.\n\nBayes theorem updates a belief after seeing evidence. The prior is what we believe before the evidence. The likelihood says how probable the evidence is if the belief is true. Multiplying them and dividing by the overall probability of the evidence gives the posterior. A naive Bayes classifier assumes the features are independent given the class, which makes the likelihood a simple product.",
+  "checks": {
+    "requiredFacts": [
+      "prior",
+      [
+        "posterior",
+        "updated belief"
+      ],
+      [
+        "independent",
+        "independence"
+      ]
+    ],
+    "minWords": 20,
+    "maxWords": 90,
+    "forbidden": [
+      "neural network"
+    ]
+  }
+}

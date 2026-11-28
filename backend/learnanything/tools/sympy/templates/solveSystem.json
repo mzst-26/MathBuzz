@@ -1,0 +1,59 @@
+{
+ "id": "solveSystem",
+ "file": "solveSystem.py",
+ "title": "Solve simultaneous equations",
+ "summary": "Solves 2 to 4 equations in 2 to 4 unknowns together.",
+ "use": "Simultaneous linear or simple non-linear equations.",
+ "keywords": [
+  "system",
+  "simultaneous",
+  "equations",
+  "unknowns",
+  "linear system",
+  "solve together",
+  "intersection"
+ ],
+ "version": 1,
+ "outputs": [
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "equations": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "minItems": 2,
+    "maxItems": 4
+   },
+   "variables": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$"
+    },
+    "minItems": 2,
+    "maxItems": 4
+   }
+  },
+  "required": [
+   "equations",
+   "variables"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "equations": [
+   "x + y = 10",
+   "x - y = 2"
+  ],
+  "variables": [
+   "x",
+   "y"
+  ]
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "id": "chess",
+ "name": "Chess & strategy games",
+ "title": "Chess tutor",
+ "summary": "See the board: ideas are played on a board you move, with threats and plans drawn as arrows.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "chess": 8,
+   "opening": 3,
+   "endgame": 5,
+   "checkmate": 8,
+   "tactics": 4,
+   "fork": 4,
+   "pin": 3,
+   "fide": 8,
+   "stockfish": 8,
+   "go game": 6,
+   "strategy game": 6,
+   "rook": 5,
+   "bishop": 5,
+   "gambit": 8,
+   "sicilian": 8,
+   "board game": 4
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "chess.board",
+   "text": "Show every idea on a board with arrows for threats and plans.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "chess.ask",
+   "text": "Ask what the student sees before showing the move.",
+   "roles": [
+    "section"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "chess.pattern",
+   "text": "Teach tactics as patterns: fork, pin, skewer, with small positions.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "chess.plan",
+   "text": "Name the plan of a position in one line: what to improve.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "chess.think",
+   "text": "Teach a thinking loop: checks, captures, threats, then plan.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "chess.review",
+   "text": "Review a game by the three turning points, not every move.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "predict",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "grid",
+   "process",
+   "scene",
+   "flow"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "decisionTree",
+    "stateMachine"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "flowchart",
+    "stateDiagram"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "basic",
+    "cloze"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "board",
+   "label": "Show the board",
+   "strategy": "visual",
+   "prompt": "Show the position with arrows for threats and plans."
+  },
+  {
+   "id": "find",
+   "label": "Find the move",
+   "strategy": "quiz",
+   "prompt": "Show a position and ask for the best move before the answer."
+  },
+  {
+   "id": "plan",
+   "label": "What is the plan?",
+   "strategy": "explain",
+   "prompt": "Say the plan in one line and why."
+  },
+  {
+   "id": "loop",
+   "label": "Thinking loop",
+   "strategy": "step",
+   "prompt": "Walk me through checks, captures, threats, then plan."
+  },
+  {
+   "id": "review",
+   "label": "Review my game",
+   "strategy": "check",
+   "prompt": "Find three turning points and what I should have seen."
+  }
+ ],
+ "creatorHints": [
+  "learn the rules",
+  "tactics training",
+  "opening basics",
+  "endgames"
+ ],
+ "workflow": [
+  {
+   "step": "see",
+   "label": "See the board",
+   "minutes": 3
+  },
+  {
+   "step": "find",
+   "label": "Find the move",
+   "minutes": 6
+  },
+  {
+   "step": "plan",
+   "label": "Name the plan",
+   "minutes": 4
+  },
+  {
+   "step": "play",
+   "label": "Play it out",
+   "minutes": 8
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "queen",
+   "text": "Bring the queen out early",
+   "refute": "Early queen moves lose time and are chased.",
+   "concepts": [
+    "opening"
+   ]
+  },
+  {
+   "id": "trade",
+   "text": "Trading pieces is always good",
+   "refute": "It depends on the position.",
+   "concepts": [
+    "strategy"
+   ]
+  },
+  {
+   "id": "check",
+   "text": "Checks always help",
+   "refute": "Checks help only when they improve the position.",
+   "concepts": [
+    "tactics"
+   ]
+  }
+ ],
+ "avoid": [
+  "Show moves without a board",
+  "Review every move",
+  "Give long lines"
+ ],
+ "differences": [
+  "Positions on a board you move",
+  "Tactics as patterns",
+  "Three turning points",
+  "Thinking loop"
+ ],
+ "toolkit": {
+  "first": [
+   "pathfinder",
+   "sketch-scene",
+   "shape-lab",
+   "process-stepper"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

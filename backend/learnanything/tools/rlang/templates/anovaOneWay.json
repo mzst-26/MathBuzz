@@ -1,0 +1,98 @@
+{
+ "id": "anovaOneWay",
+ "file": "anovaOneWay.R",
+ "title": "One way ANOVA",
+ "summary": "Compare the means of 2 to 6 groups.",
+ "use": "Do several groups differ?",
+ "keywords": [
+  "anova",
+  "groups",
+  "variance",
+  "f test",
+  "compare means",
+  "boxplot"
+ ],
+ "version": 1,
+ "outputs": [
+  "json",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "groups": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 30,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+      },
+      "values": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": -1000000.0,
+        "maximum": 1000000.0
+       },
+       "minItems": 2,
+       "maxItems": 100
+      }
+     },
+     "required": [
+      "name",
+      "values"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 6
+   },
+   "alpha": {
+    "type": "number",
+    "minimum": 0.001,
+    "maximum": 0.2,
+    "default": 0.05
+   }
+  },
+  "required": [
+   "groups"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "groups": [
+   {
+    "name": "A",
+    "values": [
+     5,
+     6,
+     7,
+     6
+    ]
+   },
+   {
+    "name": "B",
+    "values": [
+     8,
+     9,
+     7,
+     8
+    ]
+   },
+   {
+    "name": "C",
+    "values": [
+     5,
+     4,
+     6,
+     5
+    ]
+   }
+  ],
+  "alpha": 0.05
+ }
+}

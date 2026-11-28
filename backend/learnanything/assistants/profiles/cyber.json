@@ -1,0 +1,309 @@
+{
+ "id": "cyber",
+ "name": "Cybersecurity",
+ "title": "Security tutor",
+ "summary": "Attack and defence in pictures and safe labs: flows, packets and trust boundaries drawn out, never real exploits.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "cybersecurity": 8,
+   "security": 3,
+   "encryption": 8,
+   "cryptography": 8,
+   "firewall": 8,
+   "phishing": 8,
+   "malware": 6,
+   "network security": 8,
+   "penetration testing": 8,
+   "vulnerability": 6,
+   "authentication": 6,
+   "hashing": 6,
+   "tls": 6,
+   "ctf": 8,
+   "owasp": 8,
+   "sql injection": 8,
+   "xss": 8,
+   "zero trust": 8,
+   "incident response": 8,
+   "threat model": 8
+  },
+  "negative": [
+   "security guard"
+  ],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "cyber.flow",
+   "text": "Draw each attack and defence as a flow of who sends what to whom.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "cyber.trust",
+   "text": "Mark trust boundaries and say what is assumed at each.",
+   "roles": [
+    "section"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "cyber.safe",
+   "text": "Use only safe, local, fictional examples; never give working exploit code or target real systems.",
+   "roles": [
+    "section",
+    "tutor"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach",
+    "code"
+   ]
+  },
+  {
+   "id": "cyber.why",
+   "text": "Explain why a defence works before how to set it up.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "cyber.model",
+   "text": "Use a simple threat model: asset, attacker, path, control.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "cyber.habit",
+   "text": "Finish with one practical habit the student can do today.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "cyber.ethics",
+   "text": "State the legal and ethical limits once, plainly.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 7
+  }
+ ],
+ "checks": [
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "spot-error",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "explain-back",
+   "verify": "auto"
+  },
+  {
+   "kind": "concept-map",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "flow",
+   "sequence",
+   "process",
+   "cycle"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "sequence",
+    "flowchart",
+    "stateDiagram"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "networkGraph",
+    "dependencyGraph",
+    "causeEffect"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "basic",
+    "cloze",
+    "misconception"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "flow",
+   "label": "Draw the attack flow",
+   "strategy": "visual",
+   "prompt": "Draw the attack as a flow with each step and the control that stops it."
+  },
+  {
+   "id": "model",
+   "label": "Threat-model it",
+   "strategy": "step",
+   "prompt": "Walk me through asset, attacker, path and control for this case."
+  },
+  {
+   "id": "fix",
+   "label": "How do I defend?",
+   "strategy": "explain",
+   "prompt": "Explain the defence, why it works and one habit to use today."
+  },
+  {
+   "id": "quiz",
+   "label": "Quiz me",
+   "strategy": "quiz",
+   "prompt": "Ask five mixed questions on attacks and controls, one at a time."
+  },
+  {
+   "id": "limits",
+   "label": "What is legal?",
+   "strategy": "explain",
+   "prompt": "State what is legal and ethical to try and what is not."
+  }
+ ],
+ "creatorHints": [
+  "network security module",
+  "CTF beginner",
+  "how encryption works",
+  "web app security"
+ ],
+ "workflow": [
+  {
+   "step": "flow",
+   "label": "See the flow",
+   "minutes": 4
+  },
+  {
+   "step": "model",
+   "label": "Threat model",
+   "minutes": 5
+  },
+  {
+   "step": "defend",
+   "label": "The defence",
+   "minutes": 5
+  },
+  {
+   "step": "quiz",
+   "label": "Quiz",
+   "minutes": 4
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "https",
+   "text": "HTTPS means the site is safe",
+   "refute": "It means the connection is encrypted; the site can still be malicious.",
+   "concepts": [
+    "tls"
+   ]
+  },
+  {
+   "id": "hash",
+   "text": "Hashing is encryption",
+   "refute": "Hashing is one-way; encryption can be reversed with a key.",
+   "concepts": [
+    "crypto"
+   ]
+  },
+  {
+   "id": "small",
+   "text": "Small sites are not attacked",
+   "refute": "Attacks are automated and hit all sites.",
+   "concepts": [
+    "threats"
+   ]
+  }
+ ],
+ "avoid": [
+  "Give working exploit code",
+  "Target real systems",
+  "Skip legal limits"
+ ],
+ "differences": [
+  "Attack flows drawn out",
+  "Threat models in four parts",
+  "Safe local examples only",
+  "One habit per lesson"
+ ],
+ "toolkit": {
+  "first": [
+   "process-stepper",
+   "sketch-scene",
+   "bit-flipper",
+   "pathfinder"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

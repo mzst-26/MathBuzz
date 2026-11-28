@@ -1,0 +1,163 @@
+{
+ "id": "decisionTree",
+ "file": "decisionTree.py",
+ "title": "Decision tree",
+ "summary": "Questions that split into branches ending in answers or classes.",
+ "use": "Classification trees (machine learning), diagnosis keys, if-then decision guides.",
+ "keywords": [
+  "decision tree",
+  "tree",
+  "classification",
+  "classify",
+  "split",
+  "key",
+  "identify",
+  "leaf"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "nodes": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "question",
+        "leaf"
+       ],
+       "default": "question"
+      }
+     },
+     "required": [
+      "id",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 3,
+    "maxItems": 31
+   },
+   "branches": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "to": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+      }
+     },
+     "required": [
+      "from",
+      "to",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 30
+   },
+   "direction": {
+    "type": "string",
+    "enum": [
+     "TB",
+     "LR"
+    ],
+    "default": "TB"
+   }
+  },
+  "required": [
+   "nodes",
+   "branches"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Play outside?",
+  "nodes": [
+   {
+    "id": "q1",
+    "label": "Raining?",
+    "kind": "question"
+   },
+   {
+    "id": "q2",
+    "label": "Windy?",
+    "kind": "question"
+   },
+   {
+    "id": "no1",
+    "label": "Stay in",
+    "kind": "leaf"
+   },
+   {
+    "id": "no2",
+    "label": "Stay in",
+    "kind": "leaf"
+   },
+   {
+    "id": "yes",
+    "label": "Play",
+    "kind": "leaf"
+   }
+  ],
+  "branches": [
+   {
+    "from": "q1",
+    "to": "no1",
+    "label": "yes"
+   },
+   {
+    "from": "q1",
+    "to": "q2",
+    "label": "no"
+   },
+   {
+    "from": "q2",
+    "to": "no2",
+    "label": "yes"
+   },
+   {
+    "from": "q2",
+    "to": "yes",
+    "label": "no"
+   }
+  ],
+  "direction": "TB"
+ }
+}

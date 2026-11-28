@@ -1,0 +1,24 @@
+{
+ "kind": "arpeggio",
+ "root": {
+  "$param": "root"
+ },
+ "quality": {
+  "$param": "quality"
+ },
+ "inversion": {
+  "$param": "inversion"
+ },
+ "octaves": {
+  "$param": "octaves"
+ },
+ "direction": {
+  "$param": "direction"
+ },
+ "clef": {
+  "$param": "clef"
+ },
+ "tempo": {
+  "$param": "tempo"
+ }
+}

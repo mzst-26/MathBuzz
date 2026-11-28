@@ -1,0 +1,113 @@
+{
+ "id": "scale",
+ "file": "scale.spec.json",
+ "title": "Scale",
+ "summary": "A major, minor, modal, pentatonic, blues or chromatic scale with playback.",
+ "use": "Learning scales and modes, the pattern of tones and semitones, key signatures.",
+ "keywords": [
+  "scale",
+  "major scale",
+  "minor scale",
+  "mode",
+  "dorian",
+  "pentatonic",
+  "blues scale",
+  "tones and semitones"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "tonic": {
+    "type": "string",
+    "enum": [
+     "C",
+     "C#",
+     "Db",
+     "D",
+     "Eb",
+     "E",
+     "F",
+     "F#",
+     "Gb",
+     "G",
+     "Ab",
+     "A",
+     "Bb",
+     "B"
+    ]
+   },
+   "mode": {
+    "type": "string",
+    "enum": [
+     "major",
+     "naturalMinor",
+     "harmonicMinor",
+     "melodicMinor",
+     "dorian",
+     "phrygian",
+     "lydian",
+     "mixolydian",
+     "locrian",
+     "majorPentatonic",
+     "minorPentatonic",
+     "blues",
+     "chromatic"
+    ],
+    "default": "major"
+   },
+   "octaves": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 2,
+    "default": 1
+   },
+   "direction": {
+    "type": "string",
+    "enum": [
+     "up",
+     "down",
+     "upDown"
+    ],
+    "default": "upDown"
+   },
+   "clef": {
+    "type": "string",
+    "enum": [
+     "treble",
+     "bass",
+     "alto",
+     "tenor"
+    ],
+    "default": "treble"
+   },
+   "showSteps": {
+    "type": "boolean",
+    "default": true
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 40,
+    "maximum": 200,
+    "default": 90
+   }
+  },
+  "required": [
+   "tonic",
+   "mode"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "tonic": "D",
+  "mode": "harmonicMinor",
+  "octaves": 1,
+  "direction": "upDown",
+  "clef": "treble",
+  "showSteps": true,
+  "tempo": 100
+ }
+}

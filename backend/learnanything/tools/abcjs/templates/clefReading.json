@@ -1,0 +1,67 @@
+{
+ "id": "clefReading",
+ "file": "clefReading.spec.json",
+ "title": "Clef reading",
+ "summary": "Notes on a treble, bass, alto or tenor stave, names hidden until revealed.",
+ "use": "Learning to read note names on a clef, ledger lines, quick reading quizzes.",
+ "keywords": [
+  "clef",
+  "note names",
+  "reading notes",
+  "bass clef",
+  "treble clef",
+  "alto clef",
+  "ledger lines"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "clef": {
+    "type": "string",
+    "enum": [
+     "treble",
+     "bass",
+     "alto",
+     "tenor"
+    ],
+    "default": "treble"
+   },
+   "notes": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-G](##|bb|#|b)?[1-7]$"
+    },
+    "minItems": 4,
+    "maxItems": 16
+   },
+   "hideNames": {
+    "type": "boolean",
+    "default": true
+   }
+  },
+  "required": [
+   "clef",
+   "notes"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "clef": "bass",
+  "notes": [
+   "G2",
+   "B2",
+   "D3",
+   "F3",
+   "A3",
+   "C3",
+   "E3",
+   "G3"
+  ],
+  "hideNames": true
+ }
+}

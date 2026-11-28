@@ -1,0 +1,18 @@
+{
+ "kind": "board",
+ "prompt": {
+  "$param": "prompt"
+ },
+ "layout": "causeEffect",
+ "centre": {
+  "$param": "event"
+ },
+ "sets": [
+  {
+   "$param": "causes"
+  },
+  {
+   "$param": "effects"
+  }
+ ]
+}

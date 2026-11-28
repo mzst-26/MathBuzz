@@ -1,0 +1,143 @@
+{
+ "id": "audioVocab",
+ "file": "audioVocab.py",
+ "title": "Vocabulary with audio",
+ "summary": "Listening and reading cards, the audio is a file the app made.",
+ "use": "Language vocabulary with a sound file for each word (from the app's text to speech) and an optional IPA and example.",
+ "keywords": [
+  "audio",
+  "listening",
+  "pronunciation",
+  "vocabulary",
+  "sound",
+  "ipa",
+  "language",
+  "speak"
+ ],
+ "version": 1,
+ "outputs": [
+  "apkg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "deckName": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "moduleId": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_-]{1,40}$"
+   },
+   "tags": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "cards": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "word": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "meaning": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "audio": {
+       "type": "object",
+       "properties": {
+        "artifact": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "name": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+        },
+        "upload": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}$"
+        }
+       },
+       "additionalProperties": false,
+       "anyOf": [
+        {
+         "required": [
+          "artifact",
+          "name"
+         ]
+        },
+        {
+         "required": [
+          "upload"
+         ]
+        }
+       ]
+      },
+      "ipa": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 80,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      },
+      "example": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "word",
+      "meaning",
+      "audio"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 100
+   }
+  },
+  "required": [
+   "deckName",
+   "moduleId",
+   "cards"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "deckName": "Spanish animals",
+  "moduleId": "es1",
+  "tags": [],
+  "cards": [
+   {
+    "word": "el perro",
+    "meaning": "the dog",
+    "audio": {
+     "artifact": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "name": "perro.wav"
+    },
+    "ipa": "ˈpero",
+    "example": "El perro corre."
+   }
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "runtime": "runtime:ollama",
+  "voices": ["voice:phonon"],
+  "tools": ["tool:sympy", "tool:graphviz"],
+  "embed": "model:nomic-embed-text",
+  "byMemory": [
+    {"minGb": 0, "small": "model:qwen3:1.7b", "medium": "model:qwen3.5:4b"},
+    {"minGb": 8, "small": "model:qwen3.5:4b", "medium": "model:qwen3:8b"},
+    {"minGb": 16, "small": "model:qwen3.5:4b", "medium": "model:qwen3.5:9b"},
+    {"minGb": 32, "small": "model:qwen3.5:4b", "medium": "model:qwen2.5:14b"}
+  ],
+  "preload": "small"
+}

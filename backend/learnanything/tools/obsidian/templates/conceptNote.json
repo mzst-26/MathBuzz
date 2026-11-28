@@ -1,0 +1,123 @@
+{
+ "id": "conceptNote",
+ "file": "conceptNote.py",
+ "title": "Concept note",
+ "summary": "One note for one concept: definition, example, related concepts as wikilinks.",
+ "use": "Atomic concept notes (Zettelkasten style). Related names become [[links]].",
+ "keywords": [
+  "concept",
+  "idea",
+  "wikilink",
+  "link",
+  "zettelkasten",
+  "definition"
+ ],
+ "version": 1,
+ "outputs": [
+  "zip",
+  "markdown"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "moduleTitle": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 80,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "concept": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+     },
+     "definition": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+     },
+     "aliases": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+      },
+      "minItems": 0,
+      "maxItems": 4,
+      "default": []
+     },
+     "related": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+      },
+      "minItems": 0,
+      "maxItems": 12,
+      "default": []
+     },
+     "unit": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 100,
+      "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+      "default": ""
+     },
+     "example": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 500,
+      "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+      "default": ""
+     }
+    },
+    "required": [
+     "name",
+     "definition"
+    ],
+    "additionalProperties": false
+   },
+   "date": {
+    "type": "string",
+    "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+    "default": ""
+   },
+   "exportTo": {
+    "type": "string",
+    "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}(/[A-Za-z0-9][A-Za-z0-9._ -]{0,59}){0,3}$",
+    "default": ""
+   }
+  },
+  "required": [
+   "moduleTitle",
+   "concept"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "moduleTitle": "Biology 101",
+  "date": "2026-11-21",
+  "concept": {
+   "name": "Mitochondrion",
+   "definition": "The organelle that makes most of the cell's ATP.",
+   "aliases": [
+    "mitochondria"
+   ],
+   "related": [
+    "ATP",
+    "Cell respiration"
+   ],
+   "unit": "Cells",
+   "example": "Muscle cells have many mitochondria."
+  }
+ }
+}

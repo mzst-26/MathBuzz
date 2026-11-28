@@ -1,0 +1,91 @@
+{
+ "id": "solarSystem",
+ "file": "solarSystem.py",
+ "title": "Solar system",
+ "summary": "The Sun and chosen planets on their orbits, in compressed or true distance scale.",
+ "use": "Order of the planets, relative sizes and distances.",
+ "keywords": [
+  "solar system",
+  "planet",
+  "planets",
+  "orbit",
+  "sun",
+  "astronomy",
+  "space",
+  "earth"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "glb"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "bodies": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "sun",
+      "mercury",
+      "venus",
+      "earth",
+      "mars",
+      "jupiter",
+      "saturn",
+      "uranus",
+      "neptune"
+     ]
+    },
+    "minItems": 1,
+    "maxItems": 9,
+    "default": [
+     "sun",
+     "mercury",
+     "venus",
+     "earth",
+     "mars",
+     "jupiter",
+     "saturn",
+     "uranus",
+     "neptune"
+    ]
+   },
+   "scaleMode": {
+    "type": "string",
+    "enum": [
+     "compressed",
+     "true"
+    ],
+    "default": "compressed"
+   },
+   "showOrbits": {
+    "type": "boolean",
+    "default": true
+   },
+   "labels": {
+    "type": "boolean",
+    "default": true
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "bodies": [
+   "sun",
+   "mercury",
+   "venus",
+   "earth",
+   "mars",
+   "jupiter",
+   "saturn",
+   "uranus",
+   "neptune"
+  ],
+  "scaleMode": "compressed",
+  "showOrbits": true,
+  "labels": true
+ }
+}

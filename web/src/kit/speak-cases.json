@@ -1,0 +1,2810 @@
+{
+ "_note": "Shared test cases for web/src/kit/speak.js and backend/learnanything/orchestrator/speak.py. Expected values come from the JS (the reference). Regenerate only when speak.js changes.",
+ "cases": [
+  {
+   "in": "The update is Q(a) ← Q(a) + α(r − Q(a)).",
+   "speakable": "The update is Q of a becomes Q of a plus alpha times, r minus Q of a.",
+   "part": "The update is Q of a becomes Q of a plus alpha times, r minus Q of a.",
+   "issues": [
+    "line has symbols the voice cannot read (← + α −): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line: write \"Q of a\", not \"Q(a)\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (← + α −): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line: write \"Q of a\", not \"Q(a)\""
+   ]
+  },
+  {
+   "in": "Pick any of the |A| actions at random.",
+   "speakable": "Pick any of the actions at random.",
+   "part": "Pick any of the actions at random.",
+   "issues": [
+    "line has symbols the voice cannot read (|): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (|): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "There are |S| states.",
+   "speakable": "There are the number of states states.",
+   "part": "There are the number of states states.",
+   "issues": [
+    "line has symbols the voice cannot read (|): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (|): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "P(spam|free) = 0.8",
+   "speakable": "P of spam given free equals 0.8.",
+   "part": "P of spam given free equals 0.8",
+   "issues": [
+    "line has symbols the voice cannot read (| =): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (| =): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "ε = 0.1 means we explore one time in ten.",
+   "speakable": "Epsilon equals 0.1 means we explore one time in ten.",
+   "part": "epsilon equals 0.1 means we explore one time in ten.",
+   "issues": [
+    "line has symbols the voice cannot read (ε =): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (ε =): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "The step is 1/N of the gap.",
+   "speakable": "The step is 1 over N of the gap.",
+   "part": "The step is 1 over N of the gap.",
+   "issues": [
+    "line has symbols the voice cannot read (/): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (/): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "x^2 + y^2 = r^2",
+   "speakable": "X squared plus y squared equals r squared.",
+   "part": "x squared plus y squared equals r squared",
+   "issues": [
+    "line has symbols the voice cannot read (^ + =): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (^ + =): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "σ² is the variance.",
+   "speakable": "Sigma squared is the variance.",
+   "part": "sigma squared is the variance.",
+   "issues": [
+    "line has symbols the voice cannot read (σ ²): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (σ ²): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Wᵀx + b",
+   "speakable": "W transposex plus b.",
+   "part": "W transposex plus b",
+   "issues": [
+    "line has symbols the voice cannot read (ᵀ +): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (ᵀ +): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "A⁻¹ undoes A.",
+   "speakable": "A inverse undoes A.",
+   "part": "A inverse undoes A.",
+   "issues": [
+    "line has symbols the voice cannot read (⁻ ¹): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (⁻ ¹): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "γ^k R_{t+k+1} adds up the rewards",
+   "speakable": "Gamma to the power k R t plus k plus 1 adds up the rewards.",
+   "part": "gamma to the power k R t plus k plus 1 adds up the rewards",
+   "issues": [
+    "line has symbols the voice cannot read (γ ^ _ { +): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (γ ^ _ { +): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "‖x − μ‖ is the distance.",
+   "speakable": "The length of x minus mu is the distance.",
+   "part": "the length of x minus mu is the distance.",
+   "issues": [
+    "line has symbols the voice cannot read (‖ − μ): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (‖ − μ): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "5). If the gap is big, step more.",
+   "speakable": "If the gap is big, step more.",
+   "part": "If the gap is big, step more.",
+   "issues": [
+    "line: \"5\" is not a sentence (write a full sentence)"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "• first point here",
+   "speakable": "First point here.",
+   "part": "first point here",
+   "issues": [
+    "line has symbols the voice cannot read (•): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (•): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "1,000 emails arrived.",
+   "speakable": "1000 emails arrived.",
+   "part": "1000 emails arrived.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "argmax over a of Q(s,a)",
+   "speakable": "Arg max over a of Q of s and a.",
+   "part": "arg max over a of Q of s and a",
+   "issues": [
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "the loss ≈ 0.25 ≤ 1",
+   "speakable": "The loss is about 0.25 is at most 1.",
+   "part": "the loss is about 0.25 is at most 1",
+   "issues": [
+    "line has symbols the voice cannot read (≈ ≤): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (≈ ≤): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "mean ± 2 standard deviations",
+   "speakable": "Mean plus or minus 2 standard deviations.",
+   "part": "mean plus or minus 2 standard deviations",
+   "issues": [
+    "line has symbols the voice cannot read (±): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (±): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "x ∈ S and y ∉ S",
+   "speakable": "X in S and y not in S.",
+   "part": "x in S and y not in S",
+   "issues": [
+    "line has symbols the voice cannot read (∈ ∉): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (∈ ∉): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "f(x, y) = x × y ÷ 2",
+   "speakable": "F of x and y equals x times y divided by 2.",
+   "part": "f of x and y equals x times y divided by 2",
+   "issues": [
+    "line has symbols the voice cannot read (= × ÷): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (= × ÷): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "gradient ∇L and partial ∂L",
+   "speakable": "Gradient the gradient of L and partial partial L.",
+   "part": "gradient the gradient of L and partial partial L",
+   "issues": [
+    "line has symbols the voice cannot read (∇ ∂): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (∇ ∂): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "temperature is 30°",
+   "speakable": "Temperature is 30 degrees.",
+   "part": "temperature is 30 degrees",
+   "issues": [
+    "line has symbols the voice cannot read (°): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (°): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "and so on…",
+   "speakable": "And so on...",
+   "part": "and so on...",
+   "issues": [
+    "line has symbols the voice cannot read (…): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (…): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "P(A|B) P(B)",
+   "speakable": "P of A given B P of B.",
+   "part": "P of A given B P of B",
+   "issues": [
+    "line has symbols the voice cannot read (|): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line: write \"Q of a\", not \"Q(a)\"",
+    "line must end with a full stop or a question mark",
+    "line: \"P(A|B) P(B\" is not a sentence (write a full sentence)"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (|): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line: write \"Q of a\", not \"Q(a)\""
+   ]
+  },
+  {
+   "in": "the value V(s) of a state",
+   "speakable": "The value V of s of a state.",
+   "part": "the value V of s of a state",
+   "issues": [
+    "line: write \"Q of a\", not \"Q(a)\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line: write \"Q of a\", not \"Q(a)\""
+   ]
+  },
+  {
+   "in": "a -1 and -2.5 reward",
+   "speakable": "A minus 1 and minus 2.5 reward.",
+   "part": "a minus 1 and minus 2.5 reward",
+   "issues": [
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "(a + b) * c",
+   "speakable": "A plus b, * c.",
+   "part": "a plus b, * c",
+   "issues": [
+    "line has symbols the voice cannot read (+ *): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (+ *): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "R_t+1 is next",
+   "speakable": "R t plus 1 is next.",
+   "part": "R t plus 1 is next",
+   "issues": [
+    "line has symbols the voice cannot read (_ +): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (_ +): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "x_(i) is the i-th point",
+   "speakable": "X i is the i-th point.",
+   "part": "x i is the i-th point",
+   "issues": [
+    "line has symbols the voice cannot read (_): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (_): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "e^{-x}",
+   "speakable": "E to the power-x.",
+   "part": "e to the power-x",
+   "issues": [
+    "line has symbols the voice cannot read (^ { }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark",
+    "line: \"e^{-x}\" is not a sentence (write a full sentence)"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (^ { }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Σ of weights",
+   "speakable": "Sigma of weights.",
+   "part": "sigma of weights",
+   "issues": [
+    "line has symbols the voice cannot read (Σ): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (Σ): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "the size |x + y| here",
+   "speakable": "The size the size of x plus y here.",
+   "part": "the size the size of x plus y here",
+   "issues": [
+    "line has symbols the voice cannot read (| +): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (| +): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "only 3/4 of them",
+   "speakable": "Only 3 over 4 of them.",
+   "part": "only 3 over 4 of them",
+   "issues": [
+    "line has symbols the voice cannot read (/): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (/): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "the rate 1/(N+1)",
+   "speakable": "The rate 1 over N plus 1.",
+   "part": "the rate 1 over N plus 1",
+   "issues": [
+    "line has symbols the voice cannot read (/ +): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (/ +): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "it is (very) good",
+   "speakable": "It is, very, good.",
+   "part": "it is, very, good",
+   "issues": [
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "",
+   "speakable": "",
+   "part": "",
+   "issues": [
+    "line is empty"
+   ],
+   "issues_part": [
+    "line is empty"
+   ]
+  },
+  {
+   "in": "   ",
+   "speakable": "",
+   "part": "",
+   "issues": [
+    "line is empty"
+   ],
+   "issues_part": [
+    "line is empty"
+   ]
+  },
+  {
+   "in": "hello world",
+   "speakable": "Hello world.",
+   "part": "hello world",
+   "issues": [
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark",
+    "line: \"hello world\" is not a sentence (write a full sentence)"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "Q(s,a) is what we learn.",
+   "speakable": "Q of s and a is what we learn.",
+   "part": "Q of s and a is what we learn.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "this is π times r squared",
+   "speakable": "This is pi times r squared.",
+   "part": "this is pi times r squared",
+   "issues": [
+    "line has symbols the voice cannot read (π): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (π): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "the word \"free\" appears",
+   "speakable": "The word \"free\" appears.",
+   "part": "the word \"free\" appears",
+   "issues": [
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "𝒜 is the action set",
+   "speakable": "A is the action set.",
+   "part": "A is the action set",
+   "issues": [
+    "line has symbols the voice cannot read (𝒜): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (𝒜): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "H₂O is water",
+   "speakable": "H2O is water.",
+   "part": "H2O is water",
+   "issues": [
+    "line has symbols the voice cannot read (₂): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (₂): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "the ﬁle is big",
+   "speakable": "The file is big.",
+   "part": "the file is big",
+   "issues": [
+    "line has symbols the voice cannot read (ﬁ): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (ﬁ): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "it costs 50% more",
+   "speakable": "It costs 50% more.",
+   "part": "it costs 50% more",
+   "issues": [
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "Use {new} here.",
+   "speakable": "Use new here.",
+   "part": "Use new here.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Three short words.",
+   "speakable": "Three short words.",
+   "part": "Three short words.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Not a sentence",
+   "speakable": "Not a sentence.",
+   "part": "Not a sentence",
+   "issues": [
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "ends with the",
+   "speakable": "Ends with the.",
+   "part": "ends with the",
+   "issues": [
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark",
+    "line: \"ends with the\" breaks off (finish the sentence)"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "Too short.",
+   "speakable": "Too short.",
+   "part": "Too short.",
+   "issues": [
+    "line: \"Too short\" is not a sentence (write a full sentence)"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "Q(a) is used.",
+   "speakable": "Q of a is used.",
+   "part": "Q of a is used.",
+   "issues": [
+    "line: write \"Q of a\", not \"Q(a)\""
+   ],
+   "issues_part": [
+    "line: write \"Q of a\", not \"Q(a)\""
+   ]
+  },
+  {
+   "in": "Write 1/N.",
+   "speakable": "Write 1 over N.",
+   "part": "Write 1 over N.",
+   "issues": [
+    "line has symbols the voice cannot read (/): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\"",
+    "line: \"Write 1/N\" is not a sentence (write a full sentence)"
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (/): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "One. Two. Three words here.",
+   "speakable": "One. Two. Three words here.",
+   "part": "One. Two. Three words here.",
+   "issues": [
+    "line: \"One\" is not a sentence (write a full sentence)",
+    "line: \"Two\" is not a sentence (write a full sentence)"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "It uses α.",
+   "speakable": "It uses alpha.",
+   "part": "It uses alpha.",
+   "issues": [
+    "line has symbols the voice cannot read (α): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (α): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "\"Quoted start works.\"",
+   "speakable": "\"Quoted start works.\".",
+   "part": "\"Quoted start works.\"",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "(Brackets start) this one.",
+   "speakable": "Brackets start, this one.",
+   "part": "Brackets start, this one.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "lowercase start here.",
+   "speakable": "Lowercase start here.",
+   "part": "lowercase start here.",
+   "issues": [
+    "line must start with a capital letter (a full sentence)"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "A full sentence? Yes it is right.",
+   "speakable": "A full sentence? Yes it is right.",
+   "part": "A full sentence? Yes it is right.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The voice reads 2 + 2 = 4.",
+   "speakable": "The voice reads 2 plus 2 equals 4.",
+   "part": "The voice reads 2 plus 2 equals 4.",
+   "issues": [
+    "line has symbols the voice cannot read (+ =): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read (+ =): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Café owners compare prices.",
+   "speakable": "Café owners compare prices.",
+   "part": "Café owners compare prices.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Tabs\tand\nnewlines here.",
+   "speakable": "Tabs\tand\nnewlines here.",
+   "part": "Tabs\tand\nnewlines here.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Picture a chicken that nobody can explain the rule to.",
+   "speakable": "Picture a chicken that nobody can explain the rule to.",
+   "part": "Picture a chicken that nobody can explain the rule to.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "At time t, the agent looks at the state and chooses an action, A t.",
+   "speakable": "At time t, the agent looks at the state and chooses an action, A t.",
+   "part": "At time t, the agent looks at the state and chooses an action, A t.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The analogy stops at one point: a model can taste thousands of spoonfuls a second.",
+   "speakable": "The analogy stops at one point: a model can taste thousands of spoonfuls a second.",
+   "part": "The analogy stops at one point: a model can taste thousands of spoonfuls a second.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A common mistake is to think the agent should always grab the biggest reward right now.",
+   "speakable": "A common mistake is to think the agent should always grab the biggest reward right now.",
+   "part": "A common mistake is to think the agent should always grab the biggest reward right now.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The learning algorithm receives the observation and the reward.",
+   "speakable": "The learning algorithm receives the observation and the reward.",
+   "part": "The learning algorithm receives the observation and the reward.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The last layer gives a score for each class.",
+   "speakable": "The last layer gives a score for each class.",
+   "part": "The last layer gives a score for each class.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Assign and update repeat until the assignments stop changing. Then the clusters are final.",
+   "speakable": "Assign and update repeat until the assignments stop changing. Then the clusters are final.",
+   "part": "Assign and update repeat until the assignments stop changing. Then the clusters are final.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Most of the time, with probability one minus epsilon, it exploits and takes the action with the highest estimated value.",
+   "speakable": "Most of the time, with probability one minus epsilon, it exploits and takes the action with the highest estimated value.",
+   "part": "Most of the time, with probability one minus epsilon, it exploits and takes the action with the highest estimated value.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In words: the new Q is the old Q plus alpha times the reward minus the old Q.",
+   "speakable": "In words: the new Q is the old Q plus alpha times the reward minus the old Q.",
+   "part": "In words: the new Q is the old Q plus alpha times the reward minus the old Q.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Weighted and added up, the return is {G}.",
+   "speakable": "Weighted and added up, the return is G.",
+   "part": "Weighted and added up, the return is G.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Multiply each input by its weight, add them, and add the bias of minus one: z is {z}.",
+   "speakable": "Multiply each input by its weight, add them, and add the bias of minus one: z is z.",
+   "part": "Multiply each input by its weight, add them, and add the bias of minus one: z is z.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "The evidence moved our belief a long way towards spam, even though spam started as the less likely class.",
+   "speakable": "The evidence moved our belief a long way towards spam, even though spam started as the less likely class.",
+   "part": "The evidence moved our belief a long way towards spam, even though spam started as the less likely class.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Exploring means sometimes pulling another one, like machine C.",
+   "speakable": "Exploring means sometimes pulling another one, like machine C.",
+   "part": "Exploring means sometimes pulling another one, like machine C.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "At zero, the output is exactly one half.",
+   "speakable": "At zero, the output is exactly one half.",
+   "part": "At zero, the output is exactly one half.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Heights in a large group follow a bell shape: most people are near the middle.",
+   "speakable": "Heights in a large group follow a bell shape: most people are near the middle.",
+   "part": "Heights in a large group follow a bell shape: most people are near the middle.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "After a few rounds nothing changes, and we have two groups: occasional and frequent shoppers.",
+   "speakable": "After a few rounds nothing changes, and we have two groups: occasional and frequent shoppers.",
+   "part": "After a few rounds nothing changes, and we have two groups: occasional and frequent shoppers.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The second is at right angles to it, and catches most of what is left.",
+   "speakable": "The second is at right angles to it, and catches most of what is left.",
+   "part": "The second is at right angles to it, and catches most of what is left.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "So its feedback is just a number, and it may come much later.",
+   "speakable": "So its feedback is just a number, and it may come much later.",
+   "part": "So its feedback is just a number, and it may come much later.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Each row is one day, described by two features and a label.",
+   "speakable": "Each row is one day, described by two features and a label.",
+   "part": "Each row is one day, described by two features and a label.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Reinforcement learning learns from rewards, as in Q-learning.",
+   "speakable": "Reinforcement learning learns from rewards, as in Q-learning.",
+   "part": "Reinforcement learning learns from rewards, as in Q-learning.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "divided by the evidence, how likely x is overall.",
+   "speakable": "Divided by the evidence, how likely x is overall.",
+   "part": "divided by the evidence, how likely x is overall.",
+   "issues": [
+    "line must start with a capital letter (a full sentence)"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "The target is the reward plus gamma times the best value of the next state.",
+   "speakable": "The target is the reward plus gamma times the best value of the next state.",
+   "part": "The target is the reward plus gamma times the best value of the next state.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Now it moves along the top, keeping clear of the pit.",
+   "speakable": "Now it moves along the top, keeping clear of the pit.",
+   "part": "Now it moves along the top, keeping clear of the pit.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Near one, rewards far in the future count almost as much as the next one.",
+   "speakable": "Near one, rewards far in the future count almost as much as the next one.",
+   "part": "Near one, rewards far in the future count almost as much as the next one.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Everything around it is the environment, which the robot can change by acting.",
+   "speakable": "Everything around it is the environment, which the robot can change by acting.",
+   "part": "Everything around it is the environment, which the robot can change by acting.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The discriminator decides whether the image is real or fake, and the generator learns whether it was caught.",
+   "speakable": "The discriminator decides whether the image is real or fake, and the generator learns whether it was caught.",
+   "part": "The discriminator decides whether the image is real or fake, and the generator learns whether it was caught.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "She could type in a list of banned words and rules by hand.",
+   "speakable": "She could type in a list of banned words and rules by hand.",
+   "part": "She could type in a list of banned words and rules by hand.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "It could be versicolor.",
+   "speakable": "It could be versicolor.",
+   "part": "It could be versicolor.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A model that simply memorises the training flowers scores perfectly on them, yet it can still get new flowers wrong.",
+   "speakable": "A model that simply memorises the training flowers scores perfectly on them, yet it can still get new flowers wrong.",
+   "part": "A model that simply memorises the training flowers scores perfectly on them, yet it can still get new flowers wrong.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Performance P is how we score it: the percentage of emails classified correctly.",
+   "speakable": "Performance P is how we score it: the percentage of emails classified correctly.",
+   "part": "Performance P is how we score it: the percentage of emails classified correctly.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Measuring devices such as sensors and cameras collect the raw data.",
+   "speakable": "Measuring devices such as sensors and cameras collect the raw data.",
+   "part": "Measuring devices such as sensors and cameras collect the raw data.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Train the model, for example a neural network or naive Bayes, on the training set only.",
+   "speakable": "Train the model, for example a neural network or naive Bayes, on the training set only.",
+   "part": "Train the model, for example a neural network or naive Bayes, on the training set only.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The environment gives back a reward, positive or negative, and a new state.",
+   "speakable": "The environment gives back a reward, positive or negative, and a new state.",
+   "part": "The environment gives back a reward, positive or negative, and a new state.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In symbols, y hat, the predicted class, is f of the feature vector x.",
+   "speakable": "In symbols, y hat, the predicted class, is f of the feature vector x.",
+   "part": "In symbols, y hat, the predicted class, is f of the feature vector x.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "After the first split, our best estimate is simply that score, {first} per cent.",
+   "speakable": "After the first split, our best estimate is simply that score, first per cent.",
+   "part": "After the first split, our best estimate is simply that score, first per cent.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Each row is the true kind of email, and each column is what the filter decided.",
+   "speakable": "Each row is the true kind of email, and each column is what the filter decided.",
+   "part": "Each row is the true kind of email, and each column is what the filter decided.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "After a few rounds the groups stop changing. This is customer segmentation, one of the unsupervised uses listed in the lecture.",
+   "speakable": "After a few rounds the groups stop changing. This is customer segmentation, one of the unsupervised uses listed in the lecture.",
+   "part": "After a few rounds the groups stop changing. This is customer segmentation, one of the unsupervised uses listed in the lecture.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Classification and regression are supervised. Clustering and dimensionality reduction are unsupervised.",
+   "speakable": "Classification and regression are supervised. Clustering and dimensionality reduction are unsupervised.",
+   "part": "Classification and regression are supervised. Clustering and dimensionality reduction are unsupervised.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A quick test: if you can list every possible answer in advance, it is classification. If the answer is a measurement, it is regression.",
+   "speakable": "A quick test: if you can list every possible answer in advance, it is classification. If the answer is a measurement, it is regression.",
+   "part": "A quick test: if you can list every possible answer in advance, it is classification. If the answer is a measurement, it is regression.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Regression has a continuous output, such as a house price or a temperature.",
+   "speakable": "Regression has a continuous output, such as a house price or a temperature.",
+   "part": "Regression has a continuous output, such as a house price or a temperature.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The same ideas reach healthcare, autonomous driving, finance and network security, and even an autonomous ship that crossed the Atlantic.",
+   "speakable": "The same ideas reach healthcare, autonomous driving, finance and network security, and even an autonomous ship that crossed the Atlantic.",
+   "part": "The same ideas reach healthcare, autonomous driving, finance and network security, and even an autonomous ship that crossed the Atlantic.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Nobody gives the robot a map or the right moves. It steps up, away from the start.",
+   "speakable": "Nobody gives the robot a map or the right moves. It steps up, away from the start.",
+   "part": "Nobody gives the robot a map or the right moves. It steps up, away from the start.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "It moves along the top row, away from the losing square.",
+   "speakable": "It moves along the top row, away from the losing square.",
+   "part": "It moves along the top row, away from the losing square.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "One hidden layer mixes them into new features, which makes this a shallow network.",
+   "speakable": "One hidden layer mixes them into new features, which makes this a shallow network.",
+   "part": "One hidden layer mixes them into new features, which makes this a shallow network.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "With ninety per cent for training, the test set is so small that one or two flowers change the score a lot.",
+   "speakable": "With ninety per cent for training, the test set is so small that one or two flowers change the score a lot.",
+   "part": "With ninety per cent for training, the test set is so small that one or two flowers change the score a lot.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Pause and decide before you go on. Ask yourself whether the data come with labels, and whether anything acts and gets a reward.",
+   "speakable": "Pause and decide before you go on. Ask yourself whether the data come with labels, and whether anything acts and gets a reward.",
+   "part": "Pause and decide before you go on. Ask yourself whether the data come with labels, and whether anything acts and gets a reward.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "How far you step each time is like the learning rate.",
+   "speakable": "How far you step each time is like the learning rate.",
+   "part": "How far you step each time is like the learning rate.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "An estate agent has the floor area and selling price of every house sold nearby.",
+   "speakable": "An estate agent has the floor area and selling price of every house sold nearby.",
+   "part": "An estate agent has the floor area and selling price of every house sold nearby.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "We add a new input column holding x squared for every point.",
+   "speakable": "We add a new input column holding x squared for every point.",
+   "part": "We add a new input column holding x squared for every point.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Make 100 points from x equals minus four to six on the line with slope 1.6 and intercept six, then add Gaussian noise with randn.",
+   "speakable": "Make 100 points from x equals minus four to six on the line with slope 1.6 and intercept six, then add Gaussian noise with randn.",
+   "part": "Make 100 points from x equals minus four to six on the line with slope 1.6 and intercept six, then add Gaussian noise with randn.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Compare each prediction with the true value to get the residuals and the mean squared error.",
+   "speakable": "Compare each prediction with the true value to get the residuals and the mean squared error.",
+   "part": "Compare each prediction with the true value to get the residuals and the mean squared error.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Out comes y hat, the predicted price. The hat means it is a prediction, not the true value.",
+   "speakable": "Out comes y hat, the predicted price. The hat means it is a prediction, not the true value.",
+   "part": "Out comes y hat, the predicted price. The hat means it is a prediction, not the true value.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Start at m and c equal to zero. The sum of x times residual is 67, so the gradient for m is {r1}.",
+   "speakable": "Start at m and c equal to zero. The sum of x times residual is 67, so the gradient for m is r1.",
+   "part": "Start at m and c equal to zero. The sum of x times residual is 67, so the gradient for m is r1.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "The slope is the sum of the deviation products, 9.5, over the sum of squared x deviations, five, which gives {r3}.",
+   "speakable": "The slope is the sum of the deviation products, 9.5, over the sum of squared x deviations, five, which gives r3.",
+   "part": "The slope is the sum of the deviation products, 9.5, over the sum of squared x deviations, five, which gives r3.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Take Lab 2's quadratic at x equals two. The inputs are x squared, which is four, with weight 1.6, and x itself, two, with weight 2.5.",
+   "speakable": "Take Lab 2's quadratic at x equals two. The inputs are x squared, which is four, with weight 1.6, and x itself, two, with weight 2.5.",
+   "part": "Take Lab 2's quadratic at x equals two. The inputs are x squared, which is four, with weight 1.6, and x itself, two, with weight 2.5.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Once the data are fixed, the error depends only on the parameters. Here it is plotted against the slope m, with c held still.",
+   "speakable": "Once the data are fixed, the error depends only on the parameters. Here it is plotted against the slope m, with c held still.",
+   "part": "Once the data are fixed, the error depends only on the parameters. Here it is plotted against the slope m, with c held still.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Finally the curve is almost flat. When the error stops changing, the task is finished.",
+   "speakable": "Finally the curve is almost flat. When the error stops changing, the task is finished.",
+   "part": "Finally the curve is almost flat. When the error stops changing, the task is finished.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The slope still points the right way: downhill is to the left.",
+   "speakable": "The slope still points the right way: downhill is to the left.",
+   "part": "The slope still points the right way: downhill is to the left.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Lab 2 adds random noise to every point, drawn from a bell-shaped Gaussian distribution with randn.",
+   "speakable": "Lab 2 adds random noise to every point, drawn from a bell-shaped Gaussian distribution with randn.",
+   "part": "Lab 2 adds random noise to every point, drawn from a bell-shaped Gaussian distribution with randn.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Each point sits a little above or below the line. Least squares chose the line that makes the average of those squared gaps smallest.",
+   "speakable": "Each point sits a little above or below the line. Least squares chose the line that makes the average of those squared gaps smallest.",
+   "part": "Each point sits a little above or below the line. Least squares chose the line that makes the average of those squared gaps smallest.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "To predict next week's bill, find the forecast temperature and read the cost off the line.",
+   "speakable": "To predict next week's bill, find the forecast temperature and read the cost off the line.",
+   "part": "To predict next week's bill, find the forecast temperature and read the cost off the line.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Gradient descent starts from some initial values of theta zero and theta one.",
+   "speakable": "Gradient descent starts from some initial values of theta zero and theta one.",
+   "part": "Gradient descent starts from some initial values of theta zero and theta one.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "For a line both give the same answer. Gradient descent matters because neural networks have no direct solution.",
+   "speakable": "For a line both give the same answer. Gradient descent matters because neural networks have no direct solution.",
+   "part": "For a line both give the same answer. Gradient descent matters because neural networks have no direct solution.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "At 0.001 the error falls, but very slowly: thousands of updates are needed.",
+   "speakable": "At 0.001 the error falls, but very slowly: thousands of updates are needed.",
+   "part": "At 0.001 the error falls, but very slowly: thousands of updates are needed.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "",
+   "speakable": "",
+   "part": "",
+   "issues": [
+    "line is empty"
+   ],
+   "issues_part": [
+    "line is empty"
+   ]
+  },
+  {
+   "in": "equals one over n, an average over the n points,",
+   "speakable": "Equals one over n, an average over the n points.",
+   "part": "equals one over n, an average over the n points",
+   "issues": [
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "minus the learning rate alpha",
+   "speakable": "Minus the learning rate alpha.",
+   "part": "minus the learning rate alpha",
+   "issues": [
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "Put together: y i hat equals m times x i plus c, for every point i from one to n.",
+   "speakable": "Put together: y i hat equals m times x i plus c, for every point i from one to n.",
+   "part": "Put together: y i hat equals m times x i plus c, for every point i from one to n.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Then reduce the power by one.",
+   "speakable": "Then reduce the power by one.",
+   "part": "Then reduce the power by one.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In between, around 0.01 to 0.05, the error falls quickly and smoothly.",
+   "speakable": "In between, around 0.01 to 0.05, the error falls quickly and smoothly.",
+   "part": "In between, around 0.01 to 0.05, the error falls quickly and smoothly.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The lecture asks: in the model y hat equals m x plus c, which are the learnable parameters?",
+   "speakable": "The lecture asks: in the model y hat equals m x plus c, which are the learnable parameters?",
+   "part": "The lecture asks: in the model y hat equals m x plus c, which are the learnable parameters?",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Perhaps about 95 per cent, the same as the test's sensitivity.",
+   "speakable": "Perhaps about 95 per cent, the same as the test's sensitivity.",
+   "part": "Perhaps about 95 per cent, the same as the test's sensitivity.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "For a disease that affects one person in ten thousand, the chance after a positive test is only about one per cent.",
+   "speakable": "For a disease that affects one person in ten thousand, the chance after a positive test is only about one per cent.",
+   "part": "For a disease that affects one person in ten thousand, the chance after a positive test is only about one per cent.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "When the lab asks you to generate new data from these estimates, the clouds come out upright instead of tilted.",
+   "speakable": "When the lab asks you to generate new data from these estimates, the clouds come out upright instead of tilted.",
+   "part": "When the lab asks you to generate new data from these estimates, the clouds come out upright instead of tilted.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "GenerateGaussianData makes training and test points for two classes, with means three, minus one and minus three, minus one.",
+   "speakable": "GenerateGaussianData makes training and test points for two classes, with means three, minus one and minus three, minus one.",
+   "part": "GenerateGaussianData makes training and test points for two classes, with means three, minus one and minus three, minus one.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Then a test comes back positive.",
+   "speakable": "Then a test comes back positive.",
+   "part": "Then a test comes back positive.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The output is y equals one for cancer, or y equals zero for non-cancer.",
+   "speakable": "The output is y equals one for cancer, or y equals zero for non-cancer.",
+   "part": "The output is y equals one for cancer, or y equals zero for non-cancer.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "It must now commit to one class: cancer or non-cancer.",
+   "speakable": "It must now commit to one class: cancer or non-cancer.",
+   "part": "It must now commit to one class: cancer or non-cancer.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "This mean, mu, is where the adult bell curve for weight will peak. The same is done for children, and for every other feature.",
+   "speakable": "This mean, mu, is where the adult bell curve for weight will peak. The same is done for children, and for every other feature.",
+   "part": "This mean, mu, is where the adult bell curve for weight will peak. The same is done for children, and for every other feature.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The standard deviation is the square root of the variance, about {r3} kilograms.",
+   "speakable": "The standard deviation is the square root of the variance, about r3 kilograms.",
+   "part": "The standard deviation is the square root of the variance, about r3 kilograms.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "In the survey, eighty per cent of viewers are Old, so the prior is 0.8 for Old and 0.2 for Young.",
+   "speakable": "In the survey, eighty per cent of viewers are Old, so the prior is 0.8 for Old and 0.2 for Young.",
+   "part": "In the survey, eighty per cent of viewers are Old, so the prior is 0.8 for Old and 0.2 for Young.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Prior times likelihood is tiny for the disease, and about {u2} for healthy people.",
+   "speakable": "Prior times likelihood is tiny for the disease, and about u2 for healthy people.",
+   "part": "Prior times likelihood is tiny for the disease, and about u2 for healthy people.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "The newcomer is classified as an adult. With continuous features, the Gaussian density plays the part of the likelihood.",
+   "speakable": "The newcomer is classified as an adult. With continuous features, the Gaussian density plays the part of the likelihood.",
+   "part": "The newcomer is classified as an adult. With continuous features, the Gaussian density plays the part of the likelihood.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Only 95 of them really have COVID, which is a fraction of {p1}.",
+   "speakable": "Only 95 of them really have COVID, which is a fraction of p1.",
+   "part": "Only 95 of them really have COVID, which is a fraction of p1.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "The diagonal holds the correct verdicts: 95 people with COVID caught, and 9801 healthy people cleared.",
+   "speakable": "The diagonal holds the correct verdicts: 95 people with COVID caught, and 9801 healthy people cleared.",
+   "part": "The diagonal holds the correct verdicts: 95 people with COVID caught, and 9801 healthy people cleared.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "At the mean the density is highest, so values near the centre are the most likely.",
+   "speakable": "At the mean the density is highest, so values near the centre are the most likely.",
+   "part": "At the mean the density is highest, so values near the centre are the most likely.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A newcomer of 55 kilograms falls inside this band, so the adult curve gives that weight a fairly high likelihood.",
+   "speakable": "A newcomer of 55 kilograms falls inside this band, so the adult curve gives that weight a fairly high likelihood.",
+   "part": "A newcomer of 55 kilograms falls inside this band, so the adult curve gives that weight a fairly high likelihood.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The price is an assumption: naive Bayes treats the features as independent given the class.",
+   "speakable": "The price is an assumption: naive Bayes treats the features as independent given the class.",
+   "part": "The price is an assumption: naive Bayes treats the features as independent given the class.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "For a dislike, use one minus the like probability. A viewer who dislikes channel two scores 0.95 if Young but only 0.1 if Old.",
+   "speakable": "For a dislike, use one minus the like probability. A viewer who dislikes channel two scores 0.95 if Young but only 0.1 if Old.",
+   "part": "For a dislike, use one minus the like probability. A viewer who dislikes channel two scores 0.95 if Young but only 0.1 if Old.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The Dirichlet generalises the Beta to several categories, and is the conjugate prior of the categorical.",
+   "speakable": "The Dirichlet generalises the Beta to several categories, and is the conjugate prior of the categorical.",
+   "part": "The Dirichlet generalises the Beta to several categories, and is the conjugate prior of the categorical.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "This is the naive Bayes assumption at work: features independent given the class, so their joint likelihood is a product.",
+   "speakable": "This is the naive Bayes assumption at work: features independent given the class, so their joint likelihood is a product.",
+   "part": "This is the naive Bayes assumption at work: features independent given the class, so their joint likelihood is a product.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The standard deviation, which sets the spread, is sigma.",
+   "speakable": "The standard deviation, which sets the spread, is sigma.",
+   "part": "The standard deviation, which sets the spread, is sigma.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "So the further a value is from a class's mean, measured in standard deviations, the lower its likelihood in that class.",
+   "speakable": "So the further a value is from a class's mean, measured in standard deviations, the lower its likelihood in that class.",
+   "part": "So the further a value is from a class's mean, measured in standard deviations, the lower its likelihood in that class.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "With a low prior for class 1, a point needs strong evidence before it is given to class 1, so its region shrinks.",
+   "speakable": "With a low prior for class 1, a point needs strong evidence before it is given to class 1, so its region shrinks.",
+   "part": "With a low prior for class 1, a point needs strong evidence before it is given to class 1, so its region shrinks.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A spam filter knows that 30 per cent of spam emails contain the word lottery. In Bayes' rule for spam given lottery, what is that 30 per cent?",
+   "speakable": "A spam filter knows that 30 per cent of spam emails contain the word lottery. In Bayes' rule for spam given lottery, what is that 30 per cent?",
+   "part": "A spam filter knows that 30 per cent of spam emails contain the word lottery. In Bayes' rule for spam given lottery, what is that 30 per cent?",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "From the end, the pen looks like a dot, which is like a direction in which the data hardly vary.",
+   "speakable": "From the end, the pen looks like a dot, which is like a direction in which the data hardly vary.",
+   "part": "From the end, the pen looks like a dot, which is like a direction in which the data hardly vary.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "They follow what most of those neighbours do, just as KNN gives the new point the most common class among its neighbours.",
+   "speakable": "They follow what most of those neighbours do, just as KNN gives the new point the most common class among its neighbours.",
+   "part": "They follow what most of those neighbours do, just as KNN gives the new point the most common class among its neighbours.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Once they are merged, every point is drawn in the same colour. How can a computer find the groups again without any labels?",
+   "speakable": "Once they are merged, every point is drawn in the same colour. How can a computer find the groups again without any labels?",
+   "part": "Once they are merged, every point is drawn in the same colour. How can a computer find the groups again without any labels?",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "K-means and Gaussian mixtures answer this differently. Decide which answer seems more honest before you go on.",
+   "speakable": "K-means and Gaussian mixtures answer this differently. Decide which answer seems more honest before you go on.",
+   "part": "K-means and Gaussian mixtures answer this differently. Decide which answer seems more honest before you go on.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "You could plot every pair of features, but that is more than a thousand plots.",
+   "speakable": "You could plot every pair of features, but that is more than a thousand plots.",
+   "part": "You could plot every pair of features, but that is more than a thousand plots.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In fact this sum keeps falling as K grows, so it would always pick the largest K.",
+   "speakable": "In fact this sum keeps falling as K grows, so it would always pick the largest K.",
+   "part": "In fact this sum keeps falling as K grows, so it would always pick the largest K.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In the lab's ovarian cancer example, the labels are used only afterwards, to colour the patients in the plot of the first two components.",
+   "speakable": "In the lab's ovarian cancer example, the labels are used only afterwards, to colour the patients in the plot of the first two components.",
+   "part": "In the lab's ovarian cancer example, the labels are used only afterwards, to colour the patients in the plot of the first two components.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "This is the real clustering problem: k-means must find the groups without being told.",
+   "speakable": "This is the real clustering problem: k-means must find the groups without being told.",
+   "part": "This is the real clustering problem: k-means must find the groups without being told.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Now each point is described by one number, its score along that direction.",
+   "speakable": "Now each point is described by one number, its score along that direction.",
+   "part": "Now each point is described by one number, its score along that direction.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Each density is multiplied by its component's mixing weight, the prior P of a or P of b.",
+   "speakable": "Each density is multiplied by its component's mixing weight, the prior P of a or P of b.",
+   "part": "Each density is multiplied by its component's mixing weight, the prior P of a or P of b.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In the lab, one call to the pca function returns the new axes and the data in them.",
+   "speakable": "In the lab, one call to the pca function returns the new axes and the data in them.",
+   "part": "In the lab, one call to the pca function returns the new axes and the data in them.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "First, subtract each feature's mean, so the cloud sits around zero.",
+   "speakable": "First, subtract each feature's mean, so the cloud sits around zero.",
+   "part": "First, subtract each feature's mean, so the cloud sits around zero.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Join them into one dataset, so the colours are lost.",
+   "speakable": "Join them into one dataset, so the colours are lost.",
+   "part": "Join them into one dataset, so the colours are lost.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Predict the species of each held-out flower.",
+   "speakable": "Predict the species of each held-out flower.",
+   "part": "Predict the species of each held-out flower.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Check whether any point changed cluster, and keep a maximum number of iterations as a safety limit.",
+   "speakable": "Check whether any point changed cluster, and keep a maximum number of iterations as a safety limit.",
+   "part": "Check whether any point changed cluster, and keep a maximum number of iterations as a safety limit.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The lab stops when the means no longer change. The result depends on the start, so the slides warn that EM is sensitive to its starting point.",
+   "speakable": "The lab stops when the means no longer change. The result depends on the start, so the slides warn that EM is sensitive to its starting point.",
+   "part": "The lab stops when the means no longer change. The result depends on the start, so the slides warn that EM is sensitive to its starting point.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The function takes a data matrix X, with one row per observation, and the number of clusters k.",
+   "speakable": "The function takes a data matrix X, with one row per observation, and the number of clusters k.",
+   "part": "The function takes a data matrix X, with one row per observation, and the number of clusters k.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The third output, latent, holds the variance of each component, largest first.",
+   "speakable": "The third output, latent, holds the variance of each component, largest first.",
+   "part": "The third output, latent, holds the variance of each component, largest first.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "It returns a fitted Gaussian mixture object, which the lab then draws as contours over the data.",
+   "speakable": "It returns a fitted Gaussian mixture object, which the lab then draws as contours over the data.",
+   "part": "It returns a fitted Gaussian mixture object, which the lab then draws as contours over the data.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In the E-step, every point is weighed up against both clusters.",
+   "speakable": "In the E-step, every point is weighed up against both clusters.",
+   "part": "In the E-step, every point is weighed up against both clusters.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "With a cumulative threshold, we keep components until their shares add up to a target such as ninety percent.",
+   "speakable": "With a cumulative threshold, we keep components until their shares add up to a target such as ninety percent.",
+   "part": "With a cumulative threshold, we keep components until their shares add up to a target such as ninety percent.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The scores, three fifths and two fifths, show how close the vote was, which the label alone hides.",
+   "speakable": "The scores, three fifths and two fifths, show how close the vote was, which the label alone hides.",
+   "part": "The scores, three fifths and two fifths, show how close the vote was, which the label alone hides.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Then the point nine is assigned to it.",
+   "speakable": "Then the point nine is assigned to it.",
+   "part": "Then the point nine is assigned to it.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The same averaging of the y values gives four, so the new centre sits at 4.5 and four.",
+   "speakable": "The same averaging of the y values gives four, so the new centre sits at 4.5 and four.",
+   "part": "The same averaging of the y values gives four, so the new centre sits at 4.5 and four.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Square both differences and add them, which gives {r3}.",
+   "speakable": "Square both differences and add them, which gives r3.",
+   "part": "Square both differences and add them, which gives r3.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "The mean of x is {r1}, and the mean of y is also three.",
+   "speakable": "The mean of x is r1, and the mean of y is also three.",
+   "part": "The mean of x is r1, and the mean of y is also three.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Each point times its responsibility, added up, gives {r3}, of which the far points give only 0.2.",
+   "speakable": "Each point times its responsibility, added up, gives r3, of which the far points give only 0.2.",
+   "part": "Each point times its responsibility, added up, gives r3, of which the far points give only 0.2.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Point four, at four and three, becomes one and zero once centred, and the weights are the second component, 0.707 and minus 0.707.",
+   "speakable": "Point four, at four and three, becomes one and zero once centred, and the weights are the second component, 0.707 and minus 0.707.",
+   "part": "Point four, at four and three, becomes one and zero once centred, and the weights are the second component, 0.707 and minus 0.707.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Dividing by their total, the probability of cluster a given the point is {p1}, and of cluster b it is {p2}.",
+   "speakable": "Dividing by their total, the probability of cluster a given the point is p1, and of cluster b it is p2.",
+   "part": "Dividing by their total, the probability of cluster a given the point is p1, and of cluster b it is p2.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Both clusters start with the same prior, one half.",
+   "speakable": "Both clusters start with the same prior, one half.",
+   "part": "Both clusters start with the same prior, one half.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Dividing each count by the total, the first component's share is {p1}.",
+   "speakable": "Dividing each count by the total, the first component's share is p1.",
+   "part": "Dividing each count by the total, the first component's share is p1.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Together they make {total}, the number of data points, because each point's responsibilities add up to one.",
+   "speakable": "Together they make total, the number of data points, because each point's responsibilities add up to one.",
+   "part": "Together they make total, the number of data points, because each point's responsibilities add up to one.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Lab 5's second example has eight points in two classes, with class one as the positive class. Rows are the true class and columns the prediction.",
+   "speakable": "Lab 5's second example has eight points in two classes, with class one as the positive class. Rows are the true class and columns the prediction.",
+   "part": "Lab 5's second example has eight points in two classes, with class one as the positive class. Rows are the true class and columns the prediction.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Accuracy is {acc}, and precision for class A is {prec}, because ten of the fifty-five points called A were really B.",
+   "speakable": "Accuracy is acc, and precision for class A is prec, because ten of the fifty-five points called A were really B.",
+   "part": "Accuracy is acc, and precision for class A is prec, because ten of the fifty-five points called A were really B.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Beyond it, extra clusters only split real groups in two, and the drops become small.",
+   "speakable": "Beyond it, extra clusters only split real groups in two, and the drops become small.",
+   "part": "Beyond it, extra clusters only split real groups in two, and the drops become small.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Each later step raises it by less, because the parameters are already nearly right.",
+   "speakable": "Each later step raises it by less, because the parameters are already nearly right.",
+   "part": "Each later step raises it by less, because the parameters are already nearly right.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The second cluster in Lab 5 is wider: two hundred points spread around their centre.",
+   "speakable": "The second cluster in Lab 5 is wider: two hundred points spread around their centre.",
+   "part": "The second cluster in Lab 5 is wider: two hundred points spread around their centre.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The first cloud's standard deviation is only 0.75, so the two clouds have very different spreads, which k-means does not take into account.",
+   "speakable": "The first cloud's standard deviation is only 0.75, so the two clouds have very different spreads, which k-means does not take into account.",
+   "part": "The first cloud's standard deviation is only 0.75, so the two clouds have very different spreads, which k-means does not take into account.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Each centre moves to the mean of its points, which pulls it towards a cloud.",
+   "speakable": "Each centre moves to the mean of its points, which pulls it towards a cloud.",
+   "part": "Each centre moves to the mean of its points, which pulls it towards a cloud.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The first principal component points along that direction, where the spread is greatest.",
+   "speakable": "The first principal component points along that direction, where the spread is greatest.",
+   "part": "The first principal component points along that direction, where the spread is greatest.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "This cloud has three features that rise and fall together, so they are strongly correlated.",
+   "speakable": "This cloud has three features that rise and fall together, so they are strongly correlated.",
+   "part": "This cloud has three features that rise and fall together, so they are strongly correlated.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Lecture 4 presents two ways to cluster: k-means and the Gaussian mixture model.",
+   "speakable": "Lecture 4 presents two ways to cluster: k-means and the Gaussian mixture model.",
+   "part": "Lecture 4 presents two ways to cluster: k-means and the Gaussian mixture model.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Both subtract each feature's mean, so the cloud sits around zero.",
+   "speakable": "Both subtract each feature's mean, so the cloud sits around zero.",
+   "part": "Both subtract each feature's mean, so the cloud sits around zero.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The covariance matrix's eigenvalues are variances, while the shear's eigenvector keeps its length, so its eigenvalue is one.",
+   "speakable": "The covariance matrix's eigenvalues are variances, while the shear's eigenvector keeps its length, so its eigenvalue is one.",
+   "part": "The covariance matrix's eigenvalues are variances, while the shear's eigenvector keeps its length, so its eigenvalue is one.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The point six, five has forty-one and thirty-two, so it also joins cluster two.",
+   "speakable": "The point six, five has forty-one and thirty-two, so it also joins cluster two.",
+   "part": "The point six, five has forty-one and thirty-two, so it also joins cluster two.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The lab's pca function returns several outputs for a data matrix with N rows of observations and P columns of features.",
+   "speakable": "The lab's pca function returns several outputs for a data matrix with N rows of observations and P columns of features.",
+   "part": "The lab's pca function returns several outputs for a data matrix with N rows of observations and P columns of features.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Suppose PCA on six features explains these percentages of the variance.",
+   "speakable": "Suppose PCA on six features explains these percentages of the variance.",
+   "part": "Suppose PCA on six features explains these percentages of the variance.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In the lab, evalclusters scores k-means on Fisher's iris flowers for each number of clusters, and a higher Calinski-Harabasz score is better.",
+   "speakable": "In the lab, evalclusters scores k-means on Fisher's iris flowers for each number of clusters, and a higher Calinski-Harabasz score is better.",
+   "part": "In the lab, evalclusters scores k-means on Fisher's iris flowers for each number of clusters, and a higher Calinski-Harabasz score is better.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In hard clustering, each point belongs to exactly one cluster, with membership one or zero, as in k-means.",
+   "speakable": "In hard clustering, each point belongs to exactly one cluster, with membership one or zero, as in k-means.",
+   "part": "In hard clustering, each point belongs to exactly one cluster, with membership one or zero, as in k-means.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The KNN lecture lists the main ways to measure how well a classifier works.",
+   "speakable": "The KNN lecture lists the main ways to measure how well a classifier works.",
+   "part": "The KNN lecture lists the main ways to measure how well a classifier works.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The matrix A",
+   "speakable": "The matrix A.",
+   "part": "The matrix A",
+   "issues": [
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "",
+   "speakable": "",
+   "part": "",
+   "issues": [
+    "line is empty"
+   ],
+   "issues_part": [
+    "line is empty"
+   ]
+  },
+  {
+   "in": "equals the prior of cluster a",
+   "speakable": "Equals the prior of cluster a.",
+   "part": "equals the prior of cluster a",
+   "issues": [
+    "line must start with a capital letter (a full sentence)",
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "The squared distance from the point to that mean is the norm of x minus u i, squared.",
+   "speakable": "The squared distance from the point to that mean is the norm of x minus u i, squared.",
+   "part": "The squared distance from the point to that mean is the norm of x minus u i, squared.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The point itself is x i.",
+   "speakable": "The point itself is x i.",
+   "part": "The point itself is x i.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In words: the density is one over sigma times the square root of two pi, times e to the minus the squared distance over two sigma squared.",
+   "speakable": "In words: the density is one over sigma times the square root of two pi, times e to the minus the squared distance over two sigma squared.",
+   "part": "In words: the density is one over sigma times the square root of two pi, times e to the minus the squared distance over two sigma squared.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The sum of all the eigenvalues is the total variance, equal to the sum of the covariance matrix's diagonal.",
+   "speakable": "The sum of all the eigenvalues is the total variance, equal to the sum of the covariance matrix's diagonal.",
+   "part": "The sum of all the eigenvalues is the total variance, equal to the sum of the covariance matrix's diagonal.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The silhouette score measures how well one point sits in its cluster.",
+   "speakable": "The silhouette score measures how well one point sits in its cluster.",
+   "part": "The silhouette score measures how well one point sits in its cluster.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The lecture warns that very small values make the classifier sensitive to noise, such as outliers and mislabelled points.",
+   "speakable": "The lecture warns that very small values make the classifier sensitive to noise, such as outliers and mislabelled points.",
+   "part": "The lecture warns that very small values make the classifier sensitive to noise, such as outliers and mislabelled points.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Each eigenvalue of the covariance matrix is the variance of the data along its eigenvector.",
+   "speakable": "Each eigenvalue of the covariance matrix is the variance of the data along its eigenvector.",
+   "part": "Each eigenvalue of the covariance matrix is the variance of the data along its eigenvector.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Work out the two squared distances, then pause and choose before you go on.",
+   "speakable": "Work out the two squared distances, then pause and choose before you go on.",
+   "part": "Work out the two squared distances, then pause and choose before you go on.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The agent starts on square one one of a five by five grid world.",
+   "speakable": "The agent starts on square one one of a five by five grid world.",
+   "part": "The agent starts on square one one of a five by five grid world.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "At each step it moves its legs in some way.",
+   "speakable": "At each step it moves its legs in some way.",
+   "part": "At each step it moves its legs in some way.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "After training, it follows the route with the largest total reward, which is thirteen.",
+   "speakable": "After training, it follows the route with the largest total reward, which is thirteen.",
+   "part": "After training, it follows the route with the largest total reward, which is thirteen.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Asking how a perfect driver would do from here, while I still make mistakes, is off-policy learning, as in Q-learning.",
+   "speakable": "Asking how a perfect driver would do from here, while I still make mistakes, is off-policy learning, as in Q-learning.",
+   "part": "Asking how a perfect driver would do from here, while I still make mistakes, is off-policy learning, as in Q-learning.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A chess player judges two things, and reinforcement learning has a symbol for each.",
+   "speakable": "A chess player judges two things, and reinforcement learning has a symbol for each.",
+   "part": "A chess player judges two things, and reinforcement learning has a symbol for each.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Pick one now. The section then turns one of them into a method.",
+   "speakable": "Pick one now. The section then turns one of them into a method.",
+   "part": "Pick one now. The section then turns one of them into a method.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "We could use the return of the one walk we happened to take.",
+   "speakable": "We could use the return of the one walk we happened to take.",
+   "part": "We could use the return of the one walk we happened to take.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "It could simply try things on the real arm and learn from what happens.",
+   "speakable": "It could simply try things on the real arm and learn from what happens.",
+   "part": "It could simply try things on the real arm and learn from what happens.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A common belief is that always taking the highest estimate must end up on the best action.",
+   "speakable": "A common belief is that always taking the highest estimate must end up on the best action.",
+   "part": "A common belief is that always taking the highest estimate must end up on the best action.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The table should be made once per trial and then passed from one episode to the next.",
+   "speakable": "The table should be made once per trial and then passed from one episode to the next.",
+   "part": "The table should be made once per trial and then passed from one episode to the next.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Every step updates one entry, and the reward of ten slowly travels back from the goal through the table.",
+   "speakable": "Every step updates one entry, and the reward of ten slowly travels back from the goal through the table.",
+   "part": "Every step updates one entry, and the reward of ten slowly travels back from the goal through the table.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The sets S and A list every state the agent can be in, and every action it can take.",
+   "speakable": "The sets S and A list every state the agent can be in, and every action it can take.",
+   "part": "The sets S and A list every state the agent can be in, and every action it can take.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "An actor-critic agent stores two things at once: a policy and a value function.",
+   "speakable": "An actor-critic agent stores two things at once: a policy and a value function.",
+   "part": "An actor-critic agent stores two things at once: a policy and a value function.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "It acts, then observes the reward and the next state, s prime.",
+   "speakable": "It acts, then observes the reward and the next state, s prime.",
+   "part": "It acts, then observes the reward and the next state, s prime.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "RewardFunction returns ten only for south from state five.",
+   "speakable": "RewardFunction returns ten only for south from state five.",
+   "part": "RewardFunction returns ten only for south from state five.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Then it follows the largest value from each cell.",
+   "speakable": "Then it follows the largest value from each cell.",
+   "part": "Then it follows the largest value from each cell.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The flowchart fills the Q-table with zeros, then repeats four moves.",
+   "speakable": "The flowchart fills the Q-table with zeros, then repeats four moves.",
+   "part": "The flowchart fills the Q-table with zeros, then repeats four moves.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A sweep visits every state in turn.",
+   "speakable": "A sweep visits every state in turn.",
+   "part": "A sweep visits every state in turn.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Model learning turns that experience into a model of the environment.",
+   "speakable": "Model learning turns that experience into a model of the environment.",
+   "part": "Model learning turns that experience into a model of the environment.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In symbols, a equals pi of s. A stochastic policy instead gives a probability for each action.",
+   "speakable": "In symbols, a equals pi of s. A stochastic policy instead gives a probability for each action.",
+   "part": "In symbols, a equals pi of s. A stochastic policy instead gives a probability for each action.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Moving east from state nine reaches state ten. A move into a wall returns the same state.",
+   "speakable": "Moving east from state nine reaches state ten. A move into a wall returns the same state.",
+   "part": "Moving east from state nine reaches state ten. A move into a wall returns the same state.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In the maze, the robot must decide where to go next.",
+   "speakable": "In the maze, the robot must decide where to go next.",
+   "part": "In the maze, the robot must decide where to go next.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Moving to e star is the greedy move, because it has the highest estimated chance of winning.",
+   "speakable": "Moving to e star is the greedy move, because it has the highest estimated chance of winning.",
+   "part": "Moving to e star is the greedy move, because it has the highest estimated chance of winning.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In words: the new Q is the old Q plus alpha times the gap.",
+   "speakable": "In words: the new Q is the old Q plus alpha times the gap.",
+   "part": "In words: the new Q is the old Q plus alpha times the gap.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The agent enters the goal and gets ten. Ten plus gamma times 0.08, the goal row's best value, gives a target of 10.072.",
+   "speakable": "The agent enters the goal and gets ten. Ten plus gamma times 0.08, the goal row's best value, gives a target of 10.072.",
+   "part": "The agent enters the goal and gets ten. Ten plus gamma times 0.08, the goal row's best value, gives a target of 10.072.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Moving half way, a step of {step}, gives {new}.",
+   "speakable": "Moving half way, a step of step, gives new.",
+   "part": "Moving half way, a step of step, gives new.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "The first walk, through the three classes to Pass and Sleep, returns {first}.",
+   "speakable": "The first walk, through the three classes to Pass and Sleep, returns first.",
+   "part": "The first walk, through the three classes to Pass and Sleep, returns first.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "With gamma equal to one half, each reward counts half as much as the one before, so the ten counts only one eighth.",
+   "speakable": "With gamma equal to one half, each reward counts half as much as the one before, so the ten counts only one eighth.",
+   "part": "With gamma equal to one half, each reward counts half as much as the one before, so the ten counts only one eighth.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The return is now {G}, a good episode instead of a bad one. Gamma changes what counts as good.",
+   "speakable": "The return is now G, a good episode instead of a bad one. Gamma changes what counts as good.",
+   "part": "The return is now G, a good episode instead of a bad one. Gamma changes what counts as good.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "Adding the immediate reward of minus two gives a value for action one of {r3}.",
+   "speakable": "Adding the immediate reward of minus two gives a value for action one of r3.",
+   "part": "Adding the immediate reward of minus two gives a value for action one of r3.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "With probability 0.7 the agent gets one and lands on a state worth five. That outcome contributes {r1}.",
+   "speakable": "With probability 0.7 the agent gets one and lands on a state worth five. That outcome contributes r1.",
+   "part": "With probability 0.7 the agent gets one and lands on a state worth five. That outcome contributes r1.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "A policy that always chose the first action would get 2.32. The optimal policy gives the highest value.",
+   "speakable": "A policy that always chose the first action would get 2.32. The optimal policy gives the highest value.",
+   "part": "A policy that always chose the first action would get 2.32. The optimal policy gives the highest value.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The answer, {y}, sits between the two outcomes, and is what you win on average over many tries.",
+   "speakable": "The answer, y, sits between the two outcomes, and is what you win on average over many tries.",
+   "part": "The answer, y, sits between the two outcomes, and is what you win on average over many tries.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "That is {total} transitions observed.",
+   "speakable": "That is total transitions observed.",
+   "part": "That is total transitions observed.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "In one square, the Q values for north, east, south and west are two, nine, nine and minus one.",
+   "speakable": "In one square, the Q values for north, east, south and west are two, nine, nine and minus one.",
+   "part": "In one square, the Q values for north, east, south and west are two, nine, nine and minus one.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "If B is really the best machine, greedy never finds out. Epsilon-greedy keeps testing it now and then.",
+   "speakable": "If B is really the best machine, greedy never finds out. Epsilon-greedy keeps testing it now and then.",
+   "part": "If B is really the best machine, greedy never finds out. Epsilon-greedy keeps testing it now and then.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Far in the future the weights are tiny, so distant rewards barely count.",
+   "speakable": "Far in the future the weights are tiny, so distant rewards barely count.",
+   "part": "Far in the future the weights are tiny, so distant rewards barely count.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "So SARSA learns about the policy it follows, while Q-learning learns about the greedy policy.",
+   "speakable": "So SARSA learns about the policy it follows, while Q-learning learns about the greedy policy.",
+   "part": "So SARSA learns about the policy it follows, while Q-learning learns about the greedy policy.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The second way to sort methods is whether they use a model of the environment.",
+   "speakable": "The second way to sort methods is whether they use a model of the environment.",
+   "part": "The second way to sort methods is whether they use a model of the environment.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A deterministic policy is written a equals pi of s. A stochastic one is written pi of a given s.",
+   "speakable": "A deterministic policy is written a equals pi of s. A stochastic one is written pi of a given s.",
+   "part": "A deterministic policy is written a equals pi of s. A stochastic one is written pi of a given s.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "From state five, down pays nine, the biggest reward in the graph.",
+   "speakable": "From state five, down pays nine, the biggest reward in the graph.",
+   "part": "From state five, down pays nine, the biggest reward in the graph.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "This is the Student example as the ingredients of an MDP.",
+   "speakable": "This is the Student example as the ingredients of an MDP.",
+   "part": "This is the Student example as the ingredients of an MDP.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "For a game, give plus one for a win and minus one for a loss.",
+   "speakable": "For a game, give plus one for a win and minus one for a loss.",
+   "part": "For a game, give plus one for a win and minus one for a loss.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Following those choices from state one goes up, down and down, collecting thirteen, the largest value in the table.",
+   "speakable": "Following those choices from state one goes up, down and down, collecting thirteen, the largest value in the table.",
+   "part": "Following those choices from state one goes up, down and down, collecting thirteen, the largest value in the table.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "For small problems, Q is just a table, with one row per state and one column per action.",
+   "speakable": "For small problems, Q is just a table, with one row per state and one column per action.",
+   "part": "For small problems, Q is just a table, with one row per state and one column per action.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "To place a new algorithm, ask whether it stores values, a policy, or both.",
+   "speakable": "To place a new algorithm, ask whether it stores values, a policy, or both.",
+   "part": "To place a new algorithm, ask whether it stores values, a policy, or both.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The third question is whose policy the learned values describe.",
+   "speakable": "The third question is whose policy the learned values describe.",
+   "part": "The third question is whose policy the learned values describe.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "On the left is the value of state s.",
+   "speakable": "On the left is the value of state s.",
+   "part": "On the left is the value of state s.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "",
+   "speakable": "",
+   "part": "",
+   "issues": [
+    "line is empty"
+   ],
+   "issues_part": [
+    "line is empty"
+   ]
+  },
+  {
+   "in": "It equals the next reward.",
+   "speakable": "It equals the next reward.",
+   "part": "It equals the next reward.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The best value in the next state is the max over a prime of Q of s prime and a prime.",
+   "speakable": "The best value in the next state is the max over a prime of Q of s prime and a prime.",
+   "part": "The best value in the next state is the max over a prime of Q of s prime and a prime.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A deterministic policy gives one action for each state: a equals pi of s.",
+   "speakable": "A deterministic policy gives one action for each state: a equals pi of s.",
+   "part": "A deterministic policy gives one action for each state: a equals pi of s.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "So P of s prime and r, given the state and action, is the chance of each next state and reward. That is the model.",
+   "speakable": "So P of s prime and r, given the state and action, is the chance of each next state and reward. That is the model.",
+   "part": "So P of s prime and r, given the state and action, is the chance of each next state and reward. That is the model.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The transition probability says how likely the action is to land in each next state.",
+   "speakable": "The transition probability says how likely the action is to land in each next state.",
+   "part": "The transition probability says how likely the action is to land in each next state.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "This is the SARSA update, and it looks almost exactly like Q-learning.",
+   "speakable": "This is the SARSA update, and it looks almost exactly like Q-learning.",
+   "part": "This is the SARSA update, and it looks almost exactly like Q-learning.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The goal, worth ten, is top right, with a pit worth minus ten below it. Every step costs 0.4.",
+   "speakable": "The goal, worth ten, is top right, with a pit worth minus ten below it. Every step costs 0.4.",
+   "part": "The goal, worth ten, is top right, with a pit worth minus ten below it. Every step costs 0.4.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "It steps up again, to the top row.",
+   "speakable": "It steps up again, to the top row.",
+   "part": "It steps up again, to the top row.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "It reaches the goal. In the real twenty by twenty maze, the best route crosses some hazards, because going round costs more.",
+   "speakable": "It reaches the goal. In the real twenty by twenty maze, the best route crosses some hazards, because going round costs more.",
+   "part": "It reaches the goal. In the real twenty by twenty maze, the best route crosses some hazards, because going round costs more.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "At one each update replaces the old value with the target. That is fine in a deterministic maze, but noisy when outcomes are random.",
+   "speakable": "At one each update replaces the old value with the target. That is fine in a deterministic maze, but noisy when outcomes are random.",
+   "part": "At one each update replaces the old value with the target. That is fine in a deterministic maze, but noisy when outcomes are random.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Make it minus two and each step hurts so much that the agent rushes to the goal, even past the pit.",
+   "speakable": "Make it minus two and each step hurts so much that the agent rushes to the goal, even past the pit.",
+   "part": "Make it minus two and each step hurts so much that the agent rushes to the goal, even past the pit.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Once you know Q star, the optimal policy is easy: in every state, take the action with the highest Q star.",
+   "speakable": "Once you know Q star, the optimal policy is easy: in every state, take the action with the highest Q star.",
+   "part": "Once you know Q star, the optimal policy is easy: in every state, take the action with the highest Q star.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Think about what the frame can and cannot tell you, then decide before the video goes on.",
+   "speakable": "Think about what the frame can and cannot tell you, then decide before the video goes on.",
+   "part": "Think about what the frame can and cannot tell you, then decide before the video goes on.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The cell body adds up its signals and fires if the total passes a threshold. In the artificial neuron, that is the job of the activation function.",
+   "speakable": "The cell body adds up its signals and fires if the total passes a threshold. In the artificial neuron, that is the job of the activation function.",
+   "part": "The cell body adds up its signals and fires if the total passes a threshold. In the artificial neuron, that is the job of the activation function.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Two inputs come in, two and one, with weights nought point four and minus nought point two.",
+   "speakable": "Two inputs come in, two and one, with weights nought point four and minus nought point two.",
+   "part": "Two inputs come in, two and one, with weights nought point four and minus nought point two.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "This unit stays silent for this input. Lab 9 part 5 does exactly this step with max of the first layer's output and zero.",
+   "speakable": "This unit stays silent for this input. Lab 9 part 5 does exactly this step with max of the first layer's output and zero.",
+   "part": "This unit stays silent for this input. Lab 9 part 5 does exactly this step with max of the first layer's output and zero.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The step is flat almost everywhere, so its slope is zero. The sigmoid's slope is y times one minus y, which is never zero.",
+   "speakable": "The step is flat almost everywhere, so its slope is zero. The sigmoid's slope is y times one minus y, which is never zero.",
+   "part": "The step is flat almost everywhere, so its slope is zero. The sigmoid's slope is y times one minus y, which is never zero.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "ReLU, the rectified linear unit, outputs the larger of zero and its input.",
+   "speakable": "ReLU, the rectified linear unit, outputs the larger of zero and its input.",
+   "part": "ReLU, the rectified linear unit, outputs the larger of zero and its input.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Averaging all {n} squared errors gives {final}. That average is the mean squared error.",
+   "speakable": "Averaging all n squared errors gives final. That average is the mean squared error.",
+   "part": "Averaging all n squared errors gives final. That average is the mean squared error.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "The loop repeats until convergence: the maximum number of iterations is reached, or the overall error falls below a set target.",
+   "speakable": "The loop repeats until convergence: the maximum number of iterations is reached, or the overall error falls below a set target.",
+   "part": "The loop repeats until convergence: the maximum number of iterations is reached, or the overall error falls below a set target.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The target for this sample is one.",
+   "speakable": "The target for this sample is one.",
+   "part": "The target for this sample is one.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "With a learning rate of nought point five, the step is {step}, and the weight jumps to {new}.",
+   "speakable": "With a learning rate of nought point five, the step is step, and the weight jumps to new.",
+   "part": "With a learning rate of nought point five, the step is step, and the weight jumps to new.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "So every weight takes a small step in the direction that makes the error smaller.",
+   "speakable": "So every weight takes a small step in the direction that makes the error smaller.",
+   "part": "So every weight takes a small step in the direction that makes the error smaller.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The neuron forms the weighted sum z, then passes it through the sigmoid.",
+   "speakable": "The neuron forms the weighted sum z, then passes it through the sigmoid.",
+   "part": "The neuron forms the weighted sum z, then passes it through the sigmoid.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The targets were nought and one, so nought point five sits halfway between them. With this rule the lab classifies about 98 percent of its test points correctly.",
+   "speakable": "The targets were nought and one, so nought point five sits halfway between them. With this rule the lab classifies about 98 percent of its test points correctly.",
+   "part": "The targets were nought and one, so nought point five sits halfway between them. With this rule the lab classifies about 98 percent of its test points correctly.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Each update moves the weights a step of size mu times the gradient, downhill.",
+   "speakable": "Each update moves the weights a step of size mu times the gradient, downhill.",
+   "part": "Each update moves the weights a step of size mu times the gradient, downhill.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Perhaps you need two lines, fencing off a band where the ones sit.",
+   "speakable": "Perhaps you need two lines, fencing off a band where the ones sit.",
+   "part": "Perhaps you need two lines, fencing off a band where the ones sit.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "When only x one is one, the output is one.",
+   "speakable": "When only x one is one, the output is one.",
+   "part": "When only x one is one, the output is one.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Now one straight line separates them, and the output unit can draw it. That is why a hidden layer solves XOR.",
+   "speakable": "Now one straight line separates them, and the output unit can draw it. That is why a hidden layer solves XOR.",
+   "part": "Now one straight line separates them, and the output unit can draw it. That is why a hidden layer solves XOR.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In 1969, Minsky and Papert showed that a single layer cannot solve XOR, and that computers were too slow for large networks.",
+   "speakable": "In 1969, Minsky and Papert showed that a single layer cannot solve XOR, and that computers were too slow for large networks.",
+   "part": "In 1969, Minsky and Papert showed that a single layer cannot solve XOR, and that computers were too slow for large networks.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "With weights nought point five and minus nought point four and a bias of nought point one, its sum is {z}.",
+   "speakable": "With weights nought point five and minus nought point four and a bias of nought point one, its sum is z.",
+   "part": "With weights nought point five and minus nought point four and a bias of nought point one, its sum is z.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "The hidden layer multiplies by its weights, adds its biases and applies ReLU, keeping only positive values.",
+   "speakable": "The hidden layer multiplies by its weights, adds its biases and applies ReLU, keeping only positive values.",
+   "part": "The hidden layer multiplies by its weights, adds its biases and applies ReLU, keeping only positive values.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "It multiplies them by the first layer's weights, adds the biases and applies ReLU, then does the same with the last layer.",
+   "speakable": "It multiplies them by the first layer's weights, adds the biases and applies ReLU, then does the same with the last layer.",
+   "part": "It multiplies them by the first layer's weights, adds the biases and applies ReLU, then does the same with the last layer.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Backpropagation uses that error to adjust every weight, so the next prediction is a little closer. The feedback says exactly what the answer should have been.",
+   "speakable": "Backpropagation uses that error to adjust every weight, so the next prediction is a little closer. The feedback says exactly what the answer should have been.",
+   "part": "Backpropagation uses that error to adjust every weight, so the next prediction is a little closer. The feedback says exactly what the answer should have been.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The second, y hat times one minus y hat, is the sigmoid's slope: how much the output moves when z moves.",
+   "speakable": "The second, y hat times one minus y hat, is the sigmoid's slope: how much the output moves when z moves.",
+   "part": "The second, y hat times one minus y hat, is the sigmoid's slope: how much the output moves when z moves.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The chain rule multiplies the three links: partial E by partial w equals partial E by partial y hat, times partial y hat by partial z, times partial z by partial w.",
+   "speakable": "The chain rule multiplies the three links: partial E by partial w equals partial E by partial y hat, times partial y hat by partial z, times partial z by partial w.",
+   "part": "The chain rule multiplies the three links: partial E by partial w equals partial E by partial y hat, times partial y hat by partial z, times partial z by partial w.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Too high, and the steps overshoot, so training may never reach the minimum cost and can even diverge.",
+   "speakable": "Too high, and the steps overshoot, so training may never reach the minimum cost and can even diverge.",
+   "part": "Too high, and the steps overshoot, so training may never reach the minimum cost and can even diverge.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The slope here is steep and positive, so the step goes to the left.",
+   "speakable": "The slope here is steep and positive, so the step goes to the left.",
+   "part": "The slope here is steep and positive, so the step goes to the left.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A common belief is that a bigger learning rate always means faster training.",
+   "speakable": "A common belief is that a bigger learning rate always means faster training.",
+   "part": "A common belief is that a bigger learning rate always means faster training.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "If the steps keep pointing the same way, the change grows and gathers momentum. If they flip back and forth, they partly cancel, and the velocity can carry the weights out of a shallow local minimum.",
+   "speakable": "If the steps keep pointing the same way, the change grows and gathers momentum. If they flip back and forth, they partly cancel, and the velocity can carry the weights out of a shallow local minimum.",
+   "part": "If the steps keep pointing the same way, the change grows and gathers momentum. If they flip back and forth, they partly cancel, and the velocity can carry the weights out of a shallow local minimum.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Use a lot, and it can pass through every training point, noise included.",
+   "speakable": "Use a lot, and it can pass through every training point, noise included.",
+   "part": "Use a lot, and it can pass through every training point, noise included.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "With three nodes the training error is almost zero, but the testing error jumps up.",
+   "speakable": "With three nodes the training error is almost zero, but the testing error jumps up.",
+   "part": "With three nodes the training error is almost zero, but the testing error jumps up.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Early on the network is still underfitting, and the validation error falls quickly.",
+   "speakable": "Early on the network is still underfitting, and the validation error falls quickly.",
+   "part": "Early on the network is still underfitting, and the validation error falls quickly.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The lecture's cross-validation approach decides when to stop training.",
+   "speakable": "The lecture's cross-validation approach decides when to stop training.",
+   "part": "The lecture's cross-validation approach decides when to stop training.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Think about what each option would do to the training score. Pause the video and choose before going on.",
+   "speakable": "Think about what each option would do to the training score. Pause the video and choose before going on.",
+   "part": "Think about what each option would do to the training score. Pause the video and choose before going on.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Mean normalisation subtracts the mean but divides by the range.",
+   "speakable": "Mean normalisation subtracts the mean but divides by the range.",
+   "part": "Mean normalisation subtracts the mean but divides by the range.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Suppose a feature is roughly bell-shaped. After standardisation, each value says how many standard deviations it is from the feature's mean.",
+   "speakable": "Suppose a feature is roughly bell-shaped. After standardisation, each value says how many standard deviations it is from the feature's mean.",
+   "part": "Suppose a feature is roughly bell-shaped. After standardisation, each value says how many standard deviations it is from the feature's mean.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Class two has the same spread but a mean of minus two, so the two clouds overlap a little. That is why even a good line cannot classify every point.",
+   "speakable": "Class two has the same spread but a mean of minus two, so the two clouds overlap a little. That is why even a good line cannot classify every point.",
+   "part": "Class two has the same spread but a mean of minus two, so the two clouds overlap a little. That is why even a good line cannot classify every point.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Lab 9 plots each person's true body fat against the network's prediction.",
+   "speakable": "Lab 9 plots each person's true body fat against the network's prediction.",
+   "part": "Lab 9 plots each person's true body fat against the network's prediction.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Accuracy is the correct ones over all 2000, which is {acc}, and precision for class one is {prec}.",
+   "speakable": "Accuracy is the correct ones over all 2000, which is acc, and precision for class one is prec.",
+   "part": "Accuracy is the correct ones over all 2000, which is acc, and precision for class one is prec.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "The old pipeline has two separate parts. A deep network has many layers, each extracting a different level of feature, trained together.",
+   "speakable": "The old pipeline has two separate parts. A deep network has many layers, each extracting a different level of feature, trained together.",
+   "part": "The old pipeline has two separate parts. A deep network has many layers, each extracting a different level of feature, trained together.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Follow a photo up through the layers of a deep network, as in the figure from the course textbook.",
+   "speakable": "Follow a photo up through the layers of a deep network, as in the figure from the course textbook.",
+   "part": "Follow a photo up through the layers of a deep network, as in the figure from the course textbook.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "One family recognises things, using convolutional or recurrent networks: objects, faces, handwriting, speech, musical instruments and medical diagnosis.",
+   "speakable": "One family recognises things, using convolutional or recurrent networks: objects, faces, handwriting, speech, musical instruments and medical diagnosis.",
+   "part": "One family recognises things, using convolutional or recurrent networks: objects, faces, handwriting, speech, musical instruments and medical diagnosis.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Shrink the photo first, and accept losing detail.",
+   "speakable": "Shrink the photo first, and accept losing detail.",
+   "part": "Shrink the photo first, and accept losing detail.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Where the picture matches the stencil's shape it stands out; where a patch matches the kernel's pattern, the output is large.",
+   "speakable": "Where the picture matches the stencil's shape it stands out; where a patch matches the kernel's pattern, the output is large.",
+   "part": "Where the picture matches the stencil's shape it stands out; where a patch matches the kernel's pattern, the output is large.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A convolution repeats four small moves across the whole image.",
+   "speakable": "A convolution repeats four small moves across the whole image.",
+   "part": "A convolution repeats four small moves across the whole image.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The feature map value at row i, column j",
+   "speakable": "The feature map value at row i, column j.",
+   "part": "The feature map value at row i, column j",
+   "issues": [
+    "line must end with a full stop or a question mark"
+   ],
+   "issues_part": []
+  },
+  {
+   "in": "The small grid of weights that slides over it is the kernel, K.",
+   "speakable": "The small grid of weights that slides over it is the kernel, K.",
+   "part": "The small grid of weights that slides over it is the kernel, K.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "In a dense layer every input affects the output s three. With a kernel of size three, only x two, x three and x four do.",
+   "speakable": "In a dense layer every input affects the output s three. With a kernel of size three, only x two, x three and x four do.",
+   "part": "In a dense layer every input affects the output s three. With a kernel of size three, only x two, x three and x four do.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The three by three max pooling with stride two then gives {r3}.",
+   "speakable": "The three by three max pooling with stride two then gives r3.",
+   "part": "The three by three max pooling with stride two then gives r3.",
+   "issues": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ],
+   "issues_part": [
+    "line has symbols the voice cannot read ({ }): write maths as spoken words, e.g. \"epsilon\", \"Q of a\", \"one over N\", \"the number of actions\", \"equals\", \"plus\""
+   ]
+  },
+  {
+   "in": "It counts how many valid positions the filter can take. With no padding, a 28 pixel image and a five by five kernel give 24.",
+   "speakable": "It counts how many valid positions the filter can take. With no padding, a 28 pixel image and a five by five kernel give 24.",
+   "part": "It counts how many valid positions the filter can take. With no padding, a 28 pixel image and a five by five kernel give 24.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Two by two max pooling with stride two is applied to a feature volume of six by six by sixteen. What size comes out?",
+   "speakable": "Two by two max pooling with stride two is applied to a feature volume of six by six by sixteen. What size comes out?",
+   "part": "Two by two max pooling with stride two is applied to a feature volume of six by six by sixteen. What size comes out?",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The first convolution has eight kernels of three by three by one, plus a bias each: 80 learnables.",
+   "speakable": "The first convolution has eight kernels of three by three by one, plus a bias each: 80 learnables.",
+   "part": "The first convolution has eight kernels of three by three by one, plus a bias each: 80 learnables.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Dividing by the sum over all classes makes the values add up to one.",
+   "speakable": "Dividing by the sum over all classes makes the values add up to one.",
+   "part": "Dividing by the sum over all classes makes the values add up to one.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Update the network's parameters once. That is one iteration.",
+   "speakable": "Update the network's parameters once. That is one iteration.",
+   "part": "Update the network's parameters once. That is one iteration.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The mini-batch size says how many training samples are used for each weight update.",
+   "speakable": "The mini-batch size says how many training samples are used for each weight update.",
+   "part": "The mini-batch size says how many training samples are used for each weight update.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "With probability p, a unit is dropped, together with all its connections, for this mini-batch only.",
+   "speakable": "With probability p, a unit is dropped, together with all its connections, for this mini-batch only.",
+   "part": "With probability p, a unit is dropped, together with all its connections, for this mini-batch only.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A common mistake is to think dropout also removes units when the trained network makes predictions.",
+   "speakable": "A common mistake is to think dropout also removes units when the trained network makes predictions.",
+   "part": "A common mistake is to think dropout also removes units when the trained network makes predictions.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Years of classical piano are like GoogLeNet, already trained on over a million images.",
+   "speakable": "Years of classical piano are like GoogLeNet, already trained on over a million images.",
+   "part": "Years of classical piano are like GoogLeNet, already trained on over a million images.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Or start from a network that has already learned from over a million images.",
+   "speakable": "Or start from a network that has already learned from over a million images.",
+   "part": "Or start from a network that has already learned from over a million images.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Predict the validation images and measure the accuracy.",
+   "speakable": "Predict the validation images and measure the accuracy.",
+   "part": "Predict the validation images and measure the accuracy.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "Training uses an initial learning rate of nought point nought nought nought one. The new layer has learning-rate factors of ten, so its weights use nought point nought nought one, while the old layers keep the small rate.",
+   "speakable": "Training uses an initial learning rate of nought point nought nought nought one. The new layer has learning-rate factors of ten, so its weights use nought point nought nought one, while the old layers keep the small rate.",
+   "part": "Training uses an initial learning rate of nought point nought nought nought one. The new layer has learning-rate factors of ten, so its weights use nought point nought nought one, while the old layers keep the small rate.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "After transfer learning, the network classifies the 20 validation images: 19 correctly and one wrongly.",
+   "speakable": "After transfer learning, the network classifies the 20 validation images: 19 correctly and one wrongly.",
+   "part": "After transfer learning, the network classifies the 20 validation images: 19 correctly and one wrongly.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The classify function returns the most likely class, llama, with a probability of nought point nine nine.",
+   "speakable": "The classify function returns the most likely class, llama, with a probability of nought point nine nine.",
+   "part": "The classify function returns the most likely class, llama, with a probability of nought point nine nine.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A generative adversarial network, designed by Ian Goodfellow and colleagues in 2014, is two networks trained at the same time.",
+   "speakable": "A generative adversarial network, designed by Ian Goodfellow and colleagues in 2014, is two networks trained at the same time.",
+   "part": "A generative adversarial network, designed by Ian Goodfellow and colleagues in 2014, is two networks trained at the same time.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The discriminator is shown one image at a time.",
+   "speakable": "The discriminator is shown one image at a time.",
+   "part": "The discriminator is shown one image at a time.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "The MATLAB code suggests 500 epochs, so the lecture's run stopped early.",
+   "speakable": "The MATLAB code suggests 500 epochs, so the lecture's run stopped early.",
+   "part": "The MATLAB code suggests 500 epochs, so the lecture's run stopped early.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "D of anything is the discriminator's probability that its input is real.",
+   "speakable": "D of anything is the discriminator's probability that its input is real.",
+   "part": "D of anything is the discriminator's probability that its input is real.",
+   "issues": [],
+   "issues_part": []
+  },
+  {
+   "in": "A plain GAN's generator starts from random noise. A conditional GAN also gives it a condition: a class label, or a whole source image such as a sketch.",
+   "speakable": "A plain GAN's generator starts from random noise. A conditional GAN also gives it a condition: a class label, or a whole source image such as a sketch.",
+   "part": "A plain GAN's generator starts from random noise. A conditional GAN also gives it a condition: a class label, or a whole source image such as a sketch.",
+   "issues": [],
+   "issues_part": []
+  }
+ ]
+}

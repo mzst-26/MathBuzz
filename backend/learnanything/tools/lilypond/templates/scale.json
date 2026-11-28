@@ -1,0 +1,104 @@
+{
+ "id": "scale",
+ "file": "scale.py",
+ "title": "Scale",
+ "summary": "A scale from a tonic in one of 8 modes.",
+ "use": "Show a major, minor or modal scale.",
+ "keywords": [
+  "scale",
+  "major",
+  "minor",
+  "mode",
+  "dorian",
+  "key",
+  "tonic"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "mid",
+  "ly"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "tonic": {
+    "type": "string",
+    "enum": [
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "a",
+     "b",
+     "bes",
+     "ees",
+     "aes",
+     "des",
+     "fis",
+     "cis"
+    ],
+    "default": "c"
+   },
+   "mode": {
+    "type": "string",
+    "enum": [
+     "major",
+     "naturalMinor",
+     "harmonicMinor",
+     "melodicMinor",
+     "dorian",
+     "mixolydian",
+     "lydian",
+     "phrygian"
+    ],
+    "default": "major"
+   },
+   "clef": {
+    "type": "string",
+    "enum": [
+     "treble",
+     "bass",
+     "alto",
+     "tenor"
+    ],
+    "default": "treble"
+   },
+   "direction": {
+    "type": "string",
+    "enum": [
+     "up",
+     "down",
+     "both"
+    ],
+    "default": "up"
+   },
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[A-Za-z0-9 .,:'()-]*$",
+    "default": ""
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 30,
+    "maximum": 220,
+    "default": 90
+   }
+  },
+  "required": [
+   "tonic"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "tonic": "d",
+  "mode": "major",
+  "clef": "treble",
+  "direction": "up",
+  "title": "D major",
+  "tempo": 90
+ }
+}

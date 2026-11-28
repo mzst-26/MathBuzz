@@ -1,0 +1,60 @@
+{
+ "id": "blankMapQuiz",
+ "file": "blankMapQuiz.spec.json",
+ "title": "Blank map quiz",
+ "summary": "A blank map; the student clicks the named countries and gets told right or wrong.",
+ "use": "Locating countries: retrieval practice for geography.",
+ "keywords": [
+  "quiz",
+  "locate",
+  "blank map",
+  "find the country",
+  "where is",
+  "test"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "countries": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Z]{3}$"
+    },
+    "minItems": 3,
+    "maxItems": 20
+   },
+   "focus": {
+    "type": "string",
+    "enum": [
+     "Africa",
+     "Asia",
+     "Europe",
+     "North America",
+     "Oceania",
+     "South America",
+     "World"
+    ]
+   }
+  },
+  "required": [
+   "countries"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "countries": [
+   "FRA",
+   "DEU",
+   "ESP",
+   "ITA",
+   "POL",
+   "SWE"
+  ],
+  "focus": "Europe"
+ }
+}

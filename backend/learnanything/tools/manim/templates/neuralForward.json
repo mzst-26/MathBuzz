@@ -1,0 +1,70 @@
+{
+ "id": "neuralForward",
+ "file": "neuralForward.py",
+ "title": "Neural network forward pass",
+ "summary": "Inputs flow through layers; each unit lights up by its activation (sigmoid).",
+ "use": "How a neural network computes an output from inputs, layer by layer.",
+ "keywords": [
+  "neural network",
+  "forward pass",
+  "activation",
+  "neuron",
+  "layer",
+  "weights",
+  "sigmoid",
+  "perceptron",
+  "deep learning"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "layers": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 5
+    },
+    "minItems": 2,
+    "maxItems": 5
+   },
+   "inputs": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "minItems": 1,
+    "maxItems": 5
+   },
+   "seed": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 9999,
+    "default": 7
+   }
+  },
+  "required": [
+   "layers",
+   "inputs"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "layers": [
+   2,
+   3,
+   1
+  ],
+  "inputs": [
+   1.0,
+   -0.5
+  ],
+  "seed": 7
+ }
+}

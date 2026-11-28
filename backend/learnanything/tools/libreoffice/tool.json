@@ -1,0 +1,81 @@
+{
+  "id": "libreoffice",
+  "name": "LibreOffice",
+  "licence": "MPL-2.0",
+  "homepage": "https://www.libreoffice.org",
+  "summary": "converts PowerPoint, Word, OpenDocument and Excel files to PDF, DOCX or plain text",
+  "adds": "Headless document conversion: a pptx, docx, odt, odp or xlsx file to PDF (to read pages or make thumbnails for ingestion), to Word, or to plain text for use as a source.",
+  "detect": {
+    "commands": [
+      {
+        "name": "soffice",
+        "paths": [
+          "/Applications/LibreOffice.app/Contents/MacOS/soffice",
+          "/opt/homebrew/bin/soffice",
+          "/usr/local/bin/soffice",
+          "/usr/bin/soffice"
+        ],
+        "versionArgs": [
+          "--version"
+        ],
+        "pattern": "LibreOffice ([0-9]+[.][0-9.]+)"
+      }
+    ],
+    "python": []
+  },
+  "install": {
+    "mac": "brew install --cask libreoffice",
+    "linux": "sudo apt install libreoffice",
+    "notes": "About 1 GB installed. Documents can hold macros, so conversion runs in the OS sandbox."
+  },
+  "cost": "medium",
+  "sandbox": "required",
+  "heavy": false,
+  "subjects": [
+    "all"
+  ],
+  "keywords": [
+    "libreoffice",
+    "convert",
+    "pptx",
+    "powerpoint",
+    "word",
+    "docx",
+    "odt",
+    "slides",
+    "pdf",
+    "spreadsheet"
+  ],
+  "outputs": [
+    "pdf",
+    "docx",
+    "txt"
+  ],
+  "actions": [
+    {
+      "id": "convert",
+      "summary": "convert an office document to another format",
+      "keywords": [
+        "convert",
+        "pptx",
+        "docx",
+        "powerpoint",
+        "word",
+        "slides",
+        "pdf",
+        "odt",
+        "text"
+      ],
+      "outputs": [
+        "pdf",
+        "docx",
+        "txt"
+      ],
+      "templates": [
+        "toPdf",
+        "toDocx",
+        "toText"
+      ]
+    }
+  ]
+}

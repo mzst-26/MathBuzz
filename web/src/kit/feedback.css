@@ -1,0 +1,11 @@
+/* The compact thumbs control. Study Hub tokens only. */
+.fb{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-family:var(--f-ui);font-size:.875rem}
+.fb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:32px;padding:2px 8px;border-radius:8px;
+  border:1px solid var(--line2);background:var(--bg);color:var(--mute);cursor:pointer}
+.fb-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fb-btn[aria-pressed=true]{color:var(--onacc);background:var(--teal);border-color:var(--teal)}
+.fb-btn[data-v=down][aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.fb-btn:focus-visible,.fb-note input:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:var(--focus-off)}
+.fb-note{display:inline-flex;gap:4px;align-items:center}
+.fb-note input{min-height:32px;width:min(260px,60vw);padding:2px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.fb-msg{color:var(--mute)}

@@ -1,0 +1,62 @@
+{
+ "id": "gradientDescent",
+ "file": "gradientDescent.py",
+ "title": "Gradient descent on a curve",
+ "summary": "A point steps downhill on a loss curve; the learning rate sets the step size.",
+ "use": "Optimisation in machine learning: learning rate too small, good or too large.",
+ "keywords": [
+  "gradient descent",
+  "optimisation",
+  "optimization",
+  "learning rate",
+  "minimum",
+  "loss",
+  "descent",
+  "training"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "curve": {
+    "type": "string",
+    "enum": [
+     "bowl",
+     "wavy",
+     "steep",
+     "flat"
+    ],
+    "default": "bowl"
+   },
+   "start": {
+    "type": "number",
+    "minimum": -4,
+    "maximum": 4,
+    "default": 3
+   },
+   "learningRate": {
+    "type": "number",
+    "minimum": 0.001,
+    "maximum": 1.5,
+    "default": 0.1
+   },
+   "steps": {
+    "type": "integer",
+    "minimum": 3,
+    "maximum": 40,
+    "default": 15
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "curve": "bowl",
+  "start": 3,
+  "learningRate": 0.2,
+  "steps": 12
+ }
+}

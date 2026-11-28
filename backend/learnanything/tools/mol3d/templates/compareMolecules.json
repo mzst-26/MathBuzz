@@ -1,0 +1,108 @@
+{
+ "id": "compareMolecules",
+ "file": "compareMolecules.spec.json",
+ "title": "Compare molecules",
+ "summary": "Two to four molecules side by side, same style and scale.",
+ "use": "Homologous series, comparing sizes, isomers or before and after a reaction.",
+ "keywords": [
+  "compare",
+  "side by side",
+  "homologous series",
+  "isomers",
+  "difference"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "molecules": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "ammonia",
+      "aspirin",
+      "benzene",
+      "bromoethane",
+      "butan1ol",
+      "butane",
+      "butanoicAcid",
+      "caffeine",
+      "carbonDioxide",
+      "chloromethane",
+      "cisBut2ene",
+      "cyclohexane",
+      "dAlanine",
+      "dimethylEther",
+      "ethanal",
+      "ethanamide",
+      "ethane",
+      "ethanoicAcid",
+      "ethanol",
+      "ethene",
+      "ethylEthanoate",
+      "ethylamine",
+      "ethyne",
+      "glucose",
+      "glycine",
+      "hydrogenPeroxide",
+      "lAlanine",
+      "methanal",
+      "methane",
+      "methanoicAcid",
+      "methanol",
+      "methylamine",
+      "methylpropane",
+      "paracetamol",
+      "pentane",
+      "phenol",
+      "propan1ol",
+      "propan2ol",
+      "propane",
+      "propanoicAcid",
+      "propanone",
+      "propene",
+      "rLacticAcid",
+      "sLacticAcid",
+      "transBut2ene",
+      "urea",
+      "water"
+     ]
+    },
+    "minItems": 2,
+    "maxItems": 4
+   },
+   "style": {
+    "type": "string",
+    "enum": [
+     "ballAndStick",
+     "stick",
+     "spaceFilling",
+     "line"
+    ],
+    "default": "ballAndStick"
+   },
+   "labels": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [
+   "molecules"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "molecules": [
+   "methanol",
+   "ethanol",
+   "propan1ol",
+   "butan1ol"
+  ],
+  "style": "ballAndStick",
+  "labels": false
+ }
+}

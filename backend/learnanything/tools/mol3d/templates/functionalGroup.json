@@ -1,0 +1,110 @@
+{
+ "id": "functionalGroup",
+ "file": "functionalGroup.spec.json",
+ "title": "Highlight a functional group",
+ "summary": "One molecule with the atoms of a chosen functional group highlighted.",
+ "use": "Finding hydroxyl, carbonyl, carboxylic acid, ester, amine and other groups in organic chemistry.",
+ "keywords": [
+  "functional group",
+  "highlight",
+  "hydroxyl",
+  "carbonyl",
+  "carboxylic acid",
+  "ester",
+  "amine",
+  "organic"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "molecule": {
+    "type": "string",
+    "enum": [
+     "ammonia",
+     "aspirin",
+     "benzene",
+     "bromoethane",
+     "butan1ol",
+     "butane",
+     "butanoicAcid",
+     "caffeine",
+     "carbonDioxide",
+     "chloromethane",
+     "cisBut2ene",
+     "cyclohexane",
+     "dAlanine",
+     "dimethylEther",
+     "ethanal",
+     "ethanamide",
+     "ethane",
+     "ethanoicAcid",
+     "ethanol",
+     "ethene",
+     "ethylEthanoate",
+     "ethylamine",
+     "ethyne",
+     "glucose",
+     "glycine",
+     "hydrogenPeroxide",
+     "lAlanine",
+     "methanal",
+     "methane",
+     "methanoicAcid",
+     "methanol",
+     "methylamine",
+     "methylpropane",
+     "paracetamol",
+     "pentane",
+     "phenol",
+     "propan1ol",
+     "propan2ol",
+     "propane",
+     "propanoicAcid",
+     "propanone",
+     "propene",
+     "rLacticAcid",
+     "sLacticAcid",
+     "transBut2ene",
+     "urea",
+     "water"
+    ]
+   },
+   "group": {
+    "type": "string",
+    "enum": [
+     "hydroxyl",
+     "carbonyl",
+     "aldehyde",
+     "ketone",
+     "carboxylicAcid",
+     "ester",
+     "ether",
+     "amine",
+     "amide",
+     "alkene",
+     "alkyne",
+     "benzeneRing",
+     "halide"
+    ]
+   },
+   "spin": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [
+   "molecule",
+   "group"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "molecule": "aspirin",
+  "group": "ester",
+  "spin": false
+ }
+}

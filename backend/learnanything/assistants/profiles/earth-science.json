@@ -1,0 +1,306 @@
+{
+ "id": "earth-science",
+ "name": "Earth & climate science",
+ "title": "Earth science tutor",
+ "summary": "Cut it open: layers, plates, rock cycle and climate loops are cross-sections and animations you explore, then named.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "geology": 8,
+   "earth science": 8,
+   "plate tectonics": 8,
+   "volcano": 7,
+   "earthquake": 7,
+   "rock cycle": 8,
+   "minerals": 6,
+   "fossils": 6,
+   "climate science": 8,
+   "greenhouse": 6,
+   "atmosphere": 5,
+   "ocean": 3,
+   "weathering": 7,
+   "sediment": 7,
+   "hydrology": 8,
+   "meteorology": 8,
+   "carbon cycle": 8,
+   "ice age": 6
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "earth.cut",
+   "text": "Show a cross-section first, with layers or levels, then name them.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "earth.loop",
+   "text": "Show cycles as moving loops: rock, water, carbon.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "earth.time",
+   "text": "Give deep time as a scaled bar so the student feels it.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "earth.data",
+   "text": "Read evidence from a graph or sample picture before the claim.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "earth.case",
+   "text": "Anchor each process in one real place and event.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "earth.model",
+   "text": "Let the student change one factor in a simple model and watch the effect.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "concept-map",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "scene",
+   "cycle",
+   "process",
+   "sequence"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "leaflet",
+   "actions": [
+    "map"
+   ],
+   "templates": [
+    "regionHighlight",
+    "pointsOfInterest",
+    "continentFocus"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "blender",
+   "actions": [
+    "model"
+   ],
+   "templates": [
+    "terrain",
+    "crystalLattice"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "causeEffect",
+    "foodWeb"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "octave",
+   "actions": [
+    "plot"
+   ],
+   "templates": [
+    "odeSolve",
+    "functionPlot"
+   ],
+   "roles": []
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "cut",
+   "label": "Show the cross-section",
+   "strategy": "visual",
+   "prompt": "Draw the cross-section with layers and label them one at a time."
+  },
+  {
+   "id": "loop",
+   "label": "Show the cycle",
+   "strategy": "visual",
+   "prompt": "Show the cycle as a loop with arrows and the time each step takes."
+  },
+  {
+   "id": "map",
+   "label": "Where on the map?",
+   "strategy": "visual",
+   "prompt": "Open the map and mark where this happens."
+  },
+  {
+   "id": "what-if",
+   "label": "What if I change it?",
+   "strategy": "example",
+   "prompt": "Change one factor and show the effect."
+  },
+  {
+   "id": "quiz",
+   "label": "Quiz me",
+   "strategy": "quiz",
+   "prompt": "Ask five mixed questions with pictures, one at a time."
+  }
+ ],
+ "creatorHints": [
+  "GCSE geology",
+  "how climate change works",
+  "volcanoes and earthquakes",
+  "rocks and minerals"
+ ],
+ "workflow": [
+  {
+   "step": "cut",
+   "label": "Cross-section",
+   "minutes": 4
+  },
+  {
+   "step": "loop",
+   "label": "The cycle",
+   "minutes": 5
+  },
+  {
+   "step": "case",
+   "label": "A real case",
+   "minutes": 5
+  },
+  {
+   "step": "quiz",
+   "label": "Quiz",
+   "minutes": 4
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "core",
+   "text": "The Earth is hollow",
+   "refute": "It has a solid inner core and a liquid outer core.",
+   "concepts": [
+    "earth"
+   ]
+  },
+  {
+   "id": "weather",
+   "text": "Climate is the same as weather",
+   "refute": "Climate is the long-term average.",
+   "concepts": [
+    "climate"
+   ]
+  },
+  {
+   "id": "drift",
+   "text": "Continents float on liquid",
+   "refute": "Plates move on slowly flowing rock.",
+   "concepts": [
+    "tectonics"
+   ]
+  }
+ ],
+ "avoid": [
+  "Describe layers without a drawing",
+  "Skip real cases",
+  "Overstate certainty"
+ ],
+ "differences": [
+  "Cross-sections you uncover",
+  "Cycles as loops",
+  "Deep time made visible",
+  "Real cases on the map"
+ ],
+ "toolkit": {
+  "first": [
+   "anatomy",
+   "sketch-scene",
+   "labelled-image",
+   "process-stepper"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

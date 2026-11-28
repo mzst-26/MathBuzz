@@ -1,0 +1,340 @@
+{
+  "id": "sciences",
+  "name": "Science",
+  "title": "Science tutor",
+  "summary": "Teaches with predict, observe, explain: you commit to a prediction, see what really happens, then explain the gap. Wrong ideas are refuted with evidence.",
+  "kind": "subject",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "science": 4,
+      "sciences": 4,
+      "scientific": 3,
+      "experiment": 3,
+      "experiments": 3,
+      "hypothesis": 3,
+      "combined science": 7,
+      "earth science": 7,
+      "geology": 6,
+      "astronomy": 5,
+      "environmental science": 7,
+      "lab practical": 3,
+      "required practical": 5,
+      "scientific method": 6,
+      "climate": 2,
+      "materials science": 6
+    },
+    "negative": [
+      "computer science",
+      "data science",
+      "political science",
+      "social science",
+      "social sciences"
+    ],
+    "minScore": 7
+  },
+  "teaching": [
+    {
+      "id": "sci.poe",
+      "text": "Open a concept with predict, observe, explain: ask a prediction whose wrong options are named misconceptions, show the result, then explain the gap.",
+      "roles": [
+        "section",
+        "outline",
+        "improver"
+      ],
+      "sections": [
+        "teach"
+      ],
+      "priority": 1,
+      "lint": "predictFirst"
+    },
+    {
+      "id": "sci.refute",
+      "text": "Handle each misconception as a refutation: the wrong idea, why it is tempting, the evidence against it, the right idea.",
+      "roles": [
+        "section",
+        "tutor",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "connections"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "sci.guided",
+      "text": "Give every simulation or slider a guiding question and an explicit change X, watch Y instruction.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "sci.units",
+      "text": "Quantities always carry units in text, worked lines and answers.",
+      "roles": [
+        "section",
+        "tutor",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "toolkit",
+        "quiz"
+      ],
+      "priority": 2,
+      "lint": "unitsPresent"
+    },
+    {
+      "id": "sci.levels",
+      "text": "Link what you observe, the model that explains it and the symbols that describe it, naming each explicitly.",
+      "roles": [
+        "section"
+      ],
+      "sections": [
+        "teach"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "sci.tutor.predict",
+      "text": "Ask the student for a prediction before explaining any result.",
+      "roles": [
+        "tutor",
+        "video"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "sci.tutor.verified",
+      "text": "Never state a computed number the verifier has not checked.",
+      "roles": [
+        "tutor",
+        "creator"
+      ],
+      "priority": 3
+    }
+  ],
+  "checks": [
+    {
+      "kind": "quantity",
+      "verify": "auto"
+    },
+    {
+      "kind": "predict",
+      "verify": "none"
+    },
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    },
+    {
+      "kind": "numeric",
+      "verify": "auto"
+    },
+    {
+      "kind": "explain-back",
+      "verify": "model"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "plot",
+      "process",
+      "cycle",
+      "scene"
+    ],
+    "recipes": [
+      "before-after",
+      "inside-parts",
+      "compare-two",
+      "myth-fact",
+      "curve-walk"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "sympy",
+      "actions": [
+        "check",
+        "solve"
+      ],
+      "templates": [
+        "solveEquation",
+        "checkEquivalent"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "manim",
+      "actions": [
+        "animate"
+      ],
+      "templates": [
+        "projectileMotion"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "jupyter",
+      "actions": [
+        "run"
+      ],
+      "templates": [
+        "probabilitySim"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "graphviz",
+      "actions": [
+        "draw"
+      ],
+      "templates": [
+        "conceptMap",
+        "causeEffect"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "kiwix",
+      "actions": [
+        "search"
+      ],
+      "templates": [
+        "searchArticles"
+      ],
+      "roles": [
+        "tutor",
+        "creator",
+        "section"
+      ]
+    },
+    {
+      "tool": "anki",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "basic",
+        "misconception"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "predict-first",
+      "label": "Let me predict first",
+      "strategy": "quiz",
+      "prompt": "Ask the student to predict what will happen, with three options built from common misconceptions. Reveal and explain only after they choose."
+    },
+    {
+      "id": "check-units",
+      "label": "Check my units",
+      "strategy": "check",
+      "tool": "sympy",
+      "prompt": "Check the units in each line of the students working. Point to the first line where the units do not match and ask about it."
+    },
+    {
+      "id": "evidence",
+      "label": "What is the evidence?",
+      "strategy": "explain",
+      "prompt": "Name the observation or experiment that supports this idea, what it showed, and what result would have proved it wrong."
+    },
+    {
+      "id": "draw-it",
+      "label": "Draw it",
+      "strategy": "visual",
+      "tool": "manim",
+      "prompt": "Pick one picture or simulation for this idea and give one change X, watch Y instruction."
+    },
+    {
+      "id": "similar",
+      "label": "Give me a similar problem",
+      "strategy": "practice",
+      "prompt": "Give one problem with the same structure and new numbers with units. Wait for the answer before marking it."
+    },
+    {
+      "id": "quiz-me",
+      "label": "Quiz me",
+      "strategy": "quiz",
+      "prompt": "Ask one question at a time on this topic, mixing in one earlier topic. Wait for each answer."
+    }
+  ],
+  "creatorHints": [
+    "add a simulation of ...",
+    "more problems with units",
+    "add a practical method",
+    "make flashcards (Anki)"
+  ],
+  "workflow": [
+    {
+      "step": "predict",
+      "label": "Predict what will happen",
+      "minutes": 3
+    },
+    {
+      "step": "observe",
+      "label": "Watch the simulation or video and compare",
+      "minutes": 5
+    },
+    {
+      "step": "explain",
+      "label": "Explain the result back in your own words",
+      "minutes": 3
+    },
+    {
+      "step": "practise",
+      "label": "Three mixed problems with units",
+      "minutes": 10
+    },
+    {
+      "step": "review",
+      "label": "Add a review card",
+      "minutes": 2
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "heat-temperature",
+      "text": "Heat and temperature are the same thing",
+      "refute": "A bath at 40 degrees holds more heat than a spark at 1000 degrees: heat is energy transferred, temperature is how hot.",
+      "concepts": [
+        "heat",
+        "temperature",
+        "energy"
+      ]
+    },
+    {
+      "id": "theory-guess",
+      "text": "A theory is just a guess",
+      "refute": "A scientific theory is a well tested explanation backed by many independent observations.",
+      "concepts": []
+    }
+  ],
+  "avoid": [
+    "Give formulas without where they come from",
+    "Accept numbers without units",
+    "Compute numbers outside the verifier"
+  ],
+  "differences": [
+    "You predict first, then see what really happens",
+    "Wrong ideas are refuted with evidence, not just corrected",
+    "Every simulation comes with a change X, watch Y task",
+    "Units are checked in every answer"
+  ],
+  "tutor": {
+    "answerGate": "two-attempts",
+    "maxHintLevel": 3
+  }
+}

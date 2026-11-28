@@ -1,0 +1,150 @@
+{
+ "id": "conceptCanvas",
+ "file": "conceptCanvas.py",
+ "title": "Concept map canvas",
+ "summary": "A JSON Canvas of the concept map: boxes in columns by depth, labelled arrows.",
+ "use": "Open the concept map as a canvas in Obsidian. Give nodes (id, label, group 0 to 6) and edges.",
+ "keywords": [
+  "canvas",
+  "concept map",
+  "map",
+  "graph",
+  "nodes",
+  "edges",
+  "diagram",
+  "mind map"
+ ],
+ "version": 1,
+ "outputs": [
+  "zip",
+  "markdown"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "moduleTitle": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 80,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "name": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": "Concept map"
+   },
+   "nodes": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{1,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+      },
+      "group": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 6,
+       "default": 0
+      }
+     },
+     "required": [
+      "id",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 60
+   },
+   "edges": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{1,30}$"
+      },
+      "to": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{1,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "from",
+      "to"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 120
+   },
+   "date": {
+    "type": "string",
+    "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+    "default": ""
+   },
+   "exportTo": {
+    "type": "string",
+    "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}(/[A-Za-z0-9][A-Za-z0-9._ -]{0,59}){0,3}$",
+    "default": ""
+   }
+  },
+  "required": [
+   "moduleTitle",
+   "nodes",
+   "edges"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "moduleTitle": "Biology 101",
+  "name": "Concept map",
+  "nodes": [
+   {
+    "id": "dna",
+    "label": "DNA",
+    "group": 1
+   },
+   {
+    "id": "rna",
+    "label": "RNA",
+    "group": 1
+   },
+   {
+    "id": "protein",
+    "label": "Protein",
+    "group": 2
+   }
+  ],
+  "edges": [
+   {
+    "from": "dna",
+    "to": "rna",
+    "label": "is transcribed to"
+   },
+   {
+    "from": "rna",
+    "to": "protein",
+    "label": "is translated to"
+   }
+  ]
+ }
+}

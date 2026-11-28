@@ -1,0 +1,135 @@
+{
+ "id": "choropleth",
+ "file": "choropleth.spec.json",
+ "title": "Choropleth map",
+ "summary": "Countries shaded by a value, with a legend.",
+ "use": "Data by country: population, GDP per person, life expectancy, emissions.",
+ "keywords": [
+  "choropleth",
+  "data by country",
+  "shaded map",
+  "statistics",
+  "gdp",
+  "population",
+  "per country"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+   },
+   "unit": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 20,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "values": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "iso3": {
+       "type": "string",
+       "pattern": "^[A-Z]{3}$"
+      },
+      "value": {
+       "type": "number",
+       "minimum": -1000000000000000.0,
+       "maximum": 1000000000000000.0
+      }
+     },
+     "required": [
+      "iso3",
+      "value"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 200
+   },
+   "scale": {
+    "type": "string",
+    "enum": [
+     "sequential",
+     "diverging"
+    ],
+    "default": "sequential"
+   },
+   "focus": {
+    "type": "string",
+    "enum": [
+     "Africa",
+     "Asia",
+     "Europe",
+     "North America",
+     "Oceania",
+     "South America",
+     "World"
+    ]
+   }
+  },
+  "required": [
+   "title",
+   "values"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Life expectancy at birth (years, approx. 2021)",
+  "unit": "years",
+  "scale": "sequential",
+  "focus": "Europe",
+  "values": [
+   {
+    "iso3": "GBR",
+    "value": 80.7
+   },
+   {
+    "iso3": "FRA",
+    "value": 82.3
+   },
+   {
+    "iso3": "DEU",
+    "value": 80.6
+   },
+   {
+    "iso3": "ESP",
+    "value": 83.0
+   },
+   {
+    "iso3": "ITA",
+    "value": 82.7
+   },
+   {
+    "iso3": "POL",
+    "value": 75.6
+   },
+   {
+    "iso3": "UKR",
+    "value": 71.6
+   },
+   {
+    "iso3": "NOR",
+    "value": 83.2
+   },
+   {
+    "iso3": "SWE",
+    "value": 83.0
+   },
+   {
+    "iso3": "ROU",
+    "value": 74.2
+   }
+  ]
+ }
+}

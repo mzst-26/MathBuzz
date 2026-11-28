@@ -1,0 +1,60 @@
+{
+ "id": "regressionExample",
+ "file": "regressionExample.cells.txt",
+ "title": "Polynomial regression",
+ "summary": "Fit a polynomial to noisy data and see the error.",
+ "use": "Underfitting and overfitting.",
+ "keywords": [
+  "regression",
+  "fit",
+  "polynomial",
+  "least squares",
+  "overfit",
+  "underfit",
+  "noise",
+  "error"
+ ],
+ "version": 1,
+ "outputs": [
+  "ipynb",
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "n": {
+    "type": "integer",
+    "minimum": 8,
+    "maximum": 400,
+    "default": 40
+   },
+   "noise": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 2,
+    "default": 0.3
+   },
+   "degree": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 8,
+    "default": 2
+   },
+   "seed": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 99999,
+    "default": 1
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "n": 40,
+  "noise": 0.3,
+  "degree": 2,
+  "seed": 1
+ }
+}

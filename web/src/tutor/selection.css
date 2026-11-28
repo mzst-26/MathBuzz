@@ -1,0 +1,15 @@
+/* The "Ask about this" chip and the quoted selection of the tutor. */
+.sel-chip{position:fixed;z-index:60;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:99px;font:700 0.875rem/1 var(--f-ui);color:#fff;background:var(--blue);border:2px solid var(--bg);box-shadow:0 2px 10px rgba(0,0,0,.28);cursor:pointer}
+.sel-chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sel-chip kbd{font:inherit;opacity:.8;font-weight:400}
+@media (max-width:600px){.sel-chip{top:auto!important;left:50%!important;bottom:14px;transform:translateX(-50%)}.sel-chip kbd{display:none}}
+.blk{display:contents}
+.blk[data-kind="visual"],.blk[data-kind="chart"]{display:block;cursor:pointer;border-radius:8px}
+.blk[data-kind="visual"]:focus-visible,.blk[data-kind="chart"]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.tt-selq{margin:0;padding:8px 14px;border-top:1px solid var(--line);font-family:var(--f-ui);font-size:0.875rem;display:flex;gap:8px;align-items:flex-start}
+.tt-selq blockquote{margin:0;flex:1;min-width:0;padding-left:10px;border-left:3px solid var(--blue);color:var(--mute);max-height:4.5em;overflow:auto;overflow-wrap:anywhere}
+.tt-selq .tt-selk{font-weight:700;color:var(--blue);display:block}
+.tt-selq button{min-height:34px;flex:none}
+.tt-selact{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+.tt-selact button{min-height:34px;padding:2px 11px;font-size:0.875rem;border-radius:99px;background:var(--bg)}
+@media (max-width:600px){.tt-selact{flex-wrap:nowrap;overflow-x:auto}.tt-selact button{flex:none}}

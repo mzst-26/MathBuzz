@@ -1,0 +1,973 @@
+{
+ "about": "Whole-video lesson plans for Lectures 9 to 11, one per typical page section, in the shape the director model outputs. Facts and numbers come from the lecture slides and the Lab 9 and Labs 10-11 sheets.",
+ "plans": [
+  {
+   "id": "l09-plan-neuron",
+   "topic": "artificial neuron weighted sum bias activation biological neuron synapse matrix form bias folded into weights",
+   "lecture": "L09",
+   "section": "How an artificial neuron copies a brain cell: inputs times weights, added with a bias, then passed through an activation. It works one example with real numbers and then writes the same sum as a matrix product with the bias folded in.",
+   "plan": {
+    "learner_question": "What does a single artificial neuron actually compute?",
+    "key_insight": "A neuron multiplies each input by a weight, adds a bias, and passes the total z through an activation function.",
+    "misconception": "Thinking the bias is just another input value, rather than a learned weight on an input that is always one.",
+    "example": "x = (2, 1), w = (0.4, −0.2), b = 0.1 gives z = 0.7, sigmoid output 0.668, step output 1.",
+    "hook": "Your brain has about a hundred billion neurons, each adding up signals and deciding whether to fire. How can a few lines of arithmetic copy that?",
+    "scenes": [
+     {
+      "title": "From brain cell to neuron",
+      "move": "picture",
+      "recipe": "analogy",
+      "idea": "Map synapses, synapse strength and the firing threshold onto inputs, weights and the activation.",
+      "uses": []
+     },
+     {
+      "title": "Two parts inside",
+      "move": "mechanism",
+      "recipe": "inside-parts",
+      "idea": "Show that a neuron is a weighted sum followed by an activation function.",
+      "uses": []
+     },
+     {
+      "title": "A neuron with real numbers",
+      "move": "numbers",
+      "recipe": "weighted-sum",
+      "idea": "Work x = (2, 1), w = (0.4, −0.2), b = 0.1 through to z = 0.7 and the sigmoid output 0.668.",
+      "uses": []
+     },
+     {
+      "title": "The same sum as matrices",
+      "move": "notation",
+      "recipe": "words-to-symbols",
+      "idea": "Write the sum as W times X and fold the bias in as a third weight on an input that is always one.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A neuron multiplies each input by its weight, adds them up and adds a bias.",
+     "The activation function then turns that total into the neuron's output.",
+     "Folding the bias in as a weight on a constant one lets one matrix product do everything."
+    ]
+   }
+  },
+  {
+   "id": "l09-plan-activations",
+   "topic": "activation functions step sigmoid ReLU derivative y times one minus y slope backpropagation",
+   "lecture": "L09",
+   "section": "The step, sigmoid and ReLU activation functions, what each outputs, and why their slopes matter. It derives the sigmoid's slope, y times one minus y, which backpropagation needs.",
+   "plan": {
+    "learner_question": "Why do networks use a sigmoid or ReLU instead of a simple on-off threshold?",
+    "key_insight": "Learning needs a useful slope: the step function's slope is zero, while the sigmoid's slope is y(1 − y) and ReLU's is one for positive inputs.",
+    "misconception": "Thinking the activation only shapes the output, when its slope also decides how fast each neuron can learn.",
+    "example": "At z = 0.7 the sigmoid gives 0.668 and its slope is 0.668 × 0.332 = 0.222; the slope peaks at 0.25 when z = 0.",
+    "hook": "A step function says only yes or no. If you nudge a weight slightly, the output does not change at all, so how could the network tell which way to move it?",
+    "scenes": [
+     {
+      "title": "Step against sigmoid",
+      "move": "compare",
+      "recipe": "compare-two",
+      "idea": "Compare the all-or-nothing step with the smooth sigmoid on output, slope and use.",
+      "uses": []
+     },
+     {
+      "title": "Where the sigmoid is steep",
+      "move": "mechanism",
+      "recipe": "curve-walk",
+      "idea": "Walk along the sigmoid to show the slope is largest at zero and almost zero at both ends.",
+      "uses": []
+     },
+     {
+      "title": "ReLU in one picture",
+      "move": "picture",
+      "recipe": "key-point",
+      "idea": "ReLU outputs the larger of zero and its input, and it is widely used in deep networks.",
+      "uses": []
+     },
+     {
+      "title": "The slope in symbols",
+      "move": "notation",
+      "recipe": "equation-parts",
+      "idea": "Read the sigmoid derivative, dy by dx equals y times one minus y, term by term.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "The step function cannot be trained by gradient descent because its slope is zero.",
+     "The sigmoid's slope is y times one minus y, largest at one quarter when z is zero.",
+     "ReLU keeps positive values and cuts negatives to zero, and it is common in deep networks."
+    ]
+   }
+  },
+  {
+   "id": "l09-plan-linear-training",
+   "topic": "train single layer linear network sum of squared error mean squared error gradient update learning rate Lab 9",
+   "lecture": "L09",
+   "section": "How the lecture trains the simplest network, one linear neuron: measure the error with SSE or MSE, find the slope of the error for each weight, and step downhill. It works one full update with numbers.",
+   "plan": {
+    "learner_question": "How does a network actually change its weights to get better?",
+    "key_insight": "Each weight moves against the slope of the error: the gradient is the error times that weight's input, scaled by the learning rate.",
+    "misconception": "Adding the gradient instead of subtracting it, which walks uphill and makes the error grow.",
+    "example": "W = [0.2, −0.1, 0.05], input [2, 1, 1], target 1, learning rate 0.1: output 0.35 becomes 0.74 after one update.",
+    "hook": "A neuron predicts nought point three five when the answer is one. Which way should each weight move, and by how much?",
+    "scenes": [
+     {
+      "title": "The training loop",
+      "move": "mechanism",
+      "recipe": "cycle",
+      "idea": "Training repeats four moves: compute the output, measure the error, find the gradient, update the weights.",
+      "uses": []
+     },
+     {
+      "title": "One number for how wrong",
+      "move": "numbers",
+      "recipe": "running-mean",
+      "idea": "Average the squared errors of four samples to get the mean squared error, 0.075.",
+      "uses": []
+     },
+     {
+      "title": "One update, worked through",
+      "move": "example",
+      "recipe": "worked-calc",
+      "idea": "Work one gradient descent update and show the output rising from 0.35 to 0.74.",
+      "uses": []
+     },
+     {
+      "title": "The update rule",
+      "move": "notation",
+      "recipe": "equation-parts",
+      "idea": "Read w at t plus one equals w at t minus alpha times the slope of the error.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "The mean squared error turns all the mistakes into one number to make small.",
+     "Each weight's gradient is the error times the input that weight multiplies.",
+     "Gradient descent subtracts the learning rate times the gradient, so the error goes down."
+    ]
+   }
+  },
+  {
+   "id": "l09-plan-xor",
+   "topic": "perceptron XOR problem single layer straight line linearly separable history Minsky Papert hidden layer",
+   "lecture": "L09",
+   "section": "Why a single-layer network can only draw one straight line, so it fails on XOR, and how the history of neural networks turned on this limit. It ends by showing that a hidden layer remaps XOR into features one line can split.",
+   "plan": {
+    "learner_question": "Why can't a single perceptron learn XOR?",
+    "key_insight": "One layer draws one straight line, and XOR's ones and zeros sit on opposite diagonals, so a hidden layer is needed to build new features first.",
+    "misconception": "Believing that more training or a better learning rate would eventually let one layer solve XOR.",
+    "example": "The XOR table: (0,0) gives 0, (0,1) and (1,0) give 1, (1,1) gives 0; a one-layer network reaches 50 percent.",
+    "hook": "XOR is one of the simplest logic rules there is. So why did it stall neural network research in 1969?",
+    "scenes": [
+     {
+      "title": "Can one line do XOR?",
+      "move": "question",
+      "recipe": "problem-hook",
+      "idea": "Ask whether a single straight line can separate XOR's ones from its zeros.",
+      "uses": []
+     },
+     {
+      "title": "The XOR table",
+      "move": "example",
+      "recipe": "table-read",
+      "idea": "Read the four rows and see that the ones lie on one diagonal and the zeros on the other.",
+      "uses": []
+     },
+     {
+      "title": "A common belief about training",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "More epochs cannot fix it: no weights exist that put one line between the two diagonals.",
+      "uses": []
+     },
+     {
+      "title": "A hidden layer remaps XOR",
+      "move": "mechanism",
+      "recipe": "before-after",
+      "idea": "Two hidden units acting like OR and AND turn XOR into a problem one line can split.",
+      "uses": []
+     },
+     {
+      "title": "Check yourself",
+      "move": "summary",
+      "recipe": "check-question",
+      "idea": "Ask which of XOR and AND a single perceptron can learn perfectly.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A single-layer network separates classes with one straight line.",
+     "XOR's ones and zeros lie on opposite diagonals, so no single line can split them.",
+     "A hidden layer builds new features in which one line is enough."
+    ]
+   }
+  },
+  {
+   "id": "l09-plan-forward-pass",
+   "topic": "multilayer network forward pass hidden layer sigmoid 2-2-1 network worked numbers matrix multiplication Lab 9 part 5",
+   "lecture": "L09",
+   "section": "How a multilayer network computes its output: each layer takes a weighted sum of the layer before and applies an activation. It works a forward pass through a network with two inputs, two hidden units and one output, then writes it as two matrix multiplications.",
+   "plan": {
+    "learner_question": "How does information flow through a network with a hidden layer?",
+    "key_insight": "A forward pass is just neuron after neuron, layer after layer: multiply by the weights, add the biases, apply the activation, and pass the result on.",
+    "misconception": "Thinking the hidden layer is given features by the designer, when it computes its own from the inputs.",
+    "example": "x = (1.0, 0.5): hidden unit one gets 0.5 × 1 − 0.4 × 0.5 + 0.1 = 0.4, so h1 = 0.5987; the output is 0.5239 against a target of 1.",
+    "hook": "The output of a network depends on dozens of weights at once. How do you get from the inputs to that one number?",
+    "scenes": [
+     {
+      "title": "Layers light up in turn",
+      "move": "picture",
+      "recipe": "network-pass",
+      "idea": "Show a network as layers and light them one at a time from inputs to outputs.",
+      "uses": []
+     },
+     {
+      "title": "One hidden unit, forward",
+      "move": "numbers",
+      "recipe": "weighted-sum",
+      "idea": "Compute hidden unit one: z = 0.4 and h1 = 0.5987.",
+      "uses": []
+     },
+     {
+      "title": "Predict is a forward pass",
+      "move": "mechanism",
+      "recipe": "black-box",
+      "idea": "In Lab 9 part 5, a hand-made forward pass with ReLU and softmax matches predict.",
+      "uses": []
+     },
+     {
+      "title": "Layers as matrix products",
+      "move": "notation",
+      "recipe": "formula-callouts",
+      "idea": "Write each layer as h equals sigma of W1 x plus b1, then y hat equals sigma of W2 h plus b2.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Each layer multiplies by its weights, adds biases and applies an activation.",
+     "The hidden layer's outputs are new features for the next layer.",
+     "Predicting with a trained network is nothing more than this forward pass."
+    ]
+   }
+  },
+  {
+   "id": "l09-plan-backprop",
+   "topic": "backpropagation chain rule output delta hidden delta gradient descent forward and backward pass Rumelhart Hinton 1986",
+   "lecture": "L09",
+   "section": "How backpropagation computes the slope of the error for every weight: a forward pass to predict, then a backward pass that applies the chain rule from the output towards the inputs. It works the output layer's gradient with numbers.",
+   "plan": {
+    "learner_question": "How can a network work out which of its many weights caused an error?",
+    "key_insight": "The chain rule multiplies three factors for each weight: how wrong the output is, how sensitive the activation is, and the input on that weight; going back a layer adds the weight and slope on the path.",
+    "misconception": "Thinking backpropagation is a separate learning rule, when it only computes the gradients that gradient descent then uses.",
+    "example": "Output 0.5239, target 1: error slope −0.4761, sigmoid slope 0.2494, output delta about −0.119, gradient for v1 −0.0711.",
+    "hook": "A network says nought point five two when the answer is one. Nine different weights and biases contributed. How much should each one change?",
+    "scenes": [
+     {
+      "title": "Learning from the right answer",
+      "move": "picture",
+      "recipe": "agent-loop",
+      "idea": "Training is a loop: the network predicts, the target comes back, and the error adjusts the weights.",
+      "uses": []
+     },
+     {
+      "title": "Backprop finds the downhill",
+      "move": "mechanism",
+      "recipe": "descent-3d",
+      "idea": "The backward pass gives the slope in every weight direction, so each update steps downhill.",
+      "uses": []
+     },
+     {
+      "title": "Blame at the output",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "Work the output delta and the gradient for v1 from the forward pass numbers.",
+      "uses": []
+     },
+     {
+      "title": "Three factors of blame",
+      "move": "notation",
+      "recipe": "formula-callouts",
+      "idea": "Read the gradient as error times sigmoid slope times input.",
+      "uses": []
+     },
+     {
+      "title": "The chain rule in symbols",
+      "move": "notation",
+      "recipe": "words-to-symbols",
+      "idea": "Name each link of the chain rule and multiply them together.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Backpropagation runs forward to predict and backward to share out the blame.",
+     "Each weight's gradient is the output error times the activation's slope times its input.",
+     "Gradient descent then moves every weight a small step against its gradient."
+    ]
+   }
+  },
+  {
+   "id": "l09-plan-learning-rate",
+   "topic": "learning rate too small too large diverge momentum term lambda stopping criteria epochs Lecture 9 part 2",
+   "lecture": "L09",
+   "section": "The practical side of training from the second lecture: the learning rate sets the step size, too small is slow and too large overshoots or diverges, momentum adds a fraction of the last step, and four rules decide when to stop.",
+   "plan": {
+    "learner_question": "How big should each training step be, and when should training stop?",
+    "key_insight": "The learning rate trades speed against stability; momentum speeds up steps that keep pointing the same way; stop on an iteration limit, an error goal, a flat error, or the validation minimum.",
+    "misconception": "Believing a bigger learning rate always trains faster.",
+    "example": "On a bowl starting at w = 2: a rate of 0.05 crawls to 1.8 then 1.62, while 0.9 jumps to −1.6 then 1.28.",
+    "hook": "Walking downhill in fog, you choose your stride. Tiny steps take forever; giant leaps might take you over the valley. How do you pick?",
+    "scenes": [
+     {
+      "title": "Turning the learning rate",
+      "move": "compare",
+      "recipe": "spectrum",
+      "idea": "Show what happens when the learning rate is too small, too large, or about right.",
+      "uses": []
+     },
+     {
+      "title": "A sensible learning rate",
+      "move": "mechanism",
+      "recipe": "gradient-descent",
+      "idea": "Steps against the slope shrink by themselves as the bowl flattens.",
+      "uses": []
+     },
+     {
+      "title": "Bigger is not always faster",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "Too high a rate overshoots the minimum and can diverge.",
+      "uses": []
+     },
+     {
+      "title": "Momentum remembers the last step",
+      "move": "notation",
+      "recipe": "formula-callouts",
+      "idea": "Read delta w of n equals alpha times dE by dw plus lambda times the last change.",
+      "uses": []
+     },
+     {
+      "title": "When to stop training",
+      "move": "picture",
+      "recipe": "hierarchy",
+      "idea": "Group the four stopping rules: a budget, error-based rules, and the validation minimum.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A learning rate that is too small converges slowly, and one that is too large can diverge.",
+     "Momentum adds part of the previous change, so steady directions speed up.",
+     "Training stops at an iteration limit, an error goal, a flat error, or the validation minimum."
+    ]
+   }
+  },
+  {
+   "id": "l09-plan-generalisation",
+   "topic": "generalisation overfitting underfitting hidden nodes validation set early stopping testing MSE Lawrence sine example",
+   "lecture": "L09",
+   "section": "Why a network is only good if it works on data it has not seen. It uses the lecture's sine curve table to show training error falling while test error rises, then explains stopping at the validation minimum and choosing the number of hidden nodes by experiment.",
+   "plan": {
+    "learner_question": "Why can a network with almost zero training error still be a bad model?",
+    "key_insight": "Generalisation is judged on unseen data: more hidden nodes always lower training error, but the best network has the lowest validation or test error.",
+    "misconception": "Choosing the network with the lowest training error.",
+    "example": "Sine curve: 2 hidden nodes give testing MSE 0.0761; 3 nodes give training MSE 0.0000408 but testing MSE 0.103.",
+    "hook": "Two networks fit the same noisy curve. One passes through every training point; the other misses a few. Which would you trust on new data?",
+    "scenes": [
+     {
+      "title": "How many hidden nodes?",
+      "move": "question",
+      "recipe": "problem-hook",
+      "idea": "Pose the choice of hidden layer size for a noisy sine curve.",
+      "uses": []
+     },
+     {
+      "title": "More nodes, worse test error",
+      "move": "numbers",
+      "recipe": "table-read",
+      "idea": "Read the lecture's table: training error falls with each node, testing error is lowest at two.",
+      "uses": []
+     },
+     {
+      "title": "Stop at the lowest point",
+      "move": "mechanism",
+      "recipe": "curve-walk",
+      "idea": "Validation error falls, reaches a minimum and rises; stop training at the minimum.",
+      "uses": []
+     },
+     {
+      "title": "Low training error can mislead",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "The best network has the lowest test or validation error, not the lowest training error.",
+      "uses": []
+     },
+     {
+      "title": "Diagnose the network",
+      "move": "summary",
+      "recipe": "check-question",
+      "idea": "Ask what 100 percent training accuracy and 71 percent test accuracy means.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Generalisation means performing well on data the network has not seen.",
+     "Too many hidden nodes let a network learn the noise in its training data.",
+     "Stop training, and choose the network size, by the validation or test error."
+    ]
+   }
+  },
+  {
+   "id": "l09-plan-data",
+   "topic": "datasets pre-processing missing values normalisation standardisation min-max mean normalisation training validation test split",
+   "lecture": "L09",
+   "section": "Preparing data before training: clean it, deal with missing values, rescale each feature with one of three normalisation methods, and split it into training, validation and test sets. It works min-max normalisation on four values.",
+   "plan": {
+    "learner_question": "Why does the data need rescaling before a network trains on it?",
+    "key_insight": "Each feature is rescaled on its own, by standardisation, min-max or mean normalisation, so all features are on comparable scales before training.",
+    "misconception": "Normalising the whole dataset before splitting it, so the test set's statistics leak into training.",
+    "example": "Feature values 2, 4, 6, 8: min-max gives 0, 0.333, 0.667, 1; standardisation gives mean 0 and standard deviation 1.",
+    "hook": "One feature is a person's age, another their income in pounds. To a network, which looks more important, and is that fair?",
+    "scenes": [
+     {
+      "title": "Three ways to normalise",
+      "move": "picture",
+      "recipe": "hierarchy",
+      "idea": "Name standardisation, min-max and mean normalisation and what each produces.",
+      "uses": []
+     },
+     {
+      "title": "Min-max normalisation",
+      "move": "mechanism",
+      "recipe": "before-after",
+      "idea": "Turn 2, 4, 6, 8 into 0, one third, two thirds and 1.",
+      "uses": []
+     },
+     {
+      "title": "A standardised feature",
+      "move": "numbers",
+      "recipe": "bell-curve",
+      "idea": "After standardisation a feature has mean 0 and standard deviation 1.",
+      "uses": []
+     },
+     {
+      "title": "Lab 9 from data to test",
+      "move": "mechanism",
+      "recipe": "pipeline",
+      "idea": "Follow the body fat data through loading, training with a 70, 15, 15 split, and testing.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Normalise each feature separately so that no feature dominates by its units.",
+     "Min-max scales to the range nought to one; standardisation gives mean nought and standard deviation one.",
+     "Keep separate training, validation and test sets, and judge the final model on the test set."
+    ]
+   }
+  },
+  {
+   "id": "l10-plan-deep-learning",
+   "topic": "deep learning learns features from raw data traditional pattern recognition feature extraction AlexNet ImageNet GPUs applications",
+   "lecture": "L10",
+   "section": "Why deep learning replaced hand-designed features: traditional pattern recognition needs an expert to design features, while a deep network learns a hierarchy of features from raw pixels. It introduces AlexNet and the two families of applications.",
+   "plan": {
+    "learner_question": "What makes deep learning different from the machine learning before it?",
+    "key_insight": "A deep network learns its own features, layer by layer from edges to object parts, instead of relying on features an expert designed.",
+    "misconception": "Thinking deep learning is simply a bigger classifier, when the real change is that feature extraction is learned too.",
+    "example": "AlexNet, 2012: 5 convolutional and 3 fully connected layers, 60 million parameters, 15.3 percent ImageNet error.",
+    "hook": "To recognise a car in a photo, someone once had to decide by hand what to measure. What if the machine could decide for itself?",
+    "scenes": [
+     {
+      "title": "Who designs the features?",
+      "move": "compare",
+      "recipe": "compare-two",
+      "idea": "Contrast hand-designed features and a separate classifier with features learned from raw data.",
+      "uses": []
+     },
+     {
+      "title": "From pixels to objects",
+      "move": "picture",
+      "recipe": "pipeline",
+      "idea": "Follow a photo through layers that find edges, then corners, then object parts, then the object.",
+      "uses": []
+     },
+     {
+      "title": "Inside AlexNet",
+      "move": "mechanism",
+      "recipe": "inside-parts",
+      "idea": "AlexNet's five convolutional layers make feature maps and three fully connected layers decide.",
+      "uses": []
+     },
+     {
+      "title": "What deep learning is used for",
+      "move": "picture",
+      "recipe": "hierarchy",
+      "idea": "Split applications into recognising things with CNNs and RNNs and creating things with GANs.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Deep learning learns the features from raw data instead of using hand-made ones.",
+     "Each layer builds on the one before: edges, then corners, then parts, then objects.",
+     "Large datasets, larger models and GPUs made this practical, as AlexNet showed in 2012."
+    ]
+   }
+  },
+  {
+   "id": "l10-plan-convolution",
+   "topic": "convolution kernel filter slides over image feature map 2D convolution formula worked example sparse connectivity",
+   "lecture": "L10",
+   "section": "How convolution works: a small kernel of weights slides over the image, and at each position the products of kernel and pixels are added into one value of the feature map. It works a 3 by 3 vertical-edge kernel on a 5 by 5 image and explains why this needs far fewer weights than a dense layer.",
+   "plan": {
+    "learner_question": "How does a CNN look at an image without needing millions of weights?",
+    "key_insight": "A convolution reuses one small kernel at every position, so each output depends only on a local patch and the number of weights does not grow with the image.",
+    "misconception": "Thinking the kernels are chosen by hand, when they start random and are learned by backpropagation.",
+    "example": "5 by 5 input, vertical-edge kernel: S(1,1) = (1 + 4 + 0) − (0 + 1 + 2) = 2, and S(1,2) = 6 − 2 = 4.",
+    "hook": "A single colour photo has over a hundred and fifty thousand numbers. Connecting every one of them to every neuron would need millions of weights. Is there a smarter way?",
+    "scenes": [
+     {
+      "title": "How should a network see?",
+      "move": "question",
+      "recipe": "problem-hook",
+      "idea": "Pose the problem of feeding a 224 by 224 by 3 image to a network.",
+      "uses": []
+     },
+     {
+      "title": "A kernel is a sliding stencil",
+      "move": "picture",
+      "recipe": "analogy",
+      "idea": "Picture the kernel as a stencil slid over the image, lighting up where the pattern matches.",
+      "uses": []
+     },
+     {
+      "title": "The convolution loop",
+      "move": "mechanism",
+      "recipe": "cycle",
+      "idea": "Place, multiply and add, write the output, slide by the stride, until the image is covered.",
+      "uses": []
+     },
+     {
+      "title": "Computing a convolution",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "Work S(1,1) = 2 and S(1,2) = 4 for the vertical-edge kernel.",
+      "uses": []
+     },
+     {
+      "title": "The convolution formula",
+      "move": "notation",
+      "recipe": "equation-parts",
+      "idea": "Read S of i, j equals the sum over m and n of I at i plus m, j plus n, times K of m, n.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A kernel is a small grid of weights that slides over the image.",
+     "Each output is the sum of kernel weights times the pixels under them.",
+     "Because the same kernel is used everywhere, a convolution needs very few weights."
+    ]
+   }
+  },
+  {
+   "id": "l10-plan-output-size",
+   "topic": "padding stride output size formula feature map size AlexNet 227 55 by 55 valid positions",
+   "lecture": "L10",
+   "section": "How padding and stride decide the size of a feature map. It gives the formula O = (W − F + 2P) / S + 1, checks AlexNet's first layer, and shows that the slide's 224 input does not give a whole number while 227 gives 55.",
+   "plan": {
+    "learner_question": "How big is the feature map that comes out of a convolution layer?",
+    "key_insight": "The output size counts the valid positions of the kernel: input minus filter plus twice the padding, divided by the stride, plus one.",
+    "misconception": "Copying the slide's 224 for AlexNet's input, when the arithmetic only gives 55 with a 227 input.",
+    "example": "(227 − 11) ÷ 4 + 1 = 55; then 3 by 3 max pooling with stride 2 gives (55 − 3) ÷ 2 + 1 = 27.",
+    "hook": "AlexNet's first layer turns a photo into 55 by 55 feature maps. Where does the number 55 come from?",
+    "scenes": [
+     {
+      "title": "Padding adds a border",
+      "move": "picture",
+      "recipe": "key-point",
+      "idea": "Padding puts zeros round the edge so the kernel can work on the border pixels.",
+      "uses": []
+     },
+     {
+      "title": "The output-size formula",
+      "move": "notation",
+      "recipe": "equation-parts",
+      "idea": "Read O equals W minus F plus 2P, divided by S, plus one.",
+      "uses": []
+     },
+     {
+      "title": "Checking AlexNet's sizes",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "Work 224 giving 54.25, 227 giving 55, and pooling giving 27.",
+      "uses": []
+     },
+     {
+      "title": "Check the pooled size",
+      "move": "summary",
+      "recipe": "check-question",
+      "idea": "Ask for the output of 2 by 2 max pooling with stride 2 on a 6 by 6 by 16 volume.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Padding adds a border so edge pixels are processed and the map shrinks less.",
+     "The stride is the step size: stride two roughly halves the width and height.",
+     "The output size is the input minus the filter plus twice the padding, over the stride, plus one."
+    ]
+   }
+  },
+  {
+   "id": "l10-plan-pooling",
+   "topic": "max pooling 2 by 2 stride 2 down sampling feature map no learnable parameters channels unchanged",
+   "lecture": "L10",
+   "section": "How max pooling shrinks a feature map by keeping the largest value in each window, using the lecture's 4 by 4 example. It explains what pooling saves, that it learns nothing, and that it leaves the number of channels unchanged.",
+   "plan": {
+    "learner_question": "Why do CNNs shrink their feature maps, and how?",
+    "key_insight": "Max pooling replaces each small window by its largest value, cutting the width and height while keeping the strongest responses, with no parameters to learn.",
+    "misconception": "Thinking pooling layers have weights that training adjusts.",
+    "example": "The 4 by 4 map 1 1 2 4 / 5 6 7 8 / 3 2 1 0 / 1 2 3 4 becomes 6 8 / 3 4 with 2 by 2 windows and stride 2.",
+    "hook": "After a convolution, a feature map can be almost as big as the image. Does the next layer really need every value?",
+    "scenes": [
+     {
+      "title": "Max pooling a feature map",
+      "move": "picture",
+      "recipe": "before-after",
+      "idea": "Turn the lecture's 4 by 4 map into 2 by 2 by keeping each window's maximum.",
+      "uses": []
+     },
+     {
+      "title": "Some layers learn nothing",
+      "move": "picture",
+      "recipe": "key-point",
+      "idea": "Pooling and ReLU apply fixed rules, so they have no learnable parameters.",
+      "uses": []
+     },
+     {
+      "title": "Pooling sizes by formula",
+      "move": "numbers",
+      "recipe": "worked-calc",
+      "idea": "AlexNet's 3 by 3 pool with stride 2 takes 55 to 27, using the same size formula as convolution.",
+      "uses": []
+     },
+     {
+      "title": "Check the pooled size",
+      "move": "summary",
+      "recipe": "check-question",
+      "idea": "Ask what size 2 by 2, stride 2 pooling gives on a 6 by 6 by 16 volume.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Max pooling keeps the largest value in each window of a feature map.",
+     "A 2 by 2 pool with stride 2 keeps one value in four and leaves the channels unchanged.",
+     "Pooling follows a fixed rule, so it has no parameters to learn."
+    ]
+   }
+  },
+  {
+   "id": "l10-plan-architecture",
+   "topic": "CNN architecture conv batch normalisation ReLU max pooling block fully connected softmax classification learnables Lab 10",
+   "lecture": "L10",
+   "section": "How a CNN is assembled: blocks of convolution, batch normalisation, ReLU and pooling, then a fully connected layer and softmax. It counts the learnable parameters of the Lab 10 digit network layer by layer.",
+   "plan": {
+    "learner_question": "How do the layers of a CNN fit together, and where are its parameters?",
+    "key_insight": "Repeated blocks shrink the maps and grow the number of channels; a fully connected layer then makes the decision and holds most of the parameters, and softmax turns scores into probabilities.",
+    "misconception": "Thinking the convolution layers hold most of the parameters, when the fully connected layer usually does.",
+    "example": "Lab 10 network: conv layers with 80, 1168 and 4640 learnables, and a fully connected layer with 15690, for 21690 in total.",
+    "hook": "The digit network in Lab 10 has fifteen layers. Which of them actually learn anything, and how many numbers does training adjust?",
+    "scenes": [
+     {
+      "title": "Inside one CNN block",
+      "move": "mechanism",
+      "recipe": "inside-parts",
+      "idea": "A block is convolution, ReLU and max pooling, with batch normalisation in the lab.",
+      "uses": []
+     },
+     {
+      "title": "Counting the learnables",
+      "move": "numbers",
+      "recipe": "table-read",
+      "idea": "Count each layer's kernels and biases: 80, 1168, 4640 and 15690.",
+      "uses": []
+     },
+     {
+      "title": "Softmax makes probabilities",
+      "move": "notation",
+      "recipe": "formula-callouts",
+      "idea": "Read p k equals e to the z k over the sum of e to the z j.",
+      "uses": []
+     },
+     {
+      "title": "Which layers learn?",
+      "move": "summary",
+      "recipe": "check-question",
+      "idea": "Ask which layer type, convolution, batch normalisation, max pooling or fully connected, has no learnables.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A CNN repeats convolution, normalisation, ReLU and pooling blocks.",
+     "Each conv layer's learnables are kernel size times input channels plus one, times the number of kernels.",
+     "The fully connected layer and softmax turn the final features into class probabilities."
+    ]
+   }
+  },
+  {
+   "id": "l10-plan-minibatch-dropout",
+   "topic": "mini-batch iteration epoch dropout thinned network overfitting ensemble learning training deep networks",
+   "lecture": "L10",
+   "section": "How deep networks are trained: gradient descent on mini-batches, with one update per batch and one epoch per pass through the data. It then explains dropout, which removes random units during training to fight overfitting.",
+   "plan": {
+    "learner_question": "How are deep networks trained in practice, and how does dropout stop them memorising?",
+    "key_insight": "Each mini-batch gives one update and one epoch uses every training sample once; dropout trains a different thinned network on each mini-batch, so no unit can be relied on.",
+    "misconception": "Thinking dropout also switches units off when the trained network makes predictions.",
+    "example": "Lab 10: 7500 training images and batches of 128 give 58 iterations per epoch; a dropout probability p removes each unit with probability p.",
+    "hook": "A network with millions of weights can simply memorise its training images. How can you stop it relying on any one neuron?",
+    "scenes": [
+     {
+      "title": "Training on mini-batches",
+      "move": "mechanism",
+      "recipe": "cycle",
+      "idea": "Take a batch, run it forward, back-propagate the error, update once, and repeat until the epoch ends.",
+      "uses": []
+     },
+     {
+      "title": "Choosing the batch size",
+      "move": "compare",
+      "recipe": "spectrum",
+      "idea": "Compare one sample per update, the full batch, and a mini-batch such as 128.",
+      "uses": []
+     },
+     {
+      "title": "Dropout is like squad rotation",
+      "move": "picture",
+      "recipe": "analogy",
+      "idea": "Resting random players stops a team relying on one star, like dropping random units.",
+      "uses": []
+     },
+     {
+      "title": "Dropout, keep or drop",
+      "move": "mechanism",
+      "recipe": "choice-split",
+      "idea": "Each unit is dropped with probability p for one mini-batch.",
+      "uses": []
+     },
+     {
+      "title": "Dropout is for training only",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "At prediction time every unit is on, like an average of the thinned networks.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A mini-batch gives one weight update; an epoch is one pass through all the training data.",
+     "Dropout removes random units during training so the network cannot rely on particular neurons.",
+     "For predictions every unit is switched back on."
+    ]
+   }
+  },
+  {
+   "id": "l11-plan-transfer",
+   "topic": "transfer learning pretrained GoogLeNet replace final layers small dataset MerchData fine-tuning learning rate factors",
+   "lecture": "L11",
+   "section": "How transfer learning reuses a network trained on ImageNet: keep its early layers, which detect general features, replace the final layers, and train on a small new dataset. It follows the lab's GoogLeNet recipe for five merchandise classes.",
+   "plan": {
+    "learner_question": "How can a deep network learn new objects from only a few dozen images?",
+    "key_insight": "Early layers detect features shared by almost all objects, so a pretrained network only needs new final layers trained on the small dataset.",
+    "misconception": "Thinking the reused layers are completely frozen, when in the lab they still learn ten times more slowly than the new layer.",
+    "example": "MerchData: 75 images of 5 objects, 55 for training and 20 for validation; the new layer learns at 0.001 while the old layers use 0.0001.",
+    "hook": "Training AlexNet took a week on two GPUs. You have seventy-five photos and an afternoon. Can you still build a working classifier?",
+    "scenes": [
+     {
+      "title": "Only 75 photos to learn from",
+      "move": "question",
+      "recipe": "problem-hook",
+      "idea": "Pose the problem of training a CNN on 75 photos of five objects.",
+      "uses": []
+     },
+     {
+      "title": "Transfer learning, like piano",
+      "move": "picture",
+      "recipe": "analogy",
+      "idea": "Classical piano skills speed up learning jazz, as pretrained features speed up a new task.",
+      "uses": []
+     },
+     {
+      "title": "The transfer learning recipe",
+      "move": "mechanism",
+      "recipe": "pipeline",
+      "idea": "Load GoogLeNet, replace the final layers, train on the small set, predict and score.",
+      "uses": []
+     },
+     {
+      "title": "Kept layers still learn",
+      "move": "mistake",
+      "recipe": "myth-fact",
+      "idea": "With a global rate of 0.0001 and a factor of 10, the new layer learns ten times faster.",
+      "uses": []
+     },
+     {
+      "title": "Scoring the transferred network",
+      "move": "numbers",
+      "recipe": "count-to-prob",
+      "idea": "19 of 20 validation images correct gives 95 percent accuracy.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "Transfer learning reuses a network already trained on a large dataset.",
+     "Only the final layers are replaced, because early features like edges are shared by most objects.",
+     "It trains far faster and needs far fewer images than starting from scratch."
+    ]
+   }
+  },
+  {
+   "id": "l11-plan-googlenet",
+   "topic": "GoogLeNet pretrained classifier 144 layers 22 deep input size 224 by 224 resize crop classify probability llama",
+   "lecture": "L11",
+   "section": "Using GoogLeNet as it is: a 144-layer network, 22 layers deep, trained on ImageNet to classify 1000 categories. It covers matching the image to the input layer by resizing, and reading the predicted class and its probability.",
+   "plan": {
+    "learner_question": "How do you use a pretrained network to classify your own photo?",
+    "key_insight": "Resize the image to the network's input size, 224 by 224 by 3 for GoogLeNet, and classify returns the most likely of the 1000 classes with its probability.",
+    "misconception": "Feeding an image of the wrong size, or cropping it so that most of the picture is lost.",
+    "example": "A llama photo resized to 224 by 224 is labelled llama with probability 0.99.",
+    "hook": "GoogLeNet already knows a thousand kinds of object. What do you need to do to a photo before it can tell you what it sees?",
+    "scenes": [
+     {
+      "title": "GoogLeNet labels a photo",
+      "move": "picture",
+      "recipe": "black-box",
+      "idea": "A resized photo goes in; the label llama and the probability 0.99 come out.",
+      "uses": []
+     },
+     {
+      "title": "Fitting the input layer",
+      "move": "mechanism",
+      "recipe": "before-after",
+      "idea": "imresize squeezes a 384 by 512 photo to 224 by 224, keeping the whole picture.",
+      "uses": []
+     },
+     {
+      "title": "Some layers learn nothing",
+      "move": "picture",
+      "recipe": "key-point",
+      "idea": "Layers 3 to 5 of GoogLeNet, ReLU, pooling and normalisation, have no learnables.",
+      "uses": []
+     },
+     {
+      "title": "Which layers get replaced?",
+      "move": "summary",
+      "recipe": "check-question",
+      "idea": "Ask which layers would change if GoogLeNet were transferred to five classes.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "GoogLeNet is a pretrained CNN with 144 layers that classifies 1000 ImageNet categories.",
+     "Every image must be resized to the input layer's size, 224 by 224 by 3.",
+     "The classify function returns the most likely class and its softmax probability."
+    ]
+   }
+  },
+  {
+   "id": "l11-plan-gan",
+   "topic": "GAN generative adversarial network generator discriminator trained together game real or fake fake images D of G of z flower example score 0.5",
+   "lecture": "L11",
+   "section": "How a GAN trains two networks against each other: a generator turns noise into fake images and a discriminator tries to tell them from real ones. It reads the game in symbols and follows the lecture's flower example, where the goal is a discriminator score of one half.",
+   "plan": {
+    "learner_question": "How can a network learn to create new images that look real?",
+    "key_insight": "The generator improves by fooling the discriminator, and the discriminator improves by catching it; when the fakes match the real data, the discriminator can only guess at 0.5.",
+    "misconception": "Thinking the generator copies training images, when it learns to sample from the same distribution as the real data.",
+    "example": "Over 3000 flower photos: after 1 epoch the fakes look like Gaussian noise; after 100 epochs some look like flowers, and the scores have not yet reached 0.5.",
+    "hook": "One network paints fake flowers. Another tries to spot the fakes. If both keep learning, what happens to the paintings?",
+    "scenes": [
+     {
+      "title": "Inside a GAN",
+      "move": "mechanism",
+      "recipe": "inside-parts",
+      "idea": "A GAN is a generator that makes fakes and a discriminator that judges real or fake.",
+      "uses": []
+     },
+     {
+      "title": "The generator learns from D",
+      "move": "mechanism",
+      "recipe": "agent-loop",
+      "idea": "The discriminator's score, back-propagated, tells the generator how to make better fakes.",
+      "uses": []
+     },
+     {
+      "title": "Reading D of G of z",
+      "move": "notation",
+      "recipe": "formula-callouts",
+      "idea": "z is noise, G of z the fake, D the probability of real; D wants it near 0, G near 1.",
+      "uses": []
+     },
+     {
+      "title": "A GAN learning flowers",
+      "move": "example",
+      "recipe": "table-read",
+      "idea": "Read the flower example from noise at epoch 1 to flower-like images at epoch 100.",
+      "uses": []
+     },
+     {
+      "title": "The goal is a coin toss",
+      "move": "summary",
+      "recipe": "key-point",
+      "idea": "A perfect generator leaves the discriminator guessing at one half.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A GAN trains a generator and a discriminator at the same time.",
+     "The generator tries to fool the discriminator, which tries to tell real images from fakes.",
+     "When the fakes match the real data, the discriminator's score settles at one half."
+    ]
+   }
+  },
+  {
+   "id": "l11-plan-conditional-gan",
+   "topic": "conditional GAN label condition image-to-image translation sketch to photo edges to photos discriminator judges pairs",
+   "lecture": "L11",
+   "section": "How a conditional GAN adds a condition, a class label or a whole source image, to both the generator and the discriminator. This lets it generate the class you ask for, or translate a sketch into a matching photo.",
+   "plan": {
+    "learner_question": "How can you control what a GAN generates?",
+    "key_insight": "Give both networks the condition: the generator makes an image for it, and the discriminator judges the image together with its condition, so the output must match.",
+    "misconception": "Thinking only the generator needs the label, when the discriminator must also see it to reject images that do not match.",
+    "example": "Edges to photos: the generator gets an edge sketch instead of noise, and the discriminator classifies real and fake sketch-photo pairs.",
+    "hook": "A plain GAN trained on flowers makes some flower, but you cannot choose which. What would you add to ask for a daisy?",
+    "scenes": [
+     {
+      "title": "GAN or conditional GAN",
+      "move": "compare",
+      "recipe": "compare-two",
+      "idea": "Compare the inputs and judgements of a plain GAN and a conditional GAN.",
+      "uses": []
+     },
+     {
+      "title": "What a generator aims for",
+      "move": "notation",
+      "recipe": "words-to-symbols",
+      "idea": "p model of x should match p data of x, now for each condition.",
+      "uses": []
+     },
+     {
+      "title": "The discriminator's decision",
+      "move": "mechanism",
+      "recipe": "choice-split",
+      "idea": "The discriminator labels real images one and generated images nought.",
+      "uses": []
+     },
+     {
+      "title": "Check yourself",
+      "move": "summary",
+      "recipe": "check-question",
+      "idea": "Ask what replaces the noise as the generator's input in sketch-to-photo translation.",
+      "uses": []
+     }
+    ],
+    "takeaways": [
+     "A conditional GAN gives both networks extra information, a label or a source image.",
+     "The discriminator judges an image together with its condition.",
+     "Image-to-image translation, such as sketches to photos, uses a whole image as the condition."
+    ]
+   }
+  }
+ ]
+}

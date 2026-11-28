@@ -1,0 +1,12 @@
+{
+ "kind": "routes",
+ "title": {
+  "$param": "title"
+ },
+ "routes": {
+  "$param": "routes"
+ },
+ "focus": {
+  "$param": "focus"
+ }
+}

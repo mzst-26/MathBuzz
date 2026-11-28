@@ -1,0 +1,51 @@
+{
+ "id": "pcaDemo",
+ "file": "pcaDemo.m",
+ "title": "PCA demo",
+ "summary": "Principal components from the covariance eigenvectors of correlated 3D data: scree plot and projection.",
+ "use": "Understand PCA and explained variance.",
+ "keywords": [
+  "pca",
+  "principal component",
+  "dimensionality reduction",
+  "eigenvector",
+  "variance",
+  "scree",
+  "projection"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "n": {
+    "type": "integer",
+    "minimum": 20,
+    "maximum": 500,
+    "default": 200
+   },
+   "components": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 2,
+    "default": 2
+   },
+   "seed": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 99999,
+    "default": 1
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "n": 200,
+  "components": 2,
+  "seed": 1
+ }
+}

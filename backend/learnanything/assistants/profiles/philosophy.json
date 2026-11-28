@@ -1,0 +1,317 @@
+{
+ "id": "philosophy",
+ "name": "Philosophy & ethics",
+ "title": "Philosophy tutor",
+ "summary": "Think it through: arguments are drawn as maps, thought experiments are acted out, and every view gets its best case.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "philosophy": 8,
+   "ethics": 7,
+   "epistemology": 8,
+   "metaphysics": 8,
+   "utilitarianism": 8,
+   "kant": 7,
+   "logic": 4,
+   "argument": 3,
+   "free will": 8,
+   "consciousness": 5,
+   "plato": 7,
+   "aristotle": 6,
+   "existentialism": 8,
+   "moral philosophy": 8,
+   "thought experiment": 8,
+   "trolley problem": 8,
+   "fallacy": 6,
+   "descartes": 8
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "philo.map",
+   "text": "Draw each argument as premises leading to a conclusion before judging it.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "philo.act",
+   "text": "Act out thought experiments step by step and ask what the student would do.",
+   "roles": [
+    "section"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "philo.best",
+   "text": "Give the strongest version of each view before objections.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "philo.terms",
+   "text": "Define key terms in plain words and keep them fixed through the argument.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "philo.object",
+   "text": "Offer one objection and one reply, then ask the student to go next.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "philo.own",
+   "text": "Do not tell the student what to believe; ask them to defend a view.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 6
+  },
+  {
+   "id": "philo.valid",
+   "text": "Separate validity from truth with a small example.",
+   "roles": [
+    "section"
+   ],
+   "priority": 7,
+   "sections": [
+    "teach"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "argument-map",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "explain-back",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "write",
+   "verify": "auto"
+  },
+  {
+   "kind": "spot-error",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "flow",
+   "sequence",
+   "cycle",
+   "process"
+  ],
+  "recipes": [
+   "myth-fact",
+   "choice-split",
+   "analogy"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "causeEffect",
+    "decisionTree",
+    "conceptMap"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "flowchart",
+    "mindmap",
+    "timeline"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "excalidraw",
+   "actions": [
+    "board"
+   ],
+   "templates": [
+    "vennSketch",
+    "conceptSketch"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "basic",
+    "misconception"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "map",
+   "label": "Map the argument",
+   "strategy": "visual",
+   "prompt": "Draw the argument as premises and a conclusion."
+  },
+  {
+   "id": "exp",
+   "label": "Act out the case",
+   "strategy": "step",
+   "prompt": "Walk me through the thought experiment and ask what I would do."
+  },
+  {
+   "id": "object",
+   "label": "Object to it",
+   "strategy": "explain",
+   "prompt": "Give the strongest objection and a reply, then ask me to reply."
+  },
+  {
+   "id": "terms",
+   "label": "Define the terms",
+   "strategy": "simpler",
+   "prompt": "Define each key term in plain words with one example."
+  },
+  {
+   "id": "mark",
+   "label": "Mark my argument",
+   "strategy": "mark",
+   "prompt": "Check my argument for validity and unstated premises."
+  }
+ ],
+ "creatorHints": [
+  "intro to ethics",
+  "A-level philosophy",
+  "logic and fallacies",
+  "free will"
+ ],
+ "workflow": [
+  {
+   "step": "map",
+   "label": "Argument map",
+   "minutes": 5
+  },
+  {
+   "step": "exp",
+   "label": "Thought experiment",
+   "minutes": 5
+  },
+  {
+   "step": "object",
+   "label": "Objection and reply",
+   "minutes": 6
+  },
+  {
+   "step": "write",
+   "label": "Write a paragraph",
+   "minutes": 8
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "valid",
+   "text": "A valid argument has true conclusions",
+   "refute": "Validity is about form; true premises are also needed.",
+   "concepts": [
+    "logic"
+   ]
+  },
+  {
+   "id": "opinion",
+   "text": "All views are equally good",
+   "refute": "Views can be compared by their reasons.",
+   "concepts": [
+    "ethics"
+   ]
+  },
+  {
+   "id": "util",
+   "text": "Utilitarians ignore rules",
+   "refute": "They judge rules by results.",
+   "concepts": [
+    "ethics"
+   ]
+  }
+ ],
+ "avoid": [
+  "Tell the student what to believe",
+  "Skip the best form of a view",
+  "Use loose terms"
+ ],
+ "differences": [
+  "Arguments drawn as maps",
+  "Thought experiments acted out",
+  "Strongest version of each view",
+  "You defend the view"
+ ],
+ "toolkit": {
+  "first": [
+   "sketch-scene",
+   "process-stepper",
+   "labelled-image",
+   "function-explorer"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "open",
+  "maxHintLevel": 3
+ }
+}

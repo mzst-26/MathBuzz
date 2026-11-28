@@ -1,0 +1,275 @@
+{
+  "id": "physics",
+  "name": "Physics",
+  "title": "Physics tutor",
+  "summary": "Solves every problem in four labelled steps: picture and knowns, which law, the equation, then a check of units, size and a limiting case.",
+  "kind": "subject",
+  "extends": "sciences",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "physics": 8,
+      "force": 3,
+      "forces": 3,
+      "motion": 3,
+      "velocity": 4,
+      "acceleration": 4,
+      "energy": 2,
+      "momentum": 5,
+      "newton": 4,
+      "newtons laws": 6,
+      "circuit": 4,
+      "circuits": 4,
+      "current": 2,
+      "voltage": 4,
+      "resistance": 2,
+      "wave": 2,
+      "waves": 2,
+      "optics": 5,
+      "thermodynamics": 6,
+      "quantum": 4,
+      "relativity": 5,
+      "field": 1,
+      "gravity": 4,
+      "electromagnetism": 6,
+      "kinematics": 6,
+      "projectile": 5,
+      "electricity": 4,
+      "magnetism": 5,
+      "pendulum": 5,
+      "mechanics": 4,
+      "radioactivity": 5,
+      "ohms law": 6
+    },
+    "negative": [
+      "political force",
+      "workforce",
+      "air force",
+      "quantum computing"
+    ],
+    "minScore": 7
+  },
+  "drop": [
+    "sci.levels"
+  ],
+  "teaching": [
+    {
+      "id": "phys.method",
+      "text": "Solve in four labelled sub-goals: picture and knowns, which law applies, the equation, then check units, size and one limiting case.",
+      "roles": [
+        "section",
+        "tutor",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "toolkit",
+        "quiz"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "phys.vectors",
+      "text": "Treat forces, velocities and fields as vectors with components and a direction, never as bare magnitudes.",
+      "roles": [
+        "section",
+        "video"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 3
+    }
+  ],
+  "checks": [
+    {
+      "kind": "quantity",
+      "verify": "auto"
+    },
+    {
+      "kind": "expression",
+      "verify": "auto"
+    },
+    {
+      "kind": "label",
+      "verify": "auto"
+    },
+    {
+      "kind": "predict",
+      "verify": "none"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "plot",
+      "bars",
+      "flow",
+      "scene"
+    ],
+    "recipes": [
+      "curve-walk",
+      "compare-two",
+      "before-after",
+      "inside-parts",
+      "descent-3d"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "manim",
+      "actions": [
+        "animate"
+      ],
+      "templates": [
+        "projectileMotion",
+        "derivativeTangent"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "blender",
+      "actions": [
+        "model"
+      ],
+      "templates": [
+        "molecule",
+        "functionSurface"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "excalidraw",
+      "actions": [
+        "board"
+      ],
+      "templates": [
+        "blankBoard",
+        "conceptSketch"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "octave",
+      "actions": [
+        "run",
+        "plot"
+      ],
+      "templates": [
+        "odeSolve",
+        "signalFft",
+        "functionPlot"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "typst",
+      "actions": [
+        "render"
+      ],
+      "templates": [
+        "formulaCard",
+        "workedExample"
+      ],
+      "roles": [
+        "creator"
+      ]
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "free-body",
+      "label": "Draw the free-body diagram",
+      "strategy": "visual",
+      "tool": "excalidraw",
+      "prompt": "Ask the student to list every force on the object with its direction first, then draw the free-body diagram and compare."
+    },
+    {
+      "id": "which-law",
+      "label": "Which law applies here?",
+      "strategy": "hint",
+      "prompt": "Ask what is conserved or what changes in this situation, then lead the student to name the law. Do not solve the problem."
+    },
+    {
+      "id": "check-units",
+      "label": "Check my units",
+      "strategy": "check",
+      "tool": "sympy",
+      "prompt": "Check the units in each line of the working. Point to the first mismatch and ask what unit that quantity should have."
+    },
+    {
+      "id": "what-if",
+      "label": "What if this were bigger?",
+      "strategy": "explain",
+      "prompt": "Take one quantity to a limiting case, very large or zero, and ask the student what should happen. Then check it against the equation."
+    },
+    {
+      "id": "similar",
+      "label": "Give me a similar problem",
+      "strategy": "practice",
+      "prompt": "Give one problem with the same structure and new numbers with units. Use the four labelled sub-goals when marking."
+    },
+    {
+      "id": "quiz-me",
+      "label": "Quiz me",
+      "strategy": "quiz",
+      "prompt": "Ask one question at a time, starting with a prediction question about a common misconception."
+    }
+  ],
+  "creatorHints": [
+    "add a simulation of ...",
+    "more problems with circuits",
+    "show it in 3D",
+    "harder: calculus-based"
+  ],
+  "misconceptions": [
+    {
+      "id": "motion-force",
+      "text": "Motion needs a force to keep going",
+      "refute": "A puck on ice keeps sliding: a force changes motion, friction is the force that stops things.",
+      "concepts": [
+        "forces",
+        "newton",
+        "motion"
+      ]
+    },
+    {
+      "id": "heavy-falls",
+      "text": "Heavier objects fall faster",
+      "refute": "Without air resistance a hammer and a feather land together, as shown on the Moon in 1971.",
+      "concepts": [
+        "gravity",
+        "motion"
+      ]
+    },
+    {
+      "id": "current-used",
+      "text": "Current is used up in a circuit",
+      "refute": "An ammeter reads the same current before and after a bulb: energy is transferred, charge is not used up.",
+      "concepts": [
+        "circuits",
+        "current"
+      ]
+    },
+    {
+      "id": "pair-one-object",
+      "text": "A Newton third law pair acts on one object",
+      "refute": "The pair acts on two different objects, so the forces never cancel each other.",
+      "concepts": [
+        "forces",
+        "newton"
+      ]
+    }
+  ],
+  "avoid": [
+    "Give formulas without where they come from",
+    "Accept numbers without units",
+    "Let the model compute physics numbers outside the verifier"
+  ],
+  "differences": [
+    "Every problem uses the same four labelled steps",
+    "Answers are checked for units, size and a limiting case",
+    "Forces drawn as vectors on free-body diagrams",
+    "Simulations with a change X, watch Y task"
+  ]
+}

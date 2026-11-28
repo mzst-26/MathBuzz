@@ -1,0 +1,76 @@
+{
+  "id": "languagetool",
+  "name": "LanguageTool",
+  "licence": "LGPL-2.1-or-later",
+  "homepage": "https://languagetool.org",
+  "summary": "checks grammar, spelling and style of a student's writing and groups the issues by category",
+  "adds": "Writing feedback from a local LanguageTool server: spelling, grammar, punctuation, style and confused words, each with an explanation and suggested replacements, grouped by category. For essays, short answers and language practice.",
+  "detect": {
+    "commands": [
+      {
+        "name": "languagetool-server",
+        "paths": [
+          "/opt/homebrew/bin/languagetool-server",
+          "/usr/local/bin/languagetool-server",
+          "/usr/bin/languagetool-server"
+        ],
+        "versionArgs": [
+          "--version"
+        ],
+        "pattern": "([0-9]+[.][0-9.]+)"
+      }
+    ],
+    "python": []
+  },
+  "install": {
+    "mac": "brew install languagetool",
+    "linux": "download LanguageTool from languagetool.org and put languagetool-server on the PATH",
+    "notes": "Needs Java (brew installs openjdk). The first check after start takes a few seconds."
+  },
+  "cost": "medium",
+  "sandbox": "none",
+  "heavy": false,
+  "subjects": [
+    "languages",
+    "writing",
+    "english",
+    "humanities",
+    "all"
+  ],
+  "keywords": [
+    "languagetool",
+    "grammar",
+    "spelling",
+    "proofread",
+    "writing feedback",
+    "essay",
+    "punctuation",
+    "style"
+  ],
+  "outputs": [
+    "json"
+  ],
+  "actions": [
+    {
+      "id": "check",
+      "summary": "find grammar, spelling and style issues in a text",
+      "keywords": [
+        "check",
+        "grammar",
+        "spelling",
+        "proofread",
+        "feedback",
+        "essay",
+        "writing",
+        "mistakes"
+      ],
+      "outputs": [
+        "json"
+      ],
+      "templates": [
+        "checkText",
+        "checkEssay"
+      ]
+    }
+  ]
+}

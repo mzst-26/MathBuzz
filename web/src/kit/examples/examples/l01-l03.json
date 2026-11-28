@@ -1,0 +1,3202 @@
+{
+ "about": "Reference examples for Lectures 1 to 3 of COMP3003 (introduction; linear regression, gradient descent and Lab 2; Bayesian classification, naive Bayes, Lab 3 and the Introduction to Bayesian Statistics notes). Content comes from the module sources and the finished Study Hub pages. Numbers are the sections' own worked examples where they exist (the four points (1,3),(2,5),(3,6),(4,9); the COVID test; the TV survey; 20 adults and 10 children); values introduced only for illustration are said to be supposed. Code computes every result. Nothing here answers the assessed coursework.",
+ "examples": [
+  {
+   "id": "l01-rl-loop-robot",
+   "recipe": "agent-loop",
+   "topic": "reinforcement learning agent environment trial and error reward robot navigation states actions reward function S A R",
+   "lecture": "L01",
+   "title": "A robot learns by trying",
+   "slots": {
+    "agent_pic": "robot",
+    "agent": "mobile robot",
+    "world_pic": "world-map",
+    "world": "the environment",
+    "action": "takes an action",
+    "state": "its new state",
+    "reward_pic": "coin",
+    "reward": "+ or − reward",
+    "lesson": "Trial and error: actions that earn reward are kept",
+    "say_agent": "Picture a mobile robot that has to find its way to a goal, with nobody telling it the right moves.",
+    "say_world": "Everything around it is the environment, which the robot can change by acting.",
+    "say_action": "At each step the robot looks at its state and chooses an action, such as moving forward or turning.",
+    "say_feedback": "The environment answers with a new state and a reward, which can be positive or negative.",
+    "say_lesson": "By trial and error, the robot learns which actions bring the most reward. The lecture names the three parts S, A and R: the states, the actions and the reward function."
+   }
+  },
+  {
+   "id": "l01-gan-loop",
+   "recipe": "agent-loop",
+   "topic": "generative adversarial network GAN generator discriminator fake images real images deep learning creative",
+   "lecture": "L01",
+   "title": "Two networks in competition",
+   "slots": {
+    "agent_pic": "artist-palette",
+    "agent": "generator",
+    "world_pic": "detective",
+    "world": "discriminator",
+    "action": "a fake image",
+    "state": "real or fake?",
+    "reward_pic": "magnifying-glass-tilted-left",
+    "reward": "caught or not",
+    "lesson": "Each network improves by trying to beat the other",
+    "say_agent": "A generative adversarial network has two parts. The first, the generator, makes fake images.",
+    "say_world": "The second, the discriminator, tries to tell fake images from real ones.",
+    "say_action": "The generator passes it a fake image, made to look as close as possible to the real images.",
+    "say_feedback": "The discriminator decides whether the image is real or fake, and the generator learns whether it was caught.",
+    "say_lesson": "At the start the fakes look like Gaussian noise. After 100 epochs of this contest, they look more and more like the real images."
+   }
+  },
+  {
+   "id": "l01-analogy-exam",
+   "recipe": "analogy",
+   "topic": "training set test set unseen data memorising overfitting generalise performance exam",
+   "lecture": "L01",
+   "title": "Training and testing like exams",
+   "slots": {
+    "life_pic": "student",
+    "life": "revising for exams",
+    "ml_pic": "robot",
+    "ml": "training a model",
+    "pairs": [
+     {
+      "life": "last year's papers",
+      "ml": "the training set",
+      "say": "Last year's exam papers are like the training set: the examples you learn from."
+     },
+     {
+      "life": "this year's exam",
+      "ml": "the unseen test set",
+      "say": "This year's exam is like the test set: questions you have never seen."
+     },
+     {
+      "life": "memorising answers",
+      "ml": "100% on training data",
+      "say": "A student who memorises old answers scores perfectly on old papers, just as a model can score 100 per cent on its training data."
+     }
+    ],
+    "say_intro": "Testing a model works like sitting an exam you have revised for.",
+    "say_end": "Only the new exam shows what the student really learned, and only unseen test data shows how well the model will do."
+   }
+  },
+  {
+   "id": "l01-hook-spam",
+   "recipe": "problem-hook",
+   "topic": "what is machine learning spam filter learn without being explicitly programmed rules data",
+   "lecture": "L01",
+   "title": "How should a filter learn?",
+   "slots": {
+    "who_pic": "woman-office-worker",
+    "who": "a programmer",
+    "question": "How can a program learn which emails are spam?",
+    "options": [
+     {
+      "pic": "memo",
+      "label": "write the rules",
+      "say": "She could type in a list of banned words and rules by hand."
+     },
+     {
+      "pic": "inbox-tray",
+      "label": "learn from emails",
+      "say": "She could give the program thousands of emails that people have already labelled."
+     },
+     {
+      "pic": "red-question-mark",
+      "label": "ask every time",
+      "say": "Or the program could ask the user about every single email."
+     }
+    ],
+    "say_who": "A programmer has to build a filter that keeps spam out of an inbox.",
+    "say_question": "Spammers keep changing their wording. How can her program decide which emails are spam?",
+    "say_end": "Think about which plan would keep working as spam changes. This section explains what it means for a machine to learn."
+   }
+  },
+  {
+   "id": "l01-hook-iris",
+   "recipe": "problem-hook",
+   "topic": "Iris flower classification predict species unseen flower features supervised learning new sample",
+   "lecture": "L01",
+   "title": "Which species is this flower?",
+   "slots": {
+    "who_pic": "woman-scientist",
+    "who": "a botanist",
+    "question": "A new iris measures 5.6, 2.4, 4.0, 1.3 cm. Which species?",
+    "options": [
+     {
+      "pic": "tulip",
+      "label": "setosa",
+      "say": "It could be setosa, the species with the smallest petals."
+     },
+     {
+      "pic": "hibiscus",
+      "label": "versicolor",
+      "say": "It could be versicolor."
+     },
+     {
+      "pic": "rose",
+      "label": "virginica",
+      "say": "Or it could be virginica, the species with the largest petals."
+     }
+    ],
+    "say_who": "A botanist has measured 150 iris flowers and knows the species of every one.",
+    "say_question": "Now she measures a new flower that is not in her table. Which species does it belong to?",
+    "say_end": "Make a guess before you go on. This section shows how a model learns from the table to answer questions like this."
+   }
+  },
+  {
+   "id": "l01-myth-train-score",
+   "recipe": "myth-fact",
+   "topic": "training accuracy test accuracy unseen test set memorising performance evaluation split",
+   "lecture": "L01",
+   "title": "A perfect training score",
+   "slots": {
+    "pic": "hundred-points",
+    "myth": "100% on the training data means the model is excellent",
+    "fact": "Only accuracy on unseen test data shows real performance",
+    "why": "A model can score 100% on data it has seen just by memorising it",
+    "say_myth": "A common mistake is to think that a model scoring 100 per cent on its training data must be excellent.",
+    "say_fact": "In fact, only its accuracy on test data it has never seen tells you how well it will work.",
+    "say_why": "A model that simply memorises the training flowers scores perfectly on them, yet it can still get new flowers wrong."
+   }
+  },
+  {
+   "id": "l01-before-after-pixels",
+   "recipe": "before-after",
+   "topic": "image as features 28 by 28 pixels 784 feature vector digit recognition deep neural network input",
+   "lecture": "L01",
+   "title": "An image becomes 784 numbers",
+   "slots": {
+    "before_pic": "framed-picture",
+    "before": "a digit image",
+    "before_sub": "28 rows of 28 pixels",
+    "op_icon": "layers",
+    "op": "unroll the pixels",
+    "after_pic": "input-numbers",
+    "after": "a feature vector",
+    "after_sub": "784 numbers in a row",
+    "gain": "A network can take the image as 784 input features",
+    "say_before": "A handwritten digit arrives as a small image, 28 pixels wide and 28 pixels high.",
+    "say_op": "We read the pixels off row by row and put them in one long list.",
+    "say_after": "The image is now a feature vector of 28 times 28, which is 784 numbers.",
+    "say_gain": "That is why the digit network on the slides has 784 input neurons, one for each pixel."
+   }
+  },
+  {
+   "id": "l01-inside-etp",
+   "recipe": "inside-parts",
+   "topic": "Mitchell definition experience E task T performance P spam filter well defined learning problem",
+   "lecture": "L01",
+   "title": "E, T and P inside",
+   "slots": {
+    "outer_pic": "envelope",
+    "outer": "a spam filter",
+    "zone": "a learning problem",
+    "parts": [
+     {
+      "icon": "data",
+      "label": "experience E",
+      "sub": "labelled spam or not spam",
+      "say": "Experience E is the data we collect: emails that people have labelled as spam or not spam."
+     },
+     {
+      "icon": "choice",
+      "label": "task T",
+      "sub": "put each email in a folder",
+      "say": "Task T is the decision the program makes: classifying each email and putting it in the right folder."
+     },
+     {
+      "icon": "gauge",
+      "label": "performance P",
+      "sub": "per cent classified right",
+      "say": "Performance P is how we score it: the percentage of emails classified correctly."
+     }
+    ],
+    "link": "the program learns if P on T improves with more E",
+    "say_outer": "Tom Mitchell's definition splits any learning problem into three parts. Here they are for a spam filter.",
+    "say_end": "The program learns if its performance on the task, measured by P, improves with experience. If you cannot name all three, the problem is not yet well defined."
+   }
+  },
+  {
+   "id": "l01-inside-gan",
+   "recipe": "inside-parts",
+   "topic": "generative adversarial network generator discriminator fake image real image deep learning machine can be creative",
+   "lecture": "L01",
+   "title": "Inside a GAN",
+   "slots": {
+    "outer_pic": "artist-palette",
+    "outer": "a GAN",
+    "zone": "two deep networks",
+    "parts": [
+     {
+      "icon": "idea",
+      "label": "generator",
+      "sub": "makes fake images",
+      "say": "The generator turns random noise into a fake image, as close as it can to the real ones."
+     },
+     {
+      "icon": "search",
+      "label": "discriminator",
+      "sub": "spots fakes from real ones",
+      "say": "The discriminator looks at an image and decides whether it is real or fake."
+     }
+    ],
+    "link": "the verdict tells the generator how to improve",
+    "say_outer": "A generative adversarial network, or GAN, is made of two deep learning networks.",
+    "say_end": "The two are trained against each other. As the discriminator gets better at spotting fakes, the generator has to make more realistic images."
+   }
+  },
+  {
+   "id": "l01-pipeline-slide15",
+   "recipe": "pipeline",
+   "topic": "learning process pipeline measuring devices preprocessing feature extraction dimensionality reduction model learning model testing cross-validation",
+   "lecture": "L01",
+   "title": "From sensors to results",
+   "slots": {
+    "carrier_pic": "bar-chart",
+    "carrier": "raw data",
+    "stages": [
+     {
+      "pic": "satellite-antenna",
+      "label": "measure",
+      "sub": "sensors, cameras, databases",
+      "say": "Measuring devices such as sensors and cameras collect the raw data."
+     },
+     {
+      "pic": "hammer-and-wrench",
+      "label": "preprocess",
+      "sub": "filter noise, find features",
+      "say": "Preprocessing filters out noise, extracts features and normalises them. Dimensionality reduction can then keep the most useful ones."
+     },
+     {
+      "pic": "brain",
+      "label": "learn a model",
+      "sub": "classify, regress, cluster",
+      "say": "Model learning fits a classification, regression or clustering model to those features."
+     },
+     {
+      "pic": "check-mark",
+      "label": "test the model",
+      "sub": "cross-validation, bootstrap",
+      "say": "Finally the model is tested, for example with cross-validation or the bootstrap."
+     }
+    ],
+    "result": "Results you can trust, measured on data the model never saw",
+    "say_intro": "Follow some raw data on its way through a machine learning system, as drawn on the lecture's learning process slide.",
+    "say_end": "What comes out is an analysis result, and its quality is judged in the testing stage, not during learning."
+   }
+  },
+  {
+   "id": "l01-pipeline-split",
+   "recipe": "pipeline",
+   "topic": "split dataset training set test set train model test performance unseen data Iris accuracy",
+   "lecture": "L01",
+   "title": "Train on one part only",
+   "slots": {
+    "carrier_pic": "tulip",
+    "carrier": "Iris data",
+    "stages": [
+     {
+      "pic": "card-index-dividers",
+      "label": "split",
+      "sub": "training set and test set",
+      "say": "First, split the 150 flowers into a training set and a test set."
+     },
+     {
+      "pic": "brain",
+      "label": "train",
+      "sub": "learn from training rows",
+      "say": "Train the model, for example a neural network or naive Bayes, on the training set only."
+     },
+     {
+      "pic": "magnifying-glass-tilted-left",
+      "label": "test",
+      "sub": "predict unseen flowers",
+      "say": "Then ask it to predict the species of every flower in the test set, which it has never seen."
+     },
+     {
+      "pic": "bar-chart",
+      "label": "score",
+      "sub": "per cent correct",
+      "say": "Compare its answers with the true species and count the percentage it got right."
+     }
+    ],
+    "result": "Test accuracy: how well the model does on new flowers",
+    "say_intro": "Here is the recipe the lecture gives for the Iris data, from raw table to a score.",
+    "say_end": "The number to report is the test accuracy, because the test flowers play the part of new flowers in the real world."
+   }
+  },
+  {
+   "id": "l01-cycle-rl",
+   "recipe": "cycle",
+   "topic": "reinforcement learning loop state action reward trial and error maximise reward goal",
+   "lecture": "L01",
+   "title": "The reinforcement learning loop",
+   "slots": {
+    "steps": [
+     {
+      "icon": "observe",
+      "label": "observe state",
+      "sub": "where am I now?",
+      "say": "The agent observes the state it is in."
+     },
+     {
+      "icon": "action",
+      "label": "choose action",
+      "sub": "try a move",
+      "say": "It chooses an action, at first largely by trial and error."
+     },
+     {
+      "icon": "gauge",
+      "label": "get reward",
+      "sub": "positive or negative",
+      "say": "The environment gives back a reward, positive or negative, and a new state."
+     },
+     {
+      "icon": "update",
+      "label": "improve",
+      "sub": "prefer rewarding actions",
+      "say": "The agent uses the reward to prefer actions that pay off and avoid errors."
+     }
+    ],
+    "stop": "repeat until the goal is reached",
+    "say_intro": "A reinforcement learning agent has no input and output pairs to learn from. It learns by going round this loop.",
+    "say_stop": "The loop repeats until the goal is reached. Over many rounds, the agent learns to choose actions that maximise its reward."
+   }
+  },
+  {
+   "id": "l01-bb-iris",
+   "recipe": "black-box",
+   "topic": "supervised learning classification Iris input features output class species trained model predict",
+   "lecture": "L01",
+   "title": "Features in, species out",
+   "slots": {
+    "inputs": [
+     {
+      "pic": "straight-ruler",
+      "label": "sepal sizes"
+     },
+     {
+      "pic": "triangular-ruler",
+      "label": "petal sizes"
+     }
+    ],
+    "model": "trained model",
+    "model_sub": "learned from labelled rows",
+    "out_pic": "tulip",
+    "out": "the species",
+    "formula": "\\hat{y} = f(\\mathbf{x})",
+    "say_in": "The inputs are four measurements of one flower: the length and width of its sepals and of its petals.",
+    "say_model": "A model trained on labelled flowers, such as a neural network or naive Bayes, maps those four numbers to a class.",
+    "say_out": "Out comes one of three species: setosa, versicolor or virginica.",
+    "say_formula": "In symbols, y hat, the predicted class, is f of the feature vector x."
+   }
+  },
+  {
+   "id": "l01-split-labels",
+   "recipe": "choice-split",
+   "topic": "type of learning supervised or unsupervised labels ground truth classify a problem",
+   "lecture": "L01",
+   "title": "Are there labels?",
+   "slots": {
+    "who_pic": "face-with-monocle",
+    "who": "you",
+    "question": "do the data have labels?",
+    "a_pic": "label",
+    "a": "supervised",
+    "a_when": "every row has one",
+    "b_pic": "puzzle-piece",
+    "b": "unsupervised",
+    "b_when": "no labels at all",
+    "say_who": "You are given a dataset and need to decide which kind of learning applies.",
+    "say_question": "Ask one question first: does each example come with the right answer, called a label?",
+    "say_a": "If every row has a label, such as the species of each flower, it is supervised learning.",
+    "say_b": "If there are only inputs and no ground truth, such as customers nobody has grouped, it is unsupervised learning.",
+    "say_why": "It is the data you have, not the topic, that decides the type. The same spam problem is supervised only once someone labels the emails."
+   }
+  },
+  {
+   "id": "l01-mean-accuracies",
+   "recipe": "running-mean",
+   "topic": "test accuracy several random splits average spread cross-validation reliable estimate",
+   "lecture": "L01",
+   "title": "Averaging five test scores",
+   "slots": {
+    "pic": "bar-chart",
+    "source": "five random splits",
+    "unit": "accuracy",
+    "values": [
+     {
+      "v": "93"
+     },
+     {
+      "v": "98"
+     },
+     {
+      "v": "91"
+     },
+     {
+      "v": "96"
+     },
+     {
+      "v": "95"
+     }
+    ],
+    "say_intro": "We split the data at random five times, train the same model each time, and get five test accuracies in per cent.",
+    "say_each": "After the first split, our best estimate is simply that score, {first} per cent.",
+    "say_more": "Each new split updates the average, and after {n} splits it is {final} per cent.",
+    "say_why": "One split can be lucky or unlucky. The average, with the spread from 91 to 98, is a more trustworthy measure of performance."
+   }
+  },
+  {
+   "id": "l01-ctp-iris",
+   "recipe": "count-to-prob",
+   "topic": "Iris dataset 150 samples 50 per species three classes class proportions balanced",
+   "lecture": "L01",
+   "title": "How common each species is",
+   "slots": {
+    "what": "flowers in the Iris data",
+    "pic": "tulip",
+    "items": [
+     {
+      "name": "setosa",
+      "count": "50"
+     },
+     {
+      "name": "versicolor",
+      "count": "50"
+     },
+     {
+      "name": "virginica",
+      "count": "50"
+     }
+    ],
+    "say_counts": "Fisher's Iris data has fifty flowers of each of the three species.",
+    "say_total": "Altogether there are {total} samples.",
+    "say_divide": "Dividing each count by the total gives {p1} for setosa, and the same for the other two.",
+    "say_check": "The three fractions add up to one. Each species is equally common, so the classes are balanced."
+   }
+  },
+  {
+   "id": "l01-cm-spam",
+   "recipe": "confusion-matrix",
+   "topic": "spam filter performance measure percentage correctly classified confusion matrix accuracy precision",
+   "lecture": "L01",
+   "title": "Scoring a spam filter",
+   "slots": {
+    "pos": "spam",
+    "neg": "not spam",
+    "tp": "45",
+    "fn": "5",
+    "fp": "10",
+    "tn": "40",
+    "say_layout": "Each row is the true kind of email, and each column is what the filter decided.",
+    "say_right": "The diagonal holds the emails it got right: spam caught, and good email let through.",
+    "say_wrong": "The other two cells are its mistakes: five spam emails missed, and ten good emails sent to the spam folder.",
+    "say_acc": "The share of emails classified correctly, which is the lecture's measure P, is {acc}. Precision for spam is {prec}."
+   }
+  },
+  {
+   "id": "l01-kmeans-segments",
+   "recipe": "kmeans-run",
+   "topic": "unsupervised learning clustering customer segmentation no ground truth groups find underlying patterns",
+   "lecture": "L01",
+   "title": "Finding groups without labels",
+   "slots": {
+    "k": "3",
+    "xlabel": "visits a month",
+    "ylabel": "spend",
+    "say_points": "Each point is a customer. Nobody has told us which group anyone belongs to, so there is no ground truth.",
+    "say_assign": "A clustering method starts with three guesses and gives each customer to the nearest one.",
+    "say_update": "Each guess then moves to the middle of its customers.",
+    "say_repeat": "After a few rounds the groups stop changing. This is customer segmentation, one of the unsupervised uses listed in the lecture."
+   }
+  },
+  {
+   "id": "l01-kmeans-sup-unsup",
+   "recipe": "kmeans-run",
+   "topic": "supervised versus unsupervised same points no labels discover groups clustering latent structure",
+   "lecture": "L01",
+   "title": "Structure the data already has",
+   "slots": {
+    "k": "2",
+    "xlabel": "feature 1",
+    "ylabel": "feature 2",
+    "say_points": "These points carry no labels: every one looks the same, unlike the coloured classes of supervised learning.",
+    "say_assign": "An unsupervised method looks for structure. It first groups each point with the nearest of two centres.",
+    "say_update": "Each centre then moves to the average of its group.",
+    "say_repeat": "When nothing changes, two groups have appeared that were hidden in the data. Finding this latent structure is the job of unsupervised learning."
+   }
+  },
+  {
+   "id": "l01-compare-sup-unsup",
+   "recipe": "compare-two",
+   "topic": "supervised learning versus unsupervised learning labels ground truth classification clustering",
+   "lecture": "L01",
+   "title": "Supervised versus unsupervised",
+   "slots": {
+    "a_pic": "label",
+    "a": "supervised",
+    "b_pic": "puzzle-piece",
+    "b": "unsupervised",
+    "rows": [
+     {
+      "aspect": "given",
+      "a": "inputs and their labels",
+      "b": "inputs only",
+      "say": "Supervised learning is given inputs together with their labels. Unsupervised learning gets the inputs only."
+     },
+     {
+      "aspect": "goal",
+      "a": "predict unseen outputs",
+      "b": "find hidden structure",
+      "say": "So supervised learning aims to predict the output for new inputs, while unsupervised learning finds hidden patterns."
+     },
+     {
+      "aspect": "examples",
+      "a": "classify, regress",
+      "b": "cluster, reduce dimensions",
+      "say": "Classification and regression are supervised. Clustering and dimensionality reduction are unsupervised."
+     }
+    ],
+    "say_intro": "Compare the two kinds of learning that start from a fixed dataset.",
+    "say_end": "If someone has given you the right answers, use supervised learning. If not, unsupervised learning can still find structure."
+   }
+  },
+  {
+   "id": "l01-compare-class-reg",
+   "recipe": "compare-two",
+   "topic": "classification versus regression supervised learning discrete output continuous output cat or dog house price temperature",
+   "lecture": "L01",
+   "title": "Classification versus regression",
+   "slots": {
+    "a_pic": "label",
+    "a": "classification",
+    "b_pic": "chart-increasing",
+    "b": "regression",
+    "rows": [
+     {
+      "aspect": "output",
+      "a": "a class from a fixed set",
+      "b": "any number in a range",
+      "say": "Classification outputs one class from a fixed set. Regression outputs a continuous number."
+     },
+     {
+      "aspect": "examples",
+      "a": "cat or dog, which digit",
+      "b": "house price, temperature",
+      "say": "Is it a cat or a dog is classification. Tomorrow's temperature, or a house price, is regression."
+     },
+     {
+      "aspect": "lectures",
+      "a": "naive Bayes, networks",
+      "b": "fitting a line",
+      "say": "In this module, Lecture 3's naive Bayes classifies, and Lecture 2's line fitting is regression."
+     }
+    ],
+    "say_intro": "Supervised learning splits in two, depending on the kind of output.",
+    "say_end": "A quick test: if you can list every possible answer in advance, it is classification. If the answer is a measurement, it is regression."
+   }
+  },
+  {
+   "id": "l01-table-iris",
+   "recipe": "table-read",
+   "topic": "Iris dataset table samples rows features columns label species sepal petal length width",
+   "lecture": "L01",
+   "title": "Reading the Iris table",
+   "slots": {
+    "columns": [
+     {
+      "name": "sepal length"
+     },
+     {
+      "name": "petal length"
+     },
+     {
+      "name": "petal width"
+     },
+     {
+      "name": "species"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "v": "5.1"
+       },
+       {
+        "v": "1.4"
+       },
+       {
+        "v": "0.2"
+       },
+       {
+        "v": "setosa"
+       }
+      ],
+      "say": "The first flower has short, narrow petals, and it is a setosa."
+     },
+     {
+      "cells": [
+       {
+        "v": "6.0"
+       },
+       {
+        "v": "4.5"
+       },
+       {
+        "v": "1.5"
+       },
+       {
+        "v": "versicolor"
+       }
+      ],
+      "say": "This one has petals 4.5 centimetres long, and it is a versicolor."
+     },
+     {
+      "cells": [
+       {
+        "v": "7.4"
+       },
+       {
+        "v": "6.1"
+       },
+       {
+        "v": "1.9"
+       },
+       {
+        "v": "virginica"
+       }
+      ],
+      "say": "The last has the longest petals of the three, and it is a virginica."
+     }
+    ],
+    "say_intro": "Each row is one flower, a sample. Each column is a measured feature in centimetres, and the last column is the label. Sepal width is left out here to save space.",
+    "say_end": "Petal size changes a lot between the species, which is why a model can learn to tell them apart."
+   }
+  },
+  {
+   "id": "l01-hierarchy-supervised",
+   "recipe": "hierarchy",
+   "topic": "supervised learning classification regression discrete continuous examples digit recognition house price",
+   "lecture": "L01",
+   "title": "Two kinds of supervised learning",
+   "slots": {
+    "root": "supervised learning",
+    "kinds": [
+     {
+      "name": "classification",
+      "examples": [
+       {
+        "name": "cat or dog?"
+       },
+       {
+        "name": "which digit?"
+       }
+      ],
+      "say": "Classification has a discrete output, such as cat or dog, or which digit is written."
+     },
+     {
+      "name": "regression",
+      "examples": [
+       {
+        "name": "house price"
+       },
+       {
+        "name": "temperature"
+       }
+      ],
+      "say": "Regression has a continuous output, such as a house price or a temperature."
+     }
+    ],
+    "say_root": "Supervised learning learns from inputs paired with labels.",
+    "say_end": "Both learn from labelled examples. What tells them apart is whether the answer is a category or a number."
+   }
+  },
+  {
+   "id": "l01-hierarchy-applications",
+   "recipe": "hierarchy",
+   "topic": "machine learning applications see hear understand speak face recognition speech recognition translation",
+   "lecture": "L01",
+   "title": "What machines can learn",
+   "slots": {
+    "root": "machines learn to",
+    "kinds": [
+     {
+      "name": "see",
+      "examples": [
+       {
+        "name": "faces"
+       },
+       {
+        "name": "handwriting"
+       }
+      ],
+      "say": "Machines can learn to see, as in face recognition and handwriting recognition."
+     },
+     {
+      "name": "hear",
+      "examples": [
+       {
+        "name": "speech"
+       },
+       {
+        "name": "instruments"
+       }
+      ],
+      "say": "They can learn to hear, as in speech recognition, or telling a piano from a flute."
+     },
+     {
+      "name": "understand, speak",
+      "examples": [
+       {
+        "name": "text to speech"
+       },
+       {
+        "name": "translation"
+       }
+      ],
+      "say": "And they can learn to understand and speak, as in text to speech and language translation."
+     }
+    ],
+    "say_root": "The lecture groups applications by the human skill they copy.",
+    "say_end": "The same ideas reach healthcare, autonomous driving, finance and network security, and even an autonomous ship that crossed the Atlantic."
+   }
+  },
+  {
+   "id": "l01-words-dataset",
+   "recipe": "words-to-symbols",
+   "topic": "dataset notation n samples feature vector x i label y i prediction y hat symbols",
+   "lecture": "L01",
+   "title": "A dataset in symbols",
+   "slots": {
+    "pairs": [
+     {
+      "words": "the number of samples",
+      "sym": "n",
+      "say": "The number of samples, or rows, is n. For Iris, n is 150."
+     },
+     {
+      "words": "the features of sample i",
+      "sym": "\\mathbf{x}_i",
+      "say": "The feature vector of sample i is written x i."
+     },
+     {
+      "words": "the true label of sample i",
+      "sym": "y_i",
+      "say": "Its true label, the right answer, is y i."
+     },
+     {
+      "words": "the model's prediction",
+      "sym": "\\hat{y}_i",
+      "say": "The model's prediction for that sample is y i hat. The hat means estimated."
+     }
+    ],
+    "formula": "\\hat{y}_i \\approx y_i \\quad \\text{for } i = 1, \\dots, n",
+    "say_formula": "Learning means making y i hat close to y i for every sample, from one to n, and keeping it close on samples the model has not seen."
+   }
+  },
+  {
+   "id": "l01-grid-robot",
+   "recipe": "grid-path",
+   "topic": "reinforcement learning robot navigation trial and error positive negative reward goal",
+   "lecture": "L01",
+   "title": "A robot finds the goal",
+   "slots": {
+    "goal": "+10",
+    "pit": "-10",
+    "say_world": "A mobile robot starts in the bottom left corner. The goal is top right, and a hazard sits just below it.",
+    "say_up": "Nobody gives the robot a map or the right moves. It steps up, away from the start.",
+    "say_top": "It steps up again, into the top row.",
+    "say_along": "Now it moves along the top, keeping clear of the hazard that would cost it a negative reward.",
+    "say_goal": "It reaches the goal and collects a positive reward. Over many tries, rewards like this teach it the safe route."
+   }
+  },
+  {
+   "id": "l01-grid-trial",
+   "recipe": "grid-path",
+   "topic": "reinforcement learning no input-output pairs reward-based maximise reward game AI real-time decision",
+   "lecture": "L01",
+   "title": "Learning from rewards alone",
+   "slots": {
+    "goal": "win",
+    "pit": "lose",
+    "say_world": "Think of a simple game on a grid. The player starts bottom left, the winning square is top right, and a losing square is just below it.",
+    "say_up": "There is no table of correct moves to copy, so the player simply tries a move: up.",
+    "say_top": "It moves up again, to the top row.",
+    "say_along": "It moves along the top row, away from the losing square.",
+    "say_goal": "It reaches the winning square. The only teacher was the reward at the end, which is how game players such as AlphaGo learn."
+   }
+  },
+  {
+   "id": "l01-net-digits",
+   "recipe": "network-pass",
+   "topic": "deep learning digit recognition neural network 784 input pixels hidden layers 10 output neurons",
+   "lecture": "L01",
+   "title": "A network reads a digit",
+   "slots": {
+    "layers": [
+     {
+      "name": "784 pixels",
+      "n": "6",
+      "say": "The input layer holds the 784 pixel values of one image, drawn here with just a few circles."
+     },
+     {
+      "name": "hidden",
+      "n": "5",
+      "say": "The hidden layers combine the pixel values, step by step, into more useful features."
+     },
+     {
+      "name": "hidden",
+      "n": "5",
+      "say": "Because the network learns these features from data, nobody has to design them by hand."
+     },
+     {
+      "name": "digits 0 to 9",
+      "n": "4",
+      "say": "The output layer, also drawn with fewer circles, has one neuron for each of the ten digits, and the strongest one is the prediction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "l01-net-iris",
+   "recipe": "network-pass",
+   "topic": "supervised learning neural network input features output classes Iris hidden layer shallow network",
+   "lecture": "L01",
+   "title": "A shallow network for Iris",
+   "slots": {
+    "layers": [
+     {
+      "name": "4 features",
+      "n": "4",
+      "say": "The input layer takes the four measurements of one flower."
+     },
+     {
+      "name": "hidden",
+      "n": "5",
+      "say": "One hidden layer mixes them into new features, which makes this a shallow network."
+     },
+     {
+      "name": "3 species",
+      "n": "3",
+      "say": "The output layer has one neuron per species, and the largest output is the predicted class."
+     }
+    ]
+   }
+  },
+  {
+   "id": "l01-net-deep",
+   "recipe": "network-pass",
+   "topic": "deep learning shallow versus deep neural network many hidden layers learn features CNN AlexNet",
+   "lecture": "L01",
+   "title": "Deep means many layers",
+   "slots": {
+    "layers": [
+     {
+      "name": "image",
+      "n": "5",
+      "say": "A deep network also starts from raw inputs, such as the pixels of an image."
+     },
+     {
+      "name": "many layers",
+      "n": "6",
+      "say": "Instead of one or two hidden layers, it has many, over a hundred in some convolutional networks, and they learn the features themselves."
+     },
+     {
+      "name": "classes",
+      "n": "3",
+      "say": "The last layer scores each class. AlexNet, the 2012 breakthrough, scored a thousand classes this way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "l01-spectrum-split",
+   "recipe": "spectrum",
+   "topic": "train test split training share size of test set small test set noisy estimate",
+   "lecture": "L01",
+   "title": "How much data to train on",
+   "slots": {
+    "name": "training share",
+    "low": "10%",
+    "high": "90%",
+    "low_pic": "seedling",
+    "low_means": "too little to learn from",
+    "high_pic": "game-die",
+    "high_means": "tiny test set, luck decides",
+    "mid": "about 70%: enough of both",
+    "say_intro": "When you split a dataset, you choose what share of it goes into training.",
+    "say_low": "With only ten per cent for training, the model has too few examples to learn well.",
+    "say_high": "With ninety per cent for training, the test set is so small that one or two flowers change the score a lot.",
+    "say_mid": "A middle value such as seventy per cent leaves enough to learn from and enough to test on."
+   }
+  },
+  {
+   "id": "l01-kp-samuel",
+   "recipe": "key-point",
+   "topic": "Arthur Samuel 1959 definition machine learning learn without being explicitly programmed checkers",
+   "lecture": "L01",
+   "title": "Learning without explicit programming",
+   "slots": {
+    "pic": "chess-pawn",
+    "headline": "Learn without being explicitly programmed",
+    "detail": "Samuel, 1959: a checkers program that beat its author",
+    "say_main": "Arthur Samuel described machine learning in 1959 as giving computers the ability to learn without being explicitly programmed.",
+    "say_detail": "His checkers program was meant to play a better game than the person who wrote it. Nobody typed in the winning rules; it found them from experience."
+   }
+  },
+  {
+   "id": "l01-check-etp",
+   "recipe": "check-question",
+   "topic": "Mitchell experience task performance E T P spam filter quiz",
+   "lecture": "L01",
+   "title": "Experience, task or performance?",
+   "slots": {
+    "question": "Per cent of emails classified correctly: which letter?",
+    "options": [
+     {
+      "label": "E, the experience"
+     },
+     {
+      "label": "T, the task"
+     },
+     {
+      "label": "P, the performance"
+     }
+    ],
+    "say_question": "In the spam example, which letter is the percentage of emails classified correctly: experience, task or performance?",
+    "say_think": "Pause the video and decide. A clue: one letter is something you collect, one is something the program does, and one is a number you compute."
+   }
+  },
+  {
+   "id": "l01-check-type",
+   "recipe": "check-question",
+   "topic": "which type of learning customer segmentation unsupervised supervised reinforcement quiz",
+   "lecture": "L01",
+   "title": "Which type of learning?",
+   "slots": {
+    "question": "Group 10,000 customers when nobody has defined the groups",
+    "options": [
+     {
+      "label": "supervised"
+     },
+     {
+      "label": "unsupervised"
+     },
+     {
+      "label": "reinforcement"
+     }
+    ],
+    "say_question": "A shop wants to find groups of similar customers, but nobody has defined the groups. Which type of learning is this?",
+    "say_think": "Pause and decide before you go on. Ask yourself whether the data come with labels, and whether anything acts and gets a reward."
+   }
+  },
+  {
+   "id": "l02-loop-training",
+   "recipe": "agent-loop",
+   "topic": "training loop model predicts error feedback update parameters m c linear regression gradient descent",
+   "lecture": "L02",
+   "title": "Training as a feedback loop",
+   "slots": {
+    "agent_pic": "chart-increasing",
+    "agent": "the line",
+    "world_pic": "bar-chart",
+    "world": "training data",
+    "action": "predicts y hat",
+    "state": "the errors",
+    "reward_pic": "straight-ruler",
+    "reward": "MSE",
+    "lesson": "Each update moves m and c so the error shrinks",
+    "say_agent": "Think of the straight line as a learner. It wants its predictions to match the data as closely as possible.",
+    "say_world": "Its world is the training data: pairs of inputs x and true outputs y.",
+    "say_action": "For every input, the line makes a prediction, y hat, equal to m times x plus c.",
+    "say_feedback": "The data answer with the errors, the gaps between each true y and its prediction, summed up as the mean squared error.",
+    "say_lesson": "The errors tell us how to change m and c. Repeating this loop is exactly how the model is trained."
+   }
+  },
+  {
+   "id": "l02-analogy-valley",
+   "recipe": "analogy",
+   "topic": "gradient descent bottom of a valley follow the slope downhill learning rate step size minimum error",
+   "lecture": "L02",
+   "title": "Walking down into a valley",
+   "slots": {
+    "life_pic": "snow-capped-mountain",
+    "life": "walking downhill",
+    "ml_pic": "chart-decreasing",
+    "ml": "gradient descent",
+    "pairs": [
+     {
+      "life": "feel the slope",
+      "ml": "compute the gradient",
+      "say": "Feeling which way the ground slopes under your feet is like computing the gradient of the error."
+     },
+     {
+      "life": "length of each stride",
+      "ml": "the learning rate",
+      "say": "How far you step each time is like the learning rate."
+     },
+     {
+      "life": "the valley floor",
+      "ml": "the smallest error",
+      "say": "The valley floor, where the ground is flat, is the set of parameters with the smallest error."
+     }
+    ],
+    "say_intro": "The lecture asks how you would reach the bottom of a valley. Gradient descent answers in the same way a walker would.",
+    "say_end": "The analogy has one limit. A real landscape can have several dips, but the error of a straight line is a single bowl with one bottom."
+   }
+  },
+  {
+   "id": "l02-hook-house",
+   "recipe": "problem-hook",
+   "topic": "linear regression predict house price from floor area past sales best fitting line",
+   "lecture": "L02",
+   "title": "What will this house sell for?",
+   "slots": {
+    "who_pic": "house",
+    "who": "an estate agent",
+    "question": "Given past sales by floor area, what will a new house sell for?",
+    "options": [
+     {
+      "pic": "abacus",
+      "label": "average price",
+      "say": "She could quote the average price of every past sale, whatever the size."
+     },
+     {
+      "pic": "pencil",
+      "label": "line by eye",
+      "say": "She could draw a straight line through the sales by eye and read off the price."
+     },
+     {
+      "pic": "straight-ruler",
+      "label": "best-fitting line",
+      "say": "Or she could find the line that fits the past sales best, by a rule."
+     }
+    ],
+    "say_who": "An estate agent has the floor area and selling price of every house sold nearby.",
+    "say_question": "A new house comes on the market. What price should she predict from its floor area?",
+    "say_end": "Think about which plan you trust most, and what best would have to mean. This section makes that precise."
+   }
+  },
+  {
+   "id": "l02-myth-sum-zero",
+   "recipe": "myth-fact",
+   "topic": "why square the errors residuals cancel positive negative sum of residuals mean squared error",
+   "lecture": "L02",
+   "title": "Why the errors are squared",
+   "slots": {
+    "pic": "balance-scale",
+    "myth": "If the residuals add up to zero, the line fits well",
+    "fact": "Positive and negative residuals cancel, so squares are used",
+    "why": "The flat line at 5.75 has residuals summing to 0, yet its MSE is 4.69",
+    "say_myth": "A tempting idea is that a line fits well if its errors add up to zero.",
+    "say_fact": "But points above the line give positive errors and points below give negative ones, and they cancel. Squaring each error stops that.",
+    "say_why": "For the four points one, three; two, five; three, six; and four, nine, the flat line at 5.75 has errors that sum to zero, yet its mean squared error is about 4.69."
+   }
+  },
+  {
+   "id": "l02-before-after-basis",
+   "recipe": "before-after",
+   "topic": "polynomial regression quadratic basis add x squared column linear in the parameters regress Lab 2",
+   "lecture": "L02",
+   "title": "Adding an x squared column",
+   "slots": {
+    "before_pic": "straight-ruler",
+    "before": "inputs: x and 1",
+    "before_sub": "a line misses the U shape",
+    "op_icon": "layers",
+    "op": "add an x² column",
+    "after_pic": "chart-increasing",
+    "after": "inputs: x², x and 1",
+    "after_sub": "the fit can now bend",
+    "gain": "Same least squares, now able to follow a curve",
+    "say_before": "Lab 2's quadratic data form a U shape. With only x and a column of ones, the best straight line still misses both ends and the bottom.",
+    "say_op": "We add a new input column holding x squared for every point.",
+    "say_after": "The prediction becomes b one times x squared, plus b two times x, plus b three. It bends in x, but it is still a weighted sum of the parameters.",
+    "say_gain": "Because the model is linear in its parameters, the same least squares tool, regress, can fit it."
+   }
+  },
+  {
+   "id": "l02-before-after-trained",
+   "recipe": "before-after",
+   "topic": "gradient descent before and after training m c error falls four points least squares",
+   "lecture": "L02",
+   "title": "Before and after training",
+   "slots": {
+    "before_pic": "chart-decreasing",
+    "before": "m = 0, c = 0",
+    "before_sub": "MSE 37.75 on four points",
+    "op_icon": "update",
+    "op": "gradient descent",
+    "after_pic": "bullseye",
+    "after": "m = 1.9, c = 1.0",
+    "after_sub": "MSE 0.175, the best line",
+    "gain": "The error fell from 37.75 to 0.175",
+    "say_before": "We start with a flat line at zero for the four points one, three; two, five; three, six; and four, nine. Its mean squared error is 37.75.",
+    "say_op": "Gradient descent repeats small steps downhill, with a learning rate of 0.05.",
+    "say_after": "After about a thousand steps it settles at a slope of 1.9 and an intercept of 1.0.",
+    "say_gain": "The error is now 0.175, the smallest any straight line can reach on these points."
+   }
+  },
+  {
+   "id": "l02-pipeline-lab2",
+   "recipe": "pipeline",
+   "topic": "Lab 2 MATLAB linspace randn noisy line gradient descent plot error vectorised formulation",
+   "lecture": "L02",
+   "title": "Lab 2 from start to finish",
+   "slots": {
+    "carrier_pic": "chart-increasing",
+    "carrier": "100 points",
+    "stages": [
+     {
+      "pic": "game-die",
+      "label": "generate",
+      "sub": "y = 1.6x + 6 plus noise",
+      "say": "Make 100 points from x equals minus four to six on the line with slope 1.6 and intercept six, then add Gaussian noise with randn."
+     },
+     {
+      "pic": "chart-decreasing",
+      "label": "descend",
+      "sub": "update m and c",
+      "say": "Run gradient descent on m and c, choosing a learning rate and how many iterations to run."
+     },
+     {
+      "pic": "bar-chart",
+      "label": "plot",
+      "sub": "line, data and error",
+      "say": "Plot the fitted line over the data, and the error after every update."
+     },
+     {
+      "pic": "abacus",
+      "label": "vectorise",
+      "sub": "matrix multiplication",
+      "say": "Then rewrite the loop with matrix multiplication, so one product handles every point at once."
+     }
+    ],
+    "result": "A fitted line close to slope 1.6 and intercept 6",
+    "say_intro": "Follow the hundred data points of Lab 2 through the whole exercise.",
+    "say_end": "If it works, the fitted line ends close to the true slope of 1.6 and intercept of six, and the error curve flattens out."
+   }
+  },
+  {
+   "id": "l02-cycle-gd",
+   "recipe": "cycle",
+   "topic": "gradient descent algorithm loop predict errors gradients update m and c repeat until convergence",
+   "lecture": "L02",
+   "title": "The gradient descent loop",
+   "slots": {
+    "steps": [
+     {
+      "icon": "calculator",
+      "label": "predict",
+      "sub": "y hat for every point",
+      "say": "Use the current m and c to predict y hat for every point."
+     },
+     {
+      "icon": "gauge",
+      "label": "measure error",
+      "sub": "residuals and the MSE",
+      "say": "Compare each prediction with the true value to get the residuals and the mean squared error."
+     },
+     {
+      "icon": "graph",
+      "label": "gradients",
+      "sub": "slope of error in m and c",
+      "say": "Work out the gradient of the error with respect to m and with respect to c."
+     },
+     {
+      "icon": "move",
+      "label": "update",
+      "sub": "step against the gradient",
+      "say": "Move both m and c a small step against their gradients, scaled by the learning rate."
+     }
+    ],
+    "stop": "until the error stops falling",
+    "say_intro": "Gradient descent is one short loop, repeated many times.",
+    "say_stop": "Repeat until the error stops changing, which the slides call convergence. Then m and c describe the best-fitting line."
+   }
+  },
+  {
+   "id": "l02-bb-house",
+   "recipe": "black-box",
+   "topic": "linear regression model f of x house area house price prediction y hat equals m x plus c",
+   "lecture": "L02",
+   "title": "A line as a model",
+   "slots": {
+    "inputs": [
+     {
+      "pic": "house",
+      "label": "floor area x"
+     }
+    ],
+    "model": "f(x) = mx + c",
+    "model_sub": "slope m, intercept c",
+    "out_pic": "money-bag",
+    "out": "predicted price",
+    "formula": "\\hat{y} = f(x) = m x + c",
+    "say_in": "The input is one number, x, such as the floor area of a house.",
+    "say_model": "The model multiplies it by the slope m and adds the intercept c.",
+    "say_out": "Out comes y hat, the predicted price. The hat means it is a prediction, not the true value.",
+    "say_formula": "Y hat equals f of x, which equals m x plus c. Learning means choosing the two numbers m and c."
+   }
+  },
+  {
+   "id": "l02-split-lr",
+   "recipe": "choice-split",
+   "topic": "choosing the learning rate error curve too large diverges overshoot reduce learning rate Lab 2",
+   "lecture": "L02",
+   "title": "Keep or reduce the rate?",
+   "slots": {
+    "who_pic": "face-with-monocle",
+    "who": "you",
+    "question": "is the error curve healthy?",
+    "a_pic": "check-mark",
+    "a": "keep the rate",
+    "a_when": "error falls smoothly",
+    "b_pic": "warning",
+    "b": "reduce the rate",
+    "b_when": "error jumps or grows",
+    "say_who": "You have run gradient descent and plotted the error after every update.",
+    "say_question": "Lab 2 asks how you find a suitable learning rate. The error curve tells you.",
+    "say_a": "If the error falls steadily and then flattens, keep the rate. If it falls very slowly, you can even try a larger one.",
+    "say_b": "If the error swings up and down or keeps growing, each step is overshooting the bottom, so reduce the rate.",
+    "say_why": "Too small wastes iterations, and too large never settles. Trying values a few times apart finds a good one quickly."
+   }
+  },
+  {
+   "id": "l02-calc-gd-iter",
+   "recipe": "worked-calc",
+   "topic": "one iteration of gradient descent with numbers gradient with respect to m and c update learning rate four points",
+   "lecture": "L02",
+   "title": "One step of gradient descent",
+   "slots": {
+    "lines": [
+     {
+      "left": "∂e/∂m",
+      "expr": "−(2 ÷ 4) × 67",
+      "say": "Start at m and c equal to zero. The sum of x times residual is 67, so the gradient for m is {r1}."
+     },
+     {
+      "left": "∂e/∂c",
+      "expr": "−(2 ÷ 4) × 23",
+      "say": "The residuals themselves add up to 23, so the gradient for c is {r2}."
+     },
+     {
+      "left": "new m",
+      "expr": "0 − 0.05 × (−33.5)",
+      "say": "With a learning rate of 0.05, m moves against its gradient, to {r3}."
+     },
+     {
+      "left": "new c",
+      "expr": "0 − 0.05 × (−11.5)",
+      "say": "And c moves to {r4}, using the gradient worked out from the old values."
+     }
+    ],
+    "say_end": "After this single step, the mean squared error on the four points has already fallen from 37.75 to about 1.2."
+   }
+  },
+  {
+   "id": "l02-calc-closed-form",
+   "recipe": "worked-calc",
+   "topic": "least squares closed form slope intercept means of x and y best line passes through the mean point regress",
+   "lecture": "L02",
+   "title": "Solving for the best line",
+   "slots": {
+    "lines": [
+     {
+      "left": "mean of x",
+      "expr": "10 ÷ 4",
+      "say": "For the four points, the x values add up to ten, so their mean is {r1}."
+     },
+     {
+      "left": "mean of y",
+      "expr": "23 ÷ 4",
+      "say": "The y values add up to 23, so their mean is {r2}."
+     },
+     {
+      "left": "slope m",
+      "expr": "9.5 ÷ 5",
+      "say": "The slope is the sum of the deviation products, 9.5, over the sum of squared x deviations, five, which gives {r3}."
+     },
+     {
+      "left": "intercept c",
+      "expr": "5.75 − 1.9 × 2.5",
+      "say": "The best line passes through the mean point, so c is the mean of y minus m times the mean of x, which is {r4}."
+     }
+    ],
+    "say_end": "These are the values gradient descent reaches after many steps. Solving directly goes beyond the slides, but it is what regress does in Lab 2."
+   }
+  },
+  {
+   "id": "l02-ws-line-ones",
+   "recipe": "weighted-sum",
+   "topic": "prediction as weighted sum column of ones intercept design matrix regress XLin m x plus c",
+   "lecture": "L02",
+   "title": "Why a column of ones",
+   "slots": {
+    "inputs": [
+     {
+      "name": "x",
+      "x": "2",
+      "w": "1.6"
+     },
+     {
+      "name": "one",
+      "x": "1",
+      "w": "6"
+     }
+    ],
+    "bias": "0",
+    "act": "none",
+    "out": "y hat",
+    "say_inputs": "Write the line as a weighted sum. The input x equals two, with weight m equal to 1.6, and a constant input of one has weight c equal to six.",
+    "say_sum": "Multiply and add: 1.6 times two, plus six times one, gives {z}.",
+    "say_act": "There is no activation in linear regression, so the prediction y hat is simply {y}.",
+    "say_meaning": "The constant input of one is why Lab 2's basis XLin has a row of ones: it lets the intercept c be learned like any other weight."
+   }
+  },
+  {
+   "id": "l02-ws-quadratic",
+   "recipe": "weighted-sum",
+   "topic": "quadratic model as weighted sum x squared x and one Lab 2 coefficients 1.6 2.5 6 linear in parameters",
+   "lecture": "L02",
+   "title": "A curve as a weighted sum",
+   "slots": {
+    "inputs": [
+     {
+      "name": "x squared",
+      "x": "4",
+      "w": "1.6"
+     },
+     {
+      "name": "x",
+      "x": "2",
+      "w": "2.5"
+     }
+    ],
+    "bias": "6",
+    "act": "none",
+    "out": "y hat",
+    "say_inputs": "Take Lab 2's quadratic at x equals two. The inputs are x squared, which is four, with weight 1.6, and x itself, two, with weight 2.5.",
+    "say_sum": "Multiply each input by its weight, add them, and add six: the total is {z}.",
+    "say_act": "With no activation, the prediction is {y}.",
+    "say_meaning": "The curve bends in x, but the prediction is still a weighted sum of its parameters. That is why linear regression can fit it."
+   }
+  },
+  {
+   "id": "l02-cw-bowl",
+   "recipe": "curve-walk",
+   "topic": "cost function bowl error as a function of slope m gradient negative zero positive minimum",
+   "lecture": "L02",
+   "title": "The error as a bowl",
+   "slots": {
+    "curve": "bowl",
+    "xlabel": "slope m",
+    "ylabel": "mean squared error",
+    "name": "cost e(m)",
+    "stops": [
+     {
+      "at": "left",
+      "say": "With a slope that is too small, the error is high and the curve falls to the right: the gradient is negative, so we should increase m."
+     },
+     {
+      "at": "middle",
+      "say": "At the bottom the gradient is zero. This slope gives the smallest error."
+     },
+     {
+      "at": "right",
+      "say": "With a slope that is too large, the gradient is positive, so we should decrease m."
+     }
+    ],
+    "say_intro": "Once the data are fixed, the error depends only on the parameters. Here it is plotted against the slope m, with c held still."
+   }
+  },
+  {
+   "id": "l02-cw-overfit",
+   "recipe": "curve-walk",
+   "topic": "overfitting underfitting polynomial degree test error held-out data model complexity choose by test error",
+   "lecture": "L02",
+   "title": "Too simple and too complex",
+   "slots": {
+    "curve": "u-shape",
+    "xlabel": "model complexity",
+    "ylabel": "error on test data",
+    "name": "test error",
+    "stops": [
+     {
+      "at": "left",
+      "say": "A model that is too simple, like a straight line through a U shape, underfits and makes big errors everywhere."
+     },
+     {
+      "at": "middle",
+      "say": "At the right complexity, such as degree two for Lab 2's quadratic, the test error is lowest."
+     },
+     {
+      "at": "right",
+      "say": "Add many more powers and the curve starts chasing the noise in the training points, so its error on new points rises again."
+     }
+    ],
+    "say_intro": "This curve shows the error on held-out test points as the model gets more complex, for example as we add higher powers of x."
+   }
+  },
+  {
+   "id": "l02-cw-error-falls",
+   "recipe": "curve-walk",
+   "topic": "error per iteration plot error curve falls steeply then flattens convergence stopping rule Lab 2",
+   "lecture": "L02",
+   "title": "Watching the error fall",
+   "slots": {
+    "curve": "decay",
+    "xlabel": "update number",
+    "ylabel": "mean squared error",
+    "name": "error curve",
+    "stops": [
+     {
+      "at": "left",
+      "say": "In the first few updates the error drops steeply, because the line starts far from the data."
+     },
+     {
+      "at": "middle",
+      "say": "The drops get smaller as the gradients shrink near the bottom of the bowl."
+     },
+     {
+      "at": "right",
+      "say": "Finally the curve is almost flat. When the error stops changing, the task is finished."
+     }
+    ],
+    "say_intro": "Lab 2 asks you to plot the error after every update. A healthy run looks like this."
+   }
+  },
+  {
+   "id": "l02-gd-basic",
+   "recipe": "gradient-descent",
+   "topic": "gradient descent step against the slope learning rate loss curve minimum steps shrink",
+   "lecture": "L02",
+   "title": "Stepping down the slope",
+   "slots": {
+    "start": "2",
+    "lr": "0.1",
+    "param": "m",
+    "say_curve": "Here is a simple bowl-shaped error curve for one parameter, m. We start at m equals two, high on the right-hand side.",
+    "say_slope": "The slope here is positive, so downhill is to the left.",
+    "say_steps": "Each step moves m against the slope by the learning rate times the slope: first to {x1}, then to {x2}.",
+    "say_end": "The steps get shorter as the slope flattens, and m settles at the bottom, where the error is smallest."
+   }
+  },
+  {
+   "id": "l02-gd-overshoot",
+   "recipe": "gradient-descent",
+   "topic": "learning rate too large overshoot oscillate swing past the minimum reduce learning rate",
+   "lecture": "L02",
+   "title": "When the step is too big",
+   "slots": {
+    "start": "2",
+    "lr": "0.9",
+    "param": "m",
+    "say_curve": "Start again at m equals two on the same bowl, but this time with a large learning rate of 0.9.",
+    "say_slope": "The slope still points the right way: downhill is to the left.",
+    "say_steps": "But the step is so big that m jumps right over the bottom, to {x1}, and then back again, to {x2}.",
+    "say_end": "Here it still settles slowly, swinging from side to side. With a slightly larger rate each swing would grow, and the error would blow up."
+   }
+  },
+  {
+   "id": "l02-gd-slow",
+   "recipe": "gradient-descent",
+   "topic": "learning rate too small slow convergence many iterations 0.001 tiny steps",
+   "lecture": "L02",
+   "title": "When the step is too small",
+   "slots": {
+    "start": "2.5",
+    "lr": "0.02",
+    "param": "m",
+    "say_curve": "Now start at m equals 2.5 with a very small learning rate of 0.02.",
+    "say_slope": "The slope is steep here and points downhill to the left.",
+    "say_steps": "Yet each step barely moves: first to {x1}, then to {x2}.",
+    "say_end": "It will reach the bottom, but only after a great many iterations. A good learning rate is as large as possible while the error still falls smoothly."
+   }
+  },
+  {
+   "id": "l02-bell-noise",
+   "recipe": "bell-curve",
+   "topic": "Gaussian noise randn mean 0 standard deviation 1 noisy line Lab 2 data generation",
+   "lecture": "L02",
+   "title": "The noise in Lab 2",
+   "slots": {
+    "what": "noise added to each y",
+    "mean": "0",
+    "sd": "1",
+    "say_shape": "Lab 2 adds random noise to every point, drawn from a bell-shaped Gaussian distribution with randn.",
+    "say_mean": "The noise is centred on {mean}, so on average it does not push points up or down.",
+    "say_spread": "Its standard deviation is one, so about two thirds of the noise values lie within {hi} of zero.",
+    "say_use": "Because of this noise, even the true line cannot reach zero error. A mean squared error close to one is the best a fit can do here."
+   }
+  },
+  {
+   "id": "l02-lf-house",
+   "recipe": "line-fit",
+   "topic": "linear regression house area price least squares best line slope intercept predict new house",
+   "lecture": "L02",
+   "title": "Fitting a line to house prices",
+   "slots": {
+    "xlabel": "floor area",
+    "ylabel": "price",
+    "trend": "rising",
+    "say_points": "Each point is a house sold in the past: bigger houses tend to sell for more, but not exactly in a line.",
+    "say_line": "Least squares finds the line that fits best, with slope {m} and intercept {c}.",
+    "say_predict": "For a new house, find its floor area on the axis and read the predicted price off the line.",
+    "say_error": "Each point sits a little above or below the line. Least squares chose the line that makes the average of those squared gaps smallest."
+   }
+  },
+  {
+   "id": "l02-lf-residuals",
+   "recipe": "line-fit",
+   "topic": "residual error at one point vertical gap observed minus predicted mean squared error",
+   "lecture": "L02",
+   "title": "Each point leaves an error",
+   "slots": {
+    "xlabel": "x",
+    "ylabel": "y",
+    "trend": "rising",
+    "say_points": "Here are nine data points, with y tending to rise as x rises.",
+    "say_line": "The best straight line through them has slope {m} and intercept {c}.",
+    "say_predict": "For any x, the line gives a prediction, y hat, straight above it.",
+    "say_error": "The vertical gap between a point and the line is its residual, y minus y hat. Square every residual and take the average to get the mean squared error."
+   }
+  },
+  {
+   "id": "l02-lf-falling",
+   "recipe": "line-fit",
+   "topic": "regression continuous output falling trend negative slope temperature prediction",
+   "lecture": "L02",
+   "title": "A line that slopes down",
+   "slots": {
+    "xlabel": "outside temp",
+    "ylabel": "heating cost",
+    "trend": "falling",
+    "say_points": "Each point is one week: when it is warmer outside, the heating bill tends to be lower.",
+    "say_line": "The best line has a negative slope, {m}, and an intercept of {c}.",
+    "say_predict": "To predict next week's bill, find the forecast temperature and read the cost off the line.",
+    "say_error": "The line will not pass through every point, and the mean squared error measures how far off it is on average."
+   }
+  },
+  {
+   "id": "l02-d3-mc",
+   "recipe": "descent-3d",
+   "topic": "loss surface two parameters slope m intercept c mean squared error bowl gradient descent path",
+   "lecture": "L02",
+   "title": "The error over m and c",
+   "slots": {
+    "w1": "m (slope)",
+    "w2": "c (offset)",
+    "say_surface": "With both parameters free, the error is a surface. Its height is the mean squared error for each pair of values of m and c.",
+    "say_start": "Training starts from a poor guess, high up the side of the bowl.",
+    "say_path": "Each step moves m and c together, against the gradient, so the error goes downhill.",
+    "say_bottom": "The lowest point gives the slope and intercept of the best-fitting line. For a straight line there is only one such bottom."
+   }
+  },
+  {
+   "id": "l02-d3-theta",
+   "recipe": "descent-3d",
+   "topic": "cost function J theta 0 theta 1 gradient descent repeat until convergence notation slide 14",
+   "lecture": "L02",
+   "title": "Down the cost surface",
+   "slots": {
+    "w1": "theta 0",
+    "w2": "theta 1",
+    "say_surface": "The slides also write the two parameters as theta zero and theta one, and the cost as J. Here J is the height of the surface.",
+    "say_start": "Gradient descent starts from some initial values of theta zero and theta one.",
+    "say_path": "It repeats one rule: change each theta by minus the learning rate times the partial derivative of J with respect to it.",
+    "say_bottom": "It stops at convergence, at the bottom of the bowl, where both partial derivatives are zero."
+   }
+  },
+  {
+   "id": "l02-compare-gd-direct",
+   "recipe": "compare-two",
+   "topic": "gradient descent versus direct least squares solution regress polyfit normal equations closed form",
+   "lecture": "L02",
+   "title": "Stepping versus solving directly",
+   "slots": {
+    "a_pic": "person-walking",
+    "a": "gradient descent",
+    "b_pic": "abacus",
+    "b": "direct solution",
+    "rows": [
+     {
+      "aspect": "how",
+      "a": "many small steps",
+      "b": "one calculation",
+      "say": "Gradient descent reaches the best line in many small steps. The direct solution, used by regress, computes it in one go."
+     },
+     {
+      "aspect": "needs",
+      "a": "learning rate, stop rule",
+      "b": "the whole data matrix",
+      "say": "Gradient descent needs a learning rate and a stopping rule. The direct solution needs all the data in one matrix."
+     },
+     {
+      "aspect": "works for",
+      "a": "any smooth model",
+      "b": "models linear in weights",
+      "say": "Gradient descent works for any model you can differentiate. The direct solution only works when the model is linear in its parameters."
+     }
+    ],
+    "say_intro": "There are two ways to find the best straight line. The lecture teaches the first; the second goes beyond the slides but appears in Lab 2.",
+    "say_end": "For a line both give the same answer. Gradient descent matters because neural networks have no direct solution."
+   }
+  },
+  {
+   "id": "l02-table-residuals",
+   "recipe": "table-read",
+   "topic": "residuals table predictions errors squared error four points line m 2 c 1 mean squared error",
+   "lecture": "L02",
+   "title": "Residuals point by point",
+   "slots": {
+    "columns": [
+     {
+      "name": "x"
+     },
+     {
+      "name": "y"
+     },
+     {
+      "name": "y hat = 2x + 1"
+     },
+     {
+      "name": "residual"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "v": "1"
+       },
+       {
+        "v": "3"
+       },
+       {
+        "v": "3"
+       },
+       {
+        "v": "0"
+       }
+      ],
+      "say": "At x equals one the line predicts three, exactly the true value, so the residual is zero."
+     },
+     {
+      "cells": [
+       {
+        "v": "2"
+       },
+       {
+        "v": "5"
+       },
+       {
+        "v": "5"
+       },
+       {
+        "v": "0"
+       }
+      ],
+      "say": "At x equals two it predicts five, again exactly right."
+     },
+     {
+      "cells": [
+       {
+        "v": "3"
+       },
+       {
+        "v": "6"
+       },
+       {
+        "v": "7"
+       },
+       {
+        "v": "−1"
+       }
+      ],
+      "say": "At x equals three it predicts seven, but the true value is six, so the residual is minus one: the point is below the line."
+     },
+     {
+      "cells": [
+       {
+        "v": "4"
+       },
+       {
+        "v": "9"
+       },
+       {
+        "v": "9"
+       },
+       {
+        "v": "0"
+       }
+      ],
+      "say": "At x equals four it predicts nine, exactly right."
+     }
+    ],
+    "say_intro": "Here are four data points and the predictions of the line y hat equals two x plus one.",
+    "say_end": "The squared residuals are zero, zero, one and zero. Their mean, one quarter, is the mean squared error of this line."
+   }
+  },
+  {
+   "id": "l02-table-learning-rates",
+   "recipe": "table-read",
+   "topic": "learning rate comparison error curve slow fast oscillate diverge Lab 2 how to find a suitable learning rate",
+   "lecture": "L02",
+   "title": "Trying four learning rates",
+   "slots": {
+    "columns": [
+     {
+      "name": "learning rate"
+     },
+     {
+      "name": "the error"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "v": "0.001"
+       },
+       {
+        "v": "falls very slowly"
+       }
+      ],
+      "say": "At 0.001 the error falls, but very slowly: thousands of updates are needed."
+     },
+     {
+      "cells": [
+       {
+        "v": "0.01"
+       },
+       {
+        "v": "falls fast"
+       }
+      ],
+      "say": "At 0.01 it falls quickly and smoothly."
+     },
+     {
+      "cells": [
+       {
+        "v": "0.09"
+       },
+       {
+        "v": "swings, yet falls"
+       }
+      ],
+      "say": "At 0.09 each step overshoots, and the line swings from too steep to too shallow while the error still falls."
+     },
+     {
+      "cells": [
+       {
+        "v": "0.11"
+       },
+       {
+        "v": "grows and grows"
+       }
+      ],
+      "say": "At 0.11 every overshoot is bigger than the last, and the error grows without limit."
+     }
+    ],
+    "say_intro": "This table shows what happens on the Lab 2 data, starting from m and c equal to zero, for four learning rates.",
+    "say_end": "Keep the largest rate whose error curve still falls smoothly. The slides suggest values such as 0.01 or 0.001."
+   }
+  },
+  {
+   "id": "l02-ep-line",
+   "recipe": "equation-parts",
+   "topic": "straight line model y hat equals m x plus c slope intercept learnable parameters",
+   "lecture": "L02",
+   "title": "The line, term by term",
+   "slots": {
+    "terms": [
+     {
+      "sym": "ŷ",
+      "meaning": "prediction",
+      "say": "The prediction, y hat,"
+     },
+     {
+      "sym": "=",
+      "meaning": "",
+      "say": ""
+     },
+     {
+      "sym": "m x",
+      "meaning": "slope × input",
+      "say": "equals the slope m times the input x,"
+     },
+     {
+      "sym": "+",
+      "meaning": "",
+      "say": ""
+     },
+     {
+      "sym": "c",
+      "meaning": "intercept",
+      "say": "plus the intercept c, the prediction when x is zero."
+     }
+    ],
+    "say_end": "So y hat equals m x plus c. The data give x and y; learning means choosing m and c."
+   }
+  },
+  {
+   "id": "l02-ep-mse",
+   "recipe": "equation-parts",
+   "topic": "mean squared error formula one over n sum of squared residuals cost function MSE",
+   "lecture": "L02",
+   "title": "Mean squared error, term by term",
+   "slots": {
+    "terms": [
+     {
+      "sym": "e",
+      "meaning": "the cost",
+      "say": "The cost e"
+     },
+     {
+      "sym": "=",
+      "meaning": "",
+      "say": ""
+     },
+     {
+      "sym": "1/n",
+      "meaning": "average",
+      "say": "equals one over n, an average over the n points,"
+     },
+     {
+      "sym": "Σ",
+      "meaning": "add every point",
+      "say": "of the sum over every point"
+     },
+     {
+      "sym": "(yᵢ−ŷᵢ)²",
+      "meaning": "squared residual",
+      "say": "of the squared gap between the true y and the prediction."
+     }
+    ],
+    "say_end": "Read from the inside out: work out each residual, square it, add them all up, and divide by n."
+   }
+  },
+  {
+   "id": "l02-ep-update",
+   "recipe": "equation-parts",
+   "topic": "gradient descent update rule theta becomes theta minus alpha times partial derivative learning rate",
+   "lecture": "L02",
+   "title": "The update rule, term by term",
+   "slots": {
+    "terms": [
+     {
+      "sym": "θ",
+      "meaning": "a parameter",
+      "say": "Each parameter theta"
+     },
+     {
+      "sym": ":=",
+      "meaning": "is replaced by",
+      "say": "is replaced by"
+     },
+     {
+      "sym": "θ",
+      "meaning": "old value",
+      "say": "its old value"
+     },
+     {
+      "sym": "− α",
+      "meaning": "minus rate",
+      "say": "minus the learning rate alpha"
+     },
+     {
+      "sym": "∂J/∂θ",
+      "meaning": "the gradient",
+      "say": "times the gradient of the cost with respect to theta."
+     }
+    ],
+    "say_end": "In words: new value equals old value minus learning rate times gradient, applied to m and to c at the same time."
+   }
+  },
+  {
+   "id": "l02-words-line",
+   "recipe": "words-to-symbols",
+   "topic": "notation linear regression input x prediction y hat slope m intercept c data pairs",
+   "lecture": "L02",
+   "title": "The line in symbols",
+   "slots": {
+    "pairs": [
+     {
+      "words": "the input, such as house area",
+      "sym": "x_i",
+      "say": "The input of point i, such as its floor area, is x i."
+     },
+     {
+      "words": "the predicted output",
+      "sym": "\\hat{y}_i",
+      "say": "The predicted output for that point is y i hat."
+     },
+     {
+      "words": "the slope",
+      "sym": "m",
+      "say": "The slope, how much the prediction rises when x goes up by one, is m."
+     },
+     {
+      "words": "the intercept, or offset",
+      "sym": "c",
+      "say": "The intercept, the prediction when x is zero, is c."
+     }
+    ],
+    "formula": "\\hat{y}_i = m x_i + c, \\quad i = 1, \\dots, n",
+    "say_formula": "Put together: y i hat equals m times x i plus c, for every point i from one to n."
+   }
+  },
+  {
+   "id": "l02-fc-grad-m",
+   "recipe": "formula-callouts",
+   "topic": "gradient of the error with respect to m chain rule partial derivative residual times input slide 16",
+   "lecture": "L02",
+   "title": "The gradient for the slope",
+   "slots": {
+    "formula": "\\frac{\\partial e}{\\partial m} = -\\frac{2}{n} \\sum_{i=1}^{n} x_i \\,[\\, y_i - (m x_i + c) \\,]",
+    "parts": [
+     {
+      "icon": "minus",
+      "part": "−2/n",
+      "means": "2 from the square, minus from inside",
+      "say": "The two comes from differentiating the square, and the minus sign from the minus m x i inside the bracket. One over n averages over the points."
+     },
+     {
+      "icon": "data",
+      "part": "xᵢ",
+      "means": "the inside derivative with respect to m",
+      "say": "Each residual is multiplied by its input x i, because that is the derivative of the inside with respect to m."
+     },
+     {
+      "icon": "balance",
+      "part": "y − ŷ",
+      "means": "the residual at point i",
+      "say": "The bracket is the residual: the true value minus the prediction."
+     }
+    ],
+    "say_formula": "This is how fast the mean squared error changes as the slope m changes. It comes from the chain rule.",
+    "say_end": "In words: the gradient for m is minus two times the average of each input multiplied by its residual."
+   }
+  },
+  {
+   "id": "l02-fc-power-rule",
+   "recipe": "formula-callouts",
+   "topic": "derivative power rule gradient of a curve bring the power down subtract one 4 x squared 10 x squared",
+   "lecture": "L02",
+   "title": "The power rule",
+   "slots": {
+    "formula": "\\frac{d}{dx}\\, a x^{k} = a \\, k \\, x^{k-1}",
+    "parts": [
+     {
+      "icon": "down",
+      "part": "k",
+      "means": "bring the power down as a multiplier",
+      "say": "First, bring the power k down to multiply the front."
+     },
+     {
+      "icon": "minus",
+      "part": "k − 1",
+      "means": "then reduce the power by one",
+      "say": "Then reduce the power by one."
+     },
+     {
+      "icon": "idea",
+      "part": "4x² → 8x",
+      "means": "the slide's blue curve",
+      "say": "For the blue curve, four x squared, that gives four times two times x, which is eight x."
+     }
+    ],
+    "say_formula": "On a curve the gradient changes from point to point. For a power of x, the power rule gives it.",
+    "say_end": "So the red curve, ten x squared, has gradient twenty x. At x equals three that is sixty, against twenty-four for blue, so red is steeper."
+   }
+  },
+  {
+   "id": "l02-spectrum-lr",
+   "recipe": "spectrum",
+   "topic": "learning rate too small too large diverge slow convergence choose learning rate gradient descent",
+   "lecture": "L02",
+   "title": "Turning the learning rate up",
+   "slots": {
+    "name": "learning rate",
+    "low": "0.001",
+    "high": "0.11",
+    "low_pic": "snail",
+    "low_means": "error falls very slowly",
+    "high_pic": "warning",
+    "high_means": "error grows without limit",
+    "mid": "0.01 to 0.05: falls fast",
+    "say_intro": "The learning rate sets how big each gradient descent step is.",
+    "say_low": "Turned low, around 0.001, every step is tiny and the error takes thousands of updates to fall.",
+    "say_high": "Turned too high, around 0.11 on the Lab 2 data, each step overshoots further than the last and the error grows without limit.",
+    "say_mid": "In between, around 0.01 to 0.05, the error falls quickly and smoothly."
+   }
+  },
+  {
+   "id": "l02-spectrum-degree",
+   "recipe": "spectrum",
+   "topic": "polynomial degree model complexity underfitting overfitting test error choose degree",
+   "lecture": "L02",
+   "title": "Turning the degree up",
+   "slots": {
+    "name": "degree",
+    "low": "1",
+    "high": "8",
+    "low_pic": "straight-ruler",
+    "low_means": "underfits: misses the curve",
+    "high_pic": "cross-mark",
+    "high_means": "overfits: chases the noise",
+    "mid": "2: the true shape in Lab 2",
+    "say_intro": "The degree of a polynomial sets how much the fitted curve can bend.",
+    "say_low": "At degree one it is a straight line, which cannot follow a U shape. That is underfitting.",
+    "say_high": "At a high degree the curve can wiggle through the training points, noise and all, and does worse on new points. That is overfitting.",
+    "say_mid": "For Lab 2's quadratic data, degree two matches the true shape. Choose the degree by its error on test data, never by training error alone."
+   }
+  },
+  {
+   "id": "l02-kp-simultaneous",
+   "recipe": "key-point",
+   "topic": "simultaneous update gradient descent compute both gradients from old m and c before updating",
+   "lecture": "L02",
+   "title": "Update both at once",
+   "slots": {
+    "pic": "alarm-clock",
+    "headline": "Update m and c at the same time",
+    "detail": "Work out both gradients from the old m and c first",
+    "say_main": "In gradient descent, m and c must be updated at the same time.",
+    "say_detail": "Work out both gradients from the old values first, then change both. If you update m and then use the new m for the gradient of c, you are running a different algorithm."
+   }
+  },
+  {
+   "id": "l02-check-learnable",
+   "recipe": "check-question",
+   "topic": "learnable parameters linear regression m and c quiz",
+   "lecture": "L02",
+   "title": "What does the model learn?",
+   "slots": {
+    "question": "Which are the learnable parameters of y hat = mx + c?",
+    "options": [
+     {
+      "label": "m and c"
+     },
+     {
+      "label": "x and y"
+     },
+     {
+      "label": "n and the learning rate"
+     }
+    ],
+    "say_question": "The lecture asks: in the model y hat equals m x plus c, which are the learnable parameters?",
+    "say_think": "Pause and choose one. Think about which numbers are given by the data, and which ones training has to find."
+   }
+  },
+  {
+   "id": "l03-analogy-doctor",
+   "recipe": "analogy",
+   "topic": "Bayes rule prior likelihood posterior belief update evidence doctor test",
+   "lecture": "L03",
+   "title": "A doctor weighs a test",
+   "slots": {
+    "life_pic": "stethoscope",
+    "life": "a doctor's hunch",
+    "ml_pic": "abacus",
+    "ml": "Bayes' rule",
+    "pairs": [
+     {
+      "life": "how common the illness",
+      "ml": "the prior",
+      "say": "Before any test, a doctor knows how common the illness is. That is the prior."
+     },
+     {
+      "life": "how the test behaves",
+      "ml": "the likelihood",
+      "say": "She also knows how often the test is positive in people who have the illness. That is the likelihood."
+     },
+     {
+      "life": "belief after the test",
+      "ml": "the posterior",
+      "say": "Her belief once the result is in, combining both, is the posterior."
+     }
+    ],
+    "say_intro": "A careful doctor reading a test result is already reasoning the way Bayes' rule does.",
+    "say_end": "The analogy shows the prior best: a careful doctor does not forget how rare an illness is just because one test is positive."
+   }
+  },
+  {
+   "id": "l03-hook-covid",
+   "recipe": "problem-hook",
+   "topic": "Bayes rule COVID test sensitivity specificity prevalence positive result probability of disease",
+   "lecture": "L03",
+   "title": "A positive test result",
+   "slots": {
+    "who_pic": "face-with-thermometer",
+    "who": "a patient",
+    "question": "A 95% sensitive test is positive. How likely is COVID?",
+    "options": [
+     {
+      "pic": "hundred-points",
+      "label": "about 95%",
+      "say": "Perhaps about 95 per cent, the same as the test's sensitivity."
+     },
+     {
+      "pic": "coin",
+      "label": "about 50%",
+      "say": "Perhaps nearer 50 per cent, a coin flip."
+     },
+     {
+      "pic": "microbe",
+      "label": "about 1%",
+      "say": "Or perhaps only about 1 per cent, the share of people who have it."
+     }
+    ],
+    "say_who": "A patient takes a COVID test. The test is positive for 95 per cent of people who have COVID, and only one per cent of people have it.",
+    "say_question": "Her result is positive. How likely is it that she really has COVID?",
+    "say_end": "Commit to a guess. Bayes' rule will give the exact answer, and it surprises most people."
+   }
+  },
+  {
+   "id": "l03-myth-rare-disease",
+   "recipe": "myth-fact",
+   "topic": "Bayesian statistics rare disease test 99 percent accurate positive result posterior precision base rate",
+   "lecture": "X-Bayes",
+   "title": "An accurate test can mislead",
+   "slots": {
+    "pic": "test-tube",
+    "myth": "A 99% accurate test means a positive is 99% certain",
+    "fact": "For a 1 in 10,000 disease, a positive means about 1%",
+    "why": "False positives from the healthy majority outnumber the true ones",
+    "say_myth": "Many people think that if a test is 99 per cent correct, a positive result means a 99 per cent chance of disease.",
+    "say_fact": "For a disease that affects one person in ten thousand, the chance after a positive test is only about one per cent.",
+    "say_why": "Among ten thousand people, about one is ill, but one per cent of the healthy majority, roughly a hundred, also test positive. The tiny prior wins."
+   }
+  },
+  {
+   "id": "l03-myth-given-class",
+   "recipe": "myth-fact",
+   "topic": "naive Bayes assumption conditionally independent given the class not independent overall features",
+   "lecture": "L03",
+   "title": "Independent given the class",
+   "slots": {
+    "pic": "puzzle-piece",
+    "myth": "Naive Bayes assumes all the features are independent",
+    "fact": "It assumes they are independent within each class",
+    "why": "Given the class, one feature tells you nothing more about another",
+    "say_myth": "Students often say that naive Bayes assumes the features are independent, full stop.",
+    "say_fact": "The lecture's assumption is more precise: each feature is conditionally independent of the others, given the class.",
+    "say_why": "Height and weight are linked across everyone, because adults are bigger than children. The assumption is only that, once we know someone is an adult, height adds nothing more about weight."
+   }
+  },
+  {
+   "id": "l03-before-after-naive-cov",
+   "recipe": "before-after",
+   "topic": "Lab 3 naive Bayes covariance diagonal correlated features reconstruct training data tilted clouds",
+   "lecture": "L03",
+   "title": "How naive Bayes sees Lab 3",
+   "slots": {
+    "before_pic": "chart-increasing",
+    "before": "tilted clouds",
+    "before_sub": "x and y are correlated",
+    "op_icon": "clean",
+    "op": "keep only variances",
+    "after_pic": "bar-chart",
+    "after": "upright clouds",
+    "after_sub": "covariances set to zero",
+    "gain": "Fewer numbers to learn, but the tilt is lost",
+    "say_before": "In Lab 3 each class is a long, thin cloud tilted upwards, because its covariance matrix has four off the diagonal.",
+    "say_op": "Under the naive Bayes assumption we keep only each feature's variance and set the covariances to zero.",
+    "say_after": "When the lab asks you to generate new data from these estimates, the clouds come out upright instead of tilted.",
+    "say_gain": "Naive Bayes needs far fewer numbers, but it no longer sees the tilt. That is why some test points land on the wrong side of its boundary."
+   }
+  },
+  {
+   "id": "l03-inside-gnb",
+   "recipe": "inside-parts",
+   "topic": "Gaussian naive Bayes classifier parts priors likelihoods mean variance decision argmax sufficient statistics",
+   "lecture": "L03",
+   "title": "Inside a naive Bayes classifier",
+   "slots": {
+    "outer_pic": "brain",
+    "outer": "naive Bayes",
+    "zone": "inside the classifier",
+    "parts": [
+     {
+      "icon": "data",
+      "label": "class priors",
+      "sub": "how common each class is",
+      "say": "The priors record how common each class was in the training data."
+     },
+     {
+      "icon": "graph",
+      "label": "likelihoods",
+      "sub": "a mean and variance each",
+      "say": "For every class and every feature, a Gaussian with its own mean and variance gives the likelihood of a value."
+     },
+     {
+      "icon": "choice",
+      "label": "decision",
+      "sub": "compare scores, take max",
+      "say": "For a new point, each class's prior is multiplied by its feature likelihoods, and the largest score wins."
+     }
+    ],
+    "link": "training fills the first two; the decision uses them",
+    "say_outer": "Open up a Gaussian naive Bayes classifier and you find three parts.",
+    "say_end": "Training only has to estimate the priors, means and variances. Everything else is Bayes' rule."
+   }
+  },
+  {
+   "id": "l03-pipeline-lab3",
+   "recipe": "pipeline",
+   "topic": "Lab 3 naive Bayes from first principles generate Gaussian data estimate mean variance classify test data plot",
+   "lecture": "L03",
+   "title": "Lab 3 step by step",
+   "slots": {
+    "carrier_pic": "round-pushpin",
+    "carrier": "2D points",
+    "stages": [
+     {
+      "pic": "game-die",
+      "label": "generate",
+      "sub": "two tilted Gaussian classes",
+      "say": "GenerateGaussianData makes training and test points for two classes, with means three, minus one and minus three, minus one."
+     },
+     {
+      "pic": "abacus",
+      "label": "estimate",
+      "sub": "mean, variance per feature",
+      "say": "From the training points, estimate each class's mean and variance for each feature, using mean and var."
+     },
+     {
+      "pic": "balance-scale",
+      "label": "classify",
+      "sub": "larger score wins",
+      "say": "For every test point, compare the two classes' scores and give it the larger one. The lab says not to use a built-in naive Bayes function."
+     },
+     {
+      "pic": "bar-chart",
+      "label": "plot",
+      "sub": "colour points by label",
+      "say": "Plot the test points in the colour of their predicted class."
+     }
+    ],
+    "result": "A labelled test set, and a decision boundary to explain",
+    "say_intro": "Follow the data through Lab 3, where you build a naive Bayes classifier from first principles.",
+    "say_end": "The lab ends by asking you to think about the shape of the decision boundary and the classification errors."
+   }
+  },
+  {
+   "id": "l03-cycle-test-again",
+   "recipe": "cycle",
+   "topic": "Bayesian inference posterior becomes the new prior second test repeat update belief rare disease",
+   "lecture": "X-Bayes",
+   "title": "Today's posterior, tomorrow's prior",
+   "slots": {
+    "steps": [
+     {
+      "icon": "gauge",
+      "label": "start: prior",
+      "sub": "belief before evidence",
+      "say": "Start with a prior: for the rare disease, one in ten thousand."
+     },
+     {
+      "icon": "observe",
+      "label": "see evidence",
+      "sub": "a positive test",
+      "say": "Then a test comes back positive."
+     },
+     {
+      "icon": "calculator",
+      "label": "posterior",
+      "sub": "Bayes' rule",
+      "say": "Bayes' rule turns the prior into a posterior, here about one per cent."
+     },
+     {
+      "icon": "update",
+      "label": "carry it over",
+      "sub": "posterior becomes prior",
+      "say": "That posterior becomes the prior for the next piece of evidence."
+     }
+    ],
+    "stop": "until no new evidence arrives",
+    "say_intro": "Bayes' rule can be used again and again, each time new evidence arrives.",
+    "say_stop": "The notes say a second positive test lifts the chance to about 50 per cent. A classifier does the same as it takes in one feature after another."
+   }
+  },
+  {
+   "id": "l03-bb-tumour",
+   "recipe": "black-box",
+   "topic": "Bayesian classification tumour detection cancer non-cancer y equals 1 posterior compare data sample x",
+   "lecture": "L03",
+   "title": "A Bayesian classifier for tumours",
+   "slots": {
+    "inputs": [
+     {
+      "pic": "x-ray",
+      "label": "data sample x"
+     }
+    ],
+    "model": "Bayes classifier",
+    "model_sub": "compares two posteriors",
+    "out_pic": "label",
+    "out": "cancer or not",
+    "formula": "\\hat{y} = 1 \\ \\text{if}\\ P(y{=}1 \\mid x) > P(y{=}0 \\mid x)",
+    "say_in": "The input is a data sample x: the features measured for one tumour.",
+    "say_model": "The classifier uses Bayes' rule to work out the posterior probability of each class given x.",
+    "say_out": "The output is y equals one for cancer, or y equals zero for non-cancer.",
+    "say_formula": "It outputs cancer when P of y equals one given x is larger than P of y equals zero given x."
+   }
+  },
+  {
+   "id": "l03-bb-gnb-adult",
+   "recipe": "black-box",
+   "topic": "2D Gaussian naive Bayes weight height child or adult classifier newcomer 50 kg 170 cm",
+   "lecture": "L03",
+   "title": "Child or adult from two measurements",
+   "slots": {
+    "inputs": [
+     {
+      "pic": "balance-scale",
+      "label": "weight w"
+     },
+     {
+      "pic": "straight-ruler",
+      "label": "height h"
+     }
+    ],
+    "model": "naive Bayes",
+    "model_sub": "a bell curve per class",
+    "out_pic": "busts-in-silhouette",
+    "out": "child or adult",
+    "formula": "P(\\text{adult} \\mid h, w) \\propto P(\\text{adult})\\, f(h \\mid \\text{adult})\\, f(w \\mid \\text{adult})",
+    "say_in": "A newcomer arrives, described by two numbers: a weight of 50 kilograms and a height of 170 centimetres.",
+    "say_model": "For each class, the classifier multiplies the prior by a Gaussian likelihood for height and another for weight.",
+    "say_out": "Whichever class gets the larger posterior, child or adult, is the answer.",
+    "say_formula": "The posterior for adult is proportional to the prior for adult, times f of h given adult, times f of w given adult. The child score is built the same way."
+   }
+  },
+  {
+   "id": "l03-split-decide",
+   "recipe": "choice-split",
+   "topic": "Bayesian classification decision rule larger posterior wins cancer non-cancer two classes",
+   "lecture": "L03",
+   "title": "Choosing the class",
+   "slots": {
+    "who_pic": "robot",
+    "who": "the classifier",
+    "question": "cancer or non-cancer?",
+    "a_pic": "warning",
+    "a": "cancer, y = 1",
+    "a_when": "P(y=1|x) is larger",
+    "b_pic": "check-mark",
+    "b": "non-cancer, y = 0",
+    "b_when": "otherwise",
+    "say_who": "A Bayesian classifier has just worked out two posteriors for a new data sample.",
+    "say_question": "It must now commit to one class: cancer or non-cancer.",
+    "say_a": "If the posterior for y equals one is larger, it says cancer.",
+    "say_b": "Otherwise it says non-cancer.",
+    "say_why": "The rule is simply to pick the class with the largest posterior. With more classes, the same rule is called the arg max."
+   }
+  },
+  {
+   "id": "l03-mean-weights",
+   "recipe": "running-mean",
+   "topic": "Gaussian naive Bayes training estimate the mean weight of a class sufficient statistics mu",
+   "lecture": "L03",
+   "title": "Estimating a class mean",
+   "slots": {
+    "pic": "balance-scale",
+    "source": "adult weights",
+    "unit": "kg",
+    "values": [
+     {
+      "v": "58"
+     },
+     {
+      "v": "64"
+     },
+     {
+      "v": "61"
+     },
+     {
+      "v": "70"
+     },
+     {
+      "v": "57"
+     }
+    ],
+    "say_intro": "Training Gaussian naive Bayes starts with the mean of each feature in each class. Here are five adult weights in kilograms.",
+    "say_each": "After the first adult, the mean is just that weight, {first} kilograms.",
+    "say_more": "Each new weight updates the average, and after {n} adults the mean is {final} kilograms.",
+    "say_why": "This mean, mu, is where the adult bell curve for weight will peak. The same is done for children, and for every other feature."
+   }
+  },
+  {
+   "id": "l03-calc-prob-rules",
+   "recipe": "worked-calc",
+   "topic": "probability rules union intersection conditional probability independence test joint equals product",
+   "lecture": "L03",
+   "title": "Three probability rules",
+   "slots": {
+    "lines": [
+     {
+      "left": "P(A or B)",
+      "expr": "0.5 + 0.3 − 0.1",
+      "say": "With P of A equal to 0.5, P of B equal to 0.3 and P of A and B equal to 0.1, the chance of A or B is {r1}: the overlap is subtracted once."
+     },
+     {
+      "left": "P(A | B)",
+      "expr": "0.1 ÷ 0.3",
+      "say": "Given that B happened, only the B outcomes are left, so P of A given B is 0.1 over 0.3, which is {r2}."
+     },
+     {
+      "left": "P(A) P(B)",
+      "expr": "0.5 × 0.3",
+      "say": "If A and B were independent, their joint probability would be P of A times P of B, which is {r3}."
+     }
+    ],
+    "say_end": "The real joint probability is 0.1, not 0.15, so A and B are not independent. Naive Bayes rests on the same kind of test, applied within each class."
+   }
+  },
+  {
+   "id": "l03-calc-variance",
+   "recipe": "worked-calc",
+   "topic": "estimate mean and variance of a class Gaussian naive Bayes training divide by N standard deviation",
+   "lecture": "L03",
+   "title": "Mean and variance by hand",
+   "slots": {
+    "lines": [
+     {
+      "left": "mean μ",
+      "expr": "(58 + 64 + 61 + 70 + 57) ÷ 5",
+      "say": "Five adult weights add up to 310 kilograms, so their mean is {r1}."
+     },
+     {
+      "left": "variance σ²",
+      "expr": "(16 + 4 + 1 + 64 + 25) ÷ 5",
+      "say": "Their squared distances from the mean are 16, 4, 1, 64 and 25. Dividing their sum by five gives a variance of {r2}."
+     },
+     {
+      "left": "std dev σ",
+      "expr": "22 ^ 0.5",
+      "say": "The standard deviation is the square root of the variance, about {r3} kilograms."
+     }
+    ],
+    "say_end": "The slide divides by N. MATLAB's var divides by N minus one unless you ask otherwise, which here would give 27.5, so say which one you used."
+   }
+  },
+  {
+   "id": "l03-bu-covid",
+   "recipe": "bayes-update",
+   "topic": "Bayes rule COVID test sensitivity 95 specificity 99 prevalence 1 percent posterior 0.49 marginalisation",
+   "lecture": "L03",
+   "title": "Updating after a positive test",
+   "slots": {
+    "evidence": "a positive test",
+    "ev_pic": "test-tube",
+    "h": [
+     {
+      "pic": "microbe",
+      "name": "COVID",
+      "prior": "0.01",
+      "like": "0.95"
+     },
+     {
+      "pic": "check-mark",
+      "name": "no COVID",
+      "prior": "0.99",
+      "like": "0.01"
+     }
+    ],
+    "say_prior": "Before the test, one per cent of people have COVID and ninety-nine per cent do not.",
+    "say_evidence": "The test is positive for 95 per cent of people with COVID, and wrongly positive for one per cent of people without it.",
+    "say_multiply": "Prior times likelihood gives about {u1} for COVID and about {u2} for no COVID: almost the same size.",
+    "say_post": "Dividing by their total, the posterior for COVID is {p1} and for no COVID it is {p2}.",
+    "say_meaning": "A good test has only brought us to a coin flip, because so few people had COVID to begin with."
+   }
+  },
+  {
+   "id": "l03-bu-viewer",
+   "recipe": "bayes-update",
+   "topic": "naive Bayes worked example TV survey young or old likes channel 1 and 3 dislikes channel 2 posterior",
+   "lecture": "L03",
+   "title": "Young or old viewer",
+   "slots": {
+    "evidence": "likes CH1, CH3; not CH2",
+    "ev_pic": "television",
+    "h": [
+     {
+      "pic": "child",
+      "name": "Young",
+      "prior": "0.2",
+      "like": "0.152"
+     },
+     {
+      "pic": "older-person",
+      "name": "Old",
+      "prior": "0.8",
+      "like": "0.004"
+     }
+    ],
+    "say_prior": "In the survey, eighty per cent of viewers are Old, so the prior is 0.8 for Old and 0.2 for Young.",
+    "say_evidence": "The new viewer likes channels one and three but dislikes channel two. Multiplying the three answers gives a likelihood of 0.152 if Young, but only 0.004 if Old.",
+    "say_multiply": "Prior times likelihood gives about {u1} for Young and {u2} for Old.",
+    "say_post": "Normalising, the posterior is {p1} for Young and {p2} for Old.",
+    "say_meaning": "The prior favoured Old four to one, but the likelihoods overturned it: the viewer is Young. The two posteriors add up to one, which is a good check."
+   }
+  },
+  {
+   "id": "l03-bu-rare-disease",
+   "recipe": "bayes-update",
+   "topic": "Bayesian statistics rare disease 1 in 10000 test 99 percent correct prior likelihood evidence posterior",
+   "lecture": "X-Bayes",
+   "title": "A rare disease and a test",
+   "slots": {
+    "evidence": "a positive test",
+    "ev_pic": "test-tube",
+    "h": [
+     {
+      "pic": "face-with-thermometer",
+      "name": "has disease",
+      "prior": "0.0001",
+      "like": "0.99"
+     },
+     {
+      "pic": "smiling-face-with-smiling-eyes",
+      "name": "healthy",
+      "prior": "0.9999",
+      "like": "0.01"
+     }
+    ],
+    "say_prior": "The disease affects one person in ten thousand, so the prior is tiny.",
+    "say_evidence": "The test is correct 99 per cent of the time, so it is positive for 99 per cent of the ill, and for one per cent of the healthy.",
+    "say_multiply": "Prior times likelihood is tiny for the disease, and about {u2} for healthy people.",
+    "say_post": "Normalising gives a posterior of only about {p1} for the disease, and {p2} for healthy.",
+    "say_meaning": "A positive result raised the chance from one in ten thousand to about one per cent, but most positives are still false alarms."
+   }
+  },
+  {
+   "id": "l03-bu-adult",
+   "recipe": "bayes-update",
+   "topic": "1D Gaussian naive Bayes adult or child weight 55 kg prior likelihood density posterior",
+   "lecture": "L03",
+   "title": "Is 55 kilograms an adult?",
+   "slots": {
+    "evidence": "weight of 55 kg",
+    "ev_pic": "balance-scale",
+    "h": [
+     {
+      "pic": "person-standing",
+      "name": "adult",
+      "prior": "0.6667",
+      "like": "0.034"
+     },
+     {
+      "pic": "child",
+      "name": "child",
+      "prior": "0.3333",
+      "like": "0.0018"
+     }
+    ],
+    "say_prior": "The training set has 20 adults and 10 children, so the priors are two thirds and one third.",
+    "say_evidence": "Suppose the fitted bell curves give a density of 0.034 at 55 kilograms for adults, but only 0.0018 for children.",
+    "say_multiply": "Prior times likelihood gives about {u1} for adult, and a far smaller number for child.",
+    "say_post": "Normalising, the posterior is {p1} for adult and {p2} for child.",
+    "say_meaning": "The newcomer is classified as an adult. With continuous features, the Gaussian density plays the part of the likelihood."
+   }
+  },
+  {
+   "id": "l03-ctp-adults",
+   "recipe": "count-to-prob",
+   "topic": "class priors from counts number of samples as adult over total samples Gaussian naive Bayes",
+   "lecture": "L03",
+   "title": "Priors from the training set",
+   "slots": {
+    "what": "people in the training set",
+    "pic": "busts-in-silhouette",
+    "items": [
+     {
+      "name": "adults",
+      "count": "20"
+     },
+     {
+      "name": "children",
+      "count": "10"
+     }
+    ],
+    "say_counts": "The training set in the lecture's example has 20 adults and 10 children.",
+    "say_total": "That makes {total} people in all.",
+    "say_divide": "The prior for adult is the number of adults over the total, which is {p1}.",
+    "say_check": "The prior for child is one minus that, so the two add up to one. They say how common each class is before we measure anyone."
+   }
+  },
+  {
+   "id": "l03-ctp-positives",
+   "recipe": "count-to-prob",
+   "topic": "natural frequencies COVID test positives true positives false positives 10000 people posterior",
+   "lecture": "L03",
+   "title": "Counting the positive tests",
+   "slots": {
+    "what": "positive tests, per 10,000",
+    "pic": "test-tube",
+    "items": [
+     {
+      "name": "has COVID",
+      "count": "95"
+     },
+     {
+      "name": "no COVID",
+      "count": "99"
+     }
+    ],
+    "say_counts": "Picture ten thousand people. One hundred have COVID and 95 of them test positive. Of the 9900 without COVID, one per cent, 99 people, also test positive.",
+    "say_total": "So there are {total} positive tests in all.",
+    "say_divide": "Only 95 of them really have COVID, which is a fraction of {p1}.",
+    "say_check": "This is the same answer Bayes' rule gives. Counting whole people is a good way to check a posterior."
+   }
+  },
+  {
+   "id": "l03-ctp-joint-table",
+   "recipe": "count-to-prob",
+   "topic": "joint probability table four cells A and B sum rule probabilities add up to one marginal",
+   "lecture": "L03",
+   "title": "A joint table from counts",
+   "slots": {
+    "what": "ten equal-chance outcomes",
+    "pic": "game-die",
+    "items": [
+     {
+      "name": "A and B",
+      "count": "1"
+     },
+     {
+      "name": "A, not B",
+      "count": "4"
+     },
+     {
+      "name": "B, not A",
+      "count": "2"
+     },
+     {
+      "name": "neither",
+      "count": "3"
+     }
+    ],
+    "say_counts": "Ten equally likely outcomes fall into four cells, depending on whether A happens and whether B happens.",
+    "say_total": "The counts add up to {total}.",
+    "say_divide": "Dividing each by the total gives the joint probabilities. P of A and B is {p1}.",
+    "say_check": "The four joint probabilities add up to one, as the sum rule demands. Adding the first two gives P of A, which is 0.5: that is marginalisation."
+   }
+  },
+  {
+   "id": "l03-cm-covid",
+   "recipe": "confusion-matrix",
+   "topic": "confusion matrix accuracy versus precision rare class COVID test 10000 people false positives",
+   "lecture": "L03",
+   "title": "High accuracy, low precision",
+   "slots": {
+    "pos": "COVID",
+    "neg": "no COVID",
+    "tp": "95",
+    "fn": "5",
+    "fp": "99",
+    "tn": "9801",
+    "say_layout": "Here are ten thousand people tested. Rows give whether they really have COVID; columns give the test's verdict.",
+    "say_right": "The diagonal holds the correct verdicts: 95 people with COVID caught, and 9801 healthy people cleared.",
+    "say_wrong": "The mistakes are five cases missed and 99 healthy people wrongly flagged.",
+    "say_acc": "Accuracy is {acc}, which sounds excellent. But precision, the share of positives that are real, is only {prec}, the same as Bayes' rule gave."
+   }
+  },
+  {
+   "id": "l03-cm-lab3",
+   "recipe": "confusion-matrix",
+   "topic": "Lab 3 test accuracy confusion matrix naive Bayes classifier errors near the boundary class 1 class 2",
+   "lecture": "L03",
+   "title": "Scoring the Lab 3 classifier",
+   "slots": {
+    "pos": "class 1",
+    "neg": "class 2",
+    "tp": "982",
+    "fn": "18",
+    "fp": "18",
+    "tn": "982",
+    "say_layout": "Suppose we test the Lab 3 classifier on a thousand points from each class. Rows are the true class and columns the predicted class.",
+    "say_right": "Most points sit on the diagonal: they were classified correctly.",
+    "say_wrong": "A few in each class were put on the wrong side. These are the points where the tilted clouds cross the naive Bayes boundary.",
+    "say_acc": "Accuracy is {acc}, close to what a simulated run of the lab gives, and precision for class 1 is {prec}."
+   }
+  },
+  {
+   "id": "l03-cw-gaussian",
+   "recipe": "curve-walk",
+   "topic": "Gaussian probability density function likelihood bell curve mean peak standard deviation tails",
+   "lecture": "L03",
+   "title": "Reading a Gaussian density",
+   "slots": {
+    "curve": "gaussian",
+    "xlabel": "distance from mean (σ)",
+    "ylabel": "height, peak scaled 1",
+    "name": "Gaussian",
+    "stops": [
+     {
+      "at": "middle",
+      "say": "At the mean the density is highest, so values near the centre are the most likely."
+     },
+     {
+      "at": "middle-right",
+      "say": "Moving away from the mean, the height falls quickly."
+     },
+     {
+      "at": "right",
+      "say": "About three standard deviations out it is almost zero, so values this far away are very unlikely."
+     }
+    ],
+    "say_intro": "This is the Gaussian density, with the distance from the mean measured in standard deviations. Gaussian naive Bayes uses its height as the likelihood."
+   }
+  },
+  {
+   "id": "l03-bell-adult",
+   "recipe": "bell-curve",
+   "topic": "Gaussian class-conditional density adult weight mean standard deviation likelihood of 55 kg",
+   "lecture": "L03",
+   "title": "The adult weight curve",
+   "slots": {
+    "what": "adult weight in kg",
+    "mean": "62",
+    "sd": "8",
+    "say_shape": "Suppose the adults' weights in the training set follow a bell curve.",
+    "say_mean": "Its peak is at the class mean, {mean} kilograms.",
+    "say_spread": "About two thirds of adults weigh within one standard deviation, from {lo} to {hi} kilograms.",
+    "say_use": "A newcomer of 55 kilograms falls inside this band, so the adult curve gives that weight a fairly high likelihood."
+   }
+  },
+  {
+   "id": "l03-bell-child",
+   "recipe": "bell-curve",
+   "topic": "Gaussian class-conditional density child weight mean standard deviation likelihood far from the mean",
+   "lecture": "L03",
+   "title": "The child weight curve",
+   "slots": {
+    "what": "child weight in kg",
+    "mean": "30",
+    "sd": "10",
+    "say_shape": "The children in the training set get a bell curve of their own.",
+    "say_mean": "It peaks at a mean of {mean} kilograms.",
+    "say_spread": "Most children weigh within one standard deviation, from {lo} to {hi} kilograms.",
+    "say_use": "A weight of 55 kilograms is two and a half standard deviations above this mean, so the child curve gives it a very low likelihood."
+   }
+  },
+  {
+   "id": "l03-compare-joint-naive",
+   "recipe": "compare-two",
+   "topic": "full Bayes classifier versus naive Bayes joint likelihood every feature combination number of probabilities unseen combinations",
+   "lecture": "L03",
+   "title": "Full Bayes versus naive Bayes",
+   "slots": {
+    "a_pic": "books",
+    "a": "full Bayes",
+    "b_pic": "memo",
+    "b": "naive Bayes",
+    "rows": [
+     {
+      "aspect": "estimates",
+      "a": "every feature combination",
+      "b": "one feature at a time",
+      "say": "The full Bayes classifier needs the probability of every combination of feature values in each class. Naive Bayes needs each feature on its own."
+     },
+     {
+      "aspect": "how many",
+      "a": "2 to the N per class",
+      "b": "N per class",
+      "say": "With thirty true or false features, that is over a billion combinations per class, against just thirty."
+     },
+     {
+      "aspect": "assumes",
+      "a": "nothing extra",
+      "b": "independent given class",
+      "say": "The price is an assumption: naive Bayes treats the features as independent given the class."
+     }
+    ],
+    "say_intro": "Compare the full Bayes classifier with its naive shortcut.",
+    "say_end": "With limited data, most combinations are never seen, so the naive shortcut is often the only practical choice."
+   }
+  },
+  {
+   "id": "l03-table-tv",
+   "recipe": "table-read",
+   "topic": "naive Bayes TV survey likelihood table probability of liking each channel given young or old",
+   "lecture": "L03",
+   "title": "The TV survey likelihoods",
+   "slots": {
+    "columns": [
+     {
+      "name": "channel"
+     },
+     {
+      "name": "P(like | Young)"
+     },
+     {
+      "name": "P(like | Old)"
+     }
+    ],
+    "rows": [
+     {
+      "cells": [
+       {
+        "v": "CH1"
+       },
+       {
+        "v": "0.8"
+       },
+       {
+        "v": "0.1"
+       }
+      ],
+      "say": "Young viewers like channel one 80 per cent of the time, Old viewers only 10 per cent."
+     },
+     {
+      "cells": [
+       {
+        "v": "CH2"
+       },
+       {
+        "v": "0.05"
+       },
+       {
+        "v": "0.9"
+       }
+      ],
+      "say": "Channel two is the opposite: 5 per cent of Young viewers like it, but 90 per cent of Old viewers."
+     },
+     {
+      "cells": [
+       {
+        "v": "CH3"
+       },
+       {
+        "v": "0.2"
+       },
+       {
+        "v": "0.4"
+       }
+      ],
+      "say": "Channel three is liked by 20 per cent of Young viewers and 40 per cent of Old viewers."
+     }
+    ],
+    "say_intro": "The lecture's survey gives, for each channel, the chance that a viewer likes it, separately for Young and Old.",
+    "say_end": "For a dislike, use one minus the like probability. A viewer who dislikes channel two scores 0.95 if Young but only 0.1 if Old."
+   }
+  },
+  {
+   "id": "l03-hierarchy-nb",
+   "recipe": "hierarchy",
+   "topic": "naive Bayes discrete features continuous features Gaussian naive Bayes spam filter TV survey weight height",
+   "lecture": "L03",
+   "title": "Two kinds of naive Bayes",
+   "slots": {
+    "root": "naive Bayes",
+    "kinds": [
+     {
+      "name": "discrete features",
+      "examples": [
+       {
+        "name": "TV likes"
+       },
+       {
+        "name": "spam words"
+       }
+      ],
+      "say": "With discrete features, such as likes and dislikes or the words in a message, each likelihood is a probability estimated from counts."
+     },
+     {
+      "name": "continuous",
+      "examples": [
+       {
+        "name": "weight, height"
+       },
+       {
+        "name": "Lab 3 points"
+       }
+      ],
+      "say": "With continuous features, such as weight and height, each likelihood is a Gaussian density. This is Gaussian naive Bayes."
+     }
+    ],
+    "say_root": "Naive Bayes always multiplies a prior by one likelihood per feature.",
+    "say_end": "The decision rule is the same for both. Only the way each feature's likelihood is worked out changes."
+   }
+  },
+  {
+   "id": "l03-hierarchy-distributions",
+   "recipe": "hierarchy",
+   "topic": "probabilistic distributions Gaussian categorical beta Dirichlet continuous discrete Bayesian statistics",
+   "lecture": "X-Bayes",
+   "title": "Distributions in the notes",
+   "slots": {
+    "root": "distributions",
+    "kinds": [
+     {
+      "name": "continuous",
+      "examples": [
+       {
+        "name": "Gaussian"
+       },
+       {
+        "name": "Beta on 0 to 1"
+       }
+      ],
+      "say": "Continuous distributions include the Gaussian, and the Beta, which lives on the interval from zero to one."
+     },
+     {
+      "name": "discrete",
+      "examples": [
+       {
+        "name": "categorical"
+       }
+      ],
+      "say": "The categorical distribution is discrete: it gives the chance of each of K possible categories."
+     },
+     {
+      "name": "multivariate",
+      "examples": [
+       {
+        "name": "Dirichlet"
+       }
+      ],
+      "say": "The Dirichlet generalises the Beta to several categories, and is the conjugate prior of the categorical."
+     }
+    ],
+    "say_root": "The Bayesian statistics notes describe several probability distributions that models are built from.",
+    "say_end": "Ask what kind of value you are modelling: any real number, a number between zero and one, or a category."
+   }
+  },
+  {
+   "id": "l03-ep-nb-product",
+   "recipe": "equation-parts",
+   "topic": "naive Bayes assumption joint likelihood equals product of single feature likelihoods conditional independence",
+   "lecture": "L03",
+   "title": "The naive product, term by term",
+   "slots": {
+    "terms": [
+     {
+      "sym": "P(x|A)",
+      "meaning": "all features",
+      "say": "The probability of all the features together, given class A,"
+     },
+     {
+      "sym": "=",
+      "meaning": "",
+      "say": ""
+     },
+     {
+      "sym": "Π",
+      "meaning": "multiply over i",
+      "say": "is the product, over every feature i,"
+     },
+     {
+      "sym": "P(xᵢ|A)",
+      "meaning": "one feature",
+      "say": "of the probability of that one feature given A."
+     }
+    ],
+    "say_end": "This is the naive Bayes assumption at work: features independent given the class, so their joint likelihood is a product."
+   }
+  },
+  {
+   "id": "l03-words-argmax",
+   "recipe": "words-to-symbols",
+   "topic": "Bayesian classification problem statement predict class with highest posterior argmax features labels notation",
+   "lecture": "L03",
+   "title": "The classifier in symbols",
+   "slots": {
+    "pairs": [
+     {
+      "words": "the class we predict",
+      "sym": "\\hat{y}",
+      "say": "The class we predict is y hat."
+     },
+     {
+      "words": "the N features of the example",
+      "sym": "x_1, \\dots, x_N",
+      "say": "The features of the example are x one up to x N."
+     },
+     {
+      "words": "the probability of class y",
+      "sym": "P(y \\mid x_1, \\dots, x_N)",
+      "say": "The posterior probability of class y, given those features, is P of y given x one to x N."
+     },
+     {
+      "words": "the y that makes it largest",
+      "sym": "\\arg\\max_{y}",
+      "say": "Arg max over y means the value of y that makes it largest, not the largest value itself."
+     }
+    ],
+    "formula": "\\hat{y} = \\arg\\max_{y} P(y \\mid x_1, \\dots, x_N)",
+    "say_formula": "Put together: y hat is the class y with the highest posterior probability given all N features."
+   }
+  },
+  {
+   "id": "l03-words-gaussian",
+   "recipe": "words-to-symbols",
+   "topic": "Gaussian distribution probability density function mean mu standard deviation sigma notation",
+   "lecture": "L03",
+   "title": "The Gaussian in symbols",
+   "slots": {
+    "pairs": [
+     {
+      "words": "the mean, where it peaks",
+      "sym": "\\mu",
+      "say": "The mean, where the curve peaks, is mu."
+     },
+     {
+      "words": "the standard deviation",
+      "sym": "\\sigma",
+      "say": "The standard deviation, which sets the spread, is sigma."
+     },
+     {
+      "words": "the density at value x",
+      "sym": "f(x)",
+      "say": "The height of the curve at a value x is f of x."
+     }
+    ],
+    "formula": "f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} \\, e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}",
+    "say_formula": "F of x is one over sigma root two pi, times e to the minus x minus mu squared, over two sigma squared."
+   }
+  },
+  {
+   "id": "l03-fc-gaussian",
+   "recipe": "formula-callouts",
+   "topic": "Gaussian probability density function parts mean standard deviation squared distance likelihood",
+   "lecture": "L03",
+   "title": "Inside the Gaussian formula",
+   "slots": {
+    "formula": "f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} \\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right)",
+    "parts": [
+     {
+      "icon": "target",
+      "part": "μ",
+      "means": "the centre, where the curve peaks",
+      "say": "Mu is the mean. When x equals mu the exponent is zero, so the curve is at its peak."
+     },
+     {
+      "icon": "gauge",
+      "part": "σ",
+      "means": "spread: small σ is tall and narrow",
+      "say": "Sigma is the standard deviation. A smaller sigma makes the curve taller and narrower."
+     },
+     {
+      "icon": "minus",
+      "part": "(x − μ)²",
+      "means": "squared distance from the centre",
+      "say": "The squared distance from the mean, divided by sigma squared, makes the height fall away on both sides."
+     }
+    ],
+    "say_formula": "This is the Gaussian probability density. In Gaussian naive Bayes it gives the likelihood of a feature value in a class.",
+    "say_end": "So the further a value is from a class's mean, measured in standard deviations, the lower its likelihood in that class."
+   }
+  },
+  {
+   "id": "l03-fc-evidence",
+   "recipe": "formula-callouts",
+   "topic": "Bayes rule denominator evidence marginalisation sum over hypotheses COVID positive test",
+   "lecture": "L03",
+   "title": "Where the evidence comes from",
+   "slots": {
+    "formula": "P(C \\mid +) = \\frac{P(+ \\mid C)\\,P(C)}{P(+ \\mid C)\\,P(C) + P(+ \\mid \\bar{C})\\,P(\\bar{C})}",
+    "parts": [
+     {
+      "icon": "target",
+      "part": "top",
+      "means": "likelihood × prior for COVID",
+      "say": "On top is the likelihood of a positive test if you have COVID, times the prior for COVID."
+     },
+     {
+      "icon": "sum",
+      "part": "bottom",
+      "means": "the same, added over both causes",
+      "say": "Underneath, the same product is added up over both possibilities: COVID, and no COVID."
+     },
+     {
+      "icon": "percent",
+      "part": "the ratio",
+      "means": "COVID's share of all positives",
+      "say": "So the posterior is COVID's share of all the ways a test can come back positive."
+     }
+    ],
+    "say_formula": "This is Bayes' rule for the COVID test, with the evidence written out in full. The lecture calls this the marginalisation rule.",
+    "say_end": "In words: the posterior equals this cause's term divided by the sum of the terms for every cause."
+   }
+  },
+  {
+   "id": "l03-spectrum-prior",
+   "recipe": "spectrum",
+   "topic": "prior probability effect on decision boundary class prior shifts boundary Gaussian naive Bayes",
+   "lecture": "L03",
+   "title": "Turning up a class prior",
+   "slots": {
+    "name": "P(class 1)",
+    "low": "0.1",
+    "high": "0.9",
+    "low_pic": "face-with-raised-eyebrow",
+    "low_means": "class 1 needs strong evidence",
+    "high_pic": "thumbs-up",
+    "high_means": "class 1 wins most close calls",
+    "mid": "0.5: the likelihoods decide",
+    "say_intro": "The prior of a class says how common it is before we look at any features.",
+    "say_low": "With a low prior for class 1, a point needs strong evidence before it is given to class 1, so its region shrinks.",
+    "say_high": "With a high prior, class 1 wins most of the close calls, and the decision boundary moves towards the other class.",
+    "say_mid": "With equal priors, the likelihoods alone decide. Changing the prior moves the boundary but does not change its shape."
+   }
+  },
+  {
+   "id": "l03-kp-drop-evidence",
+   "recipe": "key-point",
+   "topic": "decision only needs prior times likelihood evidence P of x same for every class argmax unnormalised",
+   "lecture": "L03",
+   "title": "The evidence cancels in a decision",
+   "slots": {
+    "pic": "balance-scale",
+    "headline": "To decide, compare prior × likelihood",
+    "detail": "Every class's posterior is divided by the same P(x)",
+    "say_main": "To pick the class, you only need to compare prior times likelihood for each class.",
+    "say_detail": "Every posterior is divided by the same evidence, P of x, so dividing cannot change which is largest. You need P of x only when you want the actual probabilities."
+   }
+  },
+  {
+   "id": "l03-kp-boundary",
+   "recipe": "key-point",
+   "topic": "shape of the decision boundary Gaussian naive Bayes equal variances straight line different variances curved",
+   "lecture": "L03",
+   "title": "The shape of the boundary",
+   "slots": {
+    "pic": "triangular-ruler",
+    "headline": "Equal spreads give a straight boundary",
+    "detail": "Different spreads curve it round the narrower class",
+    "say_main": "When both classes have the same spread in each feature, the naive Bayes decision boundary is a straight line.",
+    "say_detail": "When the spreads differ, the boundary becomes a curve that can wrap around the narrower class. Lab 3 asks you to think about exactly this."
+   }
+  },
+  {
+   "id": "l03-check-likelihood",
+   "recipe": "check-question",
+   "topic": "prior likelihood posterior evidence which term spam lottery quiz Bayes rule parts",
+   "lecture": "L03",
+   "title": "Which part of Bayes' rule?",
+   "slots": {
+    "question": "30% of spam contains 'lottery'. In Bayes' rule, what is that 30%?",
+    "options": [
+     {
+      "label": "the prior"
+     },
+     {
+      "label": "the likelihood"
+     },
+     {
+      "label": "the posterior"
+     }
+    ],
+    "say_question": "A spam filter knows that 30 per cent of spam emails contain the word lottery. In Bayes' rule for spam given lottery, what is that 30 per cent?",
+    "say_think": "Pause the video and choose. Ask yourself which way round the given bar goes."
+   }
+  }
+ ]
+}

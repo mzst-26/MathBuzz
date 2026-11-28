@@ -1,0 +1,43 @@
+{
+ "id": "isomerCompare",
+ "file": "isomerCompare.py",
+ "title": "Compare molecules",
+ "summary": "2 to 4 molecules side by side with formulas.",
+ "use": "Isomers and similar molecules.",
+ "keywords": [
+  "isomer",
+  "compare",
+  "side by side",
+  "structural",
+  "butane"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "smiles": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9@+\\-\\[\\]\\(\\)=#%/\\\\.:*]{1,200}$"
+    },
+    "minItems": 2,
+    "maxItems": 4
+   }
+  },
+  "required": [
+   "smiles"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "smiles": [
+   "CCCC",
+   "CC(C)C"
+  ]
+ }
+}

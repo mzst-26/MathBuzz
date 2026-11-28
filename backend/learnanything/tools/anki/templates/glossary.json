@@ -1,0 +1,104 @@
+{
+ "id": "glossary",
+ "file": "glossary.py",
+ "title": "Glossary as cards",
+ "summary": "Terms and definitions, one way or both ways.",
+ "use": "A module glossary. direction both makes two cards per term.",
+ "keywords": [
+  "glossary",
+  "terms",
+  "definitions",
+  "vocabulary",
+  "dictionary"
+ ],
+ "version": 1,
+ "outputs": [
+  "apkg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "deckName": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "moduleId": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_-]{1,40}$"
+   },
+   "tags": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "direction": {
+    "type": "string",
+    "enum": [
+     "both",
+     "forward"
+    ],
+    "default": "both"
+   },
+   "source": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 80,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+    "default": ""
+   },
+   "terms": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "term": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "definition": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      }
+     },
+     "required": [
+      "term",
+      "definition"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 200
+   }
+  },
+  "required": [
+   "deckName",
+   "moduleId",
+   "terms"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "deckName": "Economics terms",
+  "moduleId": "econ1",
+  "tags": [],
+  "direction": "both",
+  "terms": [
+   {
+    "term": "Opportunity cost",
+    "definition": "The value of the next best alternative given up."
+   }
+  ]
+ }
+}

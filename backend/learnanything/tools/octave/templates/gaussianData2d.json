@@ -1,0 +1,103 @@
+{
+ "id": "gaussianData2d",
+ "file": "gaussianData2d.m",
+ "title": "Gaussian class data",
+ "summary": "Samples 2D points for 2 to 4 classes from Gaussians with given means and covariances, saved as CSV with a scatter plot.",
+ "use": "Make practice data like a lab data generator, to try a classifier on.",
+ "keywords": [
+  "generate data",
+  "gaussian",
+  "normal",
+  "dataset",
+  "samples",
+  "covariance",
+  "mean",
+  "classes",
+  "synthetic"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "means": {
+    "type": "array",
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": -20,
+      "maximum": 20
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "minItems": 2,
+    "maxItems": 4
+   },
+   "covs": {
+    "type": "array",
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": -20,
+      "maximum": 20
+     },
+     "minItems": 4,
+     "maxItems": 4
+    },
+    "minItems": 2,
+    "maxItems": 4
+   },
+   "n": {
+    "type": "integer",
+    "minimum": 10,
+    "maximum": 500,
+    "default": 100
+   },
+   "seed": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 99999,
+    "default": 1
+   }
+  },
+  "required": [
+   "means",
+   "covs"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "means": [
+   [
+    0,
+    0
+   ],
+   [
+    3,
+    3
+   ]
+  ],
+  "covs": [
+   [
+    1,
+    0.3,
+    0.3,
+    1
+   ],
+   [
+    1,
+    -0.2,
+    -0.2,
+    0.8
+   ]
+  ],
+  "n": 100,
+  "seed": 1
+ }
+}

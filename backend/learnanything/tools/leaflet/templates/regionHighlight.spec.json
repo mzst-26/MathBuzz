@@ -1,0 +1,12 @@
+{
+ "kind": "regions",
+ "title": {
+  "$param": "title"
+ },
+ "groups": {
+  "$param": "groups"
+ },
+ "focus": {
+  "$param": "focus"
+ }
+}

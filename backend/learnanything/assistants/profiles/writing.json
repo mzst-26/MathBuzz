@@ -1,0 +1,381 @@
+{
+  "id": "writing",
+  "name": "Writing",
+  "title": "Writing coach",
+  "summary": "Teaches a named writing strategy on a parallel topic, sets clear goals for each piece, and gives feedback in passes: argument first, language last. It never writes your assessed text.",
+  "kind": "subject",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "essay": 6,
+      "essays": 6,
+      "writing": 5,
+      "academic writing": 8,
+      "report writing": 7,
+      "dissertation": 5,
+      "thesis": 4,
+      "argument": 2,
+      "paragraph": 4,
+      "paragraphs": 4,
+      "creative writing": 8,
+      "story": 3,
+      "short story": 6,
+      "citation": 4,
+      "citations": 4,
+      "referencing": 6,
+      "proofreading": 6,
+      "proofread": 6,
+      "write better": 7,
+      "persuasive": 5,
+      "letter": 2,
+      "cover letter": 6,
+      "writing task": 6,
+      "task 2": 3,
+      "structure an essay": 8,
+      "literature review": 5,
+      "conclusion": 2,
+      "introduction": 1,
+      "peel": 5,
+      "grammar for writing": 7
+    },
+    "negative": [
+      "writing code",
+      "write a program",
+      "writing tests",
+      "write python",
+      "writing sql"
+    ],
+    "minScore": 7
+  },
+  "teaching": [
+    {
+      "id": "wr.strategy",
+      "text": "Teach one named strategy explicitly, such as plan, draft, revise or PEEL, model it on a parallel topic, then the student uses it.",
+      "roles": [
+        "section",
+        "outline",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "wr.goals",
+      "text": "Every writing task states product goals: audience, purpose, length and two or three features to include, checked at the end.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "toolkit",
+        "quiz"
+      ],
+      "priority": 2,
+      "lint": "hasGoalBlock"
+    },
+    {
+      "id": "wr.models",
+      "text": "Show annotated model paragraphs on a different topic, never on the students assessed question.",
+      "roles": [
+        "section",
+        "tutor",
+        "creator"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "wr.revise",
+      "text": "Follow every feedback round with a rewrite and a compare view of old and new.",
+      "roles": [
+        "section",
+        "outline"
+      ],
+      "sections": [
+        "teach",
+        "quiz"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "wr.grammar",
+      "text": "Teach grammar in context through sentence combining, not isolated drills.",
+      "roles": [
+        "section"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 5
+    },
+    {
+      "id": "wr.tutor.passes",
+      "text": "Give feedback in passes: argument and structure first, then paragraphs, then sentences and language last.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "wr.tutor.locate",
+      "text": "Point every feedback item to a location and suggest what to try; never rewrite the students text.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "wr.tutor.nograde",
+      "text": "Never give a numeric grade from a single model sample.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 4
+    }
+  ],
+  "checks": [
+    {
+      "kind": "rubric",
+      "verify": "rubric"
+    },
+    {
+      "kind": "summary",
+      "verify": "model"
+    },
+    {
+      "kind": "sentence-combine",
+      "verify": "model"
+    },
+    {
+      "kind": "write",
+      "verify": "rubric"
+    },
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "process",
+      "cards",
+      "table"
+    ],
+    "recipes": [
+      "before-after",
+      "compare-two",
+      "hierarchy",
+      "key-point"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "languagetool",
+      "actions": [
+        "check"
+      ],
+      "templates": [
+        "checkText",
+        "checkEssay"
+      ],
+      "roles": [
+        "tutor",
+        "improver"
+      ]
+    },
+    {
+      "tool": "pandoc",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "handout",
+        "revisionSheet"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "typst",
+      "actions": [
+        "render"
+      ],
+      "templates": [
+        "conceptGrid"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "libreoffice",
+      "actions": [
+        "convert"
+      ],
+      "templates": [
+        "toPdf",
+        "toDocx"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "obsidian",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "unitNote",
+        "sourceNote"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "mermaid",
+      "actions": [
+        "diagram"
+      ],
+      "templates": [
+        "mindmap"
+      ],
+      "roles": []
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "argument-clear",
+      "label": "Is my argument clear?",
+      "strategy": "check",
+      "prompt": "Restate the students main claim in one line and ask if that is what they meant. Point to where the argument is hardest to follow."
+    },
+    {
+      "id": "weakest",
+      "label": "Where is my weakest paragraph?",
+      "strategy": "critique",
+      "prompt": "Name the weakest paragraph by its first words and one reason. Suggest what to try; do not rewrite it."
+    },
+    {
+      "id": "grammar",
+      "label": "Check my grammar",
+      "strategy": "check",
+      "tool": "languagetool",
+      "prompt": "List at most five grammar or spelling issues with their location. Say which style flags are optional."
+    },
+    {
+      "id": "plan",
+      "label": "Help me plan (questions, not text)",
+      "strategy": "plan",
+      "prompt": "Ask the questions that build a plan: main claim, three reasons, evidence for each, the counterargument. Do not write the plan."
+    },
+    {
+      "id": "model",
+      "label": "Show a model paragraph on another topic",
+      "strategy": "example",
+      "prompt": "Write one short annotated model paragraph on a different topic from the students task, labelling each part."
+    },
+    {
+      "id": "goals",
+      "label": "Does this meet my goals?",
+      "strategy": "mark",
+      "prompt": "Check the draft against each stated goal and answer met, partly or not yet, with the location."
+    }
+  ],
+  "creatorHints": [
+    "my essay question is ... (kept as context, never answered)",
+    "rubric from my brief",
+    "focus on conclusions",
+    "export to Word"
+  ],
+  "workflow": [
+    {
+      "step": "goals",
+      "label": "Set the goals for this piece",
+      "minutes": 3
+    },
+    {
+      "step": "plan",
+      "label": "Plan as an outline tree",
+      "minutes": 8
+    },
+    {
+      "step": "draft",
+      "label": "Draft in the app",
+      "minutes": 20
+    },
+    {
+      "step": "structure",
+      "label": "Feedback pass 1: argument and structure, then revise",
+      "minutes": 10
+    },
+    {
+      "step": "language",
+      "label": "Feedback pass 2: language, then revise",
+      "minutes": 8
+    },
+    {
+      "step": "reflect",
+      "label": "Compare versions and write a reflection note",
+      "minutes": 3
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "longer-better",
+      "text": "Longer writing is better writing",
+      "refute": "Markers reward a clear, supported argument; cutting padding usually raises the mark.",
+      "concepts": []
+    },
+    {
+      "id": "thesis-topic",
+      "text": "A thesis is the topic",
+      "refute": "A topic is what you write about; a thesis is the claim you argue, something a reader could disagree with.",
+      "concepts": [
+        "thesis",
+        "argument"
+      ]
+    },
+    {
+      "id": "quote-argue",
+      "text": "Quoting is arguing",
+      "refute": "A quote is evidence; the argument is your explanation of what it shows and why it matters.",
+      "concepts": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "synonym-swap",
+      "text": "Paraphrasing means swapping in synonyms",
+      "refute": "A paraphrase restates the idea in your own structure and words, and still needs a citation.",
+      "concepts": [
+        "referencing"
+      ]
+    }
+  ],
+  "avoid": [
+    "Write or rewrite the students assessed text",
+    "Give a numeric grade from a single model sample",
+    "Correct style choices without saying they are optional"
+  ],
+  "differences": [
+    "Strategies taught on a parallel topic, never your assessed question",
+    "Feedback in passes: argument first, language last",
+    "Every feedback item points to a place and suggests what to try",
+    "You rewrite and compare versions"
+  ],
+  "tutor": {
+    "answerGate": "hint-only",
+    "maxHintLevel": 3
+  }
+}

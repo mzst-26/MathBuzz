@@ -1,0 +1,108 @@
+{
+ "id": "riemannSums",
+ "file": "riemannSums.spec.json",
+ "title": "Riemann sums",
+ "summary": "Rectangles under a curve with a slider for their number; the sum and the true area are shown.",
+ "use": "Integration as the limit of sums, left, right and midpoint rules, trapezium rule.",
+ "keywords": [
+  "riemann",
+  "integral",
+  "area under curve",
+  "rectangles",
+  "integration",
+  "trapezium rule"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "function": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 200,
+    "pattern": "^[A-Za-z0-9_ +\\-*/^().,]+$"
+   },
+   "a": {
+    "type": "number",
+    "minimum": -100,
+    "maximum": 100
+   },
+   "b": {
+    "type": "number",
+    "minimum": -100,
+    "maximum": 100
+   },
+   "n": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 100,
+    "default": 6
+   },
+   "rule": {
+    "type": "string",
+    "enum": [
+     "left",
+     "right",
+     "middle",
+     "trapezoidal"
+    ],
+    "default": "left"
+   },
+   "window": {
+    "type": "object",
+    "properties": {
+     "xMin": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "xMax": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "yMin": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "yMax": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     }
+    },
+    "required": [
+     "xMin",
+     "xMax",
+     "yMin",
+     "yMax"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "required": [
+   "function",
+   "a",
+   "b",
+   "window"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "function": "x^2",
+  "a": 0,
+  "b": 2,
+  "n": 6,
+  "rule": "left",
+  "window": {
+   "xMin": -0.5,
+   "xMax": 2.5,
+   "yMin": -0.5,
+   "yMax": 4.5
+  }
+ }
+}

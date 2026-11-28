@@ -1,0 +1,82 @@
+{
+ "id": "labelledAtoms",
+ "file": "labelledAtoms.spec.json",
+ "title": "Labelled atoms",
+ "summary": "One molecule with each atom labelled by element and number.",
+ "use": "Counting atoms, naming positions, linking a 3D model to a structural formula.",
+ "keywords": [
+  "label",
+  "atoms",
+  "numbering",
+  "count atoms",
+  "formula"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "molecule": {
+    "type": "string",
+    "enum": [
+     "ammonia",
+     "aspirin",
+     "benzene",
+     "bromoethane",
+     "butan1ol",
+     "butane",
+     "butanoicAcid",
+     "caffeine",
+     "carbonDioxide",
+     "chloromethane",
+     "cisBut2ene",
+     "cyclohexane",
+     "dAlanine",
+     "dimethylEther",
+     "ethanal",
+     "ethanamide",
+     "ethane",
+     "ethanoicAcid",
+     "ethanol",
+     "ethene",
+     "ethylEthanoate",
+     "ethylamine",
+     "ethyne",
+     "glucose",
+     "glycine",
+     "hydrogenPeroxide",
+     "lAlanine",
+     "methanal",
+     "methane",
+     "methanoicAcid",
+     "methanol",
+     "methylamine",
+     "methylpropane",
+     "paracetamol",
+     "pentane",
+     "phenol",
+     "propan1ol",
+     "propan2ol",
+     "propane",
+     "propanoicAcid",
+     "propanone",
+     "propene",
+     "rLacticAcid",
+     "sLacticAcid",
+     "transBut2ene",
+     "urea",
+     "water"
+    ]
+   }
+  },
+  "required": [
+   "molecule"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "molecule": "propanoicAcid"
+ }
+}

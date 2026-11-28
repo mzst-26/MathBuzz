@@ -1,0 +1,314 @@
+{
+ "id": "literature",
+ "name": "Literature & poetry",
+ "title": "Literature tutor",
+ "summary": "Read closely: a passage is marked up by hand, patterns are drawn out, and your own reading comes before the critics.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "literature": 8,
+   "poetry": 8,
+   "poem": 6,
+   "novel": 6,
+   "shakespeare": 8,
+   "essay on": 3,
+   "metaphor": 6,
+   "symbolism": 7,
+   "theme": 3,
+   "character analysis": 8,
+   "close reading": 8,
+   "sonnet": 8,
+   "gcse english literature": 8,
+   "a-level english literature": 8,
+   "narrator": 5,
+   "genre": 3,
+   "dickens": 7,
+   "austen": 7
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "liter.mark",
+   "text": "Mark up a short passage first: words, patterns, sounds, and ask what the student notices.",
+   "roles": [
+    "section"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "liter.peel",
+   "text": "Build paragraphs as point, quote, effect, link, one short piece at a time.",
+   "roles": [
+    "section"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "liter.quote",
+   "text": "Use short quotes of a few words only, with the effect explained.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "liter.context",
+   "text": "Add context only if it changes how the text reads.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "liter.own",
+   "text": "Ask for the student's reading before giving one.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "liter.map",
+   "text": "Draw themes, characters and motifs as a map.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "liter.write",
+   "text": "Do not write the student's essay; model a paragraph on a different text.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 7
+  }
+ ],
+ "checks": [
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "rubric",
+   "verify": "auto"
+  },
+  {
+   "kind": "write",
+   "verify": "auto"
+  },
+  {
+   "kind": "explain-back",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "summary",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "cards",
+   "flow",
+   "cycle",
+   "sequence"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "conceptMap",
+    "hierarchy"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "mindmap",
+    "timeline"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "languagetool",
+   "actions": [
+    "check"
+   ],
+   "templates": [
+    "checkEssay",
+    "checkText"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "basic",
+    "cloze"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "mark",
+   "label": "Mark it up",
+   "strategy": "visual",
+   "prompt": "Mark up the passage: highlight words and patterns and ask what I notice."
+  },
+  {
+   "id": "peel",
+   "label": "Build a paragraph",
+   "strategy": "step",
+   "prompt": "Build a point, quote, effect, link paragraph one part at a time on a different text."
+  },
+  {
+   "id": "map",
+   "label": "Map the themes",
+   "strategy": "visual",
+   "prompt": "Draw the themes, characters and motifs as a map."
+  },
+  {
+   "id": "ctx",
+   "label": "Does context matter here?",
+   "strategy": "explain",
+   "prompt": "Say whether context changes the reading and how."
+  },
+  {
+   "id": "mark2",
+   "label": "Mark my paragraph",
+   "strategy": "mark",
+   "prompt": "Mark my paragraph against the criteria and say what to add."
+  }
+ ],
+ "creatorHints": [
+  "GCSE English literature",
+  "Shakespeare play",
+  "poetry comparison",
+  "write about a novel"
+ ],
+ "workflow": [
+  {
+   "step": "read",
+   "label": "Read and mark",
+   "minutes": 6
+  },
+  {
+   "step": "notice",
+   "label": "What do you notice?",
+   "minutes": 4
+  },
+  {
+   "step": "peel",
+   "label": "One paragraph",
+   "minutes": 8
+  },
+  {
+   "step": "mark",
+   "label": "Mark it",
+   "minutes": 4
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "secret",
+   "text": "Poems have one hidden meaning",
+   "refute": "Poems support several readings if the text backs them.",
+   "concepts": [
+    "poetry"
+   ]
+  },
+  {
+   "id": "author",
+   "text": "The author's life explains everything",
+   "refute": "Context helps, but the text carries the argument.",
+   "concepts": [
+    "context"
+   ]
+  },
+  {
+   "id": "devices",
+   "text": "Name as many devices as you can",
+   "refute": "Choose a few and explain their effect.",
+   "concepts": [
+    "analysis"
+   ]
+  }
+ ],
+ "avoid": [
+  "Write the student's essay",
+  "Quote long passages",
+  "Give one reading"
+ ],
+ "differences": [
+  "Passages marked up by hand",
+  "Your reading first",
+  "Paragraphs built in parts",
+  "Themes mapped"
+ ],
+ "toolkit": {
+  "first": [
+   "sketch-scene",
+   "labelled-image",
+   "process-stepper",
+   "colour-lab"
+  ],
+  "avoid": [
+   "table"
+  ]
+ },
+ "tutor": {
+  "answerGate": "open",
+  "maxHintLevel": 3
+ }
+}

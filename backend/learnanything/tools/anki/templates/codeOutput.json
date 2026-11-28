@@ -1,0 +1,106 @@
+{
+ "id": "codeOutput",
+ "file": "codeOutput.py",
+ "title": "Predict the output",
+ "summary": "Code on the front, what it prints on the back.",
+ "use": "Programming: short code (up to 12 lines) whose output the student predicts.",
+ "keywords": [
+  "code",
+  "output",
+  "program",
+  "predict",
+  "python",
+  "matlab",
+  "trace"
+ ],
+ "version": 1,
+ "outputs": [
+  "apkg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "deckName": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "moduleId": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_-]{1,40}$"
+   },
+   "tags": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "language": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 30,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "cards": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "code": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 800,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "output": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "explanation": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "code",
+      "output"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 60
+   }
+  },
+  "required": [
+   "deckName",
+   "moduleId",
+   "language",
+   "cards"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "deckName": "Python loops",
+  "moduleId": "py1",
+  "tags": [],
+  "language": "Python",
+  "cards": [
+   {
+    "code": "total = 0\nfor i in range(3):\n    total += i\nprint(total)",
+    "output": "3",
+    "explanation": "0 + 1 + 2"
+   }
+  ]
+ }
+}

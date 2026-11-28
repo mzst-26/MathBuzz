@@ -1,0 +1,9 @@
+{
+ "kind": "timeline",
+ "title": {
+  "$param": "title"
+ },
+ "events": {
+  "$param": "events"
+ }
+}

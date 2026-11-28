@@ -1,0 +1,112 @@
+#http api of the subject assistants, the list for the picker and the choice of one module
+import re
+
+from starlette.responses import JSONResponse
+from starlette.routing import Route
+
+from ..assistants import store
+from ..assistants.load import loadProfiles
+from ..assistants.views import assistantList
+from ..assistants.views import moduleView
+from .http import httpError
+from .http import readJson
+
+idPattern = re.compile(r"^[A-Za-z0-9_-]{1,80}$")
+patternMessage = "String should match pattern '^[A-Za-z0-9_-]{1,80}$'"
+
+choiceSchema = {
+    "type": "object",
+    "properties": {
+        "profile": {"type": "string", "pattern": "^[a-z0-9.-]{1,40}$"},
+        "secondary": {"anyOf": [{"type": "string", "pattern": "^[a-z0-9.-]{1,40}$"}, {"type": "null"}]},
+        "exam": {"anyOf": [{"type": "boolean"}, {"type": "null"}]},
+    },
+    "additionalProperties": False,
+    "minProperties": 1,
+}
+
+
+#the 422 answer for a module id that does not match the id pattern, none when it fits
+def badModuleId(request):
+    moduleId = request.path_params["moduleId"]
+    if idPattern.match(moduleId):
+        return None
+    item = {"type": "string_pattern_mismatch", "loc": ["path", "moduleId"], "msg": patternMessage}
+    return httpError(422, [item])
+
+
+#the error answer when the space is missing or from before modules, none when it is a module
+def moduleProblem(db, moduleId):
+    row, profile = store.moduleRow(db, moduleId)
+    if row is None:
+        return httpError(404, "Module not found")
+    if not profile.get("module"):
+        return httpError(409, "legacy")
+    return None
+
+
+#problems with a choice the student sent, the ids must be real assistants
+def choiceProblems(change, profiles):
+    problems = []
+    chosen = change.get("profile")
+    if chosen is not None and chosen != "auto":
+        found = profiles.get(chosen)
+        if found is None or found["kind"] == "overlay":
+            problems.append(f"Unknown assistant: {chosen}")
+    secondary = change.get("secondary")
+    if secondary is not None and secondary != "none":
+        found = profiles.get(secondary)
+        if found is None or found["kind"] != "subject":
+            problems.append(f"Unknown second assistant: {secondary}")
+    return problems
+
+
+#every assistant with what it does differently, its workflow and its tools
+async def listAssistants(request):
+    return JSONResponse(assistantList())
+
+
+#the assistant of one module and why it was picked
+async def getModuleAssistant(request):
+    problem = badModuleId(request)
+    if problem is not None:
+        return problem
+    db = request.app.state.ctx.db
+    moduleId = request.path_params["moduleId"]
+    problem = moduleProblem(db, moduleId)
+    if problem is not None:
+        return problem
+    pick = store.choiceForModule(db, moduleId)
+    stored = store.readAssistant(db, moduleId) or {}
+    return JSONResponse(moduleView(moduleId, pick, stored.get("override") or {}))
+
+
+#the student changes the assistant, profile auto goes back to the automatic pick
+async def setModuleAssistant(request):
+    problem = badModuleId(request)
+    if problem is not None:
+        return problem
+    db = request.app.state.ctx.db
+    moduleId = request.path_params["moduleId"]
+    problem = moduleProblem(db, moduleId)
+    if problem is not None:
+        return problem
+    change, problem = await readJson(request, choiceSchema)
+    if problem is not None:
+        return problem
+    problems = choiceProblems(change, loadProfiles())
+    if problems:
+        return httpError(422, "; ".join(problems))
+    stored = store.writeOverride(db, moduleId, change)
+    if stored is None:
+        return httpError(404, "Module not found")
+    db.logEvent(moduleId, "assistant_changed", change)
+    pick = store.choiceForModule(db, moduleId)
+    return JSONResponse(moduleView(moduleId, pick, stored.get("override") or {}))
+
+
+routes = [
+    Route("/api/assistants", listAssistants, methods=["GET"]),
+    Route("/api/modules/{moduleId}/assistant", getModuleAssistant, methods=["GET"]),
+    Route("/api/modules/{moduleId}/assistant", setModuleAssistant, methods=["POST"]),
+]

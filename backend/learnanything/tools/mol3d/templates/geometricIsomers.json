@@ -1,0 +1,33 @@
+{
+ "id": "geometricIsomers",
+ "file": "geometricIsomers.spec.json",
+ "title": "Cis and trans isomers",
+ "summary": "cis-but-2-ene next to trans-but-2-ene.",
+ "use": "E/Z or cis/trans isomerism and restricted rotation about C=C.",
+ "keywords": [
+  "cis",
+  "trans",
+  "geometric isomer",
+  "e z",
+  "stereoisomer",
+  "double bond"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "labels": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "labels": false
+ }
+}

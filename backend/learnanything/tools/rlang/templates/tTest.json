@@ -1,0 +1,97 @@
+{
+ "id": "tTest",
+ "file": "tTest.R",
+ "title": "t test",
+ "summary": "One sample, two sample or paired t test with an interval and a boxplot.",
+ "use": "Compare a mean with a value or two groups.",
+ "keywords": [
+  "t test",
+  "mean",
+  "compare",
+  "paired",
+  "two sample",
+  "significant",
+  "hypothesis"
+ ],
+ "version": 1,
+ "outputs": [
+  "json",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "x": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": -1000000.0,
+     "maximum": 1000000.0
+    },
+    "minItems": 2,
+    "maxItems": 200
+   },
+   "y": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": -1000000.0,
+     "maximum": 1000000.0
+    },
+    "minItems": 0,
+    "maxItems": 200,
+    "default": []
+   },
+   "paired": {
+    "type": "boolean",
+    "default": false
+   },
+   "mu": {
+    "type": "number",
+    "minimum": -1000000.0,
+    "maximum": 1000000.0,
+    "default": 0
+   },
+   "alternative": {
+    "type": "string",
+    "enum": [
+     "two.sided",
+     "less",
+     "greater"
+    ],
+    "default": "two.sided"
+   },
+   "alpha": {
+    "type": "number",
+    "minimum": 0.001,
+    "maximum": 0.2,
+    "default": 0.05
+   }
+  },
+  "required": [
+   "x"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "x": [
+   5.1,
+   4.9,
+   5.6,
+   5.8,
+   6.0,
+   5.2
+  ],
+  "y": [
+   4.2,
+   4.8,
+   5.0,
+   4.6,
+   5.1,
+   4.4
+  ],
+  "paired": false,
+  "alternative": "two.sided",
+  "alpha": 0.05
+ }
+}

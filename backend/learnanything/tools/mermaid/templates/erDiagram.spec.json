@@ -1,0 +1,12 @@
+{
+ "kind": "erDiagram",
+ "title": {
+  "$param": "title"
+ },
+ "entities": {
+  "$param": "entities"
+ },
+ "relations": {
+  "$param": "relations"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "kind": "flowchart",
+ "title": {
+  "$param": "title"
+ },
+ "direction": {
+  "$param": "direction"
+ },
+ "nodes": {
+  "$param": "steps"
+ },
+ "links": {
+  "$param": "links"
+ }
+}

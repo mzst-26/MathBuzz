@@ -1,0 +1,37 @@
+{
+ "id": "blankBoard",
+ "file": "blankBoard.spec.json",
+ "title": "Blank board with a prompt",
+ "summary": "An empty sketch board with a task written at the top.",
+ "use": "Explain it back: the student draws their own diagram from memory.",
+ "keywords": [
+  "blank",
+  "whiteboard",
+  "sketch",
+  "draw it yourself",
+  "explain it back",
+  "free drawing"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "prompt": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 160,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+   }
+  },
+  "required": [
+   "prompt"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "prompt": "Draw the water cycle from memory. Label every arrow with the process."
+ }
+}

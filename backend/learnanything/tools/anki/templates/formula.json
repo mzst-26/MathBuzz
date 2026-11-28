@@ -1,0 +1,115 @@
+{
+ "id": "formula",
+ "file": "formula.py",
+ "title": "Formula cards",
+ "summary": "A name asks for the formula and the formula asks for its meaning, maths shown with KaTeX style brackets.",
+ "use": "Physics and maths formulas with symbols and units. Formulas are LaTeX from the safe list (no dollar signs).",
+ "keywords": [
+  "formula",
+  "equation",
+  "latex",
+  "katex",
+  "symbol",
+  "units",
+  "physics",
+  "maths"
+ ],
+ "version": 1,
+ "outputs": [
+  "apkg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "deckName": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "moduleId": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_-]{1,40}$"
+   },
+   "tags": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "cards": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "formula": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "meaning": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "units": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 100,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "name",
+      "formula",
+      "meaning"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 100
+   }
+  },
+  "required": [
+   "deckName",
+   "moduleId",
+   "cards"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "deckName": "Mechanics",
+  "moduleId": "mech",
+  "tags": [
+   "formulas"
+  ],
+  "cards": [
+   {
+    "name": "Kinetic energy",
+    "formula": "E_k = \\frac{1}{2} m v^2",
+    "meaning": "Energy of a moving mass m at speed v",
+    "units": "joules (J)"
+   },
+   {
+    "name": "Newton's second law",
+    "formula": "F = m a",
+    "meaning": "Force equals mass times acceleration",
+    "units": "newtons (N)"
+   }
+  ]
+ }
+}

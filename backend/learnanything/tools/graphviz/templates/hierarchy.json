@@ -1,0 +1,109 @@
+{
+ "id": "hierarchy",
+ "file": "hierarchy.py",
+ "title": "Hierarchy",
+ "summary": "A tree of items under parents: taxonomies, org charts, family lines, topic outlines.",
+ "use": "Anything with one parent per item: classification of living things, an organisation, chapters and sections.",
+ "keywords": [
+  "hierarchy",
+  "taxonomy",
+  "org chart",
+  "organisation",
+  "family",
+  "classification",
+  "parent",
+  "child",
+  "outline",
+  "structure"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+      },
+      "parent": {
+       "type": "string",
+       "pattern": "^([A-Za-z][A-Za-z0-9_]{0,30})?$",
+       "default": ""
+      }
+     },
+     "required": [
+      "id",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 60
+   },
+   "direction": {
+    "type": "string",
+    "enum": [
+     "TB",
+     "LR"
+    ],
+    "default": "TB"
+   }
+  },
+  "required": [
+   "items"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Vertebrates",
+  "items": [
+   {
+    "id": "v",
+    "label": "Vertebrates",
+    "parent": ""
+   },
+   {
+    "id": "m",
+    "label": "Mammals",
+    "parent": "v"
+   },
+   {
+    "id": "b",
+    "label": "Birds",
+    "parent": "v"
+   },
+   {
+    "id": "f",
+    "label": "Fish",
+    "parent": "v"
+   },
+   {
+    "id": "w",
+    "label": "Whale",
+    "parent": "m"
+   }
+  ],
+  "direction": "TB"
+ }
+}

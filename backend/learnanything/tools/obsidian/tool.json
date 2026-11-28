@@ -1,0 +1,78 @@
+{
+  "id": "obsidian",
+  "name": "Obsidian export",
+  "licence": "Open formats (Markdown, JSON Canvas MIT)",
+  "homepage": "https://jsoncanvas.org",
+  "summary": "exports a module as an Obsidian vault: linked Markdown notes and a concept map canvas",
+  "adds": "Writes Markdown notes with front matter and wikilinks for units, sections and concepts, a map of content, a concept map as a JSON Canvas, quizzes as folded callouts, a glossary, a daily review checklist, source notes, a misconception log and embedded figures. Download a zip, or write straight into a folder under the app's export folder.",
+  "detect": {
+    "commands": [],
+    "python": []
+  },
+  "install": {
+    "mac": "nothing to install (Obsidian from obsidian.md opens the folder, it is free to use)",
+    "linux": "nothing to install (open the folder in any Markdown editor)",
+    "notes": "Always available. Obsidian itself is proprietary freeware and is never called; it is only needed to open the vault."
+  },
+  "cost": "fast",
+  "sandbox": "none",
+  "heavy": false,
+  "subjects": [
+    "all",
+    "notes",
+    "writing",
+    "humanities",
+    "science",
+    "programming"
+  ],
+  "keywords": [
+    "obsidian",
+    "vault",
+    "markdown",
+    "wikilink",
+    "notes",
+    "canvas",
+    "zettelkasten",
+    "export notes"
+  ],
+  "outputs": [
+    "zip",
+    "markdown",
+    "canvas"
+  ],
+  "actions": [
+    {
+      "id": "export",
+      "summary": "export notes of a module as an Obsidian vault",
+      "keywords": [
+        "export",
+        "obsidian",
+        "vault",
+        "notes",
+        "markdown",
+        "canvas",
+        "wikilink",
+        "save"
+      ],
+      "outputs": [
+        "zip",
+        "markdown",
+        "canvas"
+      ],
+      "templates": [
+        "unitNote",
+        "sectionNotes",
+        "conceptNote",
+        "moduleIndex",
+        "conceptCanvas",
+        "quizNote",
+        "glossaryNote",
+        "dailyReview",
+        "sourceNote",
+        "misconceptionLog",
+        "artefactEmbeds",
+        "fullVault"
+      ]
+    }
+  ]
+}

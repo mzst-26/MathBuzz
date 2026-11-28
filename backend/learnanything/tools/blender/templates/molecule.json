@@ -1,0 +1,119 @@
+{
+ "id": "molecule",
+ "file": "molecule.py",
+ "title": "Molecule ball and stick",
+ "summary": "A 3D ball and stick model of a preset molecule or of atoms and bonds you list.",
+ "use": "3D shape of molecules: bond angles, VSEPR, organic structures.",
+ "keywords": [
+  "molecule",
+  "ball and stick",
+  "atom",
+  "bond",
+  "structure",
+  "3d",
+  "chemistry",
+  "shape",
+  "vsepr"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "glb"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "preset": {
+    "type": "string",
+    "enum": [
+     "none",
+     "water",
+     "methane",
+     "ammonia",
+     "carbonDioxide",
+     "ethene",
+     "ethanol",
+     "benzene"
+    ],
+    "default": "water"
+   },
+   "atoms": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "element": {
+       "type": "string",
+       "enum": [
+        "H",
+        "C",
+        "N",
+        "O",
+        "S",
+        "P",
+        "Cl",
+        "Na",
+        "F",
+        "Br",
+        "I"
+       ]
+      },
+      "x": {
+       "type": "number",
+       "minimum": -10,
+       "maximum": 10
+      },
+      "y": {
+       "type": "number",
+       "minimum": -10,
+       "maximum": 10
+      },
+      "z": {
+       "type": "number",
+       "minimum": -10,
+       "maximum": 10
+      }
+     },
+     "required": [
+      "element",
+      "x",
+      "y",
+      "z"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0,
+    "maxItems": 40,
+    "default": []
+   },
+   "bonds": {
+    "type": "array",
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 39
+     },
+     "minItems": 2,
+     "maxItems": 3
+    },
+    "minItems": 0,
+    "maxItems": 60,
+    "default": []
+   },
+   "labels": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "preset": "methane",
+  "atoms": [],
+  "bonds": [],
+  "labels": true
+ }
+}

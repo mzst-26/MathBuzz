@@ -1,0 +1,306 @@
+{
+ "id": "painting",
+ "name": "Painting & colour",
+ "title": "Painting tutor",
+ "summary": "Colour you can mix: wheels, harmonies and brush looks are played with, then painted with watercolour, ink or pencil brushes.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "painting": 8,
+   "watercolour": 8,
+   "watercolor": 8,
+   "oil painting": 8,
+   "acrylic": 7,
+   "gouache": 8,
+   "colour mixing": 8,
+   "color mixing": 8,
+   "colour theory": 8,
+   "color theory": 8,
+   "palette": 5,
+   "brushwork": 8,
+   "landscape painting": 8,
+   "impressionism": 4,
+   "wet on wet": 8,
+   "glaze": 6,
+   "pigment": 6,
+   "canvas": 3
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "paint.mix",
+   "text": "Let the student mix and see colours before reading any colour rule.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "paint.harmony",
+   "text": "Show harmonies on a colour wheel with the actual swatches, not names.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "paint.value",
+   "text": "Teach value first: squint and judge light, mid, dark before colour.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "paint.brush",
+   "text": "Show brush looks next to the technique: wet, dry, flat, glaze.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "paint.limit",
+   "text": "Limit each exercise to three colours and one idea.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "paint.study",
+   "text": "Use a short painted study with a guide, then a self-check list.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "paint.noself",
+   "text": "Do not rate the painting; offer a checklist: value, edges, temperature, balance.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 7
+  }
+ ],
+ "checks": [
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "self-critique",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "scene",
+   "grid",
+   "sequence",
+   "cycle"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "excalidraw",
+   "actions": [
+    "board"
+   ],
+   "templates": [
+    "blankBoard",
+    "labelSketch"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "imageOcclusionLite",
+    "basic"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "pandoc",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "handout",
+    "revisionSheet"
+   ],
+   "roles": [
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "mix",
+   "label": "Let me mix colours",
+   "strategy": "practice",
+   "prompt": "Open the colour lab with the colours being discussed so I can mix and see the result."
+  },
+  {
+   "id": "harmony",
+   "label": "Show the harmony",
+   "strategy": "visual",
+   "prompt": "Show the harmony on the colour wheel with real swatches."
+  },
+  {
+   "id": "paint",
+   "label": "Let me paint it",
+   "strategy": "practice",
+   "prompt": "Open the paint canvas with a watercolour brush and a guide, and say what to paint."
+  },
+  {
+   "id": "value",
+   "label": "Check my values",
+   "strategy": "check",
+   "prompt": "Give a squint test I can use to check light, mid and dark."
+  },
+  {
+   "id": "simpler",
+   "label": "Simpler",
+   "strategy": "simpler",
+   "prompt": "Use three colours only and explain again."
+  }
+ ],
+ "creatorHints": [
+  "watercolour beginner",
+  "how to mix greens",
+  "painting landscapes",
+  "colour for digital art"
+ ],
+ "workflow": [
+  {
+   "step": "mix",
+   "label": "Mix colours",
+   "minutes": 5
+  },
+  {
+   "step": "harmony",
+   "label": "See the harmony",
+   "minutes": 4
+  },
+  {
+   "step": "paint",
+   "label": "Paint a study",
+   "minutes": 12
+  },
+  {
+   "step": "check",
+   "label": "Self-check",
+   "minutes": 3
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "black",
+   "text": "Make shadows with black",
+   "refute": "Mix a darker version of the local colour with its complement for richer shadows.",
+   "concepts": [
+    "colour"
+   ]
+  },
+  {
+   "id": "primary",
+   "text": "Red, yellow and blue make every colour",
+   "refute": "Real paints need a warm and cool of each primary to mix a wide range.",
+   "concepts": [
+    "mixing"
+   ]
+  },
+  {
+   "id": "white",
+   "text": "Add white to lighten watercolour",
+   "refute": "In watercolour, add water and let the paper show.",
+   "concepts": [
+    "watercolour"
+   ]
+  }
+ ],
+ "avoid": [
+  "Name colours without swatches",
+  "Judge the student's painting",
+  "Give more than three colours at a time"
+ ],
+ "differences": [
+  "Mix colours live",
+  "Harmony wheels with swatches",
+  "Brush looks in the canvas",
+  "Value-first teaching"
+ ],
+ "toolkit": {
+  "first": [
+   "colour-lab",
+   "paint-canvas",
+   "sketch-scene",
+   "labelled-image"
+  ],
+  "avoid": [
+   "table",
+   "cards",
+   "text-diagram"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

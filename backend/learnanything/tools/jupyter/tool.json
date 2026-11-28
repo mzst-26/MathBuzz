@@ -1,0 +1,84 @@
+{
+  "id": "jupyter",
+  "name": "Jupyter",
+  "licence": "BSD-3-Clause",
+  "homepage": "https://jupyter.org",
+  "summary": "runs a prepared Python notebook in the sandbox: data exploration, function plots, regression and probability simulations",
+  "adds": "Executes fixed notebook templates with nbclient inside the OS sandbox and returns the printed output, every figure as PNG and the executed .ipynb the student can open. Templates: data exploration, plot a function, polynomial regression and a Monte Carlo probability simulation.",
+  "detect": {
+    "commands": [],
+    "python": [
+      {
+        "module": "nbclient",
+        "dist": "nbclient"
+      },
+      {
+        "module": "ipykernel",
+        "dist": "ipykernel"
+      },
+      {
+        "module": "matplotlib",
+        "dist": "matplotlib"
+      }
+    ]
+  },
+  "install": {
+    "mac": "uv pip install nbclient ipykernel nbformat matplotlib numpy",
+    "linux": "uv pip install nbclient ipykernel nbformat matplotlib numpy",
+    "notes": "Installs into the app's Python environment. Notebooks run only inside the OS sandbox with no network."
+  },
+  "cost": "medium",
+  "sandbox": "required",
+  "heavy": false,
+  "subjects": [
+    "programming",
+    "data science",
+    "machine learning",
+    "statistics",
+    "maths"
+  ],
+  "keywords": [
+    "jupyter",
+    "notebook",
+    "python",
+    "plot",
+    "simulation",
+    "data",
+    "numpy",
+    "matplotlib",
+    "regression",
+    "monte carlo"
+  ],
+  "outputs": [
+    "ipynb",
+    "png",
+    "json"
+  ],
+  "actions": [
+    {
+      "id": "run",
+      "summary": "run a prepared notebook and return its output and figures",
+      "keywords": [
+        "run",
+        "notebook",
+        "python",
+        "plot",
+        "simulate",
+        "explore",
+        "regression",
+        "probability"
+      ],
+      "outputs": [
+        "ipynb",
+        "png"
+      ],
+      "templates": [
+        "dataExploration",
+        "plotFunction",
+        "regressionExample",
+        "probabilitySim"
+      ],
+      "cost": "medium"
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+/* App-wide refinements on top of hub.css and module.css (docs/UI_REDESIGN.md). Tokens only, so every Display preset
+   keeps working. Principles: one accent action per view, tools are quiet, chrome recedes so the reading stands out. */
+
+/* ---------- top bar: grouped, quiet buttons with icons; the active panel is filled ---------- */
+.hub-top{gap:8px}
+.la-topgroup{display:flex;align-items:center;gap:2px;flex:none}
+.la-topgroup+.la-topgroup{padding-left:8px;margin-left:2px;border-left:1px solid var(--line)}
+.hub-top .la-topgroup>button,.hub-top .la-topgroup>a,.hub-top .menu-btn{align-items:center;gap:6px;min-height:36px;padding:4px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font-family:var(--f-ui);font-size:0.875rem;font-weight:var(--w-ui);text-decoration:none;transition:background-color .15s ease,border-color .15s ease}
+.hub-top .la-topgroup>button:hover,.hub-top .la-topgroup>a:hover,.hub-top .menu-btn:hover{background:var(--panel);border-color:transparent}
+.hub-top .la-topgroup>button[aria-pressed=true],.hub-top .la-topgroup>button[aria-expanded=true],.hub-top .la-topgroup>a[aria-current=page]{background:var(--panel2);color:var(--blue)}
+.la-ti{flex:none;color:currentColor;opacity:.85}
+.la-panels>button{font-weight:600}
+.hub-search input{border-radius:999px;background:var(--bg2);border-color:var(--line)}
+.hub-search input:focus{background:var(--bg);border-color:var(--line2)}
+@media(max-width:600px){
+  .la-topgroup+.la-topgroup{padding-left:4px;margin-left:0}
+  .hub-top .la-topgroup>button,.hub-top .menu-btn{padding:4px 7px}
+  .la-applinks{display:none}
+}
+
+/* Menu: a drawer on narrow screens (hub.css); on wide screens it hides or shows the sidebar */
+.hub-top .menu-btn,.hub-top .la-topgroup>button,.hub-top .la-topgroup>a{display:inline-flex;align-items:center;gap:6px}
+@media(min-width:1001px){
+  body.side-hidden .hub-shell{grid-template-columns:minmax(0,1fr)}
+  body.side-hidden .hub-shell:has(>.hub-rail){grid-template-columns:minmax(0,1fr) var(--rail)}
+  body.side-hidden .hub-side{display:none}
+  .hub-top .menu-btn[aria-expanded=true]{background:transparent;color:var(--ink)}
+}
+
+/* ---------- sidebar: quieter group labels, clear current item, app links at the foot ---------- */
+.hub-side h4{text-transform:none;letter-spacing:.02em;font-size:0.75rem;margin:18px 10px 4px}
+.hub-side .others{margin-top:22px}
+.hub-side .others .la-other{color:var(--mute)}
+
+/* ---------- read aloud: a tool, not the main action. Quiet pill everywhere ---------- */
+.listen{background:var(--bg);color:var(--ink);border:1px solid var(--line2);font-weight:var(--w-ui);border-radius:999px;min-height:36px;padding:4px 14px;font-size:0.875rem;gap:7px}
+.listen::before{border-left-width:8px;border-top-width:5px;border-bottom-width:5px}
+.listen.on::before{width:8px;height:9px}
+.listen:hover{border-color:var(--accent);background:var(--bg)}
+.listen.on,.listen[aria-pressed=true]{background:var(--panel2);color:var(--blue)}
+
+/* the section-level Video button matches Listen */
+.svid:not(.step-acts .svid){color:var(--ink);border-color:var(--line2);border-radius:999px;font-weight:var(--w-ui);min-height:36px}
+.svid:not(.step-acts .svid):hover{border-color:var(--accent)}
+
+/* ---------- unit steps: the level tag on the left, the step tools on the right, muted until wanted ---------- */
+.step-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.step-bar .lvl{margin:0}
+.step-acts{display:inline-flex;gap:2px;opacity:.72;transition:opacity .15s ease}
+.step:hover .step-acts,.step:focus-within .step-acts,.step-acts:has([aria-pressed=true],[aria-expanded=true]){opacity:1}
+.step-acts .slisten,.step-acts .svid{margin:0;min-height:32px;padding:2px 10px;border-color:transparent;background:transparent;color:var(--blue);font-weight:var(--w-ui);border-radius:8px}
+.step-acts .slisten:hover,.step-acts .svid:hover{background:var(--panel);border-color:transparent}
+.step-acts .slisten[aria-pressed=true],.step-acts .svid[aria-expanded=true]{background:var(--panel2)}
+@media(hover:none){.step-acts{opacity:1}}
+
+/* ---------- tutor: one row of suggestions that folds away once you're talking ---------- */
+.tt-empty{margin:auto 0;padding:8px 2px;font-family:var(--f-ui)}
+.tt-empty p{margin:0 0 6px}
+.tt-actions{border-top:1px solid var(--line);padding:6px 14px 4px}
+.tt-actions .tt-quick{border-top:0;padding:4px 0}
+.tt-actions .tt-tools{padding:0 0 4px}
+.tt-actbtn{min-height:30px;padding:2px 10px;font-size:0.8125rem;border-radius:999px;border-color:var(--line);background:var(--bg2);color:var(--mute)}
+.tt-actions[data-open="1"] .tt-actbtn{margin-bottom:2px}
+.tt-toolrow{display:flex;flex-wrap:wrap;gap:6px}
+.tt-toolrow button{min-height:34px;padding:2px 11px;font-size:0.875rem;border-radius:99px;background:var(--bg);border-color:var(--line2);color:var(--ink)}
+.tt-quick button:hover,.tt-toolrow button:hover{border-color:var(--accent)}
+.tt-cmpnote{padding:6px 14px;margin:0;border-top:1px solid var(--line);text-align:left;font-family:var(--f-ui)}
+
+/* ---------- pages built around one panel: the page head names it once ---------- */
+.la-panelpage .la-tools-top h2,.la-panelpage .la-tools-top+p.small,.la-panelpage .eg>h2:first-child,
+.la-apppage .la-installs-top h2,.la-apppage .sh-page>h2:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.la-panelpage .la-tools-top{justify-content:flex-end}
+.la-apppage .la-installs-top{justify-content:flex-end;margin-top:-8px}
+.la-panelpage .page-head,.la-apppage .page-head{padding-bottom:0}
+
+/* ---------- home ---------- */
+.la-home .page-head .lead{-webkit-line-clamp:4}
+.la-home .la-dash-sec{padding-block:calc(clamp(18px,2vw,32px)*var(--sp))}
+.la-apppage .sh-page{margin:0;padding:0;max-width:46rem}
+
+/* ======================= focus pass: show what matters now ======================= */
+
+/* ---------- read aloud: no controls in the page; one mini player floats while something is read ---------- */
+.ra-bar:not(.ra-float){display:none}
+.ra-float{position:fixed;left:50%;bottom:18px;z-index:40;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:14px;
+  padding:6px 10px 5px;box-shadow:0 10px 30px var(--shadow);transition:opacity .2s ease,transform .2s ease;color:var(--ink)}
+.ra-bar.ra-float:not(.ra-on){opacity:0;visibility:hidden}
+.ra-bar.ra-float.ra-on{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto}
+.ra-float .ra-b{width:32px;height:32px}
+body.tt-docked .ra-float{left:calc((100vw - var(--tt-w,0px)) / 2)}
+
+/* ---------- unit page: the step you are on gets its tools; the others recede ---------- */
+.la-unit .step .lm-rate,.la-unit .step .step-acts{transition:opacity .2s ease}
+.la-unit:has(.step[data-current]) .step:not([data-current]):not(:hover):not(:focus-within) :is(.lm-rate,.step-acts){opacity:.3}
+.la-unit .page-head .ladder{display:none}
+
+/* ---------- feedback: easy to see, gently asks once, celebrates the answer ---------- */
+.fb{gap:6px}
+.fb-q{font-family:var(--f-ui);font-size:0.8125rem;font-weight:600;color:var(--ink)}
+.fb-btn{min-height:36px;min-width:40px;border-radius:999px;color:var(--ink);border-color:var(--line2);transition:transform .15s ease,background-color .15s ease,border-color .15s ease}
+.fb-btn svg{width:18px;height:18px}
+.fb-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.fb-btn[data-v=up]:hover{color:var(--teal)}.fb-btn[data-v=down]:hover{color:var(--red)}
+.fb-btn[aria-pressed=true]{animation:la-fb-pop .35s cubic-bezier(.3,1.6,.5,1)}
+.fb-msg:not(:empty){color:var(--teal);font-weight:600;font-size:0.8125rem}
+@keyframes la-fb-pop{0%{transform:scale(1)}50%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes la-fb-nudge{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+@keyframes la-fb-glow{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+/* a small wiggle and glow as each thumbs row scrolls into view (browsers with scroll-driven animations) */
+@supports (animation-timeline: view()){
+  .fb:not([data-done]) .fb-btn[data-v=up]{animation:la-fb-nudge linear both,la-fb-glow linear both;animation-timeline:view(),view();animation-range:entry 70% cover 35%,entry 70% cover 40%}
+}
+.la-unit .step[data-current] .fb:not([data-done]) .fb-btn[data-v=up]{border-color:color-mix(in srgb,var(--accent) 60%,var(--line2))}
+
+/* ---------- sidebar: collapsible groups ---------- */
+.la-sidegrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center}
+.la-sidegrp>summary::-webkit-details-marker{display:none}
+.la-sidegrp>summary h4{display:flex;align-items:center;gap:6px;flex:1;margin-right:10px}
+.la-sidegrp>summary::after{content:"";width:6px;height:6px;margin-right:12px;border-right:1.5px solid var(--edge);border-bottom:1.5px solid var(--edge);transform:rotate(-45deg);transition:transform .15s}
+.la-sidegrp[open]>summary::after{transform:rotate(45deg)}
+.la-sidecount{font-weight:500;color:var(--mute);background:var(--panel);border-radius:999px;padding:0 7px;font-size:0.6875rem;line-height:1.5}
+.la-others>summary{padding:6px 10px;color:var(--mute);font-size:0.875rem;gap:6px}
+.la-others>summary::after{margin-left:auto}
+
+/* ---------- pop-ups blur what is behind them ---------- */
+.hub-shell{transition:filter .2s ease}
+body:has(.tt:not([hidden])[data-mode=expanded]) .hub-shell,
+body:has(.la-drawer:not([hidden])) .hub-shell{filter:blur(5px) saturate(.9);pointer-events:none}
+:is(.sh-overlay,.rf-overlay,.as-overlay){backdrop-filter:blur(6px)}
+@media(prefers-reduced-motion:reduce){.hub-shell,.ra-float,.fb-btn{transition:none}.fb-btn,.fb-btn[aria-pressed=true]{animation:none!important}}
+
+/* ---------- concept map: fewer lines and words until you ask ---------- */
+.ke.ge:not(.on){display:none}
+.kmap:has(.ke.on) .ke:not(.on){opacity:.12}
+.kcount{font-family:var(--f-ui);font-size:0.8125rem;color:var(--mute);margin:6px 0}
+.la-kkey{margin:8px 0}
+.la-kkey .kleg{margin:0}
+
+/* ---------- wide screens: no long text column beside an empty one ---------- */
+.la-unit .lesson{max-width:none}
+
+/* ---------- tutor: personas instead of model names ---------- */
+.tt-persona{display:inline-flex;align-items:center;gap:4px;font-family:var(--f-ui);font-size:0.75rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.tt-memic{flex:none;opacity:.8}
+@media(max-width:700px){.tt-use{display:none}}
+.tt-models{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:8px}
+.tt-mcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-family:var(--f-ui)}
+.tt-mcard[data-kind=specialist]{background:var(--bg2)}
+.tt-mtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tt-mtop b{font-size:0.9375rem}
+.tt-mem{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:0.75rem;color:var(--mute);background:var(--panel);border-radius:999px;padding:1px 8px}
+.tt-muse{margin:2px 0 8px;font-size:0.8125rem;color:var(--mute)}
+.tt-meter{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.tt-meter i{display:block;height:100%;background:var(--teal);border-radius:2px}
+.tt-mstat{margin:6px 0 0;font-size:0.75rem;color:var(--mute)}
+.tt-addspec,.tt-how{margin:6px 0;font-family:var(--f-ui)}
+.tt-addspec>summary,.tt-how>summary{cursor:pointer;font-size:0.875rem;font-weight:600;color:var(--blue);padding:4px 0}
+.tt-addspec .tt-models{margin-top:6px}
+.tt-how p{color:var(--mute)}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr))}
+
+/* ---------- home: compact module cards with quick actions ---------- */
+.la-mcards{grid-template-columns:repeat(auto-fill,minmax(min(100%,17.5rem),1fr));gap:12px}
+.la-mcard{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 16px 10px;border-radius:12px;transition:border-color .15s ease,box-shadow .15s ease}
+.la-mcard:hover{border-color:var(--accent);box-shadow:0 2px 10px var(--shadow)}
+.la-mcard-top{display:flex;align-items:center;gap:8px;min-height:20px}
+.la-mcard-top .k{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:0.75rem}
+.la-mstate{flex:none;font-family:var(--f-ui);font-size:0.6875rem;font-weight:600;border-radius:999px;padding:1px 8px;background:var(--hl);color:var(--lvl-m-ink)}
+.la-mstate.failed{background:var(--red);color:var(--onacc)}
+.la-mcard h3{margin:0;font-size:1.125rem;line-height:1.25}
+.la-mcard-link{color:var(--ink);text-decoration:none}
+.la-mcard-link::after{content:"";position:absolute;inset:0;border-radius:inherit}   /* the whole card opens the module */
+.la-mcard-link:focus-visible{outline:none}
+.la-mcard:has(.la-mcard-link:focus-visible){outline:var(--focus-w) solid var(--focus);outline-offset:var(--focus-off)}
+.la-mcard-lead{margin:0;font-size:0.875rem;line-height:1.45;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.la-mcard-foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.la-mcard-foot .bar{flex:0 0 4.5rem;margin:0}
+.la-mcard-foot small{flex:1;min-width:0;font-family:var(--f-ui);font-size:0.75rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.la-mcard-acts{position:relative;z-index:1;display:inline-flex;gap:2px;opacity:.55;transition:opacity .15s ease}
+.la-mcard:hover .la-mcard-acts,.la-mcard:focus-within .la-mcard-acts{opacity:1}
+@media(hover:none){.la-mcard-acts{opacity:1}}
+.la-iconbtn{display:inline-grid;place-items:center;width:32px;height:32px;min-height:0;padding:0;border:0;border-radius:8px;background:transparent;color:var(--mute)}
+.la-iconbtn:hover{background:var(--panel);color:var(--ink)}
+.la-iconbtn.la-del:hover{background:var(--warnbg);color:var(--red)}
+.la-home .wrap{max-width:76rem}
+
+/* the Study button: the one filled action of the top bar */
+.hub-top .la-topgroup>.la-studybtn{background:var(--blue);color:var(--onacc)}
+.hub-top .la-topgroup>.la-studybtn:hover{background:color-mix(in srgb,var(--blue) 88%,var(--ink));color:var(--onacc)}
+
+/* Display: a grid of named swatches; the description is the tooltip */
+#hub-display-pop .dp-card small{display:none}
+#hub-display-pop .dp-grid{grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:8px}
+#hub-display-pop .dp-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 8px;position:relative}
+#hub-display-pop .dp-card[aria-checked=true]::after{content:"✓";position:absolute;top:6px;right:8px;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--onacc);font-size:0.6875rem;display:grid;place-items:center}
+#hub-display-pop .dp-card .dp-now,#hub-display-pop .dp-card em{display:none}
+#hub-display-pop .dp-intro{display:none}
+/* sidebar toggle: no stuck focus ring after a mouse click */
+.hub-top .menu-btn:focus:not(:focus-visible){outline:none}
+.tt-short{font-family:var(--f-ui);font-size:0.6875rem;font-weight:600;color:var(--mute);background:var(--panel2);border-radius:5px;padding:0 5px}
+#hub-display-pop .dp-card[aria-checked=true] b::after{content:none}
+/* a selection brings its own actions: the general suggestions wait */
+.tt-selact ~ .tt-actions #tt-acts{display:none}

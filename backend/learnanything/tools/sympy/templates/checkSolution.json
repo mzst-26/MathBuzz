@@ -1,0 +1,60 @@
+{
+ "id": "checkSolution",
+ "file": "checkSolution.py",
+ "title": "Check answers to an equation",
+ "summary": "Checks whether each proposed value solves the equation and lists any solutions that are missing.",
+ "use": "A student solved an equation and wants their answers checked.",
+ "keywords": [
+  "check",
+  "answer",
+  "solution",
+  "root",
+  "solve",
+  "verify",
+  "plug in",
+  "substitute",
+  "correct"
+ ],
+ "version": 1,
+ "outputs": [
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "equation": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "variable": {
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$",
+    "default": "x"
+   },
+   "values": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40
+    },
+    "minItems": 1,
+    "maxItems": 6
+   }
+  },
+  "required": [
+   "equation",
+   "values"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "equation": "x^2 - 5x + 6 = 0",
+  "variable": "x",
+  "values": [
+   "2",
+   "3"
+  ]
+ }
+}

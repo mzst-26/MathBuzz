@@ -1,0 +1,92 @@
+{
+ "id": "arpeggio",
+ "file": "arpeggio.spec.json",
+ "title": "Arpeggio",
+ "summary": "A broken chord of any quality and inversion over one or two octaves.",
+ "use": "Chord qualities, inversions, broken chord technique.",
+ "keywords": [
+  "arpeggio",
+  "broken chord",
+  "inversion",
+  "triad",
+  "seventh chord"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "root": {
+    "type": "string",
+    "pattern": "^[A-G](##|bb|#|b)?[1-7]$"
+   },
+   "quality": {
+    "type": "string",
+    "enum": [
+     "maj",
+     "min",
+     "dim",
+     "aug",
+     "dom7",
+     "maj7",
+     "min7",
+     "halfDim7",
+     "dim7"
+    ],
+    "default": "maj"
+   },
+   "inversion": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 3,
+    "default": 0
+   },
+   "octaves": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 2,
+    "default": 1
+   },
+   "direction": {
+    "type": "string",
+    "enum": [
+     "up",
+     "upDown"
+    ],
+    "default": "upDown"
+   },
+   "clef": {
+    "type": "string",
+    "enum": [
+     "treble",
+     "bass",
+     "alto",
+     "tenor"
+    ],
+    "default": "treble"
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 40,
+    "maximum": 200,
+    "default": 90
+   }
+  },
+  "required": [
+   "root",
+   "quality"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "root": "G3",
+  "quality": "dom7",
+  "inversion": 0,
+  "octaves": 2,
+  "direction": "upDown",
+  "clef": "treble",
+  "tempo": 110
+ }
+}

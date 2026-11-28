@@ -1,0 +1,144 @@
+{
+ "id": "conceptSketch",
+ "file": "conceptSketch.spec.json",
+ "title": "Concept sketch",
+ "summary": "Boxes and labelled arrows laid out in a grid, all editable by the student.",
+ "use": "A starter concept map the student rearranges and extends.",
+ "keywords": [
+  "concept map",
+  "sketch",
+  "links",
+  "ideas",
+  "connect"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "prompt": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 160,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "boxes": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "colour": {
+       "type": "string",
+       "enum": [
+        "plain",
+        "blue",
+        "green",
+        "yellow",
+        "red",
+        "violet"
+       ],
+       "default": "plain"
+      }
+     },
+     "required": [
+      "id",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 16
+   },
+   "arrows": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "to": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 30,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "from",
+      "to"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0,
+    "maxItems": 24,
+    "default": []
+   }
+  },
+  "required": [
+   "boxes"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "prompt": "Add two more links you can justify.",
+  "boxes": [
+   {
+    "id": "sun",
+    "label": "Sun",
+    "colour": "yellow"
+   },
+   {
+    "id": "plant",
+    "label": "Plant",
+    "colour": "green"
+   },
+   {
+    "id": "rabbit",
+    "label": "Rabbit",
+    "colour": "plain"
+   },
+   {
+    "id": "fox",
+    "label": "Fox",
+    "colour": "red"
+   }
+  ],
+  "arrows": [
+   {
+    "from": "sun",
+    "to": "plant",
+    "label": "light"
+   },
+   {
+    "from": "plant",
+    "to": "rabbit",
+    "label": "eaten by"
+   },
+   {
+    "from": "rabbit",
+    "to": "fox",
+    "label": "eaten by"
+   }
+  ]
+ }
+}

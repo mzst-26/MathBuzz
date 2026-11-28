@@ -1,0 +1,64 @@
+{
+  "paths": {
+    "topics": "distill/topics.txt",
+    "data": "distill/data",
+    "work": "distill/work",
+    "reports": "distill/reports"
+  },
+  "teacher": {
+    "model": "qwen2.5:14b",
+    "url": "http://localhost:11434",
+    "temperature": 0.7,
+    "timeout": 600,
+    "tokensPerSecond": 15
+  },
+  "generate": {
+    "seed": 7,
+    "perTopic": {"outline": 2, "section": 4, "explain": 4, "tutor": 4, "summary": 2},
+    "typicalTokens": {"outline": 1300, "section": 2200, "explain": 120, "tutor": 350, "summary": 160, "side": 250},
+    "maxTokens": {"outline": 2048, "section": 3000, "explain": 400, "tutor": 700, "summary": 500, "side": 500}
+  },
+  "filter": {
+    "seed": 7,
+    "validFraction": 0.1,
+    "tutorWords": [40, 320],
+    "nearDuplicate": 0.8
+  },
+  "base": {
+    "hf": "Qwen/Qwen2.5-0.5B-Instruct",
+    "ollama": "qwen2.5:0.5b",
+    "paramsB": 0.5,
+    "template": "chatml",
+    "alternatives": ["Qwen/Qwen3-0.6B", "Qwen/Qwen3.5-0.8B-Base"]
+  },
+  "train": {
+    "engine": "auto",
+    "epochs": 2,
+    "batchSize": 2,
+    "learningRate": 0.0001,
+    "numLayers": 16,
+    "rank": 16,
+    "scale": 20.0,
+    "dropout": 0.0,
+    "seed": 7,
+    "saveEvery": 100,
+    "stepsPerEval": 50,
+    "maxSeqLength": {"outline": 2048, "section": 4096, "explain": 1536, "tutor": 2048, "summary": 1536},
+    "tokensPerSecond": 1200
+  },
+  "export": {
+    "llamaCppDir": "~/llama.cpp",
+    "quantize": "llama-quantize",
+    "quants": ["Q4_K_M", "Q8_0"],
+    "keep": "Q4_K_M",
+    "namePrefix": "learnanything-tiny-",
+    "numCtx": 8192,
+    "temperature": 0.2
+  },
+  "evaluate": {
+    "url": "http://localhost:11434",
+    "heldOut": 20,
+    "numPredict": 1500,
+    "judge": ""
+  }
+}

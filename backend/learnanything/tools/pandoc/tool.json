@@ -1,0 +1,86 @@
+{
+  "id": "pandoc",
+  "name": "Pandoc",
+  "licence": "GPL-2.0-or-later",
+  "homepage": "https://pandoc.org",
+  "summary": "turns notes into Word, EPUB, HTML, Markdown or PDF handouts, revision sheets, flashcards and exam papers",
+  "adds": "Exports study documents: handouts, one page revision sheets in columns, printable flashcards, practice exam papers with a marking scheme and report skeletons, as docx, epub, html, md or pdf (pdf needs Typst).",
+  "detect": {
+    "commands": [
+      {
+        "name": "pandoc",
+        "paths": [
+          "/opt/homebrew/bin/pandoc",
+          "/usr/local/bin/pandoc",
+          "/usr/bin/pandoc"
+        ],
+        "versionArgs": [
+          "--version"
+        ],
+        "pattern": "pandoc ([0-9]+[.][0-9.]+)"
+      }
+    ],
+    "python": []
+  },
+  "install": {
+    "mac": "brew install pandoc typst",
+    "linux": "sudo apt install pandoc",
+    "notes": "Typst (brew install typst) is only needed for pdf output."
+  },
+  "cost": "fast",
+  "sandbox": "none",
+  "heavy": false,
+  "subjects": [
+    "all"
+  ],
+  "keywords": [
+    "pandoc",
+    "word",
+    "docx",
+    "epub",
+    "pdf",
+    "handout",
+    "export",
+    "document",
+    "print",
+    "exam paper",
+    "worksheet"
+  ],
+  "outputs": [
+    "docx",
+    "epub",
+    "html",
+    "md",
+    "pdf"
+  ],
+  "actions": [
+    {
+      "id": "export",
+      "summary": "make a document file from structured content",
+      "keywords": [
+        "export",
+        "word",
+        "docx",
+        "pdf",
+        "print",
+        "handout",
+        "epub",
+        "document"
+      ],
+      "outputs": [
+        "docx",
+        "epub",
+        "html",
+        "md",
+        "pdf"
+      ],
+      "templates": [
+        "handout",
+        "revisionSheet",
+        "flashcardSheet",
+        "examPaper",
+        "report"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "quiz",
+ "countries": {
+  "$param": "countries"
+ },
+ "focus": {
+  "$param": "focus"
+ }
+}

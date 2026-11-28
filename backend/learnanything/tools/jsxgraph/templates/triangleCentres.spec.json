@@ -1,0 +1,12 @@
+{
+ "kind": "triangle",
+ "corners": {
+  "$param": "corners"
+ },
+ "centres": {
+  "$param": "centres"
+ },
+ "eulerLine": {
+  "$param": "eulerLine"
+ }
+}

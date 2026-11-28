@@ -1,0 +1,22 @@
+import type { Compiled, CompiledItem, DiagramSpec } from "./types";
+export const KINDS: string[];
+export const ICON_NAMES: string[];
+export const W: number;
+export const H: number;
+export const GUIDE: Record<string, string>;
+export const SCHEMAS: Record<string, unknown>;
+export const LIGHT: Record<string, string>;
+export const DARK: Record<string, string>;
+export function compile(spec: DiagramSpec): Compiled;
+export function svg(c: Compiled, o?: { beat?: number | null; t?: number; palette?: "css" | "light" | "dark"; title?: string; idPrefix?: string; label?: string; width?: number }): string;
+export function frame(c: Compiled, it: CompiledItem, k: number, t?: number): { on: boolean; hl: boolean; tx?: number; ty?: number; ox?: number; oy?: number; text?: string; fill?: string; stroke?: string; sw?: number; [k: string]: unknown };
+export function schema(kind: string): unknown;
+export function evalExpr(src: string): number;
+/** An expression as shown on screen: * as ×, / as ÷ (evaluation is unchanged). */
+export function showOps(e: string): string;
+export function parseNum(v: unknown): number;
+export function fmt(x: number, d?: number): string;
+export function view3d(c: Compiled, k: number, t?: number): [number, number];
+export function esc(s: unknown): string;
+declare const api: Record<string, unknown>;
+export default api;

@@ -1,0 +1,81 @@
+{
+  "id": "excalidraw",
+  "name": "Excalidraw",
+  "licence": "MIT",
+  "homepage": "https://excalidraw.com",
+  "summary": "hand drawn sketch boards in the browser for the student to draw, label and explain ideas back",
+  "adds": "A whiteboard in the page for active learning: blank boards with a task, starter concept maps, cycles, Venn diagrams, label the parts, trees, timelines, causes and effects and for and against columns that the student edits. Loaded only when opened.",
+  "detect": {
+    "commands": [],
+    "python": []
+  },
+  "install": {
+    "mac": "bundled with the app (cd web && npm install)",
+    "linux": "bundled with the app (cd web && npm install)",
+    "notes": "Vendored npm package @excalidraw/excalidraw 0.18.1, lazy loaded (about 1.5 MB gzip) only when a board opens."
+  },
+  "cost": "fast",
+  "sandbox": "none",
+  "heavy": false,
+  "runsIn": "browser",
+  "browser": {
+    "package": "@excalidraw/excalidraw",
+    "files": [
+      "node_modules/@excalidraw/excalidraw/package.json",
+      "node_modules/@excalidraw/excalidraw/dist/prod/index.js",
+      "src/tools/renderers/excalidraw.tsx"
+    ]
+  },
+  "subjects": [
+    "all",
+    "biology",
+    "history",
+    "geography",
+    "study skills",
+    "business"
+  ],
+  "keywords": [
+    "sketch",
+    "whiteboard",
+    "draw",
+    "board",
+    "explain",
+    "venn",
+    "label",
+    "cycle"
+  ],
+  "outputs": [
+    "interactive",
+    "sketch"
+  ],
+  "actions": [
+    {
+      "id": "board",
+      "summary": "open an editable sketch board from one of 10 vetted starter layouts",
+      "keywords": [
+        "sketch",
+        "board",
+        "draw yourself",
+        "explain it back",
+        "whiteboard",
+        "fill in"
+      ],
+      "outputs": [
+        "interactive",
+        "sketch"
+      ],
+      "templates": [
+        "blankBoard",
+        "conceptSketch",
+        "flowSketch",
+        "cycleSketch",
+        "vennSketch",
+        "labelSketch",
+        "treeSketch",
+        "compareColumns",
+        "timelineSketch",
+        "causeEffectSketch"
+      ]
+    }
+  ]
+}

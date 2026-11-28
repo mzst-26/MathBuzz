@@ -1,0 +1,132 @@
+{
+ "id": "report",
+ "file": "report.py",
+ "title": "Report skeleton",
+ "summary": "A report layout with prompts for each section and a numbered reference list.",
+ "use": "A scaffold the student fills in; it writes no content for them.",
+ "keywords": [
+  "report",
+  "essay",
+  "plan",
+  "skeleton",
+  "outline",
+  "scaffold",
+  "structure"
+ ],
+ "version": 1,
+ "outputs": [
+  "docx",
+  "epub",
+  "html",
+  "md",
+  "pdf"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 100,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "format": {
+    "type": "string",
+    "enum": [
+     "docx",
+     "epub",
+     "html",
+     "md",
+     "pdf"
+    ],
+    "default": "docx"
+   },
+   "date": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 30,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+    "default": ""
+   },
+   "author": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+    "default": ""
+   },
+   "abstract": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 800,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+    "default": ""
+   },
+   "sections": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "heading": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "prompts": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+       },
+       "minItems": 0,
+       "maxItems": 8,
+       "default": []
+      }
+     },
+     "required": [
+      "heading"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 12
+   },
+   "references": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 300,
+     "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+    },
+    "minItems": 0,
+    "maxItems": 30,
+    "default": []
+   }
+  },
+  "required": [
+   "title",
+   "sections"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "format": "docx",
+  "title": "Lab report",
+  "sections": [
+   {
+    "heading": "Method",
+    "prompts": [
+     "What did you change?",
+     "What did you keep the same?"
+    ]
+   }
+  ],
+  "references": [
+   "Alberts, 2022. Molecular Biology of the Cell."
+  ]
+ }
+}

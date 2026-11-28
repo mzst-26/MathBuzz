@@ -1,0 +1,128 @@
+{
+ "id": "melody",
+ "file": "melody.spec.json",
+ "title": "Melody",
+ "summary": "A short melody written note by note, shown and playable.",
+ "use": "Sight reading, analysing a tune, showing a motif or a phrase from a piece.",
+ "keywords": [
+  "melody",
+  "tune",
+  "phrase",
+  "motif",
+  "sight reading",
+  "notation",
+  "score"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 40,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "key": {
+    "type": "string",
+    "enum": [
+     "C",
+     "G",
+     "D",
+     "A",
+     "E",
+     "B",
+     "F#",
+     "Gb",
+     "Db",
+     "Ab",
+     "Eb",
+     "Bb",
+     "F",
+     "Am",
+     "Em",
+     "Bm",
+     "F#m",
+     "C#m",
+     "G#m",
+     "Ebm",
+     "Bbm",
+     "Fm",
+     "Cm",
+     "Gm",
+     "Dm"
+    ],
+    "default": "C"
+   },
+   "time": {
+    "type": "string",
+    "enum": [
+     "2/4",
+     "3/4",
+     "4/4",
+     "6/8",
+     "3/8",
+     "12/8"
+    ],
+    "default": "4/4"
+   },
+   "notes": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^(r|[A-G](##|bb|#|b)?[1-7])/(w|h|q|e|s|dh|dq|de)$"
+    },
+    "minItems": 1,
+    "maxItems": 64
+   },
+   "clef": {
+    "type": "string",
+    "enum": [
+     "treble",
+     "bass",
+     "alto",
+     "tenor"
+    ],
+    "default": "treble"
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 40,
+    "maximum": 200,
+    "default": 90
+   }
+  },
+  "required": [
+   "notes"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Ode to Joy (opening)",
+  "key": "D",
+  "time": "4/4",
+  "notes": [
+   "F#4/q",
+   "F#4/q",
+   "G4/q",
+   "A4/q",
+   "A4/q",
+   "G4/q",
+   "F#4/q",
+   "E4/q",
+   "D4/q",
+   "D4/q",
+   "E4/q",
+   "F#4/q",
+   "F#4/dq",
+   "E4/e",
+   "E4/h"
+  ],
+  "clef": "treble",
+  "tempo": 100
+ }
+}

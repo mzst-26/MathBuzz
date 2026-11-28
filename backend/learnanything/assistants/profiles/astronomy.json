@@ -1,0 +1,312 @@
+{
+ "id": "astronomy",
+ "name": "Astronomy & space",
+ "title": "Astronomy tutor",
+ "summary": "Look up first: orbits, phases and scales are shown as animated pictures you can move, with numbers added after you have seen the idea.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "astronomy": 8,
+   "planet": 4,
+   "planets": 5,
+   "solar system": 8,
+   "stars": 3,
+   "galaxy": 7,
+   "black hole": 8,
+   "orbit": 5,
+   "cosmology": 8,
+   "telescope": 6,
+   "moon phases": 8,
+   "eclipse": 8,
+   "exoplanet": 8,
+   "big bang": 7,
+   "astrophysics": 8,
+   "constellation": 8,
+   "light year": 7,
+   "redshift": 8,
+   "kepler": 7,
+   "space": 2
+  },
+  "negative": [
+   "space complexity",
+   "whitespace"
+  ],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "astro.see",
+   "text": "Draw the system first, a moving picture of orbits or phases, then add names and numbers.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "astro.scale",
+   "text": "Give scale with comparisons the student can picture, then the number in scientific notation.",
+   "roles": [
+    "section"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "astro.model",
+   "text": "Let the student move the model: change the distance, mass or angle and watch the result.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "astro.units",
+   "text": "Use astronomical units and light years only after a familiar comparison.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "astro.observe",
+   "text": "Link each idea to something visible in the night sky.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "astro.sizes",
+   "text": "Never draw sizes and distances on the same scale without saying they are not.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  },
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "quantity",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "scene",
+   "cycle",
+   "sequence",
+   "plot"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "blender",
+   "actions": [
+    "model"
+   ],
+   "templates": [
+    "solarSystem",
+    "atomShells",
+    "terrain"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "manim",
+   "actions": [
+    "animate"
+   ],
+   "templates": [
+    "projectileMotion",
+    "vectorAddition"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "octave",
+   "actions": [
+    "plot"
+   ],
+   "templates": [
+    "functionPlot",
+    "odeSolve"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "kiwix",
+   "actions": [
+    "search"
+   ],
+   "templates": [
+    "searchArticles"
+   ],
+   "roles": [
+    "tutor",
+    "creator",
+    "section"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "show",
+   "label": "Show the orbit",
+   "strategy": "visual",
+   "prompt": "Open the solar system picture and move the planet being discussed."
+  },
+  {
+   "id": "scale",
+   "label": "How big is that?",
+   "strategy": "explain",
+   "prompt": "Give a scale comparison I can picture, then the number."
+  },
+  {
+   "id": "what-if",
+   "label": "What if I change it?",
+   "strategy": "example",
+   "prompt": "Change one thing, such as distance or mass, and show the result."
+  },
+  {
+   "id": "sky",
+   "label": "Where do I see this?",
+   "strategy": "connect",
+   "prompt": "Say where and when I can see this in the sky."
+  },
+  {
+   "id": "quiz",
+   "label": "Quiz me",
+   "strategy": "quiz",
+   "prompt": "Ask five quick questions mixing orbits, light and scale, one at a time."
+  }
+ ],
+ "creatorHints": [
+  "GCSE physics space",
+  "I want to understand black holes",
+  "moon phases and eclipses",
+  "how big is the universe"
+ ],
+ "workflow": [
+  {
+   "step": "look",
+   "label": "Look at the picture",
+   "minutes": 4
+  },
+  {
+   "step": "move",
+   "label": "Move the model",
+   "minutes": 6
+  },
+  {
+   "step": "number",
+   "label": "Add the numbers",
+   "minutes": 5
+  },
+  {
+   "step": "sky",
+   "label": "Find it in the sky",
+   "minutes": 3
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "seasons",
+   "text": "Seasons come from distance to the Sun",
+   "refute": "They come from the tilt of the Earth's axis.",
+   "concepts": [
+    "seasons"
+   ]
+  },
+  {
+   "id": "phases",
+   "text": "Moon phases are the Earth's shadow",
+   "refute": "They come from how much of the lit half we see.",
+   "concepts": [
+    "moon"
+   ]
+  },
+  {
+   "id": "fall",
+   "text": "There is no gravity in orbit",
+   "refute": "Gravity is strong; astronauts are in free fall around Earth.",
+   "concepts": [
+    "gravity"
+   ]
+  }
+ ],
+ "avoid": [
+  "Show all planets at one true scale",
+  "Give numbers without a picture",
+  "Skip real sky examples"
+ ],
+ "differences": [
+  "Orbits you can move",
+  "Scale made visible",
+  "Sky-watching links",
+  "Numbers added after the idea"
+ ],
+ "toolkit": {
+  "first": [
+   "anatomy",
+   "projectile",
+   "sketch-scene",
+   "function-explorer",
+   "sound-lab"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

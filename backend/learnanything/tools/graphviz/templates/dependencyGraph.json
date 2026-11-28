@@ -1,0 +1,127 @@
+{
+ "id": "dependencyGraph",
+ "file": "dependencyGraph.py",
+ "title": "Dependency graph",
+ "summary": "Items with the items they depend on: prerequisites, build order, study plans.",
+ "use": "What must come before what: course prerequisites, task order, topological sort.",
+ "keywords": [
+  "dependency",
+  "prerequisite",
+  "depends",
+  "order",
+  "before",
+  "topological",
+  "plan",
+  "requirement"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+      },
+      "dependsOn": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+       },
+       "minItems": 0,
+       "maxItems": 10,
+       "default": []
+      }
+     },
+     "required": [
+      "id",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 50
+   },
+   "highlight": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 50,
+    "default": []
+   },
+   "direction": {
+    "type": "string",
+    "enum": [
+     "LR",
+     "TB"
+    ],
+    "default": "LR"
+   }
+  },
+  "required": [
+   "items"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Study order",
+  "items": [
+   {
+    "id": "alg",
+    "label": "Algebra",
+    "dependsOn": []
+   },
+   {
+    "id": "fun",
+    "label": "Functions",
+    "dependsOn": [
+     "alg"
+    ]
+   },
+   {
+    "id": "lim",
+    "label": "Limits",
+    "dependsOn": [
+     "fun"
+    ]
+   },
+   {
+    "id": "der",
+    "label": "Derivatives",
+    "dependsOn": [
+     "lim",
+     "fun"
+    ]
+   }
+  ],
+  "highlight": [
+   "der"
+  ],
+  "direction": "LR"
+ }
+}

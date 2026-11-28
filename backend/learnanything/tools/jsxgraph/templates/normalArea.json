@@ -1,0 +1,56 @@
+{
+ "id": "normalArea",
+ "file": "normalArea.spec.json",
+ "title": "Normal distribution area",
+ "summary": "A normal curve with mean and sd sliders and the shaded probability between two draggable bounds.",
+ "use": "Probabilities from the normal distribution, z scores, the 68 95 99.7 rule.",
+ "keywords": [
+  "normal distribution",
+  "probability",
+  "z score",
+  "bell curve",
+  "standard deviation",
+  "area"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "mean": {
+    "type": "number",
+    "minimum": -1000,
+    "maximum": 1000,
+    "default": 0
+   },
+   "sd": {
+    "type": "number",
+    "minimum": 0.01,
+    "maximum": 1000,
+    "default": 1
+   },
+   "lower": {
+    "type": "number",
+    "minimum": -1000,
+    "maximum": 1000,
+    "default": -1
+   },
+   "upper": {
+    "type": "number",
+    "minimum": -1000,
+    "maximum": 1000,
+    "default": 1
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "mean": 0,
+  "sd": 1,
+  "lower": -1,
+  "upper": 1
+ }
+}

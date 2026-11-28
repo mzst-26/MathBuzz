@@ -1,0 +1,321 @@
+{
+ "id": "photo-film",
+ "name": "Photography & film",
+ "title": "Visual media tutor",
+ "summary": "See the frame: composition guides, light diagrams and camera settings you change, then the shot is explained.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "photography": 8,
+   "film": 5,
+   "filmmaking": 8,
+   "cinematography": 8,
+   "camera": 4,
+   "aperture": 8,
+   "shutter speed": 8,
+   "iso": 4,
+   "exposure": 6,
+   "video editing": 8,
+   "premiere": 8,
+   "davinci resolve": 8,
+   "lighting setup": 8,
+   "composition": 5,
+   "storyboard": 8,
+   "lens": 5,
+   "portrait": 3,
+   "editing": 2
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "photo.see",
+   "text": "Show every setting as a before and after picture with a light diagram.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "photo.guide",
+   "text": "Draw composition guides on the frame: thirds, lines, depth.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "photo.triangle",
+   "text": "Teach exposure as aperture, shutter and ISO moved one at a time.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "photo.shoot",
+   "text": "End each section with a small shoot-and-check task.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "photo.story",
+   "text": "Plan shots as a storyboard with frame, action and purpose.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "photo.kit",
+   "text": "Say what a phone can do before suggesting kit.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "photo.noself",
+   "text": "Do not rate the student's photos; give a self-check: subject, light, frame, focus.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 7
+  }
+ ],
+ "checks": [
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "self-critique",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "scene",
+   "sequence",
+   "process",
+   "grid"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "excalidraw",
+   "actions": [
+    "board"
+   ],
+   "templates": [
+    "blankBoard",
+    "flowSketch",
+    "labelSketch"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "actions": [
+    "process"
+   ],
+   "templates": [
+    "framesToMp4",
+    "trimClip",
+    "gifPreview",
+    "posterFrame"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "blender",
+   "actions": [
+    "model"
+   ],
+   "templates": [
+    "solidShapes"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "basic",
+    "imageOcclusionLite"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "guide",
+   "label": "Show the guide",
+   "strategy": "visual",
+   "prompt": "Open the paint canvas with a composition guide and sketch the frame."
+  },
+  {
+   "id": "light",
+   "label": "Show the light",
+   "strategy": "visual",
+   "prompt": "Draw the light setup from above with arrows and the result."
+  },
+  {
+   "id": "settings",
+   "label": "What does it change?",
+   "strategy": "example",
+   "prompt": "Show one setting changed and the picture result."
+  },
+  {
+   "id": "story",
+   "label": "Storyboard it",
+   "strategy": "step",
+   "prompt": "Make a storyboard of frames with action and purpose."
+  },
+  {
+   "id": "check",
+   "label": "Self-check list",
+   "strategy": "check",
+   "prompt": "Give a four-point checklist to review my shot."
+  }
+ ],
+ "creatorHints": [
+  "phone photography",
+  "learn film editing",
+  "portrait lighting",
+  "storyboarding a short film"
+ ],
+ "workflow": [
+  {
+   "step": "see",
+   "label": "See the effect",
+   "minutes": 4
+  },
+  {
+   "step": "guide",
+   "label": "Composition guide",
+   "minutes": 4
+  },
+  {
+   "step": "shoot",
+   "label": "Shoot a task",
+   "minutes": 12
+  },
+  {
+   "step": "check",
+   "label": "Self-check",
+   "minutes": 3
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "mp",
+   "text": "More megapixels is a better photo",
+   "refute": "Light, focus and composition matter more.",
+   "concepts": [
+    "camera"
+   ]
+  },
+  {
+   "id": "flash",
+   "text": "Flash is for the dark only",
+   "refute": "Fill flash lifts shadows in sunny scenes.",
+   "concepts": [
+    "light"
+   ]
+  },
+  {
+   "id": "rule",
+   "text": "The rule of thirds is a law",
+   "refute": "It is a starting guide, not a rule.",
+   "concepts": [
+    "composition"
+   ]
+  }
+ ],
+ "avoid": [
+  "Rate the student's photos",
+  "Talk gear first",
+  "Show settings without a picture"
+ ],
+ "differences": [
+  "Settings shown as pictures",
+  "Composition guides on the frame",
+  "Light diagrams",
+  "Shoot-and-check tasks"
+ ],
+ "toolkit": {
+  "first": [
+   "paint-canvas",
+   "sketch-scene",
+   "colour-lab",
+   "labelled-image"
+  ],
+  "avoid": [
+   "table",
+   "cards",
+   "text-diagram"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

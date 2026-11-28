@@ -1,0 +1,9 @@
+{
+ "kind": "transform",
+ "function": {
+  "$param": "function"
+ },
+ "window": {
+  "$param": "window"
+ }
+}

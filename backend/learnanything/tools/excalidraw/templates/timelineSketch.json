@@ -1,0 +1,81 @@
+{
+ "id": "timelineSketch",
+ "file": "timelineSketch.spec.json",
+ "title": "Timeline sketch",
+ "summary": "A horizontal line with dated marks to fill in.",
+ "use": "Ordering events from memory, a chronology to complete.",
+ "keywords": [
+  "timeline",
+  "chronology",
+  "order events",
+  "dates"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "prompt": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 160,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "marks": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "date": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 20,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "event": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 40,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "date"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 10
+   }
+  },
+  "required": [
+   "marks"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "prompt": "Write the event for each empty date.",
+  "marks": [
+   {
+    "date": "1066",
+    "event": "Battle of Hastings"
+   },
+   {
+    "date": "1215",
+    "event": ""
+   },
+   {
+    "date": "1348",
+    "event": ""
+   },
+   {
+    "date": "1485",
+    "event": "Battle of Bosworth"
+   }
+  ]
+ }
+}

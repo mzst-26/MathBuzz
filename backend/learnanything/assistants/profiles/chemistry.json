@@ -1,0 +1,279 @@
+{
+  "id": "chemistry",
+  "name": "Chemistry",
+  "title": "Chemistry tutor",
+  "summary": "Shows every idea on three levels: what you see, what the particles do and how the formula writes it. Molecules are drawn by RDKit, never by hand.",
+  "kind": "subject",
+  "extends": "sciences",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "chemistry": 8,
+      "chemical": 4,
+      "molecule": 4,
+      "molecules": 4,
+      "atom": 3,
+      "atoms": 3,
+      "bond": 3,
+      "bonding": 4,
+      "reaction": 3,
+      "reactions": 3,
+      "mole": 4,
+      "moles": 4,
+      "stoichiometry": 6,
+      "equilibrium": 3,
+      "acid": 4,
+      "acids": 4,
+      "base": 1,
+      "ph": 3,
+      "organic": 4,
+      "enthalpy": 6,
+      "oxidation": 5,
+      "redox": 6,
+      "periodic table": 6,
+      "smiles": 3,
+      "mechanism": 2,
+      "mechanisms": 2,
+      "titration": 6,
+      "compound": 3,
+      "electrolysis": 5,
+      "alkane": 5,
+      "alkene": 5,
+      "ions": 3,
+      "isomer": 5,
+      "isomers": 5,
+      "polymer": 4
+    },
+    "negative": [
+      "chemistry between",
+      "team chemistry"
+    ],
+    "minScore": 7
+  },
+  "teaching": [
+    {
+      "id": "sci.levels",
+      "text": "Show every concept on three named levels: macroscopic, what you see; particles, what atoms do; symbolic, the formula or equation.",
+      "roles": [
+        "section",
+        "improver",
+        "video"
+      ],
+      "sections": [
+        "teach",
+        "connections"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "chem.mole",
+      "text": "Do mole calculations by one labelled route: mass, moles, ratio, moles, mass, with units on every line.",
+      "roles": [
+        "section",
+        "tutor"
+      ],
+      "sections": [
+        "toolkit",
+        "quiz"
+      ],
+      "priority": 1,
+      "lint": "unitsPresent"
+    },
+    {
+      "id": "chem.mechanism",
+      "text": "Show mechanisms one curly arrow per step, each step its own visual beat.",
+      "roles": [
+        "section",
+        "video"
+      ],
+      "sections": [
+        "teach"
+      ],
+      "priority": 4
+    }
+  ],
+  "checks": [
+    {
+      "kind": "smiles",
+      "verify": "auto"
+    },
+    {
+      "kind": "balance",
+      "verify": "auto"
+    },
+    {
+      "kind": "quantity",
+      "verify": "auto"
+    },
+    {
+      "kind": "order",
+      "verify": "auto"
+    },
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "bars",
+      "plot",
+      "process",
+      "scene"
+    ],
+    "recipes": [
+      "inside-parts",
+      "before-after",
+      "pipeline",
+      "count-to-prob"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "rdkit",
+      "actions": [
+        "molecule"
+      ],
+      "templates": [
+        "molecule2d",
+        "functionalGroups",
+        "isomerCompare",
+        "descriptorTable"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "mol3d",
+      "actions": [
+        "view"
+      ],
+      "templates": [
+        "ballAndStick",
+        "spaceFilling"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "sympy",
+      "actions": [
+        "check",
+        "solve"
+      ],
+      "templates": [
+        "solveEquation"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "typst",
+      "actions": [
+        "render"
+      ],
+      "templates": [
+        "formulaCard",
+        "workedExample"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "blender",
+      "actions": [
+        "model"
+      ],
+      "templates": [
+        "crystalLattice"
+      ],
+      "roles": []
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "three-levels",
+      "label": "Show it on the three levels",
+      "strategy": "explain",
+      "prompt": "Explain this idea three times: what you would see, what the particles do, and how the formula writes it. Name each level."
+    },
+    {
+      "id": "molecule-3d",
+      "label": "Draw the molecule (3D)",
+      "strategy": "visual",
+      "tool": "mol3d",
+      "prompt": "Name the molecule as SMILES for RDKit to build, then point out the shape and the bonds to look at."
+    },
+    {
+      "id": "mole-route",
+      "label": "Walk me through the mole route",
+      "strategy": "step",
+      "prompt": "Lay out the route mass, moles, ratio, moles, mass. Fill the first line with units and ask the student to do the next."
+    },
+    {
+      "id": "balanced",
+      "label": "Is my equation balanced?",
+      "strategy": "check",
+      "tool": "sympy",
+      "prompt": "Count each element on both sides of the students equation in a table and ask which element does not match. Never change subscripts."
+    },
+    {
+      "id": "quiz-me",
+      "label": "Quiz me",
+      "strategy": "quiz",
+      "prompt": "Ask one question at a time, starting with a prediction question about a common misconception."
+    }
+  ],
+  "creatorHints": [
+    "add a 3D molecule of ...",
+    "more titration problems",
+    "practice naming compounds",
+    "add an energy profile"
+  ],
+  "misconceptions": [
+    {
+      "id": "bond-energy",
+      "text": "Breaking bonds releases energy",
+      "refute": "Breaking a bond always takes energy in; energy is released when new bonds form.",
+      "concepts": [
+        "bonding",
+        "enthalpy",
+        "energy"
+      ]
+    },
+    {
+      "id": "equal-amounts",
+      "text": "Equilibrium means equal amounts of reactants and products",
+      "refute": "At equilibrium the rates are equal; the amounts can be very different, set by the equilibrium constant.",
+      "concepts": [
+        "equilibrium"
+      ]
+    },
+    {
+      "id": "subscripts",
+      "text": "You can change subscripts to balance an equation",
+      "refute": "Changing H2O to H2O2 makes a different substance. Only the coefficients in front may change.",
+      "concepts": [
+        "equations",
+        "balancing"
+      ]
+    },
+    {
+      "id": "particles-melt",
+      "text": "Atoms themselves melt or expand when heated",
+      "refute": "The substance melts; the particles only move more and further apart. One atom has no melting point.",
+      "concepts": [
+        "states",
+        "particles"
+      ]
+    }
+  ],
+  "avoid": [
+    "Draw structures from model-written coordinates; always use RDKit",
+    "Fetch structures online; use local files only"
+  ],
+  "differences": [
+    "Every idea on three levels: see, particles, symbols",
+    "Molecules built by RDKit and shown in 3D",
+    "Equations checked for balance by element counts",
+    "Mole calculations follow one labelled route"
+  ]
+}

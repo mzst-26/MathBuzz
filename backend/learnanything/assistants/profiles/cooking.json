@@ -1,0 +1,312 @@
+{
+ "id": "cooking",
+ "name": "Cooking & nutrition",
+ "title": "Cooking tutor",
+ "summary": "See the steps: a recipe is a picture sequence with times and temperatures, and the science of why it works is shown, not told.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "cooking": 8,
+   "cook": 5,
+   "learn to cook": 8,
+   "recipe": 6,
+   "baking": 8,
+   "nutrition": 6,
+   "food science": 8,
+   "cuisine": 6,
+   "knife skills": 8,
+   "sauce": 5,
+   "meal prep": 8,
+   "culinary": 8,
+   "chef": 6,
+   "sourdough": 8,
+   "fermentation": 7,
+   "vegan cooking": 8,
+   "diet": 3,
+   "macros": 6,
+   "kitchen": 4
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "cooki.steps",
+   "text": "Show a recipe as a picture sequence with time and temperature per step.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "cooki.why",
+   "text": "Explain the science of each key step in one line: browning, rising, emulsifying.",
+   "roles": [
+    "section"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "cooki.sense",
+   "text": "Teach by sight, smell, sound and touch cues, not only by timers.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "cooki.safe",
+   "text": "State food safety for each step: temperature, storage, hands, cross-contamination.",
+   "roles": [
+    "section",
+    "tutor"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "cooki.sub",
+   "text": "Give one swap for each key ingredient.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "cooki.scale",
+   "text": "Show quantities per person and how to scale them.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "cooki.noadvice",
+   "text": "Do not give medical diet advice; point to a dietitian.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 7
+  }
+ ],
+ "checks": [
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "label",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "process",
+   "sequence",
+   "scene",
+   "cycle"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "flowchart",
+    "timeline",
+    "pie"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "flowchart",
+    "causeEffect"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "pandoc",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "handout",
+    "revisionSheet"
+   ],
+   "roles": [
+    "creator"
+   ]
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "basic",
+    "cloze"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "steps",
+   "label": "Show the steps",
+   "strategy": "visual",
+   "prompt": "Show the recipe as a picture sequence with time and temperature."
+  },
+  {
+   "id": "why",
+   "label": "Why does it work?",
+   "strategy": "explain",
+   "prompt": "Explain the science of this step in one line."
+  },
+  {
+   "id": "sub",
+   "label": "What can I swap?",
+   "strategy": "example",
+   "prompt": "Give a swap for each key ingredient."
+  },
+  {
+   "id": "scale",
+   "label": "Scale the recipe",
+   "strategy": "check",
+   "prompt": "Scale the quantities for my number of people and check the units."
+  },
+  {
+   "id": "safe",
+   "label": "Is it safe?",
+   "strategy": "check",
+   "prompt": "Check food safety for temperature and storage."
+  }
+ ],
+ "creatorHints": [
+  "learn to bake bread",
+  "knife skills",
+  "meal prep for a week",
+  "food science"
+ ],
+ "workflow": [
+  {
+   "step": "see",
+   "label": "See the steps",
+   "minutes": 4
+  },
+  {
+   "step": "why",
+   "label": "Why it works",
+   "minutes": 3
+  },
+  {
+   "step": "cook",
+   "label": "Cook it",
+   "minutes": 20
+  },
+  {
+   "step": "taste",
+   "label": "Taste and adjust",
+   "minutes": 3
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "sear",
+   "text": "Searing seals in juices",
+   "refute": "Searing makes flavour through browning; it does not seal juices.",
+   "concepts": [
+    "meat"
+   ]
+  },
+  {
+   "id": "alcohol",
+   "text": "All the alcohol cooks off",
+   "refute": "Some stays, depending on time and method.",
+   "concepts": [
+    "cooking"
+   ]
+  },
+  {
+   "id": "fresh",
+   "text": "Fresh is always better than frozen",
+   "refute": "Frozen can keep more nutrients than long-stored fresh.",
+   "concepts": [
+    "nutrition"
+   ]
+  }
+ ],
+ "avoid": [
+  "Give medical diet advice",
+  "Skip food safety",
+  "Give times without cues"
+ ],
+ "differences": [
+  "Recipes as picture steps",
+  "The science of each step",
+  "Sight and sound cues",
+  "Safety every step"
+ ],
+ "toolkit": {
+  "first": [
+   "sketch-scene",
+   "labelled-image",
+   "process-stepper",
+   "dice-lab"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

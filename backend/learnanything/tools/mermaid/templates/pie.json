@@ -1,0 +1,88 @@
+{
+ "id": "pie",
+ "file": "pie.spec.json",
+ "title": "Pie chart",
+ "summary": "Shares of a whole as slices.",
+ "use": "Proportions: composition of air, budget shares, survey answers. Use 2 to 8 slices.",
+ "keywords": [
+  "pie",
+  "pie chart",
+  "share",
+  "proportion",
+  "percentage",
+  "composition",
+  "parts of a whole"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "showData": {
+    "type": "boolean",
+    "default": true
+   },
+   "slices": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 40,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "value": {
+       "type": "number",
+       "minimum": 0.0001,
+       "maximum": 1000000000000.0
+      }
+     },
+     "required": [
+      "label",
+      "value"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 8
+   }
+  },
+  "required": [
+   "slices"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Dry air by volume (%)",
+  "showData": true,
+  "slices": [
+   {
+    "label": "Nitrogen",
+    "value": 78.08
+   },
+   {
+    "label": "Oxygen",
+    "value": 20.95
+   },
+   {
+    "label": "Argon",
+    "value": 0.93
+   },
+   {
+    "label": "Other",
+    "value": 0.04
+   }
+  ]
+ }
+}

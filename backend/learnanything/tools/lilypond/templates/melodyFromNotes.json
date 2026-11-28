@@ -1,0 +1,118 @@
+{
+ "id": "melodyFromNotes",
+ "file": "melodyFromNotes.py",
+ "title": "Melody",
+ "summary": "A melody written as note tokens.",
+ "use": "Dictation answers, sight reading, short tunes.",
+ "keywords": [
+  "melody",
+  "tune",
+  "notes",
+  "dictation",
+  "sight reading",
+  "song"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "mid",
+  "ly"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "tonic": {
+    "type": "string",
+    "enum": [
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "a",
+     "b",
+     "bes",
+     "ees",
+     "aes",
+     "des",
+     "fis",
+     "cis"
+    ],
+    "default": "c"
+   },
+   "mode": {
+    "type": "string",
+    "enum": [
+     "major",
+     "minor"
+    ],
+    "default": "major"
+   },
+   "clef": {
+    "type": "string",
+    "enum": [
+     "treble",
+     "bass",
+     "alto",
+     "tenor"
+    ],
+    "default": "treble"
+   },
+   "time": {
+    "type": "string",
+    "enum": [
+     "2/4",
+     "3/4",
+     "4/4",
+     "6/8"
+    ],
+    "default": "4/4"
+   },
+   "notes": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 10,
+     "pattern": "^[a-gr][a-z]{0,4}[',]{0,3}[0-9.~]{1,4}$"
+    },
+    "minItems": 1,
+    "maxItems": 64
+   },
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[A-Za-z0-9 .,:'()-]*$",
+    "default": ""
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 30,
+    "maximum": 220,
+    "default": 90
+   }
+  },
+  "required": [
+   "notes"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "tonic": "c",
+  "mode": "major",
+  "clef": "treble",
+  "time": "4/4",
+  "notes": [
+   "c'4",
+   "d'4",
+   "e'4",
+   "c'4",
+   "e'4",
+   "c'4",
+   "e'2"
+  ],
+  "title": "Frere Jacques",
+  "tempo": 100
+ }
+}

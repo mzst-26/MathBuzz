@@ -1,0 +1,96 @@
+{
+ "id": "causeEffect",
+ "file": "causeEffect.py",
+ "title": "Causes and effect",
+ "summary": "Groups of causes leading to one effect, like a fishbone diagram.",
+ "use": "Why something happened: causes of a war, factors in a result, root cause analysis.",
+ "keywords": [
+  "cause",
+  "effect",
+  "causes",
+  "why",
+  "factor",
+  "fishbone",
+  "reason",
+  "consequence",
+  "root cause"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "effect": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 120,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+   },
+   "categories": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+      },
+      "causes": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60,
+        "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+       },
+       "minItems": 1,
+       "maxItems": 6
+      }
+     },
+     "required": [
+      "name",
+      "causes"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 6
+   }
+  },
+  "required": [
+   "effect",
+   "categories"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "effect": "Outbreak of World War I",
+  "categories": [
+   {
+    "name": "Militarism",
+    "causes": [
+     "Arms race",
+     "Naval rivalry"
+    ]
+   },
+   {
+    "name": "Alliances",
+    "causes": [
+     "Triple Entente",
+     "Triple Alliance"
+    ]
+   },
+   {
+    "name": "Trigger",
+    "causes": [
+     "Assassination in Sarajevo"
+    ]
+   }
+  ]
+ }
+}
