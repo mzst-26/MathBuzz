@@ -183,6 +183,13 @@ class AppStarter:
             pruneExpired(self.db)
         except Exception:
             log.warning("engagement prune failed", exc_info=True)
+        #the built-in maths fundamentals module is created or refreshed from skills.json
+        try:
+            from .mathbuzz import fundamentals_module, store
+            store.setDataDir(settings.dataDir)
+            fundamentals_module.ensure(self.db)
+        except Exception:
+            log.warning("fundamentals module failed", exc_info=True)
         chosen = {}
         for role in self.router.roles:
             chosen[role] = self.router.roles[role].model

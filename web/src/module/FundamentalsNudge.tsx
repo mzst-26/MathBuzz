@@ -48,7 +48,7 @@ export function FundamentalsNudge({ moduleId }: { moduleId: string }) {
         <div className="st-acts">
           <button type="button" className="la-btn" onClick={close}>Not now</button>
           {!rec.placementTaken && <button type="button" className="la-btn" onClick={() => go("/diagnostic")}>Take the 2-minute placement check</button>}
-          <button type="button" ref={first} className="la-btn pri" onClick={() => go(paths.unit("fundamentals", rec.needed[0].skill))}>Take the fundamentals</button>
+          <button type="button" ref={first} className="la-btn pri" onClick={() => go(paths.unit("fundamentals", `fundamentals-${rec.needed[0].skill}`))}>Take the fundamentals</button>
         </div>
       </div>
     </div>

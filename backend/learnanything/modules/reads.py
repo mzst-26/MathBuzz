@@ -1,6 +1,8 @@
 #the read side of a module, the module view, unit details, cards and the concept graph
 from ..core.ids import now
 from ..core.text import loadJson
+from ..mathbuzz.fundamentals_module import isBuiltin
+from ..mathbuzz.fundamentals_module import unitProgress
 from ..orchestrator.explain_check import contentWordCount
 from ..orchestrator.explain_check import realWords
 from ..orchestrator.learner import dueReviews
@@ -77,9 +79,12 @@ class ReadViews:
         mastery = 0.0
         if masteries:
             mastery = round(sum(masteries) / len(masteries), 3)
+        studied = bool(u["studied"])
+        if isBuiltin(u["space_id"]):
+            mastery, studied = unitProgress(u)
         out = {"id": u["id"], "position": u["position"], "title": u["title"], "short": u["short"] or u["title"][:32],
                "kind": kind, "summary": u["summary"], "status": u["status"], "progress": round(u["progress"], 3),
-               "studied": bool(u["studied"]), "mastery": mastery, "concept_ids": known,
+               "studied": studied, "mastery": mastery, "concept_ids": known,
                "goal_ids": loadJson(u["goal_ids_json"], []), "document_ids": loadJson(u["document_ids_json"], []),
                "error": u["error"]}
         out.update(sectionCounts(u))
@@ -232,7 +237,7 @@ class ReadViews:
     def stats(self, spaceId, states, units, goals, struggles):
         studied = 0
         for u in units:
-            if u["studied"]:
+            if (unitProgress(u)[1] if isBuiltin(spaceId) else u["studied"]):
                 studied += 1
         mastered = 0
         for s in states.values():

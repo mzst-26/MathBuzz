@@ -81,7 +81,8 @@ class TestJourney(AppTestCase, unittest.TestCase):
         self.assertTrue(m["goals"])
         self.assertTrue(m["how_to"])
         self.assertEqual(readyOrder(self.client, mid), [1, 2, 3, 4, 5])
-        cards = self.client.get("/api/modules").json()
+        #the built-in maths fundamentals module is listed beside the generated one
+        cards = [c for c in self.client.get("/api/modules").json() if c["id"] != "fundamentals"]
         self.assertEqual(len(cards), 1)
         self.assertEqual(cards[0]["id"], mid)
         self.assertEqual(cards[0]["units_total"], 5)

@@ -369,7 +369,7 @@ class Picker:
         for unit in self.db.all(sql):
             profile = readJson(unit["profile_json"], {})
             page = readJson(unit["page_json"], None)
-            if not profile.get("module") or not page:
+            if not profile.get("module") or profile.get("builtin") or not page:
                 continue
             info = {"lang": codeLanguageOf(profile), "struggles": self.struggles(unit, page),
                     "redos": self.videoRedos(unit["id"]), "notes": self.verifyNotes(unit["space_id"], unit["id"], page)}

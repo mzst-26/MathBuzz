@@ -11,11 +11,18 @@ import type { Skill } from "./api";
 // Skills that have a pre-rendered Manim clip in web/public/mathbuzz/clips/<id>.mp4.
 const CLIPS = ["straight-lines", "quadratics", "fractions", "linear-equations", "transformations", "exponentials", "negatives"];
 
+/** The widget of a skill with its goals, shared by the lesson page and the unit block. */
+export function SkillWidget({ skill }: { skill: Skill }) {
+  const w = skill.widget;
+  return w.kind === "function" ? <FunctionWidget spec={w} tasks={skill.tasks} />
+    : w.kind === "fraction" ? <FractionWidget spec={w} tasks={skill.tasks} />
+    : <NumberLineWidget spec={w} tasks={skill.tasks} />;
+}
+
 export function Lesson({ skillId, skills, testing }: { skillId: string; skills: Skill[]; testing: boolean }) {
   const { t } = useLang();
   const skill = skills.find((s) => s.id === skillId);
   if (!skill) return <div className="mb-center"><p className="mb-dim">{skills.length ? <a href="/">{t("backToPath")}</a> : t("loading")}</p></div>;
-  const w = skill.widget;
   return (
     <article className="mb-lesson" key={skill.id}>
       <MathStudy title={skill.title} />
@@ -27,9 +34,7 @@ export function Lesson({ skillId, skills, testing }: { skillId: string; skills: 
         </section>
       )}
       <h2 className="mb-h2">{t("tryIt")}</h2>
-      {w.kind === "function" ? <FunctionWidget spec={w} tasks={skill.tasks} />
-        : w.kind === "fraction" ? <FractionWidget spec={w} tasks={skill.tasks} />
-        : <NumberLineWidget spec={w} tasks={skill.tasks} />}
+      <SkillWidget skill={skill} />
       <h2 className="mb-h2">{t("test")}</h2>
       {testing ? <Quiz skillId={skill.id} onDone={(_m, next) => navigate(next ? paths.learn(next.skill) : paths.mbpath())} />
         : <p><button type="button" className="la-btn pri" onClick={() => navigate(paths.learn(skill.id, true))}>{t("startTest")}</button></p>}
