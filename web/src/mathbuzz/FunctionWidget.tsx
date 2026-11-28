@@ -86,7 +86,11 @@ export function FunctionWidget({ spec, tasks }: { spec: Fn; tasks: Task[] }) {
     const b = board.current; if (!b || !host.current) return;
     const teal = css(host.current, "--teal", "#2c6b63");
     for (const d of dots.current) { try { b.removeObject?.(d); } catch { /* gone */ } }
-    dots.current = pts.map((p) => b.create("point", [p.x, p.y], { name: `${+p.x.toFixed(2)}, ${+p.y.toFixed(2)}`, fixed: true, size: 4, strokeColor: teal, fillColor: teal, highlight: false, label: { fontSize: 11, offset: [6, 8], strokeColor: teal } }));
+    // Labels sit beside the point, on the side away from the curve: a minimum (vertex of an upward parabola) is labelled below, everything else above.
+    dots.current = pts.map((p) => {
+      const isMin = p.kind === "vertex" && f(p.x + 0.05) > p.y && f(p.x - 0.05) > p.y;
+      return b.create("point", [p.x, p.y], { name: `${+p.x.toFixed(2)}, ${+p.y.toFixed(2)}`, fixed: true, size: 4, strokeColor: teal, fillColor: teal, highlight: false, label: { fontSize: 11, offset: [8, isMin ? 14 : -14], strokeColor: teal } });
+    });
     b.update();
   });
   // redraw when a slider moves
