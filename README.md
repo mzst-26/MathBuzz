@@ -1,15 +1,83 @@
 # MathBuzz
 
-MathBuzz is a free, open-source, local-first maths tutor for foundation-year and first-year students
-who "don't know what they don't know". It finds the gaps under your current work, then teaches the
-missing foundations in the order they depend on each other. Nothing you do leaves your computer.
+**A free, local-first maths tutor that finds the gaps under your current work and teaches the missing foundations first.**
 
-Built for the Build for Good hackathon, University of Plymouth. It is a fork of
-[Learn Anything](#credits).
+![MathBuzz home: "What do you want to learn?"](docs/screenshots/home.png)
+
+MathBuzz is for foundation-year and first-year students who "don't know what they don't know". Ask for any
+maths topic, or start from the built-in fundamentals course, and everything runs on your own computer.
+Nothing you do leaves it.
+
+Built for the Build for Good hackathon, University of Plymouth. It is a fork of [Learn Anything](#credits).
+
+## Features
+
+### One platform: fundamentals and any maths topic
+
+The home page is a single place. Type what you want to learn (maths only; other topics are politely refused) and a
+module is generated, or open **Maths fundamentals**, which is always first in the grid.
+
+![Module grid with Maths fundamentals first](docs/screenshots/modules.png)
+
+### A fundamentals course with interactive widgets and checked tests
+
+13 built-in units, from arithmetic to vectors. Each has an idea, an interactive widget (JSXGraph graphs with sliders and
+live goals, including 3D vector views), a worked example and a check. Answers are graded exactly by
+SymPy, in any equivalent form, and every question has worked steps. The optional placement check estimates what you
+already know.
+
+![Interactive quadratics lesson with sliders](docs/screenshots/lesson-2d.png)
+
+### AI recommends the fundamentals you are missing
+
+When a generated module builds on basics you have not covered, MathBuzz offers a short refresher from the
+fundamentals course before you start.
+
+![The "Build the foundations first?" suggestion](docs/screenshots/recommend.png)
+
+### Maths subject specialists that collaborate
+
+Six small fine-tuned models (Qwen3-0.6B with LoRA, about 400 MB each, run through Ollama): algebra, calculus,
+linear algebra, statistics, trigonometry and geometry. They work on a module together, and an expandable
+**Specialists** panel shows who did each step, including failures. Pick your own in the specialist picker.
+The specialists are trained but not yet at our quality bar (they were trained on only 10 to 25 examples each), so
+outlines and sections still use the default model and the specialists handle tutor and summary roles. See
+[docs/MATHBUZZ_TINY_MODELS.md](docs/MATHBUZZ_TINY_MODELS.md).
+
+![Specialists panel on a generated module](docs/screenshots/specialists.png)
+
+![Choose your maths specialist](docs/screenshots/picker.png)
+
+### Concept map
+
+56 concepts and 95 prerequisite links across the fundamentals course. Select a concept to see what it means and how
+well you know it.
+
+![Concept map of the fundamentals course](docs/screenshots/concept-map.png)
+
+### Study mode
+
+A timed, distraction-free session with a timer pill, an idle check and a summary, inherited from Learn Anything.
+
+![Study mode with the timer pill](docs/screenshots/study.png)
+
+### Live tutor, on the GPU when there is one
+
+Ask about the page you are on. The tutor shows a live stage line (which model, on GPU or CPU, and how long it has
+been working) before the answer streams in.
+
+![Tutor panel with its live stage line](docs/screenshots/tutor.png)
+
+### Also
+
+- **Local videos.** Pre-rendered Manim clips for some lessons (straight lines, quadratics, fractions); re-render with `tools/manim/render.sh`.
+- **Runs offline with one command.** `./start` installs what is missing, pulls the models and opens the app. After the first run no network is needed.
+- **Laptop guards.** No model under 4 GB of RAM, the model is skipped when memory or CPU is tight, one request at a time, half the CPU threads, unload after 2 idle minutes (see [Protecting your laptop](#protecting-your-laptop)).
+- English and Spanish interface.
 
 ## How it works
 
-1. **Placement diagnostic.** An adaptive test of 1 to 15 questions over a prerequisite skill graph
+1. **Placement diagnostic (optional).** An adaptive test of 1 to 15 questions over a prerequisite skill graph
    (about 12 foundation skills, from arithmetic to transformations of graphs). Bayesian Knowledge
    Tracing estimates what you already know. You can start with a goal, such as quadratics, or with
    no goal at all, in which case it places you across the whole graph. It stops early once each
@@ -136,14 +204,16 @@ This runs the backend tests with pytest and the interface tests with Vitest.
 
 ## Roadmap
 
-Maths subject specialists exist. Linear algebra and calculus are trained and run as `mathbuzz-tiny-*` Ollama models
-(about 400 MB each). Algebra, statistics and trigonometry have profiles but fall back to `qwen3:1.7b` until they are
-trained. Results are in [docs/MATHBUZZ_TINY_MODELS.md](docs/MATHBUZZ_TINY_MODELS.md). "Learn any maths topic" uses the
-Learn Anything module pipeline, with an expandable Specialists panel that shows who did each step.
+Six maths subject specialists are trained and run as `mathbuzz-tiny-*` Ollama models (Qwen3-0.6B LoRA, about 400 MB
+each): algebra, calculus, linear algebra, statistics, trigonometry and geometry. None meets the quality bar yet
+(10 to 25 training examples each; 33 to 100% valid output on 2 to 5 held-out prompts; 1.0 to 1.7 times faster than
+`qwen3:1.7b`), so more teacher data is the next step. Results are in
+[docs/MATHBUZZ_TINY_MODELS.md](docs/MATHBUZZ_TINY_MODELS.md). "Learn any maths topic" uses the Learn Anything module
+pipeline, with an expandable Specialists panel that shows who did each step.
 
 Not built yet:
 
-- pre-rendered Manim clips for explanations;
+- pre-rendered Manim clips for most lessons (3 exist);
 - more languages and more skills.
 
 ## Credits
