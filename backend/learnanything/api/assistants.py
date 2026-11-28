@@ -5,6 +5,7 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 
 from ..assistants import store
+from ..assistants import specialists
 from ..assistants.load import loadProfiles
 from ..assistants.views import assistantList
 from ..assistants.views import moduleView
@@ -105,7 +106,21 @@ async def setModuleAssistant(request):
     return JSONResponse(moduleView(moduleId, pick, stored.get("override") or {}))
 
 
+#the specialist models of a module, whether each is installed, and the log of who did what
+async def getSpecialists(request):
+    spaceId = request.path_params["spaceId"]
+    if not idPattern.match(spaceId):
+        return httpError(404, "Module not found")
+    ctx = request.app.state.ctx
+    events = specialists.readEvents(ctx.db, spaceId)
+    if events is None:
+        return httpError(404, "Module not found")
+    installed = getattr(ctx.router, "installed", [])
+    return JSONResponse({"specialists": specialists.roster(installed), "events": events})
+
+
 routes = [
+    Route("/api/spaces/{spaceId}/specialists", getSpecialists, methods=["GET"]),
     Route("/api/assistants", listAssistants, methods=["GET"]),
     Route("/api/modules/{moduleId}/assistant", getModuleAssistant, methods=["GET"]),
     Route("/api/modules/{moduleId}/assistant", setModuleAssistant, methods=["POST"]),

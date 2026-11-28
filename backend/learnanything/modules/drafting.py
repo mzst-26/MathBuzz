@@ -25,6 +25,7 @@ from .common import sectionMaxTokens
 from ..assistants.prompting import assistantRules
 from ..assistants.prompting import withRules
 from ..ai.planner import routeModels
+from ..assistants.specialists import runSpecialist
 from .grounding import catalogLines
 from .grounding import contextLines
 from .grounding import learnerLines
@@ -110,8 +111,16 @@ class SectionDrafting:
         messages[-1].content += extra
         models = routeModels(self.ctx.router, module.get("plan"), "section", "module")
         check = SectionCheck(s["kind"], lang)
-        d = await self.ctx.router.askJson("module", sectionDraftSchema, messages, check=check,
-                                          maxTokens=sectionMaxTokens, temperature=0.3, models=models)
+        title = s.get("heading") or s.get("nav") or unit["title"]
+        target = {"id": f"{unit['id']}/{s['id']}", "title": title, "unit": {"id": unit["id"], "title": unit["title"]}}
+        #a section is routed by its own heading together with its unit title
+        scoreText = f"{unit['title']} {title}"
+
+        async def call(route):
+            return await self.ctx.router.askJson("module", sectionDraftSchema, messages, check=check,
+                                                 maxTokens=sectionMaxTokens, temperature=0.3, models=route)
+
+        d = await runSpecialist(self.ctx, unit["space_id"], "section", target, models, call, unit["id"], scoreText)
         problems = await checkCode(d, False, self.ctx.sandbox)
         if not problems:
             return d
