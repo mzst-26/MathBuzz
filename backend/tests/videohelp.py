@@ -21,7 +21,7 @@ Q-learning updates action values towards the reward plus the discounted best nex
 
 
 #start a module from a short request and a notes file, return its id
-def createModule(client, text="I want to learn reinforcement learning for my coursework"):
+def createModule(client, text="I want to learn the probability and expected value maths of reinforcement learning"):
     files = [("files", ("rl.md", notes, "text/markdown"))]
     data = {"request": text, "prefs": json.dumps({"code_language": "python"})}
     r = client.post("/api/modules", data=data, files=files)
