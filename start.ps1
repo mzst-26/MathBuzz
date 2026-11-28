@@ -3,7 +3,8 @@
 #   .\start.cmd              set up (first run), start Ollama if needed, run the app, open the browser
 #   .\start.cmd --demo       run with a built-in stand-in model (no AI runtime needed)
 #   .\start.cmd --no-browser do not open a browser tab
-#   .\start.cmd --no-setup   skip the first run setup (it only installs Ollama if it is missing)
+#   .\start.cmd --no-setup   skip installing anything (Python/uv, Node.js, Ollama) and the first run setup
+#   .\start.cmd --check      print which prerequisites are missing and exit (installs nothing)
 #   .\start.cmd --test       run the automated tests
 #   .\start.cmd --get-voice [phonon|pocket|kokoro]   install a local natural voice
 #
@@ -12,7 +13,7 @@ $ErrorActionPreference = "Stop"
 Set-Location -Path $PSScriptRoot
 $Root = $PSScriptRoot
 
-$Demo = $false; $Pull = $false; $Test = $false; $Voice = $false; $NoSetup = $false
+$Demo = $false; $Pull = $false; $Test = $false; $Voice = $false; $NoSetup = $false; $Check = $false
 $AppArgs = @(); $VoiceArgs = @()
 if ($args -contains "--get-voice") {
   $Voice = $true
@@ -24,8 +25,9 @@ if ($args -contains "--get-voice") {
       "--pull" { $Pull = $true }
       "--test" { $Test = $true }
       "--no-setup" { $NoSetup = $true }
-      "-h" { Get-Content $PSCommandPath -TotalCount 12; exit 0 }
-      "--help" { Get-Content $PSCommandPath -TotalCount 12; exit 0 }
+      "--check" { $Check = $true }
+      "-h" { Get-Content $PSCommandPath -TotalCount 13; exit 0 }
+      "--help" { Get-Content $PSCommandPath -TotalCount 13; exit 0 }
       default { $AppArgs += $a }
     }
   }
@@ -34,6 +36,78 @@ if ($args -contains "--get-voice") {
 function Say($text) { Write-Host $text -ForegroundColor White }
 function Note($text) { Write-Host "  $text" }
 function Die($text) { Write-Host $text -ForegroundColor Red; exit 1 }
+
+# ---- 0. Prerequisites ------------------------------------------------------------------------
+# Nothing needs to be installed up front: detect what is missing, print it, then install it with winget
+# (choco as a fallback). A failed install prints the manual command and we carry on where we can
+# (no Ollama = built-in hints; no Node = fine when web\dist is prebuilt; no Python = we must stop later).
+function Have($name) { return [bool](Get-Command $name -ErrorAction SilentlyContinue) }
+# A fresh install is not on this window's PATH yet: re-read Machine+User PATH and keep uv's folder
+function Refresh-Path {
+  $machine = [Environment]::GetEnvironmentVariable("Path", "Machine")
+  $user = [Environment]::GetEnvironmentVariable("Path", "User")
+  $env:Path = "$user;$machine;$env:USERPROFILE\.local\bin;$env:LOCALAPPDATA\Programs\Ollama;$env:Path"
+}
+function Install-Pkg($wingetId, $chocoName) {
+  if (Have "winget") {
+    winget install -e --id $wingetId --accept-source-agreements --accept-package-agreements | Out-Host   # Out-Host keeps installer output out of the return value
+  } elseif ((Have "choco") -and $chocoName) {
+    choco install -y $chocoName | Out-Host
+  } else {
+    return $false
+  }
+  Refresh-Path
+  return $true
+}
+function Node-Ok {
+  if (-not ((Have "node") -and (Have "npm"))) { return $false }
+  $v = (& node -p "process.versions.node.split('.')[0]") 2>$null
+  return ([int]$v -ge 20)
+}
+$env:Path = "$env:USERPROFILE\.local\bin;$env:Path"
+$localOllamaExe = Join-Path $Root "data\runtimes\ollama\ollama.exe"
+if (Test-Path $localOllamaExe) { $env:Path = (Split-Path $localOllamaExe) + ";$env:Path" }
+
+# Node is only needed to build the web interface; a prebuilt web\dist usually makes it unnecessary.
+$NeedNode = -not (Test-Path (Join-Path $Root "web\dist\index.html"))
+$Needs = @("Python 3.11+ (via uv)"); $MissingItems = @()
+if (-not (Have "uv")) { $MissingItems += "Python 3.11+ (via uv)" }
+if ($NeedNode) { $Needs += "Node.js 20+"; if (-not (Node-Ok)) { $MissingItems += "Node.js 20+" } }
+if (-not $Demo) {
+  $Needs += "Ollama"
+  if (-not (Have "ollama") -and -not (Test-Path $localOllamaExe)) { $MissingItems += "Ollama" }
+}
+if ($MissingItems.Count -gt 0) {
+  Say ("MathBuzz needs: " + ($Needs -join ", ") + " - missing: " + ($MissingItems -join ", "))
+} else {
+  Say ("MathBuzz needs: " + ($Needs -join ", ") + " - missing: nothing, all present")
+}
+if ($Check) { exit 0 }   # dry run: report only
+
+if ((-not $NoSetup) -and ($MissingItems.Count -gt 0)) {
+  if ($MissingItems -contains "Python 3.11+ (via uv)") {
+    # uv gives us Python too: 'uv sync' downloads a managed Python when none is installed
+    Say "Installing uv (it provides Python)..."
+    try {
+      powershell -NoProfile -ExecutionPolicy Bypass -c "irm https://astral.sh/uv/install.ps1 | iex"
+      $env:Path = "$env:USERPROFILE\.local\bin;$env:Path"
+    } catch { }
+    if (-not (Have "uv")) { Note "Could not install uv. Run: powershell -c `"irm https://astral.sh/uv/install.ps1 | iex`"   (or install Python 3.11+ yourself)" }
+  }
+  if ($MissingItems -contains "Node.js 20+") {
+    Say "Installing Node.js..."
+    $ok = Install-Pkg "OpenJS.NodeJS.LTS" "nodejs-lts"
+    if ((-not $ok) -or (-not (Node-Ok))) { Note "Could not install Node.js. Run: winget install -e --id OpenJS.NodeJS.LTS   (or: choco install -y nodejs-lts)" }
+  }
+  if ($MissingItems -contains "Ollama") {
+    Say "Installing Ollama..."
+    $ok = Install-Pkg "Ollama.Ollama" "ollama"
+    # winget can exit non-zero for "already installed", so check for the files too
+    if ((-not $ok) -or ((-not (Have "ollama")) -and (-not (Test-Path (Join-Path $env:LOCALAPPDATA "Programs\Ollama\ollama.exe"))))) {
+      Note "Could not install Ollama. Run: winget install -e --id Ollama.Ollama   (or https://ollama.com/download). MathBuzz will use built-in hints."
+    }
+  }
+}
 
 # ---- 1. Python environment -------------------------------------------------------------------
 $Venv = Join-Path $Root ".venv"
@@ -94,25 +168,9 @@ if ($Test) {
 }
 
 # ---- first run setup -------------------------------------------------------------------------
-# No data\setup-done.json yet: install Ollama (the local AI runtime) if it is missing, then mark setup done.
-# Skipped with -Demo and -NoSetup. No Learn Anything starter set is downloaded.
+# Ollama is installed in step 0 now; this just marks the first run done. Skipped with -Demo and -NoSetup.
 $Marker = Join-Path $Root "data\setup-done.json"
 if ((-not $Demo) -and (-not $NoSetup) -and (-not (Test-Path $Marker))) {
-  Say "First run: setting up this computer..."
-  $localOllama = Join-Path $Root "data\runtimes\ollama\ollama.exe"
-  if ((-not (Get-Command ollama -ErrorAction SilentlyContinue)) -and (-not (Test-Path $localOllama))) {
-    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
-      Note "winget is not available. Install Ollama from https://ollama.com/download, then run start.cmd again."
-      exit 1
-    }
-    Say "Installing Ollama (winget)..."
-    winget install --id Ollama.Ollama -e --accept-source-agreements --accept-package-agreements
-    # winget can exit non-zero for "already installed" and PATH is not refreshed in this window, so check the files
-    $env:Path = "$env:LOCALAPPDATA\Programs\Ollama;$env:Path"
-    if ((-not (Get-Command ollama -ErrorAction SilentlyContinue)) -and (-not (Test-Path (Join-Path $env:LOCALAPPDATA "Programs\Ollama\ollama.exe")))) {
-      Die "Ollama could not be found after installing it. Open a new terminal and run start.cmd again, or install it from https://ollama.com/download."
-    }
-  }
   New-Item -ItemType Directory -Force -Path (Join-Path $Root "data") | Out-Null
   New-Item -ItemType File -Force -Path $Marker | Out-Null
 }
