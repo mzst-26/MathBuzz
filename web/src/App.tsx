@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { MapRoute } from "./module/ConceptMap";
 import { DashboardRoute } from "./module/Dashboard";
 import { GoalRoute } from "./module/GoalPage";
+import { MathBuzzApp } from "./mathbuzz/MathBuzzApp";
 import { Home } from "./module/Home";
 import { LearningRoute } from "./module/Learning";
 import { MaterialsRoute } from "./module/Materials";
@@ -32,6 +33,8 @@ export default function App() {
 
   switch (route.name) {
     case "home": return <Home />;
+    case "mathbuzz": return <MathBuzzApp />;
+    case "learn": return <MathBuzzApp skillId={route.skillId} />;
     case "import": return (
       <>
         <AppTop here="import" />
@@ -53,7 +56,7 @@ export default function App() {
     case "notfound": return (
       <>
         <AppTop here="Not found" />
-        <main id="main"><div className="page-head"><div className="wrap"><h1>Page not found</h1><p className="lead">There's nothing at {route.path}.</p><p><a href="/">Back to your modules</a></p></div></div></main>
+        <main id="main"><div className="page-head"><div className="wrap"><h1>Page not found</h1><p className="lead">There's nothing at {route.path}.</p><p><a href="/modules">Back to your modules</a></p></div></div></main>
       </>
     );
     default: {

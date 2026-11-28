@@ -1,0 +1,74 @@
+// The 3-question test after the widget: check, hint (with model caption), show answer after 2 wrong tries.
+import { useState } from "react";
+import { mb, type PathItem, type Question } from "./api";
+import { useLang } from "./i18n";
+import { M } from "./Math";
+
+interface Hint { hint: string; model: string; ms: number }
+export const ANSWER_EVT = "mb:answer";
+
+export function Quiz({ skillId, onDone }: { skillId: string; onDone: (mastery: number | null, next: PathItem | null) => void }) {
+  const { lang, t } = useLang();
+  const [qs, setQs] = useState<Question[] | null>(null);
+  const [i, setI] = useState(0);
+  const [val, setVal] = useState("");
+  const [wrong, setWrong] = useState(0);
+  const [ok, setOk] = useState<boolean | null>(null);
+  const [hint, setHint] = useState<Hint | null>(null);
+  const [shown, setShown] = useState("");
+  const [score, setScore] = useState(0);
+  const [fin, setFin] = useState<{ m: number | null; next: PathItem | null } | null>(null);
+  const [last, setLast] = useState<{ mastery: Record<string, number>; path: PathItem[] } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
+
+  const load = () => { setErr(false); mb.quiz(skillId, lang).then((r) => setQs(r.questions)).catch(() => setErr(true)); };
+  if (!qs && !err && !busy) { setBusy(true); load(); }
+  if (err) return <p className="mb-err">{t("error")} <button type="button" onClick={() => { setBusy(false); load(); }}>{t("retry")}</button></p>;
+  if (!qs) return <p className="mb-dim">{t("loading")}</p>;
+  if (fin) return (
+    <div className="mb-finish">
+      <h3>{t("done")}</h3>
+      <p>{t("score")}: <b>{score}/{qs.length}</b>{fin.m !== null && <> · {t("newMastery")}: <b>{Math.round(fin.m * 100)}%</b></>}</p>
+      {fin.m !== null && <div className="mb-mastery big"><i style={{ width: `${Math.round(fin.m * 100)}%` }} /></div>}
+      <p>{fin.next ? <button type="button" className="la-btn pri" onClick={() => onDone(fin.m, fin.next)}>{t("nextOnPath")}: {fin.next.title}</button>
+        : <button type="button" className="la-btn pri" onClick={() => onDone(fin.m, null)}>{t("backToPath")}</button>}</p>
+    </div>
+  );
+  const q = qs[i];
+  if (!q) return null;
+
+  const submit = async () => {
+    if (!val.trim() || ok) return;
+    const r = await mb.check(q.id, val.trim()).catch(() => null);
+    if (!r) { setErr(true); return; }
+    window.dispatchEvent(new Event(ANSWER_EVT));
+    setOk(r.correct); setLast(r);
+    if (r.correct) setScore((s) => s + 1); else setWrong((w) => w + 1);
+  };
+  const next = () => {
+    if (i + 1 < qs.length) { setI(i + 1); setVal(""); setWrong(0); setOk(null); setHint(null); setShown(""); return; }
+    const m = last ? last.mastery[skillId] ?? null : null;
+    setFin({ m, next: last?.path.find((p) => p.status === "next") ?? null });
+  };
+  const askHint = async () => { const h = await mb.hint(q.id, val, lang).catch(() => null); if (h) setHint(h); };
+  const reveal = async () => { const a = await mb.reveal(q.id).catch(() => null); if (a) setShown(a.answer); };
+
+  return (
+    <div className="mb-quiz">
+      <p className="mb-count">{t("question")} {i + 1} / {qs.length}</p>
+      <div className="mb-q small"><M tex={q.prompt} /></div>
+      <form className="mb-ans" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+        <input value={val} onChange={(e) => { setVal(e.target.value); if (ok === false) setOk(null); }} placeholder={t("answerPh")} aria-label={t("answerPh")} autoComplete="off" spellCheck={false} disabled={ok === true} />
+        {ok ? <button type="button" className="la-btn pri" onClick={next} autoFocus>{t("next")}</button> : <button type="submit" className="la-btn pri" disabled={!val.trim()}>{t("submit")}</button>}
+      </form>
+      <p className="mb-fb" aria-live="polite" data-fb={ok === null ? undefined : ok ? "ok" : "no"}>{ok === null ? "" : ok ? `✓ ${t("right")}` : `✗ ${t("wrong")}. ${t("tryAgain")}`}</p>
+      <div className="mb-quizacts">
+        {ok !== true && <button type="button" onClick={askHint}>{t("hint")}</button>}
+        {ok !== true && wrong >= 2 && !shown && <button type="button" onClick={reveal}>{t("showAnswer")}</button>}
+        {shown && <><span>{t("answerWas")}: <b><M tex={`$${shown}$`} /></b></span><button type="button" onClick={next}>{t("next")}</button></>}
+      </div>
+      {hint && <p className="mb-hint"><M tex={hint.hint} /><small>{hint.model} · {hint.ms} ms</small></p>}
+    </div>
+  );
+}

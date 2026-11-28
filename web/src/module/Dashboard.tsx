@@ -188,7 +188,7 @@ export function DashboardRoute() {
   if (!module) return <Loading />;
   const del = async () => {
     if (!confirm(`Delete “${module.title}” and everything in it (units, progress, files)? This can't be undone.`)) return;
-    try { await mapi.remove(moduleId); navigate("/"); } catch (e) { setErr(errText(e)); }
+    try { await mapi.remove(moduleId); navigate(paths.home()); } catch (e) { setErr(errText(e)); }
   };
   return <>{err && <p className="warn">{err}</p>}<DashboardView m={module} onDelete={del} /></>;
 }
