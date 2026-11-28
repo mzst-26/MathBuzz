@@ -79,3 +79,7 @@ body.study-mode .mb-main{padding-top:56px}
 .mb-fbsec ol{margin:0;padding-left:1.4rem;display:grid;gap:10px;line-height:1.6}
 .mb-quiz{max-width:40rem}
 .mb-clip video{display:block;width:100%;max-width:56rem;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:var(--bg2)}
+.mb-topic{max-width:40rem;margin:2rem auto 0}.mb-topic h2{font-size:1.125rem;margin:0 0 .75rem}
+.mb-chips{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.mb-chip{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.875rem;color:inherit;text-decoration:none}
+.mb-chip:hover{background:var(--bg2)}

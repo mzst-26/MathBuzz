@@ -29,9 +29,12 @@ interface Props {
   sys: SystemInfo | null;
   prefsApi?: PrefsApi;
   onCreated?: (id: string) => void;
+  /** a subject scope sent with the request (MathBuzz sends "maths"), and the example requests to suggest */
+  subject?: string;
+  examples?: readonly string[];
 }
 
-export function CreateForm({ sys, prefsApi, onCreated = (id) => navigate(paths.dashboard(id)) }: Props) {
+export function CreateForm({ sys, prefsApi, onCreated = (id) => navigate(paths.dashboard(id)), subject, examples = EXAMPLES }: Props) {
   const [step, setStep] = useState<1 | 2>(1);
   const [text, setText] = useState("");
   const [files, setFiles] = useState<File[]>([]);
@@ -67,7 +70,7 @@ export function CreateForm({ sys, prefsApi, onCreated = (id) => navigate(paths.d
     if (!ready()) { setStep(1); return; }
     setBusy(true); setErr("");
     try {
-      const { id } = await mapi.create(text.trim() || `Learn from: ${files.map((f) => f.name).join(", ")}`, files, buildPrefs(lang, level, deadline, learning));
+      const { id } = await mapi.create(text.trim() || `Learn from: ${files.map((f) => f.name).join(", ")}`, files, { ...buildPrefs(lang, level, deadline, learning), ...(subject ? { subject } : {}) });
       onCreated(id);
     } catch (e2) {
       setErr(errText(e2, "Couldn't start the module."));
@@ -115,7 +118,7 @@ export function CreateForm({ sys, prefsApi, onCreated = (id) => navigate(paths.d
           {err && <p className="warn" role="alert">{err}</p>}
           {!text && !files.length && (
             <div className="la-examples"><span className="small mute">Try</span>
-              {EXAMPLES.map((x) => <button key={x} type="button" onClick={() => setText(x)}>{x}</button>)}
+              {examples.map((x) => <button key={x} type="button" onClick={() => setText(x)}>{x}</button>)}
             </div>
           )}
         </div>

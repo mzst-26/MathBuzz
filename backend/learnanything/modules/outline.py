@@ -28,6 +28,7 @@ from . import common
 from .common import cleanLang
 from .common import hasContent
 from .common import profileOf
+from .common import scoped
 from .page import PageBuilder
 from .page import checkPage
 from ..assistants.prompting import assistantRules
@@ -71,7 +72,7 @@ class OutlineWriter:
                              (unit["space_id"], unit["goal_ids_json"])):
             goals.append(g["title"])
         module = {"title": sp["title"], "level": prof.get("level", "unknown"),
-                  "goal": prof.get("request") or sp["goal"], "goals": goals, "other_units": self.otherUnits(unit),
+                  "goal": scoped(prof.get("request") or sp["goal"], prof.get("prefs")), "goals": goals, "other_units": self.otherUnits(unit),
                   "plan": prof.get("plan")}
         learner = Learner(self.db)
         concepts = []

@@ -298,3 +298,11 @@ class TestJourney(AppTestCase, unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMathsScope(unittest.TestCase):
+
+    def testScopedOnlyForMaths(self):
+        from learnanything.modules.common import scoped
+        self.assertIn("foundation-year maths", scoped("fractions", {"subject": "maths"}))
+        self.assertEqual(scoped("fractions", {}), "fractions")

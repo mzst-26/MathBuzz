@@ -31,6 +31,7 @@ from .common import cleanLang
 from .common import levels
 from .common import parseDue
 from .common import profileOf
+from .common import scoped
 
 log = logging.getLogger("learnanything.modules")
 
@@ -130,6 +131,9 @@ class BlueprintBuild:
         if not request and not files:
             raise ModuleError("Say what you want to learn, or attach some material.")
         clean = cleanPrefs(prefs)
+        #the one subject scope there is, set by MathBuzz: prompts then speak to a foundation-year maths student
+        if str((prefs or {}).get("subject", "")).lower() == "maths":
+            clean["subject"] = "maths"
         first = request
         if not first:
             names = []
@@ -224,7 +228,7 @@ class BlueprintBuild:
         check = BlueprintCheck(len(docs), prof.get("request") or sp["goal"] or "", "\n".join(evidence),
                                prof.get("prefs", {}).get("deadline", ""))
         plan = prof.get("plan")
-        messages = blueprintMessages(request, prof.get("prefs", {}), docs, datetime.date.today().isoformat())
+        messages = blueprintMessages(scoped(request, prof.get("prefs", {})), prof.get("prefs", {}), docs, datetime.date.today().isoformat())
         messages = withRules(messages, assistantRules(self.db, sp["id"], "blueprint"))
         messages[-1].content += unitBudgetText(plan)
         models = routeModels(self.ctx.router, plan, "blueprint", "module")
