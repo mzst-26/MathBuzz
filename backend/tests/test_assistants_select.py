@@ -19,7 +19,7 @@ realCases = [
     ("Year 9 history WW1 causes", [], "humanities", None, None),
     ("IELTS writing task 2", [], "writing", None, "exam"),
     ("Learn Python from scratch", [], "programming", None, None),
-    ("calculus: derivatives and integrals", [], "maths", None, None),
+    ("calculus: derivatives and integrals", [], "calculus", None, None),
     ("GCSE physics forces and motion", [], "physics", None, "exam"),
     ("photosynthesis and respiration in plants", [], "biology", None, None),
     ("Japanese for beginners, JLPT N5", [], "languages", None, "exam"),
@@ -31,7 +31,7 @@ realCases = [
     ("SQL joins and queries", [], "databases", None, None),
     ("organic chemistry reaction mechanisms", [], "chemistry", None, None),
     ("Newton's laws and momentum", [], "physics", None, None),
-    ("linear algebra and eigenvalues", [], "maths", None, None),
+    ("linear algebra and eigenvalues", [], "linear-algebra", None, None),
     ("Data structures and algorithms in Java", [], "algorithms", None, None),
     ("French conversation practice, I am B1", [], "languages", None, None),
     ("Cell biology: mitosis and meiosis", [], "biology", None, None),
@@ -172,6 +172,16 @@ class TestExamOverlay(unittest.TestCase):
         self.assertIsNone(pick["overlay"])
 
 
+class TestSpecialistChildren(unittest.TestCase):
+
+    #an eigen question goes to the linear algebra specialist, a test question to statistics
+    def testEigenAndHypothesis(self):
+        eigen = select.pickProfile("Eigenvalues and eigenvectors", "", [], [])
+        self.assertEqual(eigen["primary"], "linear-algebra")
+        hypothesis = select.pickProfile("Hypothesis testing", "", [], [])
+        self.assertEqual(hypothesis["primary"], "statistics")
+
+
 class TestOverride(unittest.TestCase):
 
     #the students choice wins and keeps the scores for the why line
@@ -184,9 +194,9 @@ class TestOverride(unittest.TestCase):
     #auto keeps the automatic pick, an unknown id is ignored
     def testOverrideAuto(self):
         auto = select.pickProfile("calculus", "", [], [], override={"profile": "auto"})
-        self.assertEqual(auto["primary"], "maths")
+        self.assertEqual(auto["primary"], "calculus")
         unknown = select.pickProfile("calculus", "", [], [], override={"profile": "astrology"})
-        self.assertEqual(unknown["primary"], "maths")
+        self.assertEqual(unknown["primary"], "calculus")
 
     #the student can switch the exam coach on or off and drop or set the secondary
     def testOverrideExamAndSecondary(self):

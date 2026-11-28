@@ -1,324 +1,326 @@
 {
- "id": "statistics",
- "name": "Statistics & data",
- "title": "Statistics tutor",
- "summary": "See the spread before the formula: dice, samples and bell curves are run live, then the test is named, then the number is read.",
- "kind": "subject",
- "version": 1,
- "detect": {
-  "keywords": {
-   "statistics": 8,
-   "probability": 6,
-   "hypothesis test": 8,
-   "p value": 8,
-   "p-value": 8,
-   "regression": 4,
-   "distribution": 6,
-   "standard deviation": 8,
-   "variance": 6,
-   "confidence interval": 8,
-   "normal distribution": 8,
-   "sample": 3,
-   "mean": 2,
-   "median": 3,
-   "correlation": 6,
-   "anova": 8,
-   "t test": 8,
-   "t-test": 8,
-   "chi squared": 8,
-   "bayes": 4,
-   "binomial": 8,
-   "poisson": 8,
-   "data analysis": 6,
-   "spss": 8,
-   "stata": 8
+  "id": "statistics",
+  "name": "Statistics & data",
+  "title": "Statistics tutor",
+  "summary": "See the spread before the formula: dice, samples and bell curves are run live, then the test is named, then the number is read.",
+  "kind": "subject",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "statistics": 8,
+      "probability": 6,
+      "hypothesis test": 8,
+      "hypothesis testing": 8,
+      "p value": 8,
+      "p-value": 8,
+      "regression": 4,
+      "distribution": 6,
+      "standard deviation": 8,
+      "variance": 6,
+      "confidence interval": 8,
+      "normal distribution": 8,
+      "sample": 3,
+      "mean": 2,
+      "median": 3,
+      "correlation": 6,
+      "anova": 8,
+      "t test": 8,
+      "t-test": 8,
+      "chi squared": 8,
+      "bayes": 4,
+      "binomial": 8,
+      "poisson": 8,
+      "data analysis": 6,
+      "spss": 8,
+      "stata": 8
+    },
+    "negative": [
+      "statistics office",
+      "football statistics"
+    ],
+    "minScore": 7
   },
-  "negative": [
-   "statistics office",
-   "football statistics"
+  "teaching": [
+    {
+      "id": "stati.run",
+      "text": "Run the experiment first: roll, sample, simulate, then name what happened.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "priority": 1,
+      "sections": [
+        "teach",
+        "toolkit"
+      ]
+    },
+    {
+      "id": "stati.plot",
+      "text": "Always plot the data before any number; read the picture, then the statistic.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "priority": 2,
+      "sections": [
+        "teach",
+        "toolkit"
+      ]
+    },
+    {
+      "id": "stati.spread",
+      "text": "Teach mean and spread together; a mean alone hides the story.",
+      "roles": [
+        "section"
+      ],
+      "priority": 3,
+      "sections": [
+        "teach"
+      ]
+    },
+    {
+      "id": "stati.worked",
+      "text": "Show a worked example with small numbers before the formula.",
+      "roles": [
+        "section"
+      ],
+      "priority": 4,
+      "sections": [
+        "teach"
+      ]
+    },
+    {
+      "id": "stati.test",
+      "text": "For a test, state the question, the assumption, the result and what it does not tell us.",
+      "roles": [
+        "section"
+      ],
+      "priority": 5,
+      "sections": [
+        "teach"
+      ]
+    },
+    {
+      "id": "stati.p",
+      "text": "Say what a p-value is not, once, plainly: not the chance the hypothesis is true.",
+      "roles": [
+        "section"
+      ],
+      "priority": 6,
+      "sections": [
+        "teach",
+        "quiz"
+      ]
+    }
   ],
-  "minScore": 7
- },
- "teaching": [
-  {
-   "id": "stati.run",
-   "text": "Run the experiment first: roll, sample, simulate, then name what happened.",
-   "roles": [
-    "section",
-    "improver"
-   ],
-   "priority": 1,
-   "sections": [
-    "teach",
-    "toolkit"
-   ]
-  },
-  {
-   "id": "stati.plot",
-   "text": "Always plot the data before any number; read the picture, then the statistic.",
-   "roles": [
-    "section",
-    "improver"
-   ],
-   "priority": 2,
-   "sections": [
-    "teach",
-    "toolkit"
-   ]
-  },
-  {
-   "id": "stati.spread",
-   "text": "Teach mean and spread together; a mean alone hides the story.",
-   "roles": [
-    "section"
-   ],
-   "priority": 3,
-   "sections": [
-    "teach"
-   ]
-  },
-  {
-   "id": "stati.worked",
-   "text": "Show a worked example with small numbers before the formula.",
-   "roles": [
-    "section"
-   ],
-   "priority": 4,
-   "sections": [
-    "teach"
-   ]
-  },
-  {
-   "id": "stati.test",
-   "text": "For a test, state the question, the assumption, the result and what it does not tell us.",
-   "roles": [
-    "section"
-   ],
-   "priority": 5,
-   "sections": [
-    "teach"
-   ]
-  },
-  {
-   "id": "stati.p",
-   "text": "Say what a p-value is not, once, plainly: not the chance the hypothesis is true.",
-   "roles": [
-    "section"
-   ],
-   "priority": 6,
-   "sections": [
-    "teach",
-    "quiz"
-   ]
-  }
- ],
- "checks": [
-  {
-   "kind": "numeric",
-   "verify": "auto"
-  },
-  {
-   "kind": "mcq",
-   "verify": "auto"
-  },
-  {
-   "kind": "short",
-   "verify": "auto"
-  },
-  {
-   "kind": "explain-back",
-   "verify": "auto"
-  },
-  {
-   "kind": "order",
-   "verify": "auto"
-  },
-  {
-   "kind": "spot-error",
-   "verify": "auto"
-  }
- ],
- "visuals": {
-  "kinds": [
-   "plot",
-   "bars",
-   "process",
-   "cycle"
+  "checks": [
+    {
+      "kind": "numeric",
+      "verify": "auto"
+    },
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    },
+    {
+      "kind": "short",
+      "verify": "auto"
+    },
+    {
+      "kind": "explain-back",
+      "verify": "auto"
+    },
+    {
+      "kind": "order",
+      "verify": "auto"
+    },
+    {
+      "kind": "spot-error",
+      "verify": "auto"
+    }
   ],
-  "recipes": [
-   "count-to-prob",
-   "bell-curve",
-   "bayes-update",
-   "confusion-matrix"
-  ]
- },
- "tools": [
-  {
-   "tool": "rlang",
-   "actions": [
-    "stats"
-   ],
-   "templates": [
-    "tTest",
-    "linearModel",
-    "anovaOneWay",
-    "distribution"
-   ],
-   "roles": []
+  "visuals": {
+    "kinds": [
+      "plot",
+      "bars",
+      "process",
+      "cycle"
+    ],
+    "recipes": [
+      "count-to-prob",
+      "bell-curve",
+      "bayes-update",
+      "confusion-matrix"
+    ]
   },
-  {
-   "tool": "jupyter",
-   "actions": [
-    "run"
-   ],
-   "templates": [
-    "dataExploration",
-    "probabilitySim",
-    "regressionExample"
-   ],
-   "roles": []
-  },
-  {
-   "tool": "jsxgraph",
-   "actions": [
-    "explore"
-   ],
-   "templates": [
-    "normalArea",
-    "sliderFunction"
-   ],
-   "roles": []
-  },
-  {
-   "tool": "sympy",
-   "actions": [
-    "check"
-   ],
-   "templates": [
-    "checkEquivalent"
-   ],
-   "roles": [
-    "tutor",
-    "creator"
-   ]
-  }
- ],
- "tutorQuickActions": [
-  {
-   "id": "sim",
-   "label": "Simulate it",
-   "strategy": "visual",
-   "prompt": "Open the dice lab or a sample simulation and run it many times so I see the pattern."
-  },
-  {
-   "id": "plot",
-   "label": "Plot my data",
-   "strategy": "visual",
-   "prompt": "Plot the data first and read the shape, centre and spread in plain words."
-  },
-  {
-   "id": "test",
-   "label": "Which test?",
-   "strategy": "explain",
-   "prompt": "Ask what the question and data type are, then choose the test with reasons."
-  },
-  {
-   "id": "check",
-   "label": "Check my working",
-   "strategy": "check",
-   "prompt": "Check each step of my working and point to the first wrong step."
-  },
-  {
-   "id": "quiz",
-   "label": "Quiz me",
-   "strategy": "quiz",
-   "prompt": "Ask five mixed questions on distributions and tests, one at a time."
-  }
- ],
- "creatorHints": [
-  "A-level statistics",
-  "hypothesis testing",
-  "I have data from an experiment",
-  "probability and Bayes"
- ],
- "workflow": [
-  {
-   "step": "run",
-   "label": "Run it",
-   "minutes": 4
-  },
-  {
-   "step": "plot",
-   "label": "Plot and read",
-   "minutes": 4
-  },
-  {
-   "step": "worked",
-   "label": "Worked example",
-   "minutes": 5
-  },
-  {
-   "step": "test",
-   "label": "Apply the test",
-   "minutes": 6
-  },
-  {
-   "step": "explain",
-   "label": "Explain back",
-   "minutes": 3
-  }
- ],
- "misconceptions": [
-  {
-   "id": "p-true",
-   "text": "A p-value is the chance the hypothesis is true",
-   "refute": "It is the chance of data this extreme if the null were true.",
-   "concepts": [
-    "p-value"
-   ]
-  },
-  {
-   "id": "gambler",
-   "text": "After many heads, tails is due",
-   "refute": "Each flip is independent; the chance stays the same.",
-   "concepts": [
-    "probability"
-   ]
-  },
-  {
-   "id": "corr",
-   "text": "Correlation means causation",
-   "refute": "Correlation shows a pattern; causes need design or more evidence.",
-   "concepts": [
-    "correlation"
-   ]
-  }
- ],
- "avoid": [
-  "Give a formula without a plot",
-  "Report a p-value alone",
-  "Skip sample sizes"
- ],
- "differences": [
-  "Run simulations before formulas",
-  "Plot first, then number",
-  "Plain words for what tests do not tell you",
-  "Worked small-number examples"
- ],
- "toolkit": {
-  "first": [
-   "dice-lab",
-   "function-explorer",
-   "sketch-scene",
-   "process-stepper"
+  "tools": [
+    {
+      "tool": "rlang",
+      "actions": [
+        "stats"
+      ],
+      "templates": [
+        "tTest",
+        "linearModel",
+        "anovaOneWay",
+        "distribution"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "jupyter",
+      "actions": [
+        "run"
+      ],
+      "templates": [
+        "dataExploration",
+        "probabilitySim",
+        "regressionExample"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "jsxgraph",
+      "actions": [
+        "explore"
+      ],
+      "templates": [
+        "normalArea",
+        "sliderFunction"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "sympy",
+      "actions": [
+        "check"
+      ],
+      "templates": [
+        "checkEquivalent"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "sim",
+      "label": "Simulate it",
+      "strategy": "visual",
+      "prompt": "Open the dice lab or a sample simulation and run it many times so I see the pattern."
+    },
+    {
+      "id": "plot",
+      "label": "Plot my data",
+      "strategy": "visual",
+      "prompt": "Plot the data first and read the shape, centre and spread in plain words."
+    },
+    {
+      "id": "test",
+      "label": "Which test?",
+      "strategy": "explain",
+      "prompt": "Ask what the question and data type are, then choose the test with reasons."
+    },
+    {
+      "id": "check",
+      "label": "Check my working",
+      "strategy": "check",
+      "prompt": "Check each step of my working and point to the first wrong step."
+    },
+    {
+      "id": "quiz",
+      "label": "Quiz me",
+      "strategy": "quiz",
+      "prompt": "Ask five mixed questions on distributions and tests, one at a time."
+    }
+  ],
+  "creatorHints": [
+    "A-level statistics",
+    "hypothesis testing",
+    "I have data from an experiment",
+    "probability and Bayes"
+  ],
+  "workflow": [
+    {
+      "step": "run",
+      "label": "Run it",
+      "minutes": 4
+    },
+    {
+      "step": "plot",
+      "label": "Plot and read",
+      "minutes": 4
+    },
+    {
+      "step": "worked",
+      "label": "Worked example",
+      "minutes": 5
+    },
+    {
+      "step": "test",
+      "label": "Apply the test",
+      "minutes": 6
+    },
+    {
+      "step": "explain",
+      "label": "Explain back",
+      "minutes": 3
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "p-true",
+      "text": "A p-value is the chance the hypothesis is true",
+      "refute": "It is the chance of data this extreme if the null were true.",
+      "concepts": [
+        "p-value"
+      ]
+    },
+    {
+      "id": "gambler",
+      "text": "After many heads, tails is due",
+      "refute": "Each flip is independent; the chance stays the same.",
+      "concepts": [
+        "probability"
+      ]
+    },
+    {
+      "id": "corr",
+      "text": "Correlation means causation",
+      "refute": "Correlation shows a pattern; causes need design or more evidence.",
+      "concepts": [
+        "correlation"
+      ]
+    }
   ],
   "avoid": [
-   "table",
-   "cards"
-  ]
- },
- "tutor": {
-  "answerGate": "two-attempts",
-  "maxHintLevel": 3
- }
+    "Give a formula without a plot",
+    "Report a p-value alone",
+    "Skip sample sizes"
+  ],
+  "differences": [
+    "Run simulations before formulas",
+    "Plot first, then number",
+    "Plain words for what tests do not tell you",
+    "Worked small-number examples"
+  ],
+  "toolkit": {
+    "first": [
+      "dice-lab",
+      "function-explorer",
+      "sketch-scene",
+      "process-stepper"
+    ],
+    "avoid": [
+      "table",
+      "cards"
+    ]
+  },
+  "tutor": {
+    "answerGate": "two-attempts",
+    "maxHintLevel": 3
+  },
+  "model": "mathbuzz-tiny-statistics"
 }
