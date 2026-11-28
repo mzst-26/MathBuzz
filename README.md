@@ -28,6 +28,8 @@ already know.
 
 ![Interactive quadratics lesson with sliders](docs/screenshots/lesson-2d.png)
 
+![Interactive 3D vectors lesson](docs/screenshots/lesson-3d.png)
+
 ### AI recommends the fundamentals you are missing
 
 When a generated module builds on basics you have not covered, MathBuzz offers a short refresher from the
