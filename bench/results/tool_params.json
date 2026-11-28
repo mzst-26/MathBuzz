@@ -1,0 +1,225 @@
+[
+ {
+  "model": "mathbuzz-tiny-calculus",
+  "schema": "old",
+  "request": "Show how y = 2x + 1 is the line y = x st",
+  "valid": false,
+  "right": false,
+  "error": "The model could not produce a valid ToolParams: params: Additional properties are not allowed ('description', 'h', 'hStart', 'k', 'title', 'type', 'x0', 'xRange' were unexpected); function: '2x+1' is ",
+  "ms": 6034,
+  "calls": 2
+ },
+ {
+  "model": "mathbuzz-tiny-calculus",
+  "schema": "old",
+  "request": "Solve 3x - 4 = 11 step by step.",
+  "valid": false,
+  "right": false,
+  "error": "The model could not produce a valid ToolParams: params: steps.0: '3x - 4 = 11' is not of type 'object'; steps.1: '3x = 15' is not of type 'object'; steps.2: 'x = 5' is not of type 'object'",
+  "ms": 1738,
+  "calls": 2
+ },
+ {
+  "model": "mathbuzz-tiny-calculus",
+  "schema": "old",
+  "request": "Two coin flips: the probability of two h",
+  "valid": false,
+  "right": false,
+  "error": "The model could not produce a valid ToolParams: params: Additional properties are not allowed ('label', 'p' were unexpected); first.0: 'Rain' is not of type 'object'; first.1: 'Dry' is not of type 'ob",
+  "ms": 2366,
+  "calls": 2
+ },
+ {
+  "model": "mathbuzz-tiny-calculus",
+  "schema": "old",
+  "request": "The area under y = x^2 from 0 to 2 with ",
+  "valid": false,
+  "right": false,
+  "error": "The model could not produce a valid ToolParams: params: nList.0: '2' is not of type 'integer'; nList.1: '4' is not of type 'integer'; nList.2: '8' is not of type 'integer'; nList.3: '32' is not of typ",
+  "ms": 2915,
+  "calls": 2
+ },
+ {
+  "model": "mathbuzz-tiny-calculus",
+  "schema": "old",
+  "request": "Adding the vectors (2, 1) and (1, 3).",
+  "valid": false,
+  "right": false,
+  "error": "The model could not produce a valid ToolParams: params: Additional properties are not allowed ('a', 'b', 'function', 'h', 'k', 'matrix', 'params', 'showEigen', 'template', 'title', 'type', 'xRange' we",
+  "ms": 5499,
+  "calls": 2
+ },
+ {
+  "model": "mathbuzz-tiny-calculus",
+  "schema": "old",
+  "request": "The tangent to y = x^2 at x = 1.",
+  "valid": false,
+  "right": false,
+  "error": "The model could not produce a valid ToolParams: params: Additional properties are not allowed ('a', 'b', 'h', 'k', 'method', 'nList' were unexpected); polynomial.0: '' is not of type 'number'; xRange:",
+  "ms": 4963,
+  "calls": 2
+ },
+ {
+  "model": "mathbuzz-tiny-calculus",
+  "schema": "exact",
+  "request": "Show how y = 2x + 1 is the line y = x st",
+  "valid": true,
+  "right": true,
+  "ms": 1433,
+  "calls": 1
+ },
+ {
+  "model": "mathbuzz-tiny-calculus",
+  "schema": "exact",
+  "request": "Solve 3x - 4 = 11 step by step.",
+  "valid": true,
+  "right": true,
+  "ms": 2240,
+  "calls": 1
+ },
+ {
+  "model": "mathbuzz-tiny-calculus",
+  "schema": "exact",
+  "request": "Two coin flips: the probability of two h",
+  "valid": true,
+  "right": true,
+  "ms": 1286,
+  "calls": 1
+ },
+ {
+  "model": "mathbuzz-tiny-calculus",
+  "schema": "exact",
+  "request": "The area under y = x^2 from 0 to 2 with ",
+  "valid": true,
+  "right": false,
+  "ms": 847,
+  "calls": 1
+ },
+ {
+  "model": "mathbuzz-tiny-calculus",
+  "schema": "exact",
+  "request": "Adding the vectors (2, 1) and (1, 3).",
+  "valid": true,
+  "right": true,
+  "ms": 751,
+  "calls": 1
+ },
+ {
+  "model": "mathbuzz-tiny-calculus",
+  "schema": "exact",
+  "request": "The tangent to y = x^2 at x = 1.",
+  "valid": true,
+  "right": true,
+  "ms": 824,
+  "calls": 1
+ },
+ {
+  "model": "qwen3:1.7b",
+  "schema": "old",
+  "request": "Show how y = 2x + 1 is the line y = x st",
+  "valid": false,
+  "right": false,
+  "error": "The model could not produce a valid ToolParams: params: function: '2x + 1' is not one of ['x', 'x^2', 'x^3', '1/x', 'sin', 'cos', 'exp', 'ln', 'abs', 'sqrt']",
+  "ms": 3440,
+  "calls": 2
+ },
+ {
+  "model": "qwen3:1.7b",
+  "schema": "old",
+  "request": "Solve 3x - 4 = 11 step by step.",
+  "valid": true,
+  "right": true,
+  "ms": 2432,
+  "calls": 1
+ },
+ {
+  "model": "qwen3:1.7b",
+  "schema": "old",
+  "request": "Two coin flips: the probability of two h",
+  "valid": true,
+  "right": true,
+  "ms": 2349,
+  "calls": 1
+ },
+ {
+  "model": "qwen3:1.7b",
+  "schema": "old",
+  "request": "The area under y = x^2 from 0 to 2 with ",
+  "valid": true,
+  "right": true,
+  "ms": 1490,
+  "calls": 1
+ },
+ {
+  "model": "qwen3:1.7b",
+  "schema": "old",
+  "request": "Adding the vectors (2, 1) and (1, 3).",
+  "valid": true,
+  "right": true,
+  "ms": 1147,
+  "calls": 1
+ },
+ {
+  "model": "qwen3:1.7b",
+  "schema": "old",
+  "request": "The tangent to y = x^2 at x = 1.",
+  "valid": true,
+  "right": true,
+  "ms": 1894,
+  "calls": 2
+ },
+ {
+  "model": "qwen3:1.7b",
+  "schema": "exact",
+  "request": "Show how y = 2x + 1 is the line y = x st",
+  "valid": true,
+  "right": true,
+  "ms": 1763,
+  "calls": 1
+ },
+ {
+  "model": "qwen3:1.7b",
+  "schema": "exact",
+  "request": "Solve 3x - 4 = 11 step by step.",
+  "valid": true,
+  "right": true,
+  "ms": 3070,
+  "calls": 1
+ },
+ {
+  "model": "qwen3:1.7b",
+  "schema": "exact",
+  "request": "Two coin flips: the probability of two h",
+  "valid": true,
+  "right": true,
+  "ms": 2929,
+  "calls": 1
+ },
+ {
+  "model": "qwen3:1.7b",
+  "schema": "exact",
+  "request": "The area under y = x^2 from 0 to 2 with ",
+  "valid": true,
+  "right": true,
+  "ms": 2222,
+  "calls": 1
+ },
+ {
+  "model": "qwen3:1.7b",
+  "schema": "exact",
+  "request": "Adding the vectors (2, 1) and (1, 3).",
+  "valid": true,
+  "right": true,
+  "ms": 1578,
+  "calls": 1
+ },
+ {
+  "model": "qwen3:1.7b",
+  "schema": "exact",
+  "request": "The tangent to y = x^2 at x = 1.",
+  "valid": true,
+  "right": true,
+  "ms": 1836,
+  "calls": 1
+ }
+]
