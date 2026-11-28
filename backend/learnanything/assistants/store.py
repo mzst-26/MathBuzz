@@ -98,7 +98,8 @@ def moduleInputs(db, moduleId):
         prefs = {}
     request = profile.get("request") or row["goal"] or row["title"]
     return {"request": request, "subject": str(profile.get("subject") or ""), "units": units,
-            "headings": headings, "codeLanguage": str(prefs.get("code_language") or ""), "goals": goals}
+            "headings": headings, "codeLanguage": str(prefs.get("code_language") or ""), "goals": goals,
+            "mathsOnly": str(prefs.get("subject") or "").lower() == "maths"}
 
 
 #the assistant choice of a module, the stored override wins, a stored model pick settles an ambiguous one
@@ -108,7 +109,8 @@ def choiceForModule(db, moduleId, now=None):
         return None
     stored = readAssistant(db, moduleId) or {}
     pick = pickProfile(inputs["request"], inputs["subject"], inputs["units"], inputs["headings"],
-                       codeLanguage=inputs["codeLanguage"], goals=inputs["goals"], now=now)
+                       codeLanguage=inputs["codeLanguage"], goals=inputs["goals"], now=now,
+                       mathsOnly=inputs["mathsOnly"])
     auto = stored.get("auto")
     if pick["method"] == "ambiguous" and isinstance(auto, dict) and auto.get("primary"):
         pick["primary"] = auto["primary"]
@@ -123,7 +125,8 @@ async def settleAtBlueprint(router, db, moduleId):
     if inputs is None:
         return None
     pick = await pickWithModel(router, inputs["request"], inputs["subject"], inputs["units"], inputs["headings"],
-                               codeLanguage=inputs["codeLanguage"], goals=inputs["goals"])
+                               codeLanguage=inputs["codeLanguage"], goals=inputs["goals"],
+                               mathsOnly=inputs["mathsOnly"])
     auto = {"primary": pick["primary"], "secondary": pick["secondary"], "method": pick["method"]}
     updateAssistant(db, moduleId, "auto", auto)
     return choiceForModule(db, moduleId)

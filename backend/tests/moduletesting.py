@@ -15,7 +15,7 @@ A discount factor gamma between 0 and 1 makes later rewards count less, so the r
 ## Q-learning
 Q-learning updates action values towards the reward plus the discounted best next value.
 """
-defaultRequest = "I want to learn reinforcement learning for my coursework"
+defaultRequest = "I want to learn reinforcement learning maths for my coursework"
 
 
 #a new module through the api with the notes file unless files are given, returns its id

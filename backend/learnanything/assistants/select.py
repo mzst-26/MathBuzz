@@ -35,6 +35,13 @@ replacements = [("c++", " cpp "), ("c#", " csharp "), ("f#", " fsharp ")]
 wordPattern = re.compile(r"[a-z0-9]+")
 #keyword tables by profile id, built once
 tables = {}
+#MathBuzz: the only subject profiles a maths module may take, the first one is the fallback
+mathsProfiles = ("maths", "algebra", "calculus", "linear-algebra", "statistics", "trigonometry", "geometry")
+#a request with one of these words is a maths request even when no profile keyword matches
+mathsWordList = ("math", "maths", "mathematics", "equation", "number", "algebra", "calculus", "matrix", "matrices",
+                 "vector", "probability", "statistics", "graph", "function", "geometry", "trigonometry", "integral",
+                 "derivative", "proof", "fraction", "percentage", "ratio", "logarithm", "sequence", "series")
+mathsRejection = "MathBuzz only teaches maths. Try a maths topic, for example 'eigenvalues' or 'probability'."
 
 
 #a light plural stemmer so maths and math or chords and chord match
@@ -313,11 +320,30 @@ def applyOverride(pick, override, profiles):
     return pick
 
 
-#pick the profile of a module, deterministic, no model call
-def pickProfile(request, blueprintSubject, unitTitles, docHeadings, codeLanguage="", goals=None, override=None,
-                now=None, profiles=None):
+#true when the request is a maths one: a maths profile scores on it or it holds a maths word
+def mathsRequest(request, profiles=None):
     if profiles is None:
         profiles = loadProfiles()
+    sources = [{"texts": [request or ""], "weight": requestWeight, "cap": 1}]
+    for profileId in mathsProfiles:
+        profile = profiles.get(profileId)
+        if profile is not None and scoreProfile(profile, sources)[0] > 0:
+            return True
+    words = set(tokens(request))
+    for word in mathsWordList:
+        if stem(word) in words:
+            return True
+    return False
+
+
+#pick the profile of a module, deterministic, no model call
+def pickProfile(request, blueprintSubject, unitTitles, docHeadings, codeLanguage="", goals=None, override=None,
+                now=None, profiles=None, mathsOnly=False):
+    if profiles is None:
+        profiles = loadProfiles()
+    #a maths module only sees the maths profiles and the exam overlay, so no other subject can be picked
+    if mathsOnly:
+        profiles = {k: v for k, v in profiles.items() if k in mathsProfiles or v["kind"] == "overlay"}
     if now is None:
         now = time.time()
     sources = buildSources(request, blueprintSubject, unitTitles, docHeadings)
@@ -329,7 +355,11 @@ def pickProfile(request, blueprintSubject, unitTitles, docHeadings, codeLanguage
         why = topKeywords(allPoints[primary])
     pick = {"primary": primary, "secondary": secondary, "overlay": overlay, "method": method, "scores": scores,
             "why": why, "examWhy": examWhy, "candidates": candidates}
-    return applyOverride(pick, override, profiles)
+    pick = applyOverride(pick, override, profiles)
+    #the general fallback is not a maths profile, a maths module falls back to maths itself
+    if mathsOnly and pick["primary"] not in mathsProfiles:
+        pick["primary"] = mathsProfiles[0]
+    return pick
 
 
 #a lab unit or a unit with code concepts gets programming as its secondary
@@ -391,7 +421,7 @@ async def pickWithModel(router, request, blueprintSubject, unitTitles, docHeadin
         pick["method"] = "general"
         return pick
     chosen = answer.get("profile")
-    if chosen not in profiles:
+    if chosen not in profiles or (options.get("mathsOnly") and chosen not in mathsProfiles):
         pick["method"] = "general"
         return pick
     pick["primary"] = chosen
