@@ -26,3 +26,9 @@ distill/mathbuzz/results_*.json
 # manim
 tools/manim/.venv/
 tools/manim/media/
+
+# mathbuzz tiny models
+distill/mathbuzz-data/
+distill/mathbuzz-work/
+distill/mathbuzz-reports/
+~llama.cpp
