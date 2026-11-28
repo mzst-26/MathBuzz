@@ -2,6 +2,7 @@
 import asyncio
 import json
 import unittest
+import unittest.mock
 
 import httpx
 
@@ -90,7 +91,9 @@ async def collect(stream):
 class TestOllama(unittest.IsolatedAsyncioTestCase):
 
     #the schema, context size and think flag are sent, think only to models that can think
-    async def testSendsSchemaContextAndThinkOnlyWhenSupported(self):
+    #hardware options (GPU offload, threads) depend on this machine, so they are switched off here
+    @unittest.mock.patch("learnanything.ai.providers.computeOptions", return_value={})
+    async def testSendsSchemaContextAndThinkOnlyWhenSupported(self, _hw):
         server = OllamaServer()
         client = httpx.AsyncClient(base_url="http://ollama", transport=httpx.MockTransport(server.handle))
         provider = OllamaProvider("http://ollama", client=client)

@@ -121,6 +121,17 @@ def keepAlive():
     return "15m"
 
 
+#GPU offload and CPU threads from the detected hardware, never fatal: Ollama's own defaults are the fallback
+def computeOptions():
+    try:
+        from ..mathbuzz.guard import modelOptions
+        out = modelOptions()
+        out.pop("num_ctx", None)
+        return out
+    except Exception:
+        return {}
+
+
 #the native Ollama api, needed for num_ctx, think and keep_alive
 class OllamaProvider:
     name = "ollama"
@@ -190,6 +201,8 @@ class OllamaProvider:
             "options": {"temperature": opts.temperature, "num_ctx": opts.numCtx, "num_predict": opts.maxTokens},
             "keep_alive": keepAlive(),
         }
+        #every call, tutor included, offloads the model to the GPU when one is found and sizes CPU threads
+        body["options"].update(computeOptions())
         #the extra sampling options only when they are set
         if opts.topP is not None:
             body["options"]["top_p"] = opts.topP
