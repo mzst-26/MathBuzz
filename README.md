@@ -108,6 +108,10 @@ only network use is downloading the software and models on the first run.
 - **Local model:** Ollama serves the hint model on your computer.
 - **Contract:** the API and data shapes are described in `docs/MATHBUZZ_CONTRACT.md`.
 
+## Videos
+
+Lesson clips are Manim scenes in `tools/manim/clips.py`; re-render them with `tools/manim/render.sh` (needs `uv venv tools/manim/.venv && uv pip install --python tools/manim/.venv/bin/python manim`), which writes `web/public/mathbuzz/clips/<skill-id>.mp4`.
+
 ## Tests
 
 ```bash

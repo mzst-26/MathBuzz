@@ -77,3 +77,4 @@ body.study-mode .mb-main{padding-top:56px}
 .mb-fbsec p{margin:0 0 6px;line-height:1.6}.mb-fbsec small{color:var(--mute);font-size:.75rem}
 .mb-fbsec ol{margin:0;padding-left:1.4rem;display:grid;gap:10px;line-height:1.6}
 .mb-quiz{max-width:40rem}
+.mb-clip video{display:block;width:100%;max-width:56rem;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:var(--bg2)}

@@ -8,6 +8,9 @@ import { Quiz } from "./Quiz";
 import { FractionWidget, NumberLineWidget } from "./SimpleWidgets";
 import type { Skill } from "./api";
 
+// Skills that have a pre-rendered Manim clip in web/public/mathbuzz/clips/<id>.mp4.
+const CLIPS = ["straight-lines", "quadratics", "fractions"];
+
 export function Lesson({ skillId, skills, testing }: { skillId: string; skills: Skill[]; testing: boolean }) {
   const { t } = useLang();
   const skill = skills.find((s) => s.id === skillId);
@@ -17,6 +20,12 @@ export function Lesson({ skillId, skills, testing }: { skillId: string; skills: 
     <article className="mb-lesson" key={skill.id}>
       <MathStudy title={skill.title} />
       <header className="mb-lessonhead"><p className="mb-k">{t("idea")}</p><h1>{skill.title}</h1><p className="mb-idea"><M tex={skill.idea} /></p></header>
+      {CLIPS.includes(skill.id) && (
+        <section className="mb-clip">
+          <h2 className="mb-h2">{t("watch")}</h2>
+          <video controls muted playsInline preload="metadata" src={`/mathbuzz/clips/${skill.id}.mp4`} aria-label={`${t("watch")}: ${skill.title}`} />
+        </section>
+      )}
       <h2 className="mb-h2">{t("tryIt")}</h2>
       {w.kind === "function" ? <FunctionWidget spec={w} tasks={skill.tasks} />
         : w.kind === "fraction" ? <FractionWidget spec={w} tasks={skill.tasks} />
