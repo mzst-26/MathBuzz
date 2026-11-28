@@ -23,3 +23,7 @@ WORKLOG.md
 distill/mathbuzz/adapters/
 distill/mathbuzz/.venv/
 distill/mathbuzz/results_*.json
+
+# manim
+tools/manim/.venv/
+tools/manim/media/
