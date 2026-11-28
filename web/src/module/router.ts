@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 
 export type Route =
   | { name: "home" }
-  | { name: "mathbuzz" }
   | { name: "diagnostic" }
   | { name: "mbpath" }
   | { name: "learn"; skillId: string; test: boolean }
@@ -25,8 +24,8 @@ const dec = (s: string) => { try { return decodeURIComponent(s); } catch { retur
 /** Parse a pathname (no query or hash) into a route. */
 export function parseRoute(pathname: string): Route {
   const clean = pathname.replace(/\/{2,}/g, "/").replace(/\/+$/, "") || "/";
-  if (clean === "/" || clean === "/index.html") return { name: "mathbuzz" };
-  if (clean === "/modules") return { name: "home" };
+  if (clean === "/" || clean === "/index.html") return { name: "home" };
+  if (clean === "/modules") return { name: "redirect", to: "/" };
   const p = clean.split("/").slice(1).map(dec);
   if (clean === "/diagnostic") return { name: "diagnostic" };
   if (clean === "/path") return { name: "mbpath" };
@@ -52,7 +51,7 @@ export function parseRoute(pathname: string): Route {
 
 /** Build paths (always encoded). */
 export const paths = {
-  home: () => "/modules",
+  home: () => "/",
   mathbuzz: () => "/",
   learn: (skillId: string, test = false) => `/learn/${encodeURIComponent(skillId)}${test ? "/test" : ""}`,
   diagnostic: (goal?: string | null) => `/diagnostic${goal ? `?goal=${encodeURIComponent(goal)}` : ""}`,

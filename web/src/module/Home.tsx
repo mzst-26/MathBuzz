@@ -89,6 +89,18 @@ export function SystemLine({ sys, failed }: { sys: SystemInfo | null; failed: bo
   );
 }
 
+const FUNDAMENTALS_ID = "fundamentals";
+const FUNDAMENTALS_CARD: ModuleCard = {
+  id: FUNDAMENTALS_ID, title: "Maths fundamentals", subtitle: "Start here: numbers, algebra, graphs — interactive", lead: "",
+  status: "ready", units_total: 0, units_studied: 0, concepts_total: 0, concepts_mastered: 0, next_deadline: null, updated_at: 0,
+};
+
+/** Fundamentals always first: the real module when it exists, else a placeholder linking to it. */
+export function withFundamentals(cards: ModuleCard[]): ModuleCard[] {
+  const real = cards.find((c) => c.id === FUNDAMENTALS_ID);
+  return [real ?? FUNDAMENTALS_CARD, ...cards.filter((c) => c.id !== FUNDAMENTALS_ID)];
+}
+
 export function Home() {
   const [cards, setCards] = useState<ModuleCard[] | null>(null);
   const [sys, setSys] = useState<SystemInfo | null>(null);
@@ -105,14 +117,15 @@ export function Home() {
     return () => { alive = false; clearInterval(t); };
   }, []);
 
-  const has = !!cards?.length;
+  const list = cards === null ? null : withFundamentals(cards);
+  const has = true;
   const modules = (
     <section className="sec" id="modules" data-title="Your modules" key="modules"><div className="wrap">
       <div className="la-sec-head"><h2>{has ? "Continue learning" : "Your modules"}</h2>
-        {has && <p className="la-sec-sum">{cards!.length} {cards!.length === 1 ? "module" : "modules"} on this computer</p>}</div>
+        {has && <p className="la-sec-sum">{list!.length} {list!.length === 1 ? "module" : "modules"} on this computer</p>}</div>
       <div>
-        {cards === null ? <p className="small mute">Loading…</p> : has ? (
-          <div className="cards la-mcards">{cards.map((c) => <ModuleCardView key={c.id} c={c} onChanged={() => setCards((l) => (l ?? []).filter((x) => x.id !== c.id))} />)}</div>
+        {list === null ? <p className="small mute">Loading…</p> : has ? (
+          <div className="cards la-mcards">{list.map((c) => <ModuleCardView key={c.id} c={c} onChanged={() => setCards((l) => (l ?? []).filter((x) => x.id !== c.id))} />)}</div>
         ) : <p className="mute">No modules yet.</p>}
       </div>
     </div></section>
@@ -120,6 +133,7 @@ export function Home() {
   const create = (
     <section className="sec" id="create" data-title="Create a module" key="create"><div className="wrap">
       <CreateForm sys={sys} />
+      <p className="small mute la-placement"><a href={paths.diagnostic()}>Not sure of your level? Optional 2-minute check</a></p>
       <SystemLine sys={sys} failed={sysFailed} />
     </div></section>
   );
@@ -137,8 +151,8 @@ export function Home() {
           </div>
         </div></div>
 
-        {/* returning learners continue first; a first visit starts with the form */}
-        {has ? [modules, create] : [create, modules]}
+        {/* the create box leads; the module grid (fundamentals first) follows */}
+        {[create, modules]}
 
         <section className="sec la-dash-sec" id="privacy" data-title="Privacy and research"><div className="wrap">
           <div className="la-group">
