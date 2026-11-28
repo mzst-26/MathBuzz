@@ -88,6 +88,7 @@ input[type=date]{font-family:var(--f-ui);font-size:0.9375rem;min-height:42px;col
 .la-actions .pri{margin-left:auto;padding-inline:22px}
 .la-drop-hint{flex:1 1 14em}
 .la-examples{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.la-examples>span{flex:none;white-space:nowrap}
 .la-examples button{min-height:34px;padding:2px 12px;border-radius:99px;font-size:0.84375rem;text-align:left;background:var(--bg)}
 .la-sys{margin:14px 0 0;max-width:64rem}
 .la-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--edge)}

@@ -1,5 +1,5 @@
 // Learn Anything: the teaching-environment creator. Routes (docs/MODULE_SYSTEM.md §1):
-// /  ·  /m/:id  ·  /m/:id/u/:unitId  ·  /m/:id/map  ·  /m/:id/learning  ·  /m/:id/g/:goalId  ·  /m/:id/materials  ·  /m/:id/tools  ·  /m/:id/engagement  ·  /import  (old /s/:id → /m/:id)
+// /  (home)  ·  /m/:id  ·  /m/:id/u/:unitId  ·  /m/:id/map  ·  /m/:id/learning  ·  /m/:id/g/:goalId  ·  /m/:id/materials  ·  /m/:id/tools  ·  /m/:id/engagement  ·  /import  (old /s/:id → /m/:id)
 import { useEffect, useRef } from "react";
 import { MapRoute } from "./module/ConceptMap";
 import { DashboardRoute } from "./module/Dashboard";
@@ -33,7 +33,6 @@ export default function App() {
 
   switch (route.name) {
     case "home": return <Home />;
-    case "mathbuzz": return <MathBuzzApp page="start" />;
     case "diagnostic": return <MathBuzzApp page="diagnostic" />;
     case "mbpath": return <MathBuzzApp page="path" />;
     case "learn": return <MathBuzzApp page="learn" skillId={route.skillId} test={route.test} />;
@@ -58,7 +57,7 @@ export default function App() {
     case "notfound": return (
       <>
         <AppTop here="Not found" />
-        <main id="main"><div className="page-head"><div className="wrap"><h1>Page not found</h1><p className="lead">There's nothing at {route.path}.</p><p><a href="/modules">Back to your modules</a></p></div></div></main>
+        <main id="main"><div className="page-head"><div className="wrap"><h1>Page not found</h1><p className="lead">There's nothing at {route.path}.</p><p><a href="/">Back to your modules</a></p></div></div></main>
       </>
     );
     default: {

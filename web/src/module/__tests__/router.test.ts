@@ -3,8 +3,8 @@ import { parseRoute, paths } from "../router";
 
 describe("parseRoute", () => {
   it("parses every module route", () => {
-    expect(parseRoute("/")).toEqual({ name: "mathbuzz" });
-    expect(parseRoute("/modules")).toEqual({ name: "home" });
+    expect(parseRoute("/")).toEqual({ name: "home" });
+    expect(parseRoute("/modules")).toEqual({ name: "redirect", to: "/" });
     expect(parseRoute("/learn/fractions")).toEqual({ name: "learn", skillId: "fractions", test: false });
     expect(parseRoute("/learn/fractions/test")).toEqual({ name: "learn", skillId: "fractions", test: true });
     expect(parseRoute("/diagnostic")).toEqual({ name: "diagnostic" });

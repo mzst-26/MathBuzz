@@ -153,7 +153,7 @@ export function ModuleShell({ route, children }: { route: ModuleRoute; children:
           aria-expanded={narrow() ? sideOpen : !sideHidden} onClick={() => (narrow() ? setSideOpen((o) => !o) : setSideHidden((h) => !h))}>
           <TopIcon d="M2.5 3h11v10h-11zM6.5 3v10" /><span className="lg-only">Sidebar</span>
         </button>
-        <a className="brand" href="/modules">MathBuzz</a>
+        <a className="brand" href="/">MathBuzz</a>
         <div className="crumbs">
           {module && <span><a href={paths.dashboard(id)}>{module.title}</a></span>}
           {crumb && <span>{crumb}</span>}
@@ -226,7 +226,7 @@ export function ModuleShell({ route, children }: { route: ModuleRoute; children:
                   <h1>This module couldn't be opened</h1>
                   <p className="lead">{error}</p>
                 </>}
-                <p><a href="/modules">Back to your modules</a></p>
+                <p><a href="/">Back to your modules</a></p>
               </div></div>
             </main>
           ) : <FeedbackSpace.Provider value={id}>{children}</FeedbackSpace.Provider>}
