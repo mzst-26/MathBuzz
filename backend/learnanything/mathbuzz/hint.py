@@ -1,15 +1,20 @@
 #one sentence socratic hints from a small local ollama model, with a canned fallback
 import os
 import re
+import threading
 import time
 
 import httpx
+
+from learnanything.mathbuzz import guard
 
 base = "http://127.0.0.1:11434"
 preferred = ("qwen3:1.7b", "qwen3:0.6b", "qwen3.5:4b", "qwen2.5:7b")
 timeoutS = 25
 languages = {"en": "English", "es": "Spanish"}
 _model = None
+#only one hint runs at a time, so a weak laptop never loads two requests at once
+_ollamaLock = threading.Lock()
 
 
 #the model to use, an env override or the first installed of the preferred list
@@ -62,6 +67,10 @@ def makeHint(question, learnerAnswer, lang="en", canned=""):
     prompt = question["prompt"][lang]
     canned = canned or question["hint"][lang]
     model = None
+    ok, reason = guard.canRunModel()
+    if not ok:
+        return {"hint": canned, "model": None, "ms": int((time.time() - start) * 1000), "source": "canned",
+                "reason": reason}
     try:
         model = pickModel()
         if model is None:
@@ -69,8 +78,10 @@ def makeHint(question, learnerAnswer, lang="en", canned=""):
         user = f"Question: {prompt}\nThe student answered: {learnerAnswer}\nGive one Socratic hint."
         body = {"model": model, "stream": False, "think": False,
                 "messages": [{"role": "system", "content": systemPrompt(lang)}, {"role": "user", "content": user}],
-                "options": {"temperature": 0.3, "num_predict": 80}}
-        reply = httpx.post(f"{base}/api/chat", json=body, timeout=timeoutS).json()
+                "options": {**guard.modelOptions(), "temperature": 0.3, "num_predict": 80},
+                "keep_alive": "2m"}
+        with _ollamaLock:
+            reply = httpx.post(f"{base}/api/chat", json=body, timeout=timeoutS).json()
         hint = clean(reply["message"]["content"])
         if not hint or leaks(hint, question["answer"]):
             raise ValueError("unusable hint")

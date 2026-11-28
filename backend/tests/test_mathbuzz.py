@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from learnanything.mathbuzz import bkt, diagnostic, grade, hint, store
+from learnanything.mathbuzz import bkt, diagnostic, grade, guard, hint, store
 from learnanything.mathbuzz.diagnostic import Diagnostic, maxQuestions
 
 from testing import AppTestCase, makeClient, makeSettings, tempFolder
@@ -140,6 +140,52 @@ class HintTests(unittest.TestCase):
             out = hint.makeHint(self.question(), "5", "es")
         self.assertEqual(out["source"], "canned")
         self.assertEqual(out["hint"], self.question()["hint"]["es"])
+
+
+class GuardTests(unittest.TestCase):
+
+    def mem(self, gb):
+        return mock.Mock(available=int(gb * 2**30))
+
+    def test_low_memory_uses_canned_without_calling_ollama(self):
+        question = diagnostic.questionsById()["linear-equations-3"]
+        with mock.patch.object(guard.psutil, "virtual_memory", return_value=self.mem(0.5)), \
+                mock.patch.object(guard.os, "getloadavg", return_value=(0.1, 0, 0)), \
+                mock.patch.object(hint, "pickModel", return_value="m"), \
+                mock.patch.object(hint.httpx, "post") as post:
+            out = hint.makeHint(question, "5", "en")
+        post.assert_not_called()
+        self.assertEqual(out["source"], "canned")
+        self.assertEqual(out["reason"], "low memory")
+        self.assertEqual(out["hint"], question["hint"]["en"])
+
+    def test_ai_off_and_high_load(self):
+        with mock.patch.dict(guard.os.environ, {"MATHBUZZ_AI": "off"}):
+            self.assertFalse(guard.canRunModel()[0])
+        with mock.patch.dict(guard.os.environ, {"MATHBUZZ_AI": ""}), \
+                mock.patch.object(guard.psutil, "virtual_memory", return_value=self.mem(8)), \
+                mock.patch.object(guard.os, "cpu_count", return_value=2), \
+                mock.patch.object(guard.os, "getloadavg", return_value=(3.5, 0, 0)):
+            ok, reason = guard.canRunModel()
+        self.assertFalse(ok)
+        self.assertEqual(reason, "high load")
+
+    def test_payload_has_keep_alive_and_thread_limit(self):
+        class R:
+            def json(self):
+                return {"message": {"content": "What could you do to both sides first?"}}
+        question = diagnostic.questionsById()["linear-equations-3"]
+        with mock.patch.object(hint, "pickModel", return_value="m"), \
+                mock.patch.object(guard, "canRunModel", return_value=(True, "ok")), \
+                mock.patch.object(guard, "modelOptions", return_value={"num_thread": 3, "num_ctx": 1024}), \
+                mock.patch.object(hint.httpx, "post", return_value=R()) as post:
+            out = hint.makeHint(question, "5", "en")
+        body = post.call_args.kwargs["json"]
+        self.assertEqual(out["source"], "model")
+        self.assertEqual(body["keep_alive"], "2m")
+        self.assertEqual(body["options"]["num_thread"], 3)
+        self.assertEqual(body["options"]["num_ctx"], 1024)
+        self.assertEqual(body["options"]["num_predict"], 80)
 
 
 class ApiTests(AppTestCase, unittest.TestCase):
