@@ -28,6 +28,17 @@ class GradeTests(unittest.TestCase):
         for given, want, kind in cases:
             self.assertTrue(grade.isCorrect(given, want, kind), (given, want))
 
+    def test_lenient_forms(self):
+        cases = [("0.75", "3/4"), ("0.33", "1/3"), ("0.333", "1/3"), (".5", "1/2"), (" 1 / 2 ", "0.5"), ("6×7", "42"),
+                 ("12 ÷ 4", "3"), ("−5", "-5"), ("x = 3", "3"), ("+5", "5"), ("5.", "5"), ("0,75", "3/4"),
+                 ("0.67", "2/3"), ("1,5", "3/2")]
+        for given, want in cases:
+            self.assertTrue(grade.isCorrect(given, want, "number"), (given, want))
+        self.assertTrue(grade.isCorrect("y=2x+1", "2*x+1", "expr"))
+        self.assertTrue(grade.isCorrect("x = 3", "3", "equation"))
+        for given in ("0.3", "0.34", "0.5"):
+            self.assertFalse(grade.isCorrect(given, "1/3", "number"), given)
+
     def test_wrong(self):
         self.assertFalse(grade.isCorrect("2x+5", "2x+6", "expr"))
         self.assertFalse(grade.isCorrect("4", "3", "number"))
@@ -61,6 +72,8 @@ class DataTests(unittest.TestCase):
         for q in diagnostic.questionsById().values():
             self.assertTrue(grade.isCorrect(q["answer"], q["answer"], q["kind"]), q["id"])
             self.assertIn(q["difficulty"], (1, 2, 3))
+            for lang in ("en", "es"):
+                self.assertTrue(2 <= len(q["steps"][lang]) <= 4 and all(q["steps"][lang]), q["id"])
             self.assertTrue(q["hint"]["en"] and q["hint"]["es"] and q["prompt"]["es"])
 
 
@@ -227,6 +240,15 @@ class ApiTests(AppTestCase, unittest.TestCase):
         self.assertEqual(len(state["path"]), len(out["path"]))
         self.assertTrue((self.settings.dataDir / "mathbuzz.json").exists())
 
+    def test_steps_endpoints(self):
+        a = self.client.get("/api/mathbuzz/answer/fractions-1?lang=es").json()
+        self.assertEqual(a["answer"], "3/4")
+        self.assertIn("Denominador", a["steps"][0])
+        ok = self.client.post("/api/mathbuzz/check", json={"questionId": "fractions-1", "answer": "0.75"}).json()
+        self.assertTrue(ok["steps"])
+        bad = self.client.post("/api/mathbuzz/check", json={"questionId": "fractions-1", "answer": "1", "lang": "es"}).json()
+        self.assertNotIn("steps", bad)
+
     def test_check_and_hint(self):
         c = self.client.post("/api/mathbuzz/check", json={"questionId": "fractions-1", "answer": "0.75"}).json()
         self.assertTrue(c["correct"])
@@ -241,3 +263,11 @@ class ApiTests(AppTestCase, unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+#students cut decimals off as often as they round them
+def test_truncated_decimal_is_accepted():
+    from learnanything.mathbuzz.grade import isCorrect
+    assert isCorrect("0.66", "2/3", "number")
+    assert isCorrect("0.67", "2/3", "number")
+    assert not isCorrect("0.6", "2/3", "number")

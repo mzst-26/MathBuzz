@@ -13,7 +13,8 @@ startSchema = {"type": "object", "properties": {"goal": {"type": ["string", "nul
 answerSchema = {"type": "object", "properties": {"sessionId": {"type": "string"}, "questionId": {"type": "string"},
                                                   "answer": {"type": "string"}},
                 "required": ["sessionId", "questionId", "answer"]}
-checkSchema = {"type": "object", "properties": {"questionId": {"type": "string"}, "answer": {"type": "string"}},
+checkSchema = {"type": "object", "properties": {"questionId": {"type": "string"}, "answer": {"type": "string"},
+                                                "lang": langs},
                "required": ["questionId", "answer"]}
 hintSchema = {"type": "object", "properties": {"questionId": {"type": "string"}, "answer": {"type": "string"},
                                                 "lang": langs}, "required": ["questionId", "answer"]}
@@ -128,8 +129,10 @@ async def checkAnswer(request):
     bkt.observe(diagnostic.skillsById(), mastery, q["skill"], correct, q["kind"], direct)
     state["mastery"] = mastery
     store.save(state)
-    return JSONResponse({"correct": correct, "mastery": mastery,
-                         "path": diagnostic.path(mastery, state.get("goal"))})
+    out = {"correct": correct, "mastery": mastery, "path": diagnostic.path(mastery, state.get("goal"))}
+    if correct:
+        out["steps"] = q["steps"][body.get("lang", "en")]
+    return JSONResponse(out)
 
 
 async def postHint(request):
@@ -147,7 +150,7 @@ async def getAnswer(request):
     q = diagnostic.questionsById().get(request.path_params["questionId"])
     if q is None:
         return httpError(404, "Unknown question")
-    return JSONResponse({"answer": q["answer"]})
+    return JSONResponse({"answer": q["answer"], "steps": q["steps"][lang(request)]})
 
 
 routes = [
