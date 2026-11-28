@@ -252,7 +252,7 @@ class TestExplainCheckPure(unittest.TestCase):
 
 #make a module from the notes and wait until it is built
 def makeModule(client):
-    data = {"request": "I want to learn reinforcement learning for my coursework",
+    data = {"request": "I want to learn the probability and expected value maths of reinforcement learning",
             "prefs": json.dumps({"code_language": "python"})}
     answer = client.post("/api/modules", data=data, files=[("files", ("rl.md", notes, "text/markdown"))])
     if answer.status_code != 200:

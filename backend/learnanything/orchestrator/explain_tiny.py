@@ -1,16 +1,18 @@
 #the quick check of explain it back, rules first and then a tiny model for what rules cannot judge
 import asyncio
+import re
 
 from ..ai.errors import AIUnavailable
 from ..ai.fence import fence
 from ..ai.fence import untrustedRule
 from ..ai.providers import ChatMessage
 from ..ai.tiers import loadTiers
-from ..ai.tiers import pickModel
 from . import explain_check as xc
 
 #the role of the tier table, it is missing until the tier file has it and then the fast model is used
 explainRole = "explainCheck"
+#the largest model that still counts as light for reading an explanation, in billions of parameters
+lightBillions = 4.0
 #seconds the tiny model gets, after that the answer is saved and the check waits for the next Submit
 explainTimeout = 25.0
 stepLimit = 1200
@@ -39,15 +41,28 @@ class ExplainTimeout(Exception):
 
 #the model of the quick check, the tiny tier first, the fast model when the role or the tiny tier is missing
 def explainModel(router):
-    tag = None
-    if explainRole in loadTiers().get("roles", {}):
-        sizes = {}
-        for m in router.models:
-            sizes[m.name] = getattr(m, "sizeBytes", 0) or 0
-        tag = pickModel(explainRole, sizes or router.installed, None, "fast")
-    if tag and tag in router.installed:
-        return tag
-    return router.modelFor("fast") or router.modelFor("tutor")
+    #only a light model reads an explanation: a model in the tiny tier, or rules alone when none is installed
+    light = loadTiers().get("tiers", {}).get("tiny", [])
+    for tag in light:
+        if tag in router.installed:
+            return tag
+    #else the fast model when it is light too, at most four billion parameters by its size label or tag
+    fast = router.modelFor("fast")
+    for m in router.models:
+        if m.name == fast and billions(m.parameterSize or fast) <= lightBillions:
+            return fast
+    return None
+
+
+#the parameter count in billions from a label like 3B, 600M or a tag like qwen3:1.7b, a large number when unknown
+def billions(text):
+    found = re.search(r"(\d+(?:\.\d+)?)\s*([bm])\b", str(text or "").lower())
+    if not found:
+        return 1000.0
+    value = float(found.group(1))
+    if found.group(2) == "m":
+        return value / 1000
+    return value
 
 
 #the stems of the step text that a student could be using

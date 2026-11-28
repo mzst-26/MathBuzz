@@ -63,25 +63,19 @@ class TestModelChoice(unittest.TestCase):
         router = FakeRouter(["qwen3:4b", "qwen3:0.6b", "fast-1"])
         self.assertEqual(tiny.explainModel(router), "qwen3:0.6b")
 
-    def testGoesUpATierWhenNoTinyModelIsInstalled(self):
-        router = FakeRouter(["qwen2.5:14b", "fast-1"])
-        self.assertEqual(tiny.explainModel(router), "qwen2.5:14b")
-
-    def testFallsBackToFastWhenNothingInTheTableIsInstalled(self):
-        router = FakeRouter(["mystery:3b", "fast-1"])
-        self.assertEqual(tiny.explainModel(router), "fast-1")
-
-    def testFallsBackToFastWhenTheRoleIsMissingFromTheTable(self):
-        router = FakeRouter(["qwen3:0.6b", "fast-1"])
-        with mock.patch.object(tiny, "loadTiers", return_value={"roles": {}}):
-            self.assertEqual(tiny.explainModel(router), "fast-1")
+    def testNeverUsesAHeavyModel(self):
+        #explain it back is checked by a light model only, else by rules alone
+        self.assertIsNone(tiny.explainModel(FakeRouter(["qwen2.5:14b", "fast-1"])))
+        self.assertIsNone(tiny.explainModel(FakeRouter(["mystery:8b"], fast="mystery:8b")))
+        self.assertEqual(tiny.explainModel(FakeRouter(["mystery:3b"], fast="mystery:3b")), "mystery:3b")
+        self.assertEqual(tiny.explainModel(FakeRouter(["qwen2.5:14b", "qwen3:1.7b"])), "qwen3:1.7b")
 
 
 class TestTinyReading(unittest.IsolatedAsyncioTestCase):
 
     async def testTimeoutRaises(self):
         class Slow:
-            installed = []
+            installed = ["qwen3:1.7b"]
             models = []
 
             def modelFor(self, role):
