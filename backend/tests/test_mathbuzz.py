@@ -128,6 +128,12 @@ class DiagnosticTests(unittest.TestCase):
 
 class HintTests(unittest.TestCase):
 
+    #the real guard reads this machine's memory and load, which would make these tests flaky
+    def setUp(self):
+        patcher = mock.patch.object(hint.guard, "canRunModel", return_value=(True, "ok"))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def question(self):
         return diagnostic.questionsById()["linear-equations-3"]
 
