@@ -2,7 +2,7 @@
 import json, sys
 from pathlib import Path
 import common
-subjects = ["linear-algebra", "calculus", "statistics", "algebra", "trigonometry"]
+subjects = ["linear-algebra", "calculus", "statistics", "algebra", "trigonometry", "geometry"]
 common.allRoles.extend(subjects)
 import filter as flt
 import export
@@ -20,7 +20,12 @@ def build(config, subject):
     kept = []
     rejected = 0
     for role in ("tutor", "summary"):
-        rows = [r for r in common.readJsonl(rawDir / f"{role}.jsonl") if subjectOf.get(r["topic"]) == subject]
+        own = common.root / "distill/mathbuzz-subj-raw" / subject / "raw"
+        if own.exists():
+            #a subject with its own raw folder (generated from maths_topics/<subject>.txt, topic numbers start at 0)
+            rows = common.readJsonl(own / f"{role}.jsonl")
+        else:
+            rows = [r for r in common.readJsonl(rawDir / f"{role}.jsonl") if subjectOf.get(r["topic"]) == subject]
         k, rej = flt.checkRole(role, rows, config)
         for item in k:
             item["role"] = role
@@ -28,9 +33,14 @@ def build(config, subject):
         rejected += len(rej)
     topics = sorted({i["topic"] for i in kept})
     held = {topics[-1]} if len(topics) >= 2 else set()
+    #mlx needs at least two validation examples, hold out one more topic while there are fewer
+    while len(topics) > len(held) + 1 and sum(1 for i in kept if i["topic"] in held) < 2:
+        held.add(topics[-1 - len(held)])
     train_, valid = [], []
     for i in kept:
         (valid if i["topic"] in held else train_).append(i)
+    while len(valid) < 2 and len(train_) > 2:
+        valid.append(train_.pop())
     d = common.folderOf(config, "data") / subject
     common.writeJsonl(d / "train.jsonl", [{"messages": i["messages"]} for i in train_])
     common.writeJsonl(d / "valid.jsonl", [{"messages": i["messages"]} for i in valid])

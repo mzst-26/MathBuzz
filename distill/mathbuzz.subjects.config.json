@@ -79,7 +79,8 @@
       "calculus": 2048,
       "statistics": 2048,
       "algebra": 2048,
-      "trigonometry": 2048
+      "trigonometry": 2048,
+      "geometry": 2048
     },
     "tokensPerSecond": 1200
   },
