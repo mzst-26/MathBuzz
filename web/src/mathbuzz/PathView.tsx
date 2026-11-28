@@ -37,6 +37,19 @@ function Route({ path, onStart }: { path: PathItem[]; onStart: (id: string) => v
 }
 
 /** Layered layout by prerequisite depth. */
+function wrapLabel(title: string, max = 14): string[] {
+  const words = title.split(" ");
+  const lines: string[] = [];
+  let cur = "";
+  for (const w of words) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (next.length > max && cur) { lines.push(cur); cur = w; } else cur = next;
+  }
+  if (cur) lines.push(cur);
+  // at most two lines: anything beyond the second is folded into it so no text is dropped
+  return lines.length <= 2 ? lines : [lines[0], lines.slice(1).join(" ")];
+}
+
 function SkillGraph({ skills, path, onStart }: { skills: Skill[]; path: PathItem[]; onStart: (id: string) => void }) {
   const byId = new Map(skills.map((s) => [s.id, s]));
   const depth = new Map<string, number>();
@@ -46,23 +59,38 @@ function SkillGraph({ skills, path, onStart }: { skills: Skill[]; path: PathItem
   const layers: string[][] = Array.from({ length: cols }, () => []);
   skills.forEach((s) => layers[depth.get(s.id)!].push(s.id));
   const rows = Math.max(1, ...layers.map((l) => l.length));
-  const W = 720, H = Math.max(240, rows * 62 + 40), pos = new Map<string, [number, number]>();
-  layers.forEach((l, c) => l.forEach((id, r) => pos.set(id, [50 + c * ((W - 100) / Math.max(1, cols - 1)), (H / (l.length + 1)) * (r + 1)])));
+  // geometry: columns are layers, rows are slots; labels sit under each node (2 lines of 14px)
+  const R = 15, colW = 140, rowH = 100, padX = 64, padTop = 40, padBottom = 64;
+  const W = padX * 2 + cols * colW, H = padTop + rows * rowH + padBottom;
+  const pos = new Map<string, [number, number]>();
+  layers.forEach((l, c) => l.forEach((id, r) => pos.set(id, [padX + colW * (c + 0.5), padTop + rowH * (r + 0.5 + (rows - l.length) / 2)])));
   const st = new Map(path.map((p) => [p.skill, p]));
   return (
-    <svg className="mb-graph" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Skill graph">
-      {skills.flatMap((s) => s.prereqs.map((p) => { const a = pos.get(p), b = pos.get(s.id); return a && b ? <line key={p + s.id} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} className="mb-edge" /> : null; }))}
-      {skills.map((s) => {
-        const [x, y] = pos.get(s.id)!, it = st.get(s.id), p = it?.p ?? 0;
-        return (
-          <g key={s.id} className="mb-node" data-status={it?.status ?? "later"} onClick={() => onStart(s.id)} tabIndex={0} role="button" aria-label={`${s.title} ${pct(p)}%`} onKeyDown={(e) => e.key === "Enter" && onStart(s.id)}>
-            <circle cx={x} cy={y} r={15} className="mb-ring" />
-            <circle cx={x} cy={y} r={15 * Math.sqrt(p)} className="mb-fill" />
-            <text x={x} y={y + 30} textAnchor="middle">{s.title}</text>
-          </g>
-        );
-      })}
-    </svg>
+    <div className="mb-graphwrap">
+      <svg className="mb-graph" viewBox={`0 0 ${W} ${H}`} style={{ minWidth: W }} role="img" aria-label="Skill graph">
+        {skills.flatMap((s) => s.prereqs.map((p) => {
+          const a = pos.get(p), b = pos.get(s.id);
+          if (!a || !b) return null;
+          // elbow from the prerequisite's right edge to the dependent's left edge; the vertical run sits in the gap after the prerequisite's column, clear of every label
+          const vx = a[0] + colW / 2;
+          const dd = `M${a[0] + R} ${a[1]} H${vx} V${b[1]} H${b[0] - R}`;
+          return <path key={p + s.id} d={dd} className="mb-edge" fill="none" />;
+        }))}
+        {skills.map((s) => {
+          const [x, y] = pos.get(s.id)!, it = st.get(s.id), p = it?.p ?? 0;
+          const lines = wrapLabel(s.title);
+          return (
+            <g key={s.id} className="mb-node" data-status={it?.status ?? "later"} onClick={() => onStart(s.id)} tabIndex={0} role="button" aria-label={`${s.title} ${pct(p)}%`} onKeyDown={(e) => e.key === "Enter" && onStart(s.id)}>
+              <circle cx={x} cy={y} r={R} className="mb-ring" />
+              <circle cx={x} cy={y} r={R * Math.sqrt(p)} className="mb-fill" />
+              <text x={x} y={y + R + 16} textAnchor="middle">
+                {lines.map((ln, i) => <tspan key={i} x={x} dy={i === 0 ? 0 : 15}>{ln}</tspan>)}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
   );
 }
 
