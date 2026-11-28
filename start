@@ -4,7 +4,8 @@
 #   ./start              set up (first run), start Ollama if needed, run the app, open the browser
 #   ./start --demo       run with a built-in stand-in model (no AI runtime needed; for trying the UI)
 #   ./start --no-browser don't open a browser tab
-#   ./start --no-setup   skip the first run setup (it only installs Ollama if it is missing)
+#   ./start --no-setup   skip installing anything (Python/uv, Node.js, Ollama) and the first run setup
+#   ./start --check      print which prerequisites are missing and exit (installs nothing)
 #   ./start --test       run the automated tests
 #   ./start --get-voice [phonon|pocket|kokoro]
 #                        install a local natural voice (never done automatically; every file is checksum-checked):
@@ -18,7 +19,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$(pwd)"
 
-DEMO=0; PULL=0; TEST=0; VOICE=0; NOSETUP=0; APP_ARGS=(); VOICE_ARGS=()
+DEMO=0; PULL=0; TEST=0; VOICE=0; NOSETUP=0; CHECK=0; APP_ARGS=(); VOICE_ARGS=()
 # with --get-voice, the installer's own options (--from PATH, --from=PATH, --no-download) are passed to it
 for a in "$@"; do if [ "$a" = "--get-voice" ]; then VOICE=1; fi; done
 if [ "$VOICE" = 1 ]; then
@@ -31,8 +32,9 @@ for a in "$@"; do
     --pull) PULL=1 ;;
     --test) TEST=1 ;;
     --no-setup) NOSETUP=1 ;;
+    --check) CHECK=1 ;;
     --get-voice) VOICE=1 ;;
-    -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
     *) APP_ARGS+=("$a") ;;
   esac
 done
@@ -40,6 +42,99 @@ done
 say()  { printf '\033[1m%s\033[0m\n' "$*"; }
 note() { printf '  %s\n' "$*"; }
 die()  { printf '\033[31m%s\033[0m\n' "$*" >&2; exit 1; }
+
+# ---- 0. Prerequisites -------------------------------------------------------------------------
+# Nothing needs to be installed up front: detect what is missing, print it, then install it with the
+# OS's own installer. A failed install prints the manual command and we carry on where we can
+# (no Ollama = built-in hints; no Node = fine when web/dist is prebuilt; no Python = we must stop later).
+OS="$(uname -s)"
+have() { command -v "$1" >/dev/null 2>&1; }
+# uv's installer puts uv in ~/.local/bin; a portable Ollama may sit in data/runtimes. Not on PATH yet this run.
+export PATH="$HOME/.local/bin:$PATH"
+if [ -x data/runtimes/ollama/bin/ollama ]; then export PATH="$ROOT/data/runtimes/ollama/bin:$PATH"; fi
+SUDO=""; if [ "$(id -u)" != 0 ] && have sudo; then SUDO="sudo"; fi
+
+# Homebrew puts itself in /opt/homebrew (Apple silicon) or /usr/local (Intel), outside the default PATH
+load_brew() { eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null || /usr/local/bin/brew shellenv 2>/dev/null)" 2>/dev/null || true; }
+ensure_brew() {
+  have brew || load_brew
+  have brew && return 0
+  say "Installing Homebrew (it may ask for your administrator password once)…"
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || return 1
+  load_brew; have brew
+}
+# Linux: use whichever package manager exists (same package names on all of them for what we need)
+pkg_install() {
+  if have apt-get; then $SUDO apt-get update -qq && $SUDO apt-get install -y "$@"
+  elif have dnf; then $SUDO dnf install -y "$@"
+  elif have pacman; then $SUDO pacman -S --noconfirm "$@"
+  elif have zypper; then $SUDO zypper --non-interactive install "$@"
+  elif have apk; then $SUDO apk add "$@"
+  else return 1; fi
+}
+pkg_hint() {
+  if have apt-get; then echo "sudo apt-get update && sudo apt-get install -y $*"
+  elif have dnf; then echo "sudo dnf install -y $*"
+  elif have pacman; then echo "sudo pacman -S --noconfirm $*"
+  elif have zypper; then echo "sudo zypper install $*"
+  elif have apk; then echo "sudo apk add $*"
+  else echo "install $* with your system's package manager"; fi
+}
+node_ok() { have node && have npm && [ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)" -ge 20 ]; }
+
+# Node is only needed to (re)build the web interface; a prebuilt web/dist usually makes it unnecessary.
+NEED_NODE=0
+if [ ! -f web/dist/index.html ]; then NEED_NODE=1
+elif [ -n "$(find web/src web/index.html web/package.json -newer web/dist/index.html 2>/dev/null | head -1)" ]; then NEED_NODE=1; fi
+
+NEEDS=("Python 3.11+ (via uv)"); MISSING_ITEMS=()
+have uv || MISSING_ITEMS+=("Python 3.11+ (via uv)")
+if [ "$NEED_NODE" = 1 ]; then NEEDS+=("Node.js 20+"); node_ok || MISSING_ITEMS+=("Node.js 20+"); fi
+if [ "$DEMO" = 0 ]; then
+  NEEDS+=("Ollama")
+  if ! have ollama; then MISSING_ITEMS+=("Ollama"); fi
+fi
+if [ "$OS" != "Darwin" ] && ! have curl; then MISSING_ITEMS+=("curl"); fi
+needs_str="$(IFS=,; echo "${NEEDS[*]}" | sed 's/,/, /g')"
+if [ "${#MISSING_ITEMS[@]}" -gt 0 ]; then
+  missing_str="$(IFS=,; echo "${MISSING_ITEMS[*]}" | sed 's/,/, /g')"
+  say "MathBuzz needs: $needs_str — missing: $missing_str"
+else
+  say "MathBuzz needs: $needs_str — missing: nothing, all present"
+fi
+if [ "$CHECK" = 1 ]; then exit 0; fi   # dry run: report only
+
+if [ "$NOSETUP" = 0 ] && [ "${#MISSING_ITEMS[@]}" -gt 0 ]; then
+  has_missing() { local m; for m in "${MISSING_ITEMS[@]}"; do [ "$m" = "$1" ] && return 0; done; return 1; }
+
+  # curl first on Linux: the uv and Ollama installers below are curl pipes
+  if has_missing "curl"; then
+    say "Installing curl…"
+    pkg_install curl || note "Could not install curl. Run: $(pkg_hint curl)"
+  fi
+  # uv gives us Python too: 'uv sync' downloads a managed Python when none is installed
+  if has_missing "Python 3.11+ (via uv)"; then
+    say "Installing uv (it provides Python)…"
+    if curl -LsSf https://astral.sh/uv/install.sh | sh; then export PATH="$HOME/.local/bin:$PATH"
+    else note "Could not install uv. Run: curl -LsSf https://astral.sh/uv/install.sh | sh   (or install Python 3.11+ yourself)"; fi
+  fi
+  if has_missing "Node.js 20+"; then
+    say "Installing Node.js…"
+    if [ "$OS" = "Darwin" ]; then
+      { ensure_brew && brew install node; } || note "Could not install Node.js. Run: brew install node   (https://brew.sh if Homebrew is missing)"
+    else
+      pkg_install nodejs npm || note "Could not install Node.js. Run: $(pkg_hint nodejs npm)"
+    fi
+  fi
+  if has_missing "Ollama"; then
+    say "Installing Ollama…"
+    if [ "$OS" = "Darwin" ]; then
+      { ensure_brew && brew install ollama; } || note "Could not install Ollama. Run: brew install ollama   (or https://ollama.com/download). MathBuzz will use built-in hints."
+    else
+      curl -fsSL https://ollama.com/install.sh | sh || note "Could not install Ollama. Run: curl -fsSL https://ollama.com/install.sh | sh   (MathBuzz will use built-in hints)."
+    fi
+  fi
+fi
 
 # ---- 1. Python environment --------------------------------------------------------------------
 if command -v uv >/dev/null 2>&1; then
@@ -105,23 +200,8 @@ if [ "$TEST" = 1 ]; then
 fi
 
 # ---- first run setup ----------------------------------------------------------------------------
-# No data/setup-done.json yet: install Ollama (the local AI runtime) if it is missing, then mark setup done.
-# Skipped with --demo and --no-setup. No Learn Anything starter set is downloaded.
+# Ollama is installed in step 0 now; this just marks the first run done. Skipped with --demo and --no-setup.
 if [ "$DEMO" = 0 ] && [ "$NOSETUP" = 0 ] && [ ! -f data/setup-done.json ]; then
-  say "First run: setting up this computer…"
-  if ! command -v ollama >/dev/null 2>&1 && [ ! -x data/runtimes/ollama/bin/ollama ]; then
-    if [ "$(uname -s)" = "Darwin" ]; then
-      if command -v brew >/dev/null 2>&1; then
-        say "Installing Ollama (brew install ollama)…"
-        brew install ollama || die "Ollama could not be installed with Homebrew. Install it from https://ollama.com/download, then run ./start again."
-      else
-        die "Ollama is not installed. Install it from https://ollama.com/download, then run ./start again."
-      fi
-    else
-      say "Installing Ollama…"
-      curl -fsSL https://ollama.com/install.sh | sh || die "Ollama could not be installed. Install it from https://ollama.com/download, then run ./start again."
-    fi
-  fi
   mkdir -p data && touch data/setup-done.json
 fi
 

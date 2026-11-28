@@ -46,12 +46,17 @@ or, in PowerShell:
 powershell -ExecutionPolicy Bypass -File start.ps1
 ```
 
+Nothing needs to be installed first. The start script checks what is missing, prints the list, and installs
+it for you (it may ask for your administrator password once, for example to install Homebrew or system packages).
 The first run takes a few minutes and does the following automatically:
 
-1. Installs the Python packages into `.venv/`, using `uv` if you have it and `pip` otherwise.
+0. Installs what is missing: `uv` (which provides Python), Node.js (only if the interface must be built) and
+   Ollama, using Homebrew on macOS, your package manager on Linux, and winget (or Chocolatey) on Windows.
+   `./start --check` only prints what is missing; `--no-setup` skips installing.
+1. Installs the Python packages into `.venv/`, using `uv`.
 2. Builds the web interface with Node.js. A pre-built copy is included, so this step is only needed
    if you change the interface.
-3. Installs and starts Ollama, the local runtime for the models.
+3. Starts Ollama, the local runtime for the models.
 4. Downloads the hint model that suits your memory (see below).
 5. Opens http://localhost:8765 in your browser.
 
@@ -68,8 +73,8 @@ On Windows, `start.cmd` and `start.ps1` accept the same options.
 ## Requirements
 
 - A desktop computer: Windows, macOS or Linux. MathBuzz is not built for phones or tablets.
-- Python 3.11 or newer. `brew install uv` is the easiest way to get it.
-- Node.js 20 or newer, for building the interface.
+- Nothing needs to be preinstalled: the start script installs Python (through `uv`), Node.js (only when the
+  interface must be built) and Ollama if they are missing. If an install fails, it prints the manual command.
 - About 2 GB of disk space for the hint model and the runtime.
 - Enough memory for the hint model. A machine with 8 GB of RAM or more gets the 1.7B model; a smaller
   machine gets the 0.6B model.
