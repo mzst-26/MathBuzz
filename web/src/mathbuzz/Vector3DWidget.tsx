@@ -96,7 +96,8 @@ export function Vectors3DWidget({ spec, tasks }: { spec: Vectors3DSpec; tasks: T
       view.create("line3d", [pt(() => g(b)), S], { straightFirst: false, straightLast: false, dash: 2, strokeColor: c.blue, strokeWidth: 1, point1: { visible: false }, point2: { visible: false } });
     }
     if (show.includes("cross")) arrow(() => cross(g(a), g(b)).map((x) => Math.max(-VEC_RANGE, Math.min(VEC_RANGE, x))) as V3, c.warm, `${a}×${b}`);
-    if (show.includes("plane")) view.create("plane3d", [O, () => g(a), () => g(b), [-1, 1], [-1, 1]], { fillColor: c.blue, fillOpacity: 0.15, strokeColor: c.line, strokeWidth: 1 });
+    // plane3d normalises its direction vectors in place, so it gets copies, never the widget state
+    if (show.includes("plane")) view.create("plane3d", [O, () => [...g(a)], () => [...g(b)], [-1, 1], [-1, 1]], { fillColor: c.blue, fillOpacity: 0.15, strokeColor: c.line, strokeWidth: 1 });
   }, [spec], { pos: [[-8, -8], [16, 16]], ...VEC_CAMERA });
   useEffect(() => { board.current?.update(); }, [vals, board]);
   const ang = u && v ? angleDeg(u, v) : NaN;
