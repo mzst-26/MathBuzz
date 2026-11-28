@@ -8,6 +8,8 @@ import { AppTop } from "./AppTop";
 import { ShareDialog, sharingApi } from "../sharing";
 import { Disclosure } from "./DashboardParts";
 import "./dashboard.css";
+import "./home.css";
+import { HomeHero } from "./HomeHero";
 import { InstallButton } from "../install";
 import { ResearchSettings } from "../research";
 import { daysTo, fmtDate, pct } from "./format";
@@ -142,12 +144,14 @@ export function Home() {
       <AppTop />
       <main id="main" className="la-home">
         <div className="page-head" ref={head}><div className="wrap">
-          <div className="la-dash-head">
+          <div className="la-dash-head la-home-head">
             <div className="la-dash-title">
-              <h1>MathBuzz</h1>
+              <p className="la-eyebrow la-home-eyebrow"><span className="la-dot ok" aria-hidden="true" /> Offline maths tutor</p>
+              <h1>Math<span className="la-home-buzz">Buzz</span></h1>
               <p className="lead">Say what you want to learn, add slides or notes if you have them, and get a full course that adapts to you. Everything runs on this computer.</p>
+              <div className="la-dash-tools"><span className="la-dash-listen"><Listen label="Listen" target={() => head.current} /></span></div>
             </div>
-            <div className="la-dash-tools"><span className="la-dash-listen"><Listen label="Listen" target={() => head.current} /></span></div>
+            <HomeHero />
           </div>
         </div></div>
 
