@@ -40,7 +40,8 @@ $Venv = Join-Path $Root ".venv"
 $PyBin = Join-Path $Venv "Scripts\python.exe"
 $Stamp = Join-Path $Venv ".la-stamp"
 $needsEnv = (-not (Test-Path (Join-Path $Venv "Scripts\learn-anything.exe"))) -or
-  ((Test-Path $Stamp) -and ((Get-Item "pyproject.toml").LastWriteTime -gt (Get-Item $Stamp).LastWriteTime))
+  ((Test-Path $Stamp) -and (((Get-Item "pyproject.toml").LastWriteTime -gt (Get-Item $Stamp).LastWriteTime) -or
+    ((Test-Path "uv.lock") -and ((Get-Item "uv.lock").LastWriteTime -gt (Get-Item $Stamp).LastWriteTime))))
 if ($needsEnv) {
   if (Get-Command uv -ErrorAction SilentlyContinue) {
     Say "Setting up Python packages (uv)..."
@@ -106,8 +107,11 @@ if ((-not $Demo) -and (-not $NoSetup) -and (-not (Test-Path $Marker))) {
     }
     Say "Installing Ollama (winget)..."
     winget install --id Ollama.Ollama -e --accept-source-agreements --accept-package-agreements
-    if ($LASTEXITCODE -ne 0) { Die "Ollama could not be installed. Install it from https://ollama.com/download, then run start.cmd again." }
+    # winget can exit non-zero for "already installed" and PATH is not refreshed in this window, so check the files
     $env:Path = "$env:LOCALAPPDATA\Programs\Ollama;$env:Path"
+    if ((-not (Get-Command ollama -ErrorAction SilentlyContinue)) -and (-not (Test-Path (Join-Path $env:LOCALAPPDATA "Programs\Ollama\ollama.exe")))) {
+      Die "Ollama could not be found after installing it. Open a new terminal and run start.cmd again, or install it from https://ollama.com/download."
+    }
   }
   New-Item -ItemType Directory -Force -Path (Join-Path $Root "data") | Out-Null
   New-Item -ItemType File -Force -Path $Marker | Out-Null
@@ -115,6 +119,9 @@ if ((-not $Demo) -and (-not $NoSetup) -and (-not (Test-Path $Marker))) {
 
 # ---- 3. Local AI runtime (Ollama) ------------------------------------------------------------
 $Started = $null
+# a portable Ollama unpacked into data\runtimes is used like an installed one (as ./start does)
+$localOllamaDir = Join-Path $Root "data\runtimes\ollama"
+if (Test-Path (Join-Path $localOllamaDir "ollama.exe")) { $env:Path = "$localOllamaDir;$env:Path" }
 if (-not $Demo) {
   $stateText = & $PyBin -m learnanything.preflight
   $state = $stateText | ConvertFrom-Json
