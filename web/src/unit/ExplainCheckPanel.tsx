@@ -58,6 +58,9 @@ export function ExplainCheckPanel({ unitId, stepId, rev, regionRef, onClose, onC
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [outcome, setOutcome] = useState<ExplainOutcome | null>(prior);
+  // up to three hints from the light model, each one stronger than the last
+  const [hints, setHints] = useState<string[]>([]);
+  const [hinting, setHinting] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
   const result = useRef<HTMLDivElement>(null);
@@ -107,7 +110,19 @@ export function ExplainCheckPanel({ unitId, stepId, rev, regionRef, onClose, onC
   // after the result the step is readable again: move focus to the result so it is announced and reached next
   useEffect(() => { if (!active && outcome) result.current?.focus(); }, [active, outcome]);
 
-  const again = () => { setOutcome(null); setErr(""); setActive(true); };
+  const again = () => { setOutcome(null); setErr(""); setHints([]); setActive(true); };
+
+  const askHint = async () => {
+    if (hinting || hints.length >= 3) return;
+    setHinting(true);
+    try {
+      const out = await moduleApi.explainHint(unitId, stepId, note, hints.length + 1, rev);
+      setHints((h) => [...h, out.hint]);
+    } catch (e) {
+      setErr(`The hint did not load (${errText(e)}).`);
+    } finally { setHinting(false); }
+  };
+  const correct = outcome?.verdict === "correct";
 
   return (
     <div className="lm-note xc-panel noread" ref={panel} data-active={active ? "1" : "0"}
@@ -133,9 +148,19 @@ export function ExplainCheckPanel({ unitId, stepId, rev, regionRef, onClose, onC
             ? <div className="msg la-xc" data-verdict="pending"><p className="la-xc-v"><b>Saved.</b> {outcome.feedback}</p></div>
             : <ExplainResult key={outcome.check_id ?? "c"} check={outcome} />
         ) : null}
+        {hints.length ? (
+          <ol className="xc-hints small" aria-label="Hints">
+            {hints.map((h, i) => <li key={i}><b>Hint {i + 1}:</b> {h}</li>)}
+          </ol>
+        ) : null}
       </div>
       {!active ? (
         <div className="row">
+          {outcome && !outcome.check_pending && !correct && hints.length < 3 ? (
+            <button type="button" onClick={askHint} disabled={hinting} aria-busy={hinting}>
+              {hinting ? "Thinking…" : `Hint ${hints.length + 1} of 3`}
+            </button>
+          ) : null}
           <button type="button" onClick={again}>{outcome?.check_pending || err ? "Try again" : "Explain again"}</button>
           <button type="button" onClick={onClose}>Done</button>
         </div>

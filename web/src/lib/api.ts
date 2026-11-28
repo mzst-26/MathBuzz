@@ -204,6 +204,10 @@ export const moduleApi = {
    *  screen while an improved one waits is judged as the student sees it. */
   explainStep: (unitId: string, stepId: string, text: string, rev?: number) =>
     req<StepEventResult>("POST", `/units/${unitId}/steps/${stepId}/explain`, rev === undefined ? { text } : { text, rev }),
+  /** One hint for an explanation: level 1 is a nudge, 2 names the missing idea, 3 almost gives the answer. */
+  explainHint: (unitId: string, stepId: string, text: string, level: number, rev?: number) =>
+    req<{ level: number; hint: string; model: string | null }>("POST", `/units/${unitId}/steps/${stepId}/explain-hint`,
+      rev === undefined ? { text, level } : { text, level, rev }),
   creatorHistory: (id: string) => req<Message[]>("GET", `/modules/${id}/creator`),
   /** Streams the creator's reply (SSE). Events: status, token, action {action:{type,...}}, done, error, end. */
   creator: (id: string, text: string, onEvent: (e: StreamEvent | { type: "action"; action: { type: string; [k: string]: unknown } }) => void, signal?: AbortSignal) =>

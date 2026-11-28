@@ -189,3 +189,33 @@ class TestRoute(AppTestCase, unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHints(unittest.IsolatedAsyncioTestCase):
+
+    async def testThreeLevelsByRulesWithoutAModel(self):
+        router = FakeRouter(["qwen2.5:14b"], fast="qwen2.5:14b")
+        body = "The gradient is rise over run. It measures steepness."
+        one = await tiny.explainHint(router, "Gradient", body, "it is steep", ["rise", "run"], 1)
+        two = await tiny.explainHint(router, "Gradient", body, "it is steep", ["rise", "run"], 2)
+        three = await tiny.explainHint(router, "Gradient", body, "it is steep", ["rise", "run"], 9)
+        self.assertIn("Gradient", one["hint"])
+        self.assertIn("rise, run", two["hint"])
+        self.assertEqual(three["level"], 3)
+        self.assertIn("rise over run", three["hint"])
+        self.assertIsNone(three["model"])
+
+    async def testLightModelWritesTheHint(self):
+        seen = {}
+
+        class Light(FakeRouter):
+            async def askText(self, task, messages, **kw):
+                seen["model"] = kw.get("model")
+                seen["system"] = messages[0].content
+                return "What happens to y when x goes up by one?"
+
+        out = await tiny.explainHint(Light(["qwen3:1.7b"]), "Gradient", "Rise over run.", "steep", [], 1)
+        self.assertEqual(out["model"], "qwen3:1.7b")
+        self.assertEqual(seen["model"], "qwen3:1.7b")
+        self.assertIn("nudge", seen["system"])
+        self.assertEqual(out["hint"], "What happens to y when x goes up by one?")

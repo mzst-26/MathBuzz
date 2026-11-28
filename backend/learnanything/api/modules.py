@@ -36,6 +36,11 @@ explainInSchema = {"type": "object", "properties": {
     "text": {"type": "string", "minLength": 1, "maxLength": 4000},
     "rev": {"anyOf": [{"type": "integer", "minimum": -1, "maximum": 100000}, {"type": "null"}], "default": None},
 }, "required": ["text"]}
+hintInSchema = {"type": "object", "properties": {
+    "text": {"type": "string", "maxLength": 4000, "default": ""},
+    "level": {"type": "integer", "minimum": 1, "maximum": 3},
+    "rev": {"anyOf": [{"type": "integer", "minimum": -1, "maximum": 100000}, {"type": "null"}], "default": None},
+}, "required": ["level"]}
 feedbackInSchema = {"type": "object", "properties": {"value": {"enum": [-1, 1]}}, "required": ["value"]}
 codeInSchema = {"type": "object", "properties": {"code": {"type": "string", "maxLength": 20000}}, "required": ["code"]}
 viewingSchema = {"type": "object", "properties": {"viewing": {"type": "string", "maxLength": 80}}}
@@ -257,6 +262,19 @@ async def explain(request):
         return moduleProblem(error)
 
 
+#a hint of level 1 to 3 for an explanation of a step
+async def explainHint(request):
+    body, problem = await readJson(request, hintInSchema)
+    if problem is not None:
+        return problem
+    try:
+        out = await serviceOf(request).explainHint(request.path_params["unitId"], request.path_params["stepId"],
+                                                   body["text"], body["level"], body["rev"])
+        return JSONResponse(out)
+    except ModuleError as error:
+        return moduleProblem(error)
+
+
 #thumbs up or down on a check my explanation verdict
 async def checkFeedback(request):
     body, problem = await readJson(request, feedbackInSchema)
@@ -314,6 +332,7 @@ routes = [
     Route("/api/units/{unitId}/studied", studied, methods=["POST"]),
     Route("/api/units/{unitId}/steps/{stepId}/rate", rate, methods=["POST"]),
     Route("/api/units/{unitId}/steps/{stepId}/explain", explain, methods=["POST"]),
+    Route("/api/units/{unitId}/steps/{stepId}/explain-hint", explainHint, methods=["POST"]),
     Route("/api/explain-checks/{checkId}/feedback", checkFeedback, methods=["POST"]),
     Route("/api/exercises/{exerciseId}/check", checkExercise, methods=["POST"]),
     Route("/api/exercises/{exerciseId}/hint", exerciseHint, methods=["GET"]),

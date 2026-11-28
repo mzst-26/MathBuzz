@@ -344,6 +344,11 @@ export const mockModuleApi: typeof moduleApi = {
     }
     return { ok: true };
   }),
+  explainHint: (_unitId, _stepId, _text, level) => later(() => ({
+    level, model: null,
+    hint: ["Think about what the step says and why it must be true.", "You have not yet said why it is true.",
+      "The step says the idea and gives a reason for it."][Math.min(2, level - 1)],
+  })),
   explainStep: (_unitId, _stepId, text) => later((): StepEventResult => {
     const n = text.trim().split(/\s+/).length;
     const base = { ok: true, key_ideas_total: 2, check_id: uid("chk"), feedback_value: null, tutor_unsure: false, uncertain: false, offtopic: false };

@@ -165,6 +165,21 @@ class StudentActions:
                 return x
         return None
 
+    #one of three hint levels for an explanation, from a nudge to almost the answer, by the light model
+    async def explainHint(self, unitId, stepId, text, level, rev=None):
+        u, sec, st = self.step(unitId, stepId)
+        st = self.heldStep(unitId, sec, stepId, rev) or st
+        body = stepText(st)
+        ideas = []
+        for k in st.get("key_ideas") or []:
+            idea = xc.ideaFromPhrase(k)
+            if idea:
+                ideas.append(idea)
+        if not ideas:
+            ideas = xc.deriveIdeas(st.get("title", ""), body)
+        missing = list(xc.scoreIdeas(ideas, text.strip()[:4000]).missing)
+        return await tiny.explainHint(self.ctx.router, st.get("title", ""), body, text.strip()[:4000], missing, level)
+
     #check my explanation, key ideas and two model readings reconciled, stored as a step event
     async def explain(self, unitId, stepId, text, rev=None):
         u, sec, st = self.step(unitId, stepId)
