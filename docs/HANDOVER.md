@@ -18,10 +18,16 @@ start.cmd          # Windows (start.ps1 untested: no PowerShell on the build mac
 - Test: 3 questions per skill graded exactly by SymPy; hints from qwen3:1.7b (local), "show answer" after 2 tries.
 - Laptop guards: no model under 4 GB RAM, AI skipped when free RAM < 1.5 GB or load is high, half the CPU threads,
   one model at a time, model unloads after 2 idle minutes. Everything else works without AI.
+- Answers in any equivalent form (0.75 for 3/4, 0.66 or 0.67 for 2/3, spaces, decimal commas, x = 3); every
+  question has worked steps (EN+ES) shown after a correct answer or "Show answer".
+- URL routes: /diagnostic, /path, /learn/<skill>, /learn/<skill>/test with back/forward/reload.
+- Path shows real answer counts ("0/2 correct · not yet"); a skill answered all wrong never shows a percentage.
+- Pre-rendered Manim clips in the straight lines, quadratics and fractions lessons.
+- Demo script: docs/DEMO.md.
 - Learn Anything's own module app still exists at `/modules`.
 
 ## Tests actually run
-- `backend/tests/test_mathbuzz.py`: 21 passed.
+- `backend/tests/test_mathbuzz.py`: 25 passed (incl. lenient formats, worked steps, all-wrong shows 0 correct).
 - Full backend suite: 1183 passed, 10 failed, 41 skipped. The failures (install/portable Ollama, Obsidian export,
   voice engines) fail the same way in the upstream Learn Anything checkout; none touch MathBuzz.
 - Interface (vitest): 427/427 passed. `tsc --noEmit` and `vite build` clean.
@@ -37,6 +43,6 @@ start.cmd          # Windows (start.ps1 untested: no PowerShell on the build mac
 ## Known limitations
 - Windows script untested; macOS without Homebrew must install Ollama manually.
 - 12 skills, ~5 questions each; the LoRA needs a larger question pool.
-- Pre-rendered Manim clips not built (roadmap).
+- Manim clips exist for 3 lessons only (straight lines, quadratics, fractions); re-render with tools/manim/render.sh.
 - Study session summary is shown, not saved (no MathBuzz endpoint for it).
 - The leak check flags numbers that appear inside formulas echoed from the question (false positives).
