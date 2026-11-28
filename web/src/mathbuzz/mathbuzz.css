@@ -83,3 +83,7 @@ body.study-mode .mb-main{padding-top:56px}
 .mb-chips{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .mb-chip{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.875rem;color:inherit;text-decoration:none}
 .mb-chip:hover{background:var(--bg2)}
+
+/* small text-style buttons for export and delete of progress */
+.mb-linkbtn { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.9em; }
+.mb-linkbtn.mb-danger { color: var(--red); }

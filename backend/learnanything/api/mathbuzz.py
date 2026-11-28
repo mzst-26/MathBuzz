@@ -1,7 +1,9 @@
 #mathbuzz routes, adaptive diagnostic, learning path, graded quizzes and hints
 import asyncio
 
-from starlette.responses import JSONResponse
+import json
+
+from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
 from ..mathbuzz import bkt, diagnostic, grade, hint, store
@@ -99,6 +101,21 @@ async def getState(request):
                          "mastery": mastery, "goal": state.get("goal")})
 
 
+#the saved progress as a json download
+async def exportProgress(request):
+    prep(request)
+    body = json.dumps(store.load(), indent=2, ensure_ascii=False)
+    headers = {"Content-Disposition": 'attachment; filename="mathbuzz-progress.json"'}
+    return Response(body, media_type="application/json", headers=headers)
+
+
+#delete the saved progress of this learner
+async def deleteProgress(request):
+    prep(request)
+    store.remove()
+    return JSONResponse({"ok": True})
+
+
 async def getQuiz(request):
     skill = request.path_params["skillId"]
     skills = diagnostic.skillsById()
@@ -158,6 +175,8 @@ routes = [
     Route("/api/mathbuzz/diagnostic/start", startDiagnostic, methods=["POST"]),
     Route("/api/mathbuzz/diagnostic/answer", answerDiagnostic, methods=["POST"]),
     Route("/api/mathbuzz/state", getState, methods=["GET"]),
+    Route("/api/mathbuzz/state", deleteProgress, methods=["DELETE"]),
+    Route("/api/mathbuzz/export", exportProgress, methods=["GET"]),
     Route("/api/mathbuzz/quiz/{skillId}", getQuiz, methods=["GET"]),
     Route("/api/mathbuzz/check", checkAnswer, methods=["POST"]),
     Route("/api/mathbuzz/hint", postHint, methods=["POST"]),

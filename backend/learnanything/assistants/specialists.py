@@ -3,6 +3,7 @@ import logging
 import time
 
 from ..ai.errors import AIUnavailable
+from ..mathbuzz import guard
 from .load import loadProfiles
 from .select import scoreProfile
 from .select import secondaryShare
@@ -160,6 +161,10 @@ async def runSpecialist(ctx, moduleId, role, target, defaults, call, unitId=None
     if chosen is None:
         return await call(defaults)
     started = time.perf_counter()
+    ok, reason = guard.canRunModel()
+    if not ok:
+        record(ctx, moduleId, chosen, role, target, started, "fallback", f"skipped: {reason}", unitId)
+        return await call(defaults)
     note = ""
     outcome = "ok"
     route = [chosen["model"]]
