@@ -1,0 +1,514 @@
+{
+ "arithmetic": [
+  {
+   "key": "arithmetic.place-value",
+   "name": "Place value and the four operations",
+   "summary": "Digits mean different amounts by position, which underpins adding, subtracting, multiplying and dividing.",
+   "after": []
+  },
+  {
+   "key": "arithmetic.inverse-operations",
+   "name": "Inverse operations",
+   "summary": "Addition undoes subtraction and multiplication undoes division, so any step can be reversed.",
+   "after": [
+    "arithmetic.place-value"
+   ]
+  },
+  {
+   "key": "arithmetic.order-of-operations",
+   "name": "Order of operations (BIDMAS)",
+   "summary": "Brackets, indices, then multiply/divide, then add/subtract fix a single answer for any calculation.",
+   "after": [
+    "arithmetic.inverse-operations"
+   ]
+  },
+  {
+   "key": "arithmetic.factors-multiples",
+   "name": "Factors, multiples and primes",
+   "summary": "Factors divide a number exactly; multiples are its times table; primes have only two factors.",
+   "after": [
+    "arithmetic.place-value"
+   ]
+  }
+ ],
+ "fractions": [
+  {
+   "key": "fractions.meaning",
+   "name": "Fractions as parts of a whole",
+   "summary": "A fraction a/b means a parts out of b equal parts, or a divided by b.",
+   "after": [
+    "arithmetic.place-value"
+   ]
+  },
+  {
+   "key": "fractions.equivalent",
+   "name": "Equivalent fractions and simplifying",
+   "summary": "Multiplying or dividing top and bottom by the same number keeps the value the same.",
+   "after": [
+    "fractions.meaning",
+    "arithmetic.factors-multiples"
+   ]
+  },
+  {
+   "key": "fractions.add-subtract",
+   "name": "Adding and subtracting fractions",
+   "summary": "Use a common denominator, then add or subtract the numerators.",
+   "after": [
+    "fractions.equivalent"
+   ]
+  },
+  {
+   "key": "fractions.multiply-divide",
+   "name": "Multiplying and dividing fractions",
+   "summary": "Multiply tops and bottoms; to divide, multiply by the reciprocal.",
+   "after": [
+    "fractions.meaning",
+    "arithmetic.inverse-operations"
+   ]
+  }
+ ],
+ "negatives": [
+  {
+   "key": "negatives.number-line",
+   "name": "Negatives on the number line",
+   "summary": "Numbers below zero sit left of zero; further left means smaller.",
+   "after": [
+    "fractions.meaning"
+   ]
+  },
+  {
+   "key": "negatives.add-subtract",
+   "name": "Adding and subtracting negatives",
+   "summary": "Subtracting a negative is the same as adding; move along the number line.",
+   "after": [
+    "negatives.number-line"
+   ]
+  },
+  {
+   "key": "negatives.multiply-divide",
+   "name": "Multiplying and dividing negatives",
+   "summary": "Same signs give a positive, different signs give a negative.",
+   "after": [
+    "negatives.add-subtract",
+    "fractions.multiply-divide"
+   ]
+  },
+  {
+   "key": "negatives.negatives-bidmas",
+   "name": "Negatives in calculations",
+   "summary": "Apply order of operations carefully with signs, brackets and squares of negatives.",
+   "after": [
+    "negatives.multiply-divide",
+    "arithmetic.order-of-operations"
+   ]
+  }
+ ],
+ "expressions": [
+  {
+   "key": "expressions.variables",
+   "name": "Variables and terms",
+   "summary": "Letters stand for unknown or changing numbers; terms are the pieces added together.",
+   "after": [
+    "negatives.number-line"
+   ]
+  },
+  {
+   "key": "expressions.collecting-like-terms",
+   "name": "Collecting like terms",
+   "summary": "Only terms with the same letter part can be added or subtracted together.",
+   "after": [
+    "expressions.variables",
+    "negatives.add-subtract"
+   ]
+  },
+  {
+   "key": "expressions.expanding",
+   "name": "Expanding brackets",
+   "summary": "Multiply every term inside the bracket by the factor outside.",
+   "after": [
+    "expressions.collecting-like-terms",
+    "negatives.multiply-divide"
+   ]
+  },
+  {
+   "key": "expressions.factorising",
+   "name": "Factorising",
+   "summary": "Take out a common factor to write an expression as a product, reversing expanding.",
+   "after": [
+    "expressions.expanding",
+    "arithmetic.factors-multiples"
+   ]
+  },
+  {
+   "key": "expressions.substitution",
+   "name": "Substitution",
+   "summary": "Replace letters with numbers and evaluate using the order of operations.",
+   "after": [
+    "expressions.variables",
+    "arithmetic.order-of-operations"
+   ]
+  }
+ ],
+ "linear-equations": [
+  {
+   "key": "linear-equations.balance",
+   "name": "The balance method",
+   "summary": "Do the same thing to both sides of an equation to keep it true.",
+   "after": [
+    "expressions.variables",
+    "arithmetic.inverse-operations"
+   ]
+  },
+  {
+   "key": "linear-equations.two-step",
+   "name": "Two-step equations",
+   "summary": "Undo addition/subtraction first, then multiplication/division, to isolate x.",
+   "after": [
+    "linear-equations.balance",
+    "negatives.add-subtract"
+   ]
+  },
+  {
+   "key": "linear-equations.brackets-both-sides",
+   "name": "Brackets and unknowns on both sides",
+   "summary": "Expand, collect x terms on one side, then solve.",
+   "after": [
+    "linear-equations.two-step",
+    "expressions.expanding"
+   ]
+  },
+  {
+   "key": "linear-equations.fractional",
+   "name": "Equations with fractions",
+   "summary": "Multiply through by the denominator to clear fractions first.",
+   "after": [
+    "linear-equations.two-step",
+    "fractions.equivalent"
+   ]
+  }
+ ],
+ "straight-lines": [
+  {
+   "key": "straight-lines.coordinates",
+   "name": "Coordinates and plotting",
+   "summary": "An ordered pair (x, y) locates a point on the grid, including negative values.",
+   "after": [
+    "linear-equations.balance",
+    "negatives.number-line"
+   ]
+  },
+  {
+   "key": "straight-lines.gradient",
+   "name": "Gradient",
+   "summary": "Gradient is rise over run: how steeply a line climbs per step across.",
+   "after": [
+    "straight-lines.coordinates",
+    "fractions.meaning"
+   ]
+  },
+  {
+   "key": "straight-lines.y-mx-c",
+   "name": "Equation y = mx + c",
+   "summary": "m is the gradient and c is where the line crosses the y-axis.",
+   "after": [
+    "straight-lines.gradient",
+    "expressions.substitution"
+   ]
+  },
+  {
+   "key": "straight-lines.line-through-points",
+   "name": "Line through two points",
+   "summary": "Find the gradient from two points, then use a point to find c.",
+   "after": [
+    "straight-lines.y-mx-c",
+    "linear-equations.two-step"
+   ]
+  },
+  {
+   "key": "straight-lines.parallel-perpendicular",
+   "name": "Parallel and perpendicular lines",
+   "summary": "Parallel lines share a gradient; perpendicular gradients multiply to -1.",
+   "after": [
+    "straight-lines.y-mx-c"
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "key": "functions.input-output",
+   "name": "Functions as machines",
+   "summary": "A function takes an input, applies a rule, and gives exactly one output.",
+   "after": [
+    "straight-lines.y-mx-c"
+   ]
+  },
+  {
+   "key": "functions.notation",
+   "name": "Function notation f(x)",
+   "summary": "f(3) means apply the rule f to the input 3.",
+   "after": [
+    "functions.input-output",
+    "expressions.substitution"
+   ]
+  },
+  {
+   "key": "functions.domain-range",
+   "name": "Domain and range",
+   "summary": "The domain is the allowed inputs; the range is the outputs produced.",
+   "after": [
+    "functions.notation"
+   ]
+  },
+  {
+   "key": "functions.composite-inverse",
+   "name": "Composite and inverse functions",
+   "summary": "Chain functions with f(g(x)), or undo one by reversing its steps.",
+   "after": [
+    "functions.notation",
+    "linear-equations.balance"
+   ]
+  }
+ ],
+ "quadratics": [
+  {
+   "key": "quadratics.parabola",
+   "name": "Parabola shape",
+   "summary": "y = ax^2 + bx + c draws a U-shaped curve that opens up or down depending on a.",
+   "after": [
+    "functions.notation"
+   ]
+  },
+  {
+   "key": "quadratics.roots-factorising",
+   "name": "Roots and factorising",
+   "summary": "Roots are where the curve crosses the x-axis; factorise and set each bracket to zero.",
+   "after": [
+    "quadratics.parabola",
+    "expressions.factorising",
+    "linear-equations.two-step"
+   ]
+  },
+  {
+   "key": "quadratics.completing-square",
+   "name": "Completing the square",
+   "summary": "Rewrite as a(x + p)^2 + q to read off the vertex and solve.",
+   "after": [
+    "quadratics.roots-factorising",
+    "expressions.expanding"
+   ]
+  },
+  {
+   "key": "quadratics.vertex-form",
+   "name": "Vertex form and turning point",
+   "summary": "In a(x - h)^2 + k the turning point is (h, k).",
+   "after": [
+    "quadratics.completing-square"
+   ]
+  },
+  {
+   "key": "quadratics.discriminant",
+   "name": "Discriminant and the formula",
+   "summary": "b^2 - 4ac tells how many roots exist, and the quadratic formula finds them.",
+   "after": [
+    "quadratics.completing-square",
+    "negatives.negatives-bidmas"
+   ]
+  }
+ ],
+ "transformations": [
+  {
+   "key": "transformations.translations",
+   "name": "Translations",
+   "summary": "f(x) + a moves the graph up; f(x + a) moves it left.",
+   "after": [
+    "quadratics.vertex-form"
+   ]
+  },
+  {
+   "key": "transformations.reflections",
+   "name": "Reflections",
+   "summary": "-f(x) flips in the x-axis; f(-x) flips in the y-axis.",
+   "after": [
+    "transformations.translations",
+    "negatives.multiply-divide"
+   ]
+  },
+  {
+   "key": "transformations.stretches",
+   "name": "Stretches",
+   "summary": "a f(x) stretches vertically; f(ax) squashes horizontally.",
+   "after": [
+    "transformations.translations",
+    "fractions.multiply-divide"
+   ]
+  },
+  {
+   "key": "transformations.combining",
+   "name": "Combining transformations",
+   "summary": "Apply several transformations in the correct order to a graph.",
+   "after": [
+    "transformations.reflections",
+    "transformations.stretches"
+   ]
+  }
+ ],
+ "indices": [
+  {
+   "key": "indices.meaning",
+   "name": "What a power means",
+   "summary": "a^n is a multiplied by itself n times.",
+   "after": [
+    "expressions.variables",
+    "arithmetic.order-of-operations"
+   ]
+  },
+  {
+   "key": "indices.index-laws",
+   "name": "Multiplying and dividing powers",
+   "summary": "Add indices when multiplying, subtract when dividing, same base.",
+   "after": [
+    "indices.meaning",
+    "negatives.add-subtract"
+   ]
+  },
+  {
+   "key": "indices.zero-negative",
+   "name": "Zero and negative indices",
+   "summary": "a^0 = 1 and a^-n is the reciprocal 1/a^n.",
+   "after": [
+    "indices.index-laws",
+    "fractions.multiply-divide"
+   ]
+  },
+  {
+   "key": "indices.fractional",
+   "name": "Fractional indices and roots",
+   "summary": "a^(1/n) is the nth root of a.",
+   "after": [
+    "indices.zero-negative"
+   ]
+  }
+ ],
+ "exponentials": [
+  {
+   "key": "exponentials.growth",
+   "name": "Exponential growth",
+   "summary": "Repeated multiplication by the same factor produces ever faster growth.",
+   "after": [
+    "indices.meaning"
+   ]
+  },
+  {
+   "key": "exponentials.graph",
+   "name": "Graph of y = a^x",
+   "summary": "Exponential graphs pass through (0, 1), never touch the x-axis, and rise or fall steeply.",
+   "after": [
+    "exponentials.growth",
+    "functions.input-output"
+   ]
+  },
+  {
+   "key": "exponentials.decay",
+   "name": "Exponential decay",
+   "summary": "A factor between 0 and 1 makes quantities shrink, like half-life.",
+   "after": [
+    "exponentials.graph",
+    "indices.zero-negative"
+   ]
+  },
+  {
+   "key": "exponentials.solving",
+   "name": "Solving a^x = b",
+   "summary": "Write both sides with the same base and equate the indices.",
+   "after": [
+    "exponentials.graph",
+    "indices.index-laws",
+    "linear-equations.two-step"
+   ]
+  }
+ ],
+ "simultaneous-equations": [
+  {
+   "key": "simultaneous-equations.intersection",
+   "name": "Solutions as intersections",
+   "summary": "The solution of two linear equations is where their lines cross.",
+   "after": [
+    "straight-lines.y-mx-c"
+   ]
+  },
+  {
+   "key": "simultaneous-equations.substitution",
+   "name": "Substitution method",
+   "summary": "Rearrange one equation for a letter and substitute it into the other.",
+   "after": [
+    "simultaneous-equations.intersection",
+    "expressions.substitution",
+    "linear-equations.balance"
+   ]
+  },
+  {
+   "key": "simultaneous-equations.elimination",
+   "name": "Elimination method",
+   "summary": "Add or subtract equations to cancel one unknown.",
+   "after": [
+    "simultaneous-equations.substitution",
+    "negatives.add-subtract"
+   ]
+  },
+  {
+   "key": "simultaneous-equations.word-problems",
+   "name": "Setting up from word problems",
+   "summary": "Turn two facts in a story into two equations and solve.",
+   "after": [
+    "simultaneous-equations.elimination"
+   ]
+  }
+ ],
+ "vectors": [
+  {
+   "key": "vectors.components",
+   "name": "Vectors and components",
+   "summary": "A 3D vector has x, y and z parts describing direction and size.",
+   "after": [
+    "straight-lines.coordinates"
+   ]
+  },
+  {
+   "key": "vectors.add-scale",
+   "name": "Adding and scaling vectors",
+   "summary": "Add component by component; scaling multiplies every component.",
+   "after": [
+    "vectors.components",
+    "negatives.add-subtract"
+   ]
+  },
+  {
+   "key": "vectors.magnitude",
+   "name": "Magnitude",
+   "summary": "Length is the square root of x^2 + y^2 + z^2.",
+   "after": [
+    "vectors.components",
+    "indices.meaning"
+   ]
+  },
+  {
+   "key": "vectors.dot-product",
+   "name": "Dot product",
+   "summary": "Multiply matching components and add to get a number linked to the angle.",
+   "after": [
+    "vectors.add-scale",
+    "arithmetic.order-of-operations"
+   ]
+  },
+  {
+   "key": "vectors.angle-between",
+   "name": "Angle between vectors",
+   "summary": "cos(theta) = a.b / (|a||b|) gives the angle.",
+   "after": [
+    "vectors.dot-product",
+    "vectors.magnitude",
+    "fractions.multiply-divide"
+   ]
+  }
+ ]
+}
