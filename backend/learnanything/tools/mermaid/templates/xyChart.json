@@ -1,0 +1,123 @@
+{
+ "id": "xyChart",
+ "file": "xyChart.spec.json",
+ "title": "Bar or line chart",
+ "summary": "Up to three bar or line series over labelled categories.",
+ "use": "Simple data: results per month, scores per group, a trend. Use the app charts for scientific plots.",
+ "keywords": [
+  "bar chart",
+  "line chart",
+  "chart",
+  "graph",
+  "data",
+  "trend",
+  "compare values"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "xLabels": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 20,
+     "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+    },
+    "minItems": 2,
+    "maxItems": 20
+   },
+   "yLabel": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 30,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "series": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "enum": [
+        "bar",
+        "line"
+       ],
+       "default": "bar"
+      },
+      "values": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": -1000000000000.0,
+        "maximum": 1000000000000.0
+       },
+       "minItems": 2,
+       "maxItems": 20
+      }
+     },
+     "required": [
+      "values"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 3
+   }
+  },
+  "required": [
+   "xLabels",
+   "series"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Average rainfall (mm)",
+  "xLabels": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun"
+  ],
+  "yLabel": "mm",
+  "series": [
+   {
+    "kind": "bar",
+    "values": [
+     98,
+     72,
+     70,
+     63,
+     62,
+     61
+    ]
+   },
+   {
+    "kind": "line",
+    "values": [
+     98,
+     72,
+     70,
+     63,
+     62,
+     61
+    ]
+   }
+  ]
+ }
+}

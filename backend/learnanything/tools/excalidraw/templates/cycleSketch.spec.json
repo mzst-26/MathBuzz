@@ -1,0 +1,10 @@
+{
+ "kind": "board",
+ "prompt": {
+  "$param": "prompt"
+ },
+ "layout": "cycle",
+ "steps": {
+  "$param": "stages"
+ }
+}

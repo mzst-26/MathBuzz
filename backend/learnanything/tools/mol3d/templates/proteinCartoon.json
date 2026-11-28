@@ -1,0 +1,54 @@
+{
+ "id": "proteinCartoon",
+ "file": "proteinCartoon.spec.json",
+ "title": "Protein cartoon",
+ "summary": "A bundled protein as a ribbon cartoon coloured by secondary structure.",
+ "use": "Protein structure: alpha helices, beta sheets, loops.",
+ "keywords": [
+  "protein",
+  "cartoon",
+  "ribbon",
+  "helix",
+  "beta sheet",
+  "secondary structure"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "protein": {
+    "type": "string",
+    "enum": [
+     "1A8O",
+     "2BEG",
+     "1LCD"
+    ]
+   },
+   "colour": {
+    "type": "string",
+    "enum": [
+     "structure",
+     "chain",
+     "rainbow"
+    ],
+    "default": "structure"
+   },
+   "spin": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [
+   "protein"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "protein": "1A8O",
+  "colour": "structure",
+  "spin": false
+ }
+}

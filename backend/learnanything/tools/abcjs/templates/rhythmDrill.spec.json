@@ -1,0 +1,18 @@
+{
+ "kind": "rhythm",
+ "time": {
+  "$param": "time"
+ },
+ "beats": {
+  "$param": "beats"
+ },
+ "tempo": {
+  "$param": "tempo"
+ },
+ "countIn": {
+  "$param": "countIn"
+ },
+ "title": {
+  "$param": "title"
+ }
+}

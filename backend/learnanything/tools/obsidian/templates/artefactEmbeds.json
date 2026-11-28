@@ -1,0 +1,120 @@
+{
+ "id": "artefactEmbeds",
+ "file": "artefactEmbeds.py",
+ "title": "Figures note",
+ "summary": "A note that embeds pictures made by earlier tool runs, copied into the vault.",
+ "use": "Add diagrams (Graphviz SVG or PNG, Blender stills) to a unit. References come from earlier jobs.",
+ "keywords": [
+  "figure",
+  "image",
+  "picture",
+  "diagram",
+  "embed",
+  "attachment",
+  "artefact"
+ ],
+ "version": 1,
+ "outputs": [
+  "zip",
+  "markdown"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "moduleTitle": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 80,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "unitTitle": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 100,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "figures": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "image": {
+       "type": "object",
+       "properties": {
+        "artifact": {
+         "type": "string",
+         "pattern": "^[0-9a-f]{64}$"
+        },
+        "name": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+        },
+        "upload": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}$"
+        }
+       },
+       "additionalProperties": false,
+       "anyOf": [
+        {
+         "required": [
+          "artifact",
+          "name"
+         ]
+        },
+        {
+         "required": [
+          "upload"
+         ]
+        }
+       ]
+      },
+      "caption": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+      }
+     },
+     "required": [
+      "image",
+      "caption"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 20
+   },
+   "date": {
+    "type": "string",
+    "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+    "default": ""
+   },
+   "exportTo": {
+    "type": "string",
+    "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}(/[A-Za-z0-9][A-Za-z0-9._ -]{0,59}){0,3}$",
+    "default": ""
+   }
+  },
+  "required": [
+   "moduleTitle",
+   "unitTitle",
+   "figures"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "moduleTitle": "Biology 101",
+  "unitTitle": "Cells",
+  "date": "2026-11-21",
+  "figures": [
+   {
+    "image": {
+     "artifact": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "name": "diagram.png"
+    },
+    "caption": "An animal cell"
+   }
+  ]
+ }
+}

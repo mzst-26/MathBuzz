@@ -1,0 +1,25 @@
+{
+  "id": "anki",
+  "name": "Anki export",
+  "licence": "MIT (genanki), Anki is AGPL-3.0",
+  "homepage": "https://github.com/kerrickstaley/genanki",
+  "summary": "makes Anki flashcard decks (.apkg) from a section, a glossary or the student's mistakes",
+  "adds": "Exports spaced repetition decks that open in Anki: basic, two way, cloze, formula (KaTeX style maths), label a diagram, vocabulary with audio, predict the output, dates, worked steps, misconceptions, ear training, plus decks made straight from a section's key ideas, its checks or a glossary. Cards keep stable ids so a re-export updates instead of duplicating.",
+  "detect": {"commands": [], "python": [{"module": "genanki", "dist": "genanki"}]},
+  "install": {"mac": "uv pip install genanki", "linux": "uv pip install genanki", "notes": "Installs into the app's Python environment. Anki itself (brew install --cask anki) is only needed to study the deck, not to make it."},
+  "cost": "fast",
+  "sandbox": "none",
+  "heavy": false,
+  "subjects": ["all", "languages", "medicine", "history", "maths", "science", "programming", "music"],
+  "keywords": ["anki", "flashcard", "flashcards", "deck", "cloze", "spaced repetition", "cards", "apkg"],
+  "outputs": ["apkg", "flashcards", "json"],
+  "actions": [
+    {
+      "id": "export",
+      "summary": "make an Anki deck of cards from the chosen content",
+      "keywords": ["export", "make", "create", "flashcards", "deck", "cards", "anki", "revise", "memorise"],
+      "outputs": ["apkg", "flashcards"],
+      "templates": ["basic", "basicReversed", "cloze", "formula", "imageOcclusionLite", "audioVocab", "codeOutput", "dateEvent", "workedStep", "misconception", "musicInterval", "keyIdeas", "sectionChecks", "glossary"]
+    }
+  ]
+}

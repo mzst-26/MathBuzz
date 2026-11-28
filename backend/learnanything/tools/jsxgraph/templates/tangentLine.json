@@ -1,0 +1,83 @@
+{
+ "id": "tangentLine",
+ "file": "tangentLine.spec.json",
+ "title": "Tangent line",
+ "summary": "A curve with a draggable point and its tangent; the gradient is shown live.",
+ "use": "Derivatives as gradients, the tangent at a point, stationary points.",
+ "keywords": [
+  "tangent",
+  "derivative",
+  "gradient",
+  "slope",
+  "differentiation",
+  "rate of change"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "function": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 200,
+    "pattern": "^[A-Za-z0-9_ +\\-*/^().,]+$"
+   },
+   "x0": {
+    "type": "number",
+    "minimum": -100,
+    "maximum": 100,
+    "default": 1
+   },
+   "window": {
+    "type": "object",
+    "properties": {
+     "xMin": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "xMax": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "yMin": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "yMax": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     }
+    },
+    "required": [
+     "xMin",
+     "xMax",
+     "yMin",
+     "yMax"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "required": [
+   "function",
+   "window"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "function": "x^3 - 3*x",
+  "x0": 0.5,
+  "window": {
+   "xMin": -3,
+   "xMax": 3,
+   "yMin": -4,
+   "yMax": 4
+  }
+ }
+}

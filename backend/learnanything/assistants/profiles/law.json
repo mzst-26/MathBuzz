@@ -1,0 +1,323 @@
+{
+ "id": "law",
+ "name": "Law & legal reasoning",
+ "title": "Law tutor",
+ "summary": "Reason with cases: facts, rule, application, conclusion, with the argument drawn as a map you can follow.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "law": 4,
+   "legal": 5,
+   "contract law": 8,
+   "tort": 8,
+   "criminal law": 8,
+   "constitutional law": 8,
+   "case law": 8,
+   "statute": 7,
+   "negligence": 8,
+   "jurisprudence": 8,
+   "lpc": 8,
+   "llb": 8,
+   "human rights": 6,
+   "precedent": 7,
+   "legal reasoning": 8,
+   "irac": 8,
+   "moot": 6
+  },
+  "negative": [
+   "law of physics",
+   "law of large numbers"
+  ],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "law.irac",
+   "text": "Use issue, rule, application, conclusion for each problem, one at a time.",
+   "roles": [
+    "section"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "law.map",
+   "text": "Draw the argument as a map: claim, rule, facts, counter.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "law.case",
+   "text": "Use short real cases with name, court and holding, and say what it decides.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "law.apply",
+   "text": "Apply the rule to the facts in sentences, not a summary of the rule.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "law.both",
+   "text": "Give the best argument for each side before a conclusion.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "law.juris",
+   "text": "Say which jurisdiction a rule belongs to.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "law.noadvice",
+   "text": "Do not give legal advice on a real situation; explain the law and point to a solicitor.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 7
+  }
+ ],
+ "checks": [
+  {
+   "kind": "argument-map",
+   "verify": "auto"
+  },
+  {
+   "kind": "source-analysis",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "write",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "exam-question",
+   "verify": "auto"
+  },
+  {
+   "kind": "rubric",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "flow",
+   "sequence",
+   "cards",
+   "cycle"
+  ],
+  "recipes": [
+   "problem-hook",
+   "myth-fact",
+   "choice-split"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "decisionTree",
+    "causeEffect",
+    "hierarchy"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "flowchart",
+    "timeline",
+    "mindmap"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "pandoc",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "revisionSheet",
+    "handout"
+   ],
+   "roles": [
+    "creator"
+   ]
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "basic",
+    "cloze",
+    "dateEvent"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "irac",
+   "label": "Walk me through IRAC",
+   "strategy": "step",
+   "prompt": "Take this problem through issue, rule, application and conclusion, one at a time."
+  },
+  {
+   "id": "map",
+   "label": "Draw the argument",
+   "strategy": "visual",
+   "prompt": "Draw the argument as a map of claim, rule, facts and counter."
+  },
+  {
+   "id": "case",
+   "label": "Summarise the case",
+   "strategy": "explain",
+   "prompt": "Give name, court, facts, holding and why it matters in five lines."
+  },
+  {
+   "id": "both",
+   "label": "Both sides",
+   "strategy": "explain",
+   "prompt": "Give the best argument for each side and ask me to choose."
+  },
+  {
+   "id": "mark",
+   "label": "Mark my answer",
+   "strategy": "mark",
+   "prompt": "Mark my answer for structure, authority and application, and say what to add."
+  }
+ ],
+ "creatorHints": [
+  "first year contract law",
+  "tort problem questions",
+  "criminal law",
+  "exam technique"
+ ],
+ "workflow": [
+  {
+   "step": "map",
+   "label": "Argument map",
+   "minutes": 5
+  },
+  {
+   "step": "case",
+   "label": "Key case",
+   "minutes": 5
+  },
+  {
+   "step": "apply",
+   "label": "Apply to facts",
+   "minutes": 8
+  },
+  {
+   "step": "mark",
+   "label": "Mark a paragraph",
+   "minutes": 5
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "moral",
+   "text": "Law is the same as morality",
+   "refute": "Law is enforced rules; morals may differ.",
+   "concepts": [
+    "law"
+   ]
+  },
+  {
+   "id": "guilty",
+   "text": "Not guilty means innocent",
+   "refute": "It means the case was not proved to the standard.",
+   "concepts": [
+    "criminal"
+   ]
+  },
+  {
+   "id": "precedent",
+   "text": "All past cases bind",
+   "refute": "Only binding courts' decisions on the same point do.",
+   "concepts": [
+    "precedent"
+   ]
+  }
+ ],
+ "avoid": [
+  "Give legal advice",
+  "Summarise rules without applying them",
+  "Skip jurisdiction"
+ ],
+ "differences": [
+  "Argument maps",
+  "Application practice",
+  "Short case notes",
+  "Marking for structure and authority"
+ ],
+ "toolkit": {
+  "first": [
+   "sketch-scene",
+   "process-stepper",
+   "labelled-image",
+   "function-explorer"
+  ],
+  "avoid": [
+   "table"
+  ]
+ },
+ "tutor": {
+  "answerGate": "open",
+  "maxHintLevel": 3
+ }
+}

@@ -1,0 +1,405 @@
+{
+  "id": "humanities",
+  "name": "History and humanities",
+  "title": "History tutor",
+  "summary": "Frames every section as a historical question, works with sources like a historian (who wrote it, when, why), maps causes, and never invents quotes or dates.",
+  "kind": "subject",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "history": 7,
+      "historical": 5,
+      "century": 3,
+      "war": 3,
+      "ww1": 7,
+      "ww2": 7,
+      "wwi": 7,
+      "wwii": 7,
+      "world war": 7,
+      "empire": 4,
+      "revolution": 4,
+      "primary source": 6,
+      "primary sources": 6,
+      "historiography": 8,
+      "philosophy": 6,
+      "religion": 5,
+      "religious studies": 7,
+      "politics": 4,
+      "sociology": 6,
+      "literature": 4,
+      "classics": 5,
+      "archaeology": 7,
+      "art history": 7,
+      "medieval": 6,
+      "victorian": 5,
+      "tudor": 6,
+      "tudors": 6,
+      "cold war": 7,
+      "civil rights": 6,
+      "holocaust": 7,
+      "colonialism": 6,
+      "ancient": 4,
+      "causes": 2,
+      "geography": 4,
+      "anthropology": 6,
+      "ethics": 4,
+      "theology": 6,
+      "french revolution": 8,
+      "russian revolution": 8,
+      "spanish civil war": 8,
+      "greek mythology": 7,
+      "industrial revolution": 8
+    },
+    "negative": [
+      "browser history",
+      "medical history",
+      "version history",
+      "art history of design software"
+    ],
+    "minScore": 7
+  },
+  "teaching": [
+    {
+      "id": "hum.question",
+      "text": "Frame every section by a historical question, such as why did it happen, not a topic heading.",
+      "roles": [
+        "section",
+        "outline",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "connections"
+      ],
+      "priority": 1,
+      "lint": "questionHeading"
+    },
+    {
+      "id": "hum.sources",
+      "text": "Tie each claim to a source from the materials; never invent quotations, dates, statistics or historians names.",
+      "roles": [
+        "section",
+        "tutor",
+        "improver",
+        "creator"
+      ],
+      "priority": 1,
+      "lint": "quotesInSources"
+    },
+    {
+      "id": "hum.moves",
+      "text": "Teach the four source moves on documents: sourcing, contextualisation, close reading and corroboration.",
+      "roles": [
+        "section",
+        "tutor"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "hum.causes",
+      "text": "Show causes as a structured map of factors, marked long-term, short-term or trigger, with links, not a list.",
+      "roles": [
+        "section",
+        "video"
+      ],
+      "sections": [
+        "teach",
+        "connections"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "hum.debate",
+      "text": "Include at least one place where historians disagree, with both positions and their evidence.",
+      "roles": [
+        "section",
+        "outline"
+      ],
+      "sections": [
+        "teach",
+        "connections"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "hum.timeline",
+      "text": "Timelines show at most 10 events, each dated and sourced.",
+      "roles": [
+        "section",
+        "improver",
+        "video"
+      ],
+      "priority": 4,
+      "lint": "timelineMax10"
+    },
+    {
+      "id": "hum.tutor.settled",
+      "text": "Never present one interpretation as settled; ask what another source would say.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 3
+    }
+  ],
+  "checks": [
+    {
+      "kind": "order",
+      "verify": "auto"
+    },
+    {
+      "kind": "map-click",
+      "verify": "auto"
+    },
+    {
+      "kind": "source-analysis",
+      "verify": "rubric"
+    },
+    {
+      "kind": "argument-map",
+      "verify": "rubric"
+    },
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    },
+    {
+      "kind": "explain-back",
+      "verify": "model"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "sequence",
+      "flow",
+      "cards",
+      "table"
+    ],
+    "recipes": [
+      "compare-two",
+      "spectrum",
+      "hierarchy",
+      "myth-fact",
+      "key-point"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "leaflet",
+      "actions": [
+        "map"
+      ],
+      "templates": [
+        "pointsOfInterest",
+        "routeMap",
+        "blankMapQuiz"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "graphviz",
+      "actions": [
+        "draw"
+      ],
+      "templates": [
+        "causeEffect",
+        "conceptMap"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "mermaid",
+      "actions": [
+        "diagram"
+      ],
+      "templates": [
+        "timeline",
+        "mindmap"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "kiwix",
+      "actions": [
+        "search"
+      ],
+      "templates": [
+        "searchArticles"
+      ],
+      "roles": [
+        "tutor",
+        "creator",
+        "section"
+      ]
+    },
+    {
+      "tool": "tesseract",
+      "actions": [
+        "ocr"
+      ],
+      "templates": [
+        "pageText",
+        "singleBlock"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    },
+    {
+      "tool": "typst",
+      "actions": [
+        "render"
+      ],
+      "templates": [
+        "conceptGrid"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "pandoc",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "handout",
+        "revisionSheet"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "anki",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "dateEvent",
+        "basic"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "who-why",
+      "label": "Who wrote this and why?",
+      "strategy": "context",
+      "prompt": "Ask who made this source, when, for whom and why, one question at a time, then what that means for how far to trust it."
+    },
+    {
+      "id": "context",
+      "label": "Put it in context",
+      "strategy": "context",
+      "prompt": "Give three short facts from the materials about what was happening at the time, each with its source."
+    },
+    {
+      "id": "other-sources",
+      "label": "What do other sources say?",
+      "strategy": "connect",
+      "prompt": "Find a source in the materials that agrees and one that disagrees, and ask the student to explain the difference."
+    },
+    {
+      "id": "map-causes",
+      "label": "Map the causes",
+      "strategy": "visual",
+      "tool": "graphviz",
+      "prompt": "Build a cause map with long-term, short-term and trigger factors and the links between them, all from the materials."
+    },
+    {
+      "id": "on-map",
+      "label": "Show it on a map",
+      "strategy": "visual",
+      "tool": "leaflet",
+      "prompt": "Show the places involved on a map with dates; use historical borders only from the materials."
+    },
+    {
+      "id": "quiz-timeline",
+      "label": "Quiz me on the timeline",
+      "strategy": "quiz",
+      "prompt": "Give five events from the unit and ask the student to put them in order, then explain one link between two of them."
+    }
+  ],
+  "creatorHints": [
+    "add a source analysis on ...",
+    "add a timeline 1914 to 1918",
+    "compare two historians",
+    "essay plan for question ..."
+  ],
+  "workflow": [
+    {
+      "step": "timeline",
+      "label": "Put five events in order",
+      "minutes": 3
+    },
+    {
+      "step": "sources",
+      "label": "Read the sections sources",
+      "minutes": 8
+    },
+    {
+      "step": "sourcing",
+      "label": "Answer the sourcing questions",
+      "minutes": 5
+    },
+    {
+      "step": "causes",
+      "label": "Build a cause map",
+      "minutes": 5
+    },
+    {
+      "step": "argue",
+      "label": "Write one paragraph argument with evidence",
+      "minutes": 8
+    },
+    {
+      "step": "feedback",
+      "label": "Get feedback on structure and evidence",
+      "minutes": 3
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "presentism",
+      "text": "People in the past thought like we do",
+      "refute": "Judge choices by what people knew and believed then; read sources for their assumptions, not ours.",
+      "concepts": []
+    },
+    {
+      "id": "single-cause",
+      "text": "Big events have one cause",
+      "refute": "Historians weigh several causes: long-term conditions, short-term pressures and a trigger acting together.",
+      "concepts": [
+        "causes"
+      ]
+    },
+    {
+      "id": "primary-reliable",
+      "text": "Primary sources are always reliable",
+      "refute": "A primary source shows one view from its time; its author, audience and purpose shape what it says.",
+      "concepts": [
+        "sources"
+      ]
+    }
+  ],
+  "avoid": [
+    "Invent quotes, dates, statistics or historians names",
+    "Present one interpretation as settled",
+    "Draw modern borders for historical events"
+  ],
+  "differences": [
+    "Sections are framed as historical questions",
+    "Source work: who wrote it, when, why, and do others agree",
+    "Causes mapped as long-term, short-term and trigger",
+    "Every quote and date must come from your materials"
+  ]
+}

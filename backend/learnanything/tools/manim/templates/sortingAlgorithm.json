@@ -1,0 +1,60 @@
+{
+ "id": "sortingAlgorithm",
+ "file": "sortingAlgorithm.py",
+ "title": "Sorting algorithm",
+ "summary": "Bars swap step by step as bubble, insertion or selection sort runs.",
+ "use": "How a sorting algorithm compares and swaps; counting steps.",
+ "keywords": [
+  "sort",
+  "sorting",
+  "bubble sort",
+  "insertion sort",
+  "selection sort",
+  "algorithm",
+  "swap",
+  "compare"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "algorithm": {
+    "type": "string",
+    "enum": [
+     "bubble",
+     "insertion",
+     "selection"
+    ],
+    "default": "bubble"
+   },
+   "values": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 99
+    },
+    "minItems": 4,
+    "maxItems": 12
+   }
+  },
+  "required": [
+   "values"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "algorithm": "bubble",
+  "values": [
+   5,
+   2,
+   9,
+   1,
+   6,
+   3
+  ]
+ }
+}

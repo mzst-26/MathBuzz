@@ -1,0 +1,45 @@
+{
+ "id": "unitCircle",
+ "file": "unitCircle.spec.json",
+ "title": "Unit circle",
+ "summary": "A draggable angle on the unit circle with sin and cos drawn and read out.",
+ "use": "Trigonometry: sin and cos as coordinates, radians, signs in each quadrant.",
+ "keywords": [
+  "unit circle",
+  "sine",
+  "cosine",
+  "trigonometry",
+  "radians",
+  "angle"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "angleDegrees": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 360,
+    "default": 30
+   },
+   "showTan": {
+    "type": "boolean",
+    "default": false
+   },
+   "radians": {
+    "type": "boolean",
+    "default": true
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "angleDegrees": 30,
+  "showTan": false,
+  "radians": true
+ }
+}

@@ -1,0 +1,18 @@
+/* Research: the web switch, the sources list and the needs-context form. Study Hub tokens only, so presets follow. */
+.rs,.rs-ask,.rs-sources{font-family:var(--f-ui);font-size:0.9375rem;color:var(--ink)}
+.rs h3,.rs-ask h3{margin:0 0 8px;font-size:1.1rem}
+.rs-switch{display:flex;align-items:center;gap:10px;min-height:var(--tap);cursor:pointer}
+.rs-switch input{width:22px;height:22px;flex:none}
+.rs-privacy p{margin:6px 0;max-width:62ch}
+.rs-privacy ul{margin:6px 0 0;padding-left:20px}
+.rs-mute,.rs-note{color:var(--mute)}
+.rs-err{color:var(--neg)}
+.rs-sources ol{margin:4px 0;padding-left:22px}
+.rs-sources li{margin:4px 0}
+.rs-tag{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;font-size:0.8125rem;font-weight:600;
+  border:1px solid var(--line2);color:var(--mute);background:var(--bg2)}
+.rs-sources li[data-trust=established] .rs-tag{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 45%,var(--line2))}
+.rs-sources li[data-trust=model] .rs-tag{color:var(--neg);border-color:color-mix(in srgb,var(--neg) 45%,var(--line2))}
+.rs-ask{display:grid;gap:12px;max-width:62ch}
+.rs-q{display:grid;gap:4px}
+.rs-q textarea{font:inherit;padding:8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink)}

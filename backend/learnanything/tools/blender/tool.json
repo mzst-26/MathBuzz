@@ -1,0 +1,27 @@
+{
+  "id": "blender",
+  "name": "Blender",
+  "licence": "GPL-3.0",
+  "homepage": "https://www.blender.org",
+  "summary": "3D models you can rotate: molecules, surfaces, cells, crystals, solar system, machines (PNG, GLB)",
+  "adds": "3D teaching models from 12 vetted scenes: molecules, function surfaces, the solar system, a pendulum, levers, a cell cutaway, crystal lattices, terrain, vector fields, 3D bar charts, solid shapes and atom shells. Each gives a picture and a model the student can turn in the browser.",
+  "detect": {"commands": [{"name": "blender", "paths": ["/Applications/Blender.app/Contents/MacOS/Blender"], "versionArgs": ["-b", "--factory-startup", "--version"], "pattern": "Blender ([0-9]+[.][0-9.]+)"}], "python": []},
+  "install": {"mac": "brew install --cask blender", "linux": "sudo snap install blender --classic", "notes": "Blender 4.2 or newer (5.x recommended). About 1 GB."},
+  "cost": "medium",
+  "sandbox": "preferred",
+  "heavy": true,
+  "subjects": ["chemistry", "biology", "physics", "maths", "geography", "engineering", "art", "3d design", "statistics"],
+  "keywords": ["3d", "model", "rotate", "blender", "render", "three dimensional", "object"],
+  "outputs": ["png", "glb", "3d", "image"],
+  "actions": [
+    {
+      "id": "model",
+      "summary": "build a 3D teaching model, a still picture and a rotatable GLB",
+      "keywords": ["3d", "model", "show in 3d", "rotate", "build", "render", "structure"],
+      "outputs": ["png", "glb", "3d", "image"],
+      "cost": "medium",
+      "finalCost": "slow",
+      "templates": ["molecule", "functionSurface", "solarSystem", "pendulum", "lever", "cellCutaway", "crystalLattice", "terrain", "vectorField", "bars3d", "solidShapes", "atomShells"]
+    }
+  ]
+}

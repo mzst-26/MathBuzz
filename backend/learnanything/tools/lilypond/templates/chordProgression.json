@@ -1,0 +1,95 @@
+{
+ "id": "chordProgression",
+ "file": "chordProgression.py",
+ "title": "Chord progression",
+ "summary": "Chords of a major key with roman numerals.",
+ "use": "Show I IV V I and other progressions.",
+ "keywords": [
+  "chord",
+  "progression",
+  "harmony",
+  "roman numerals",
+  "triad"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "mid",
+  "ly"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "tonic": {
+    "type": "string",
+    "enum": [
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "a",
+     "b",
+     "bes",
+     "ees",
+     "aes",
+     "des",
+     "fis",
+     "cis"
+    ],
+    "default": "c"
+   },
+   "progression": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "I",
+      "ii",
+      "iii",
+      "IV",
+      "V",
+      "vi",
+      "viio",
+      "V7"
+     ]
+    },
+    "minItems": 2,
+    "maxItems": 16
+   },
+   "showNumerals": {
+    "type": "boolean",
+    "default": true
+   },
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[A-Za-z0-9 .,:'()-]*$",
+    "default": ""
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 30,
+    "maximum": 220,
+    "default": 90
+   }
+  },
+  "required": [
+   "progression"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "tonic": "g",
+  "progression": [
+   "I",
+   "IV",
+   "V7",
+   "I"
+  ],
+  "showNumerals": true,
+  "title": "",
+  "tempo": 70
+ }
+}

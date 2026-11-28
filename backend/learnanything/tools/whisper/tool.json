@@ -1,0 +1,74 @@
+{
+  "id": "whisper",
+  "name": "whisper.cpp",
+  "licence": "MIT",
+  "homepage": "https://github.com/ggml-org/whisper.cpp",
+  "summary": "turns a short recording into text with timed segments, for speaking to the tutor and speaking practice",
+  "adds": "Local speech recognition: a recording of up to about a minute becomes text with timestamps. Used for voice questions to the tutor and for language speaking practice, where the words said are compared with the words expected. It does not score pronunciation.",
+  "detect": {
+    "commands": [
+      {
+        "name": "whisper-cli",
+        "paths": [
+          "/opt/homebrew/bin/whisper-cli",
+          "/usr/local/bin/whisper-cli",
+          "/usr/bin/whisper-cli"
+        ],
+        "versionArgs": [
+          "--help"
+        ],
+        "pattern": "(whisper[.]cpp)"
+      }
+    ],
+    "python": []
+  },
+  "install": {
+    "mac": "brew install whisper-cpp ffmpeg",
+    "linux": "build whisper.cpp from github.com/ggml-org/whisper.cpp",
+    "notes": "Also download a model such as ggml-base.en.bin into the models/whisper folder of the app data. ffmpeg is optional and converts recordings that are not 16 kHz wav."
+  },
+  "cost": "medium",
+  "sandbox": "none",
+  "heavy": false,
+  "subjects": [
+    "languages",
+    "all",
+    "speaking"
+  ],
+  "keywords": [
+    "whisper",
+    "speech",
+    "transcribe",
+    "recording",
+    "voice",
+    "speaking",
+    "dictation",
+    "microphone",
+    "audio to text"
+  ],
+  "outputs": [
+    "json"
+  ],
+  "actions": [
+    {
+      "id": "transcribe",
+      "summary": "turn a recording into text",
+      "keywords": [
+        "transcribe",
+        "speech",
+        "voice",
+        "recording",
+        "speaking",
+        "listen",
+        "dictate"
+      ],
+      "outputs": [
+        "json"
+      ],
+      "templates": [
+        "shortClip",
+        "speakingPractice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+ "id": "routeMap",
+ "file": "routeMap.spec.json",
+ "title": "Route between places",
+ "summary": "Lines through named cities or coordinates, one colour per route.",
+ "use": "Journeys, trade routes, migrations, voyages of exploration.",
+ "keywords": [
+  "route",
+  "journey",
+  "trade route",
+  "voyage",
+  "migration",
+  "travel",
+  "path"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "routes": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 40,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "colour": {
+       "type": "string",
+       "pattern": "^#[0-9a-fA-F]{6}$",
+       "default": "#c0392b"
+      },
+      "stops": {
+       "type": "array",
+       "items": {
+        "anyOf": [
+         {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+         },
+         {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+           },
+           "lat": {
+            "type": "number",
+            "minimum": -85,
+            "maximum": 85
+           },
+           "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+           }
+          },
+          "required": [
+           "name",
+           "lat",
+           "lon"
+          ],
+          "additionalProperties": false
+         }
+        ]
+       },
+       "minItems": 2,
+       "maxItems": 20
+      }
+     },
+     "required": [
+      "name",
+      "stops"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 10
+   },
+   "focus": {
+    "type": "string",
+    "enum": [
+     "Africa",
+     "Asia",
+     "Europe",
+     "North America",
+     "Oceania",
+     "South America",
+     "World"
+    ]
+   }
+  },
+  "required": [
+   "routes"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Two famous journeys",
+  "focus": "World",
+  "routes": [
+   {
+    "name": "Magellan expedition (part)",
+    "colour": "#c0392b",
+    "stops": [
+     "Lisbon",
+     {
+      "name": "Strait of Magellan",
+      "lat": -53.5,
+      "lon": -70.5
+     },
+     "Manila"
+    ]
+   },
+   {
+    "name": "Silk Road (simplified)",
+    "colour": "#2471a3",
+    "stops": [
+     "Beijing",
+     "Tehran",
+     "Istanbul",
+     "Rome"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "kind": "circleTheorem",
+ "theorem": {
+  "$param": "theorem"
+ }
+}

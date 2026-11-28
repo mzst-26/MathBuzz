@@ -1,0 +1,314 @@
+{
+ "id": "finance",
+ "name": "Finance & accounting",
+ "title": "Finance tutor",
+ "summary": "Follow the money: flows, balances and growth are drawn and animated before the formula appears.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "accounting": 8,
+   "finance": 6,
+   "balance sheet": 8,
+   "income statement": 8,
+   "cash flow": 8,
+   "budgeting": 6,
+   "compound interest": 8,
+   "net present value": 8,
+   "npv": 8,
+   "investing": 5,
+   "stocks": 4,
+   "bonds": 6,
+   "portfolio": 6,
+   "depreciation": 8,
+   "ledger": 8,
+   "double entry": 8,
+   "valuation": 7,
+   "personal finance": 8,
+   "cfa": 8,
+   "acca": 8
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "finan.flow",
+   "text": "Draw the money flow with arrows before any statement or formula.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "finan.grow",
+   "text": "Show growth as a curve you can change: rate, time, amount.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "finan.worked",
+   "text": "Show a worked example with round numbers before the formula.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "finan.units",
+   "text": "Always give currency, rate period and time period.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "finan.risk",
+   "text": "Name the main risk of each product in one line.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "finan.noadvice",
+   "text": "Do not give personal investment advice; explain methods and ask the student to decide.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 6
+  },
+  {
+   "id": "finan.check",
+   "text": "Check by a second method: estimate or reverse calculation.",
+   "roles": [
+    "section"
+   ],
+   "priority": 7,
+   "sections": [
+    "quiz"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "spot-error",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "explain-back",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "plot",
+   "flow",
+   "bars",
+   "process"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "octave",
+   "actions": [
+    "plot"
+   ],
+   "templates": [
+    "functionPlot"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "flowchart",
+    "pie",
+    "xyChart"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "jupyter",
+   "actions": [
+    "run"
+   ],
+   "templates": [
+    "plotFunction",
+    "probabilitySim"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "formula",
+    "basic"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "flow",
+   "label": "Show the money flow",
+   "strategy": "visual",
+   "prompt": "Draw how money moves between the parts with arrows."
+  },
+  {
+   "id": "grow",
+   "label": "Show the growth",
+   "strategy": "visual",
+   "prompt": "Show the growth curve and let me change the rate and time."
+  },
+  {
+   "id": "worked",
+   "label": "Worked example",
+   "strategy": "example",
+   "prompt": "Give a worked example with round numbers and units."
+  },
+  {
+   "id": "check",
+   "label": "Check my numbers",
+   "strategy": "check",
+   "prompt": "Check my calculation and units step by step."
+  },
+  {
+   "id": "risk",
+   "label": "What are the risks?",
+   "strategy": "explain",
+   "prompt": "Name the main risk in plain words."
+  }
+ ],
+ "creatorHints": [
+  "ACCA basics",
+  "compound interest",
+  "budgeting for me",
+  "valuation methods"
+ ],
+ "workflow": [
+  {
+   "step": "flow",
+   "label": "Follow the money",
+   "minutes": 4
+  },
+  {
+   "step": "grow",
+   "label": "Growth curve",
+   "minutes": 4
+  },
+  {
+   "step": "worked",
+   "label": "Worked example",
+   "minutes": 6
+  },
+  {
+   "step": "check",
+   "label": "Check by a second method",
+   "minutes": 4
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "profit",
+   "text": "Profit is cash in the bank",
+   "refute": "Profit is an accounting measure; cash can differ.",
+   "concepts": [
+    "accounting"
+   ]
+  },
+  {
+   "id": "compound",
+   "text": "Compound interest is small",
+   "refute": "Over long times it grows very quickly; see the curve.",
+   "concepts": [
+    "interest"
+   ]
+  },
+  {
+   "id": "risk",
+   "text": "Higher return needs no extra risk",
+   "refute": "Higher expected returns usually carry more risk.",
+   "concepts": [
+    "investing"
+   ]
+  }
+ ],
+ "avoid": [
+  "Give personal investment advice",
+  "Skip units and periods",
+  "Formula before example"
+ ],
+ "differences": [
+  "Money flows drawn",
+  "Growth you can change",
+  "Round-number examples",
+  "Second-method checks"
+ ],
+ "toolkit": {
+  "first": [
+   "function-explorer",
+   "dice-lab",
+   "process-stepper",
+   "sketch-scene"
+  ],
+  "avoid": [
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "id": "dailyReview",
+ "file": "dailyReview.py",
+ "title": "Daily review",
+ "summary": "A checklist of notes due today, grouped into review, practice and quiz.",
+ "use": "The spaced repetition list for one day. Needs a date.",
+ "keywords": [
+  "daily",
+  "review",
+  "due",
+  "spaced repetition",
+  "checklist",
+  "today",
+  "schedule"
+ ],
+ "version": 1,
+ "outputs": [
+  "zip",
+  "markdown"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "moduleTitle": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 80,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "note": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "review",
+        "practice",
+        "quiz"
+       ]
+      },
+      "minutes": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 120,
+       "default": 10
+      }
+     },
+     "required": [
+      "note",
+      "kind"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 40
+   },
+   "date": {
+    "type": "string",
+    "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+    "default": ""
+   },
+   "exportTo": {
+    "type": "string",
+    "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}(/[A-Za-z0-9][A-Za-z0-9._ -]{0,59}){0,3}$",
+    "default": ""
+   }
+  },
+  "required": [
+   "moduleTitle",
+   "items",
+   "date"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "moduleTitle": "Biology 101",
+  "date": "2026-11-22",
+  "items": [
+   {
+    "note": "Cells",
+    "kind": "review",
+    "minutes": 10
+   },
+   {
+    "note": "Quiz Cells",
+    "kind": "quiz"
+   }
+  ]
+ }
+}

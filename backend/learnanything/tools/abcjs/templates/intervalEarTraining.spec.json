@@ -1,0 +1,18 @@
+{
+ "kind": "intervals",
+ "root": {
+  "$param": "root"
+ },
+ "intervals": {
+  "$param": "intervals"
+ },
+ "harmonic": {
+  "$param": "harmonic"
+ },
+ "showNames": true,
+ "clef": "treble",
+ "tempo": {
+  "$param": "tempo"
+ },
+ "hidden": true
+}

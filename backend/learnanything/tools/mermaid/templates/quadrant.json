@@ -1,0 +1,143 @@
+{
+ "id": "quadrant",
+ "file": "quadrant.spec.json",
+ "title": "Quadrant chart",
+ "summary": "Items placed on two axes split into four labelled quadrants.",
+ "use": "Two by two analysis: effort against impact, urgency against importance, risk matrices.",
+ "keywords": [
+  "quadrant",
+  "2x2",
+  "matrix",
+  "effort",
+  "impact",
+  "priority",
+  "eisenhower"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "xLow": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 20,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+   },
+   "xHigh": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 20,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+   },
+   "yLow": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 20,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+   },
+   "yHigh": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 20,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+   },
+   "quadrants": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 30,
+     "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+    },
+    "minItems": 4,
+    "maxItems": 4
+   },
+   "points": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 30,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "x": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "y": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "required": [
+      "label",
+      "x",
+      "y"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 15
+   }
+  },
+  "required": [
+   "xLow",
+   "xHigh",
+   "yLow",
+   "yHigh",
+   "quadrants",
+   "points"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Revision tasks",
+  "xLow": "Low effort",
+  "xHigh": "High effort",
+  "yLow": "Low impact",
+  "yHigh": "High impact",
+  "quadrants": [
+   "Plan these",
+   "Do first",
+   "Fill ins",
+   "Drop"
+  ],
+  "points": [
+   {
+    "label": "Past papers",
+    "x": 0.7,
+    "y": 0.9
+   },
+   {
+    "label": "Flashcards",
+    "x": 0.3,
+    "y": 0.75
+   },
+   {
+    "label": "Colour notes",
+    "x": 0.6,
+    "y": 0.2
+   },
+   {
+    "label": "Reread slides",
+    "x": 0.2,
+    "y": 0.3
+   }
+  ]
+ }
+}

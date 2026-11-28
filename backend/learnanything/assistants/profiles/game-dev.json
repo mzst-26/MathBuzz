@@ -1,0 +1,319 @@
+{
+ "id": "game-dev",
+ "name": "Games & animation",
+ "title": "Game dev tutor",
+ "summary": "Make it move: motion, collisions and score are built as little games you play first, then read the code.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "game development": 8,
+   "game dev": 8,
+   "unity": 8,
+   "godot": 8,
+   "unreal": 8,
+   "sprite": 7,
+   "game loop": 8,
+   "collision": 6,
+   "physics engine": 8,
+   "animation": 4,
+   "pygame": 8,
+   "game design": 8,
+   "level design": 8,
+   "shader": 6,
+   "phaser": 8,
+   "3d game": 7
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "game-.play",
+   "text": "Let the student play the mini game first, then change one rule.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "game-.loop",
+   "text": "Explain the game loop with a moving picture: input, update, draw.",
+   "roles": [
+    "section"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "game-.small",
+   "text": "Build one mechanic at a time and keep every step runnable.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach",
+    "code"
+   ]
+  },
+  {
+   "id": "game-.maths",
+   "text": "Show the maths of motion as a visible path: position, velocity, gravity.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "game-.juice",
+   "text": "Add feedback in small steps: sound, shake or colour, and say why it feels better.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "game-.test",
+   "text": "Playtest each step and ask what felt wrong.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "quiz"
+   ]
+  },
+  {
+   "id": "game-.scope",
+   "text": "Keep scope tiny: finish a one-screen game before adding features.",
+   "roles": [
+    "section"
+   ],
+   "priority": 7,
+   "sections": [
+    "teach"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "predict",
+   "verify": "auto"
+  },
+  {
+   "kind": "predict-output",
+   "verify": "auto"
+  },
+  {
+   "kind": "fix-the-bug",
+   "verify": "auto"
+  },
+  {
+   "kind": "parsons",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "exercise",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "code",
+   "process",
+   "flow",
+   "scene"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "manim",
+   "actions": [
+    "animate"
+   ],
+   "templates": [
+    "projectileMotion",
+    "vectorAddition",
+    "sortingAlgorithm"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "stateDiagram",
+    "flowchart"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "blender",
+   "actions": [
+    "model"
+   ],
+   "templates": [
+    "lever",
+    "pendulum",
+    "solidShapes"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "jsxgraph",
+   "actions": [
+    "explore"
+   ],
+   "templates": [
+    "vectorAddition",
+    "parametricCurve"
+   ],
+   "roles": []
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "play",
+   "label": "Let me play it",
+   "strategy": "visual",
+   "prompt": "Open the mini game for this idea and let me play it, then change one rule."
+  },
+  {
+   "id": "path",
+   "label": "Show the motion",
+   "strategy": "visual",
+   "prompt": "Show the path of the object with position and velocity arrows."
+  },
+  {
+   "id": "loop",
+   "label": "Show the game loop",
+   "strategy": "visual",
+   "prompt": "Show input, update, draw as a loop with what happens each frame."
+  },
+  {
+   "id": "build",
+   "label": "Give me a build task",
+   "strategy": "practice",
+   "prompt": "Give a one-mechanic build task with three things to check."
+  },
+  {
+   "id": "simpler",
+   "label": "Simpler",
+   "strategy": "simpler",
+   "prompt": "Explain with a ball thrown on a screen."
+  }
+ ],
+ "creatorHints": [
+  "make a 2D platformer",
+  "learn Godot",
+  "physics for games",
+  "pygame beginner"
+ ],
+ "workflow": [
+  {
+   "step": "play",
+   "label": "Play the mini game",
+   "minutes": 4
+  },
+  {
+   "step": "change",
+   "label": "Change one rule",
+   "minutes": 5
+  },
+  {
+   "step": "build",
+   "label": "Build a mechanic",
+   "minutes": 10
+  },
+  {
+   "step": "test",
+   "label": "Playtest",
+   "minutes": 3
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "frames",
+   "text": "Faster computers make faster characters",
+   "refute": "Move by speed times frame time so speed stays the same.",
+   "concepts": [
+    "game loop"
+   ]
+  },
+  {
+   "id": "physics",
+   "text": "Real physics is needed",
+   "refute": "Games use simple, tuned rules that feel good.",
+   "concepts": [
+    "physics"
+   ]
+  },
+  {
+   "id": "art",
+   "text": "Good art makes a good game",
+   "refute": "Feel and clear rules matter more than art.",
+   "concepts": [
+    "design"
+   ]
+  }
+ ],
+ "avoid": [
+  "Give long code first",
+  "Skip playtesting",
+  "Add many features"
+ ],
+ "differences": [
+  "Play before you read",
+  "Motion drawn as paths",
+  "One mechanic at a time",
+  "Playtest every step"
+ ],
+ "toolkit": {
+  "first": [
+   "projectile",
+   "pathfinder",
+   "sort-visualiser",
+   "shape-lab"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

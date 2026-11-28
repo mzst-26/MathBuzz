@@ -1,0 +1,89 @@
+{
+ "id": "treeSketch",
+ "file": "treeSketch.spec.json",
+ "title": "Tree sketch",
+ "summary": "A hierarchy drawn top down: a root with children.",
+ "use": "Classification, family trees, breaking a big idea into parts.",
+ "keywords": [
+  "tree",
+  "hierarchy",
+  "classification",
+  "breakdown",
+  "branches"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "prompt": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 160,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "nodes": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 40,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "parent": {
+       "type": "string",
+       "pattern": "^([A-Za-z][A-Za-z0-9_]{0,30})?$",
+       "default": ""
+      }
+     },
+     "required": [
+      "id",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 15
+   }
+  },
+  "required": [
+   "nodes"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "prompt": "Add one example animal under each class.",
+  "nodes": [
+   {
+    "id": "v",
+    "label": "Vertebrates",
+    "parent": ""
+   },
+   {
+    "id": "m",
+    "label": "Mammals",
+    "parent": "v"
+   },
+   {
+    "id": "b",
+    "label": "Birds",
+    "parent": "v"
+   },
+   {
+    "id": "f",
+    "label": "Fish",
+    "parent": "v"
+   }
+  ]
+ }
+}

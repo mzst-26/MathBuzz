@@ -1,0 +1,12 @@
+{
+ "kind": "classDiagram",
+ "title": {
+  "$param": "title"
+ },
+ "classes": {
+  "$param": "classes"
+ },
+ "relations": {
+  "$param": "relations"
+ }
+}

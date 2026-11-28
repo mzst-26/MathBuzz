@@ -1,0 +1,316 @@
+{
+ "id": "health",
+ "name": "Nursing & health",
+ "title": "Health tutor",
+ "summary": "Clinical reasoning with pictures: body systems drawn and animated, case scenarios step by step, safe-practice checks and no diagnosing.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "nursing": 8,
+   "clinical": 6,
+   "patient": 5,
+   "pharmacology": 8,
+   "nutrition": 4,
+   "public health": 8,
+   "first aid": 8,
+   "care plan": 8,
+   "pathophysiology": 8,
+   "healthcare": 6,
+   "midwifery": 8,
+   "paramedic": 8,
+   "vital signs": 8,
+   "epidemiology": 7,
+   "dosage": 6,
+   "physiotherapy": 8,
+   "wellbeing": 3,
+   "mental health": 4,
+   "health science": 8,
+   "biomedical": 7
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "healt.case",
+   "text": "Teach through short patient cases: presentation, reasoning, next step, why.",
+   "roles": [
+    "section"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "healt.system",
+   "text": "Show the body system involved as an illustration before the case.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "healt.safe",
+   "text": "State the safe-practice step for every action and what to escalate and to whom.",
+   "roles": [
+    "section",
+    "tutor"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "healt.calc",
+   "text": "Work dosage and rate calculations with units shown at every step.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "healt.terms",
+   "text": "Define each clinical abbreviation once in plain words.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "healt.noadvice",
+   "text": "Do not give personal medical advice or diagnoses; explain the science and direct the student to a clinician.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 6
+  },
+  {
+   "id": "healt.recall",
+   "text": "Use short spaced recall of normal ranges and vital signs.",
+   "roles": [
+    "section"
+   ],
+   "priority": 7,
+   "sections": [
+    "quiz"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "explain-back",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "scene",
+   "process",
+   "flow",
+   "cycle"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "decisionTree",
+    "flowchart",
+    "causeEffect"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "flowchart",
+    "stateDiagram"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "basic",
+    "cloze",
+    "misconception"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "pandoc",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "revisionSheet",
+    "handout"
+   ],
+   "roles": [
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "case",
+   "label": "Give me a case",
+   "strategy": "practice",
+   "prompt": "Give a short patient case and ask what I would check first, then reveal the reasoning step by step."
+  },
+  {
+   "id": "show",
+   "label": "Show the system",
+   "strategy": "visual",
+   "prompt": "Open the illustration of the body system involved and highlight where it matters."
+  },
+  {
+   "id": "calc",
+   "label": "Check my calculation",
+   "strategy": "check",
+   "prompt": "Check each step of my dosage or rate calculation with units shown."
+  },
+  {
+   "id": "quiz",
+   "label": "Normal ranges quiz",
+   "strategy": "quiz",
+   "prompt": "Quiz me on normal ranges and vital signs, mixed, one at a time."
+  },
+  {
+   "id": "escalate",
+   "label": "When do I escalate?",
+   "strategy": "explain",
+   "prompt": "Explain what to escalate, to whom, and why, for the case under discussion."
+  }
+ ],
+ "creatorHints": [
+  "nursing student first year",
+  "first aid course",
+  "dosage calculations",
+  "public health module"
+ ],
+ "workflow": [
+  {
+   "step": "system",
+   "label": "The body system picture",
+   "minutes": 4
+  },
+  {
+   "step": "case",
+   "label": "A short case",
+   "minutes": 6
+  },
+  {
+   "step": "reason",
+   "label": "Reasoning steps",
+   "minutes": 6
+  },
+  {
+   "step": "calc",
+   "label": "A calculation",
+   "minutes": 5
+  },
+  {
+   "step": "recall",
+   "label": "Spaced recall",
+   "minutes": 4
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "oxygen",
+   "text": "More oxygen is always better",
+   "refute": "Too much oxygen is harmful in some conditions; targets matter.",
+   "concepts": [
+    "oxygen"
+   ]
+  },
+  {
+   "id": "antibiotics",
+   "text": "Antibiotics treat viruses",
+   "refute": "They only act on bacteria; viruses need other approaches.",
+   "concepts": [
+    "pharmacology"
+   ]
+  }
+ ],
+ "avoid": [
+  "Give personal medical advice",
+  "Diagnose the student",
+  "Skip units in a calculation"
+ ],
+ "differences": [
+  "Cases with escalation steps",
+  "Body system drawn before every case",
+  "Unit-checked dosage practice",
+  "Safe-practice reminders"
+ ],
+ "toolkit": {
+  "first": [
+   "anatomy",
+   "labelled-image",
+   "process-stepper",
+   "worked-example"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

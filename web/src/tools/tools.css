@@ -1,0 +1,210 @@
+/* Tools panel and artefact views. Uses the design tokens of styles/hub.css. */
+
+.la-tools {
+  display: grid;
+  gap: 12px;
+  font-family: var(--f-ui);
+}
+
+.la-tools-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.la-tools-top h2 {
+  margin: 0;
+}
+
+.la-tools-top button,
+.la-tools-copy {
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.la-tools-group {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  color: var(--mute);
+}
+
+.la-tools-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg2);
+}
+
+.la-tools-card[data-installed="no"] {
+  background: var(--bg);
+}
+
+.la-tools-card p {
+  margin: 6px 0;
+}
+
+.la-tools-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.la-tools-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.la-tools-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  font-size: 0.8rem;
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.la-tools-badge.ok {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.la-tools-install {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.la-tools-install code {
+  overflow-wrap: anywhere;
+}
+
+.la-tools-warn {
+  color: var(--accent);
+}
+
+.la-art {
+  margin: 16px 0;
+  display: grid;
+  gap: 8px;
+}
+
+.la-art-img,
+.la-art-video,
+.la-art-poster {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.la-art-3d {
+  position: relative;
+}
+
+.la-art-3d-host {
+  width: 100%;
+}
+
+.la-art-canvas {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  touch-action: none;
+  cursor: grab;
+}
+
+.la-art-canvas:focus-visible {
+  outline: var(--focus-w) solid var(--focus);
+  outline-offset: var(--focus-off);
+}
+
+.la-art-3d[data-state="ready"] .la-art-poster {
+  display: none;
+}
+
+.la-art-note {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--mute);
+}
+
+.la-art-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--f-ui);
+  font-size: 0.85rem;
+  color: var(--mute);
+}
+
+.la-art-files {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.la-art-result {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg2);
+  overflow-x: auto;
+}
+
+.la-art-verdict.ok {
+  color: var(--teal);
+}
+
+.la-art-verdict.no {
+  color: var(--accent);
+}
+
+.la-art-steps {
+  margin: 6px 0;
+  padding-left: 1.4em;
+}
+
+.la-art-steps li {
+  margin: 4px 0;
+}
+
+.la-art-steps .la-art-tex {
+  display: block;
+  margin-top: 2px;
+}
+
+.la-art-sol {
+  margin-right: 12px;
+}
+
+.la-art-output {
+  margin: 6px 0 0;
+  max-height: 320px;
+  overflow: auto;
+  font-family: var(--f-code);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+
+/* tools as a grid of compact cards behind Ready / Not installed tabs */
+.la-tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:10px}
+.la-tools-grid .la-tools-card{margin:0;display:flex;flex-direction:column;gap:6px;border-radius:12px;padding:12px 14px}
+.la-tools-grid .la-tools-card>p:first-of-type{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:0.875rem}
+.la-tools-grid .la-tools-install{margin-top:auto;display:grid;gap:6px}
+.la-tools-grid .la-tools-install .la-inst{width:100%}
+.la-tools-grid .la-tools-install .la-inst-run{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.la-tools-grid .la-tools-install .la-inst-run progress{grid-column:1 / -1;width:100%;height:6px}

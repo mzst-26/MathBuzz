@@ -1,0 +1,93 @@
+{
+ "id": "vocabSheet",
+ "file": "vocabSheet.typ",
+ "title": "Vocabulary sheet",
+ "summary": "Words with IPA, meaning and an example in columns.",
+ "use": "Language vocabulary list.",
+ "keywords": [
+  "vocabulary",
+  "words",
+  "language",
+  "ipa",
+  "glossary",
+  "sheet"
+ ],
+ "version": 1,
+ "outputs": [
+  "pdf"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 80,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "columns": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 3,
+    "default": 2
+   },
+   "entries": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "word": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "ipa": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 60,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      },
+      "gloss": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 150,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "example": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 200,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "word",
+      "gloss"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 60
+   }
+  },
+  "required": [
+   "title",
+   "entries"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Food",
+  "columns": 2,
+  "entries": [
+   {
+    "word": "le pain",
+    "gloss": "bread",
+    "example": "Je mange du pain."
+   }
+  ]
+ }
+}

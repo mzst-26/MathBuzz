@@ -1,0 +1,15 @@
+# %%
+import numpy as np
+import matplotlib.pyplot as plt
+functions = {"sin": np.sin, "cos": np.cos, "exp": np.exp, "square": np.square, "sigmoid": lambda v: 1 / (1 + np.exp(-v)),
+             "tanh": np.tanh, "relu": lambda v: np.maximum(0, v), "gaussian": lambda v: np.exp(-v * v / 2)}
+x = np.linspace(params["xMin"], params["xMax"], 400)
+y = functions[params["function"]](x)
+# %%
+plt.figure(figsize=(6, 3.5))
+plt.plot(x, y, color="#1d4ed8")
+plt.axhline(0, color="#94a3b8", linewidth=0.8)
+plt.grid(alpha=0.3)
+plt.title(params["function"])
+plt.show()
+print("y ranges from", round(float(y.min()), 3), "to", round(float(y.max()), 3))

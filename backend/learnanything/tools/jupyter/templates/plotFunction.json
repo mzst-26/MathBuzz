@@ -1,0 +1,60 @@
+{
+ "id": "plotFunction",
+ "file": "plotFunction.cells.txt",
+ "title": "Plot a function",
+ "summary": "A named function over a range.",
+ "use": "See the shape of sin, exp, sigmoid, relu and others.",
+ "keywords": [
+  "plot",
+  "function",
+  "graph",
+  "curve",
+  "sigmoid",
+  "relu",
+  "activation"
+ ],
+ "version": 1,
+ "outputs": [
+  "ipynb",
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "function": {
+    "type": "string",
+    "enum": [
+     "sin",
+     "cos",
+     "exp",
+     "square",
+     "sigmoid",
+     "tanh",
+     "relu",
+     "gaussian"
+    ],
+    "default": "sin"
+   },
+   "xMin": {
+    "type": "number",
+    "minimum": -50,
+    "maximum": 50,
+    "default": -6
+   },
+   "xMax": {
+    "type": "number",
+    "minimum": -50,
+    "maximum": 50,
+    "default": 6
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "function": "sigmoid",
+  "xMin": -6,
+  "xMax": 6
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "id": "framesToMp4",
+ "file": "framesToMp4.txt",
+ "title": "Frames to MP4",
+ "summary": "Pictures in order, optionally with narration audio, become an MP4.",
+ "use": "Assemble a video from rendered frames.",
+ "keywords": [
+  "frames",
+  "images",
+  "mp4",
+  "video",
+  "slideshow",
+  "narration",
+  "assemble"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "frames": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "artifact": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      },
+      "name": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+      },
+      "upload": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}$"
+      }
+     },
+     "additionalProperties": false,
+     "anyOf": [
+      {
+       "required": [
+        "artifact",
+        "name"
+       ]
+      },
+      {
+       "required": [
+        "upload"
+       ]
+      }
+     ]
+    },
+    "minItems": 2,
+    "maxItems": 600
+   },
+   "fps": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 60,
+    "default": 30
+   },
+   "audio": {
+    "type": "object",
+    "properties": {
+     "artifact": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+     },
+     "upload": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}$"
+     }
+    },
+    "additionalProperties": false,
+    "anyOf": [
+     {
+      "required": [
+       "artifact",
+       "name"
+      ]
+     },
+     {
+      "required": [
+       "upload"
+      ]
+     }
+    ]
+   }
+  },
+  "required": [
+   "frames"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "frames": [
+   {
+    "upload": "f1.png"
+   },
+   {
+    "upload": "f2.png"
+   }
+  ],
+  "fps": 2
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "id": "derivativeTangent",
+ "file": "derivativeTangent.py",
+ "title": "Derivative as slope",
+ "summary": "A secant line through two points slides into the tangent as h shrinks to 0.",
+ "use": "Introduce the derivative as the limit of secant slopes.",
+ "keywords": [
+  "derivative",
+  "tangent",
+  "secant",
+  "slope",
+  "limit",
+  "rate of change",
+  "gradient",
+  "first principles"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "function": {
+    "type": "string",
+    "enum": [
+     "x^2",
+     "x^3",
+     "sin",
+     "cos",
+     "exp",
+     "ln",
+     "abs",
+     "sqrt"
+    ],
+    "default": "x^2"
+   },
+   "polynomial": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": -10,
+     "maximum": 10
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "x0": {
+    "type": "number",
+    "minimum": -10,
+    "maximum": 10,
+    "default": 1
+   },
+   "hStart": {
+    "type": "number",
+    "minimum": 0.2,
+    "maximum": 3,
+    "default": 2
+   },
+   "xRange": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": -20,
+     "maximum": 20
+    },
+    "minItems": 2,
+    "maxItems": 2,
+    "default": [
+     -3,
+     4
+    ]
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "function": "x^2",
+  "polynomial": [],
+  "x0": 1,
+  "hStart": 2,
+  "xRange": [
+   -3,
+   4
+  ]
+ }
+}

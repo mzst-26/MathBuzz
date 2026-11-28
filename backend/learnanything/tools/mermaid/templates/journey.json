@@ -1,0 +1,138 @@
+{
+ "id": "journey",
+ "file": "journey.spec.json",
+ "title": "User journey",
+ "summary": "Steps of an experience in sections, each scored 1 to 5.",
+ "use": "User experience, customer journeys, reflecting on how a study session or process felt.",
+ "keywords": [
+  "journey",
+  "user journey",
+  "experience",
+  "customer",
+  "ux",
+  "satisfaction"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "sections": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 30,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "steps": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "task": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+         },
+         "score": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+         },
+         "actors": {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 20,
+           "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "default": []
+         }
+        },
+        "required": [
+         "task",
+         "score"
+        ],
+        "additionalProperties": false
+       },
+       "minItems": 1,
+       "maxItems": 8
+      }
+     },
+     "required": [
+      "name",
+      "steps"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 6
+   }
+  },
+  "required": [
+   "sections"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Ordering food online",
+  "sections": [
+   {
+    "name": "Choose",
+    "steps": [
+     {
+      "task": "Browse menu",
+      "score": 4,
+      "actors": [
+       "Customer"
+      ]
+     },
+     {
+      "task": "Read reviews",
+      "score": 3,
+      "actors": [
+       "Customer"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Pay",
+    "steps": [
+     {
+      "task": "Enter card",
+      "score": 2,
+      "actors": [
+       "Customer"
+      ]
+     },
+     {
+      "task": "Confirm order",
+      "score": 4,
+      "actors": [
+       "Customer",
+       "Shop"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

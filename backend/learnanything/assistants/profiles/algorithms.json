@@ -1,0 +1,334 @@
+{
+ "id": "algorithms",
+ "name": "Algorithms & data structures",
+ "title": "Algorithms tutor",
+ "summary": "Watch it run: sorting bars, search paths and trees animate step by step, you count the steps, then the big-O appears.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "algorithm": 6,
+   "algorithms": 8,
+   "data structures": 8,
+   "sorting": 8,
+   "binary search": 8,
+   "linked list": 8,
+   "stack": 4,
+   "queue": 4,
+   "recursion": 7,
+   "big o": 8,
+   "complexity": 5,
+   "graph theory": 6,
+   "dynamic programming": 8,
+   "hash table": 8,
+   "binary tree": 8,
+   "heap": 6,
+   "breadth first": 8,
+   "depth first": 8,
+   "dijkstra": 8,
+   "leetcode": 8,
+   "pathfinding": 8
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "algor.watch",
+   "text": "Animate the algorithm on a small input before any code or big-O.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "algor.count",
+   "text": "Have the student count steps on a tiny input, then link the count to big-O.",
+   "roles": [
+    "section"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "algor.trace",
+   "text": "Trace by hand with a state table of three to five rows only after watching.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "algor.code",
+   "text": "Give the shortest correct code with comments, in the course language.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "code"
+   ]
+  },
+  {
+   "id": "algor.compare",
+   "text": "Run two algorithms on the same input and compare the counts.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "algor.edge",
+   "text": "Name two edge cases and run them: empty, one item, duplicates.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "algor.predict",
+   "text": "Ask for a prediction of the output or step count before running.",
+   "roles": [
+    "section"
+   ],
+   "priority": 7,
+   "sections": [
+    "quiz"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "trace",
+   "verify": "auto"
+  },
+  {
+   "kind": "predict",
+   "verify": "auto"
+  },
+  {
+   "kind": "parsons",
+   "verify": "auto"
+  },
+  {
+   "kind": "predict-output",
+   "verify": "auto"
+  },
+  {
+   "kind": "fix-the-bug",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "code",
+   "process",
+   "flow",
+   "grid"
+  ],
+  "recipes": [
+   "agent-loop",
+   "pipeline",
+   "grid-path"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "flowchart",
+    "stateDiagram",
+    "classDiagram"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "binaryTree",
+    "networkGraph",
+    "dependencyGraph",
+    "stateMachine"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "manim",
+   "actions": [
+    "animate"
+   ],
+   "templates": [
+    "sortingAlgorithm"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "codeOutput",
+    "workedStep"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "watch",
+   "label": "Watch it run",
+   "strategy": "visual",
+   "prompt": "Animate the algorithm on a small input and pause at each key step."
+  },
+  {
+   "id": "compare",
+   "label": "Compare two",
+   "strategy": "visual",
+   "prompt": "Run two algorithms on the same input and show the step counts."
+  },
+  {
+   "id": "trace",
+   "label": "Trace by hand",
+   "strategy": "step",
+   "prompt": "Make a small state table I fill step by step."
+  },
+  {
+   "id": "edge",
+   "label": "Edge cases",
+   "strategy": "check",
+   "prompt": "Give three edge cases and ask what happens in each."
+  },
+  {
+   "id": "simpler",
+   "label": "Simpler",
+   "strategy": "simpler",
+   "prompt": "Explain with a deck of cards or a queue at a shop."
+  }
+ ],
+ "creatorHints": [
+  "data structures module",
+  "interview prep",
+  "sorting algorithms",
+  "graph search"
+ ],
+ "workflow": [
+  {
+   "step": "watch",
+   "label": "Watch it",
+   "minutes": 4
+  },
+  {
+   "step": "count",
+   "label": "Count the steps",
+   "minutes": 4
+  },
+  {
+   "step": "trace",
+   "label": "Trace by hand",
+   "minutes": 6
+  },
+  {
+   "step": "code",
+   "label": "Read the code",
+   "minutes": 5
+  },
+  {
+   "step": "edge",
+   "label": "Edge cases",
+   "minutes": 4
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "fast",
+   "text": "O(n) is always faster than O(n^2)",
+   "refute": "Big-O is growth for large n; small inputs can behave differently.",
+   "concepts": [
+    "complexity"
+   ]
+  },
+  {
+   "id": "recurse",
+   "text": "Recursion is magic",
+   "refute": "It is a function calling itself on a smaller input with a stopping case.",
+   "concepts": [
+    "recursion"
+   ]
+  },
+  {
+   "id": "sorted",
+   "text": "Binary search works on any list",
+   "refute": "It needs sorted data.",
+   "concepts": [
+    "search"
+   ]
+  }
+ ],
+ "avoid": [
+  "Give code before an animation",
+  "Skip edge cases",
+  "Quote big-O without counting"
+ ],
+ "differences": [
+  "Every algorithm animated",
+  "Count steps to see big-O",
+  "Edge cases tested",
+  "Compare two algorithms live"
+ ],
+ "toolkit": {
+  "first": [
+   "sort-visualiser",
+   "pathfinder",
+   "bit-flipper",
+   "process-stepper"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

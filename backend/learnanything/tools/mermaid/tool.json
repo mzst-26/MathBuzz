@@ -1,0 +1,90 @@
+{
+  "id": "mermaid",
+  "name": "Mermaid",
+  "licence": "MIT",
+  "homepage": "https://mermaid.js.org",
+  "summary": "draws diagrams in the browser: flowcharts, sequences, classes, states, timelines, mind maps, gantt, ER, charts",
+  "adds": "Instant diagrams drawn in the page from structured data: flowcharts, sequence, class, state and ER diagrams, timelines, mind maps, gantt plans, pie, quadrant, bar and line charts and user journeys. Nothing to install; it is bundled with the app.",
+  "detect": {
+    "commands": [],
+    "python": []
+  },
+  "install": {
+    "mac": "bundled with the app (cd web && npm install)",
+    "linux": "bundled with the app (cd web && npm install)",
+    "notes": "Vendored npm package mermaid 12.3.0, rendered in the browser with securityLevel strict."
+  },
+  "cost": "fast",
+  "sandbox": "none",
+  "heavy": false,
+  "runsIn": "browser",
+  "browser": {
+    "package": "mermaid",
+    "files": [
+      "node_modules/mermaid/package.json",
+      "node_modules/mermaid/dist/mermaid.core.mjs",
+      "src/tools/renderers/mermaid.tsx"
+    ]
+  },
+  "subjects": [
+    "computer science",
+    "biology",
+    "history",
+    "business",
+    "maths",
+    "study skills",
+    "all"
+  ],
+  "keywords": [
+    "diagram",
+    "mermaid",
+    "flowchart",
+    "sequence",
+    "timeline",
+    "mind map",
+    "gantt",
+    "chart",
+    "uml"
+  ],
+  "outputs": [
+    "diagram",
+    "image",
+    "interactive",
+    "svg"
+  ],
+  "actions": [
+    {
+      "id": "diagram",
+      "summary": "draw one diagram in the page from one of 12 vetted templates",
+      "keywords": [
+        "draw",
+        "diagram",
+        "show",
+        "chart",
+        "visualise",
+        "visualize",
+        "map",
+        "plan"
+      ],
+      "outputs": [
+        "diagram",
+        "interactive",
+        "svg"
+      ],
+      "templates": [
+        "flowchart",
+        "sequence",
+        "classDiagram",
+        "stateDiagram",
+        "timeline",
+        "mindmap",
+        "gantt",
+        "erDiagram",
+        "pie",
+        "journey",
+        "quadrant",
+        "xyChart"
+      ]
+    }
+  ]
+}

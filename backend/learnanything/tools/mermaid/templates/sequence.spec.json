@@ -1,0 +1,15 @@
+{
+ "kind": "sequence",
+ "title": {
+  "$param": "title"
+ },
+ "autonumber": {
+  "$param": "autonumber"
+ },
+ "actors": {
+  "$param": "actors"
+ },
+ "messages": {
+  "$param": "messages"
+ }
+}

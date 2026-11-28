@@ -1,0 +1,118 @@
+{
+ "id": "gantt",
+ "file": "gantt.spec.json",
+ "title": "Gantt chart",
+ "summary": "Tasks as bars on a calendar, grouped in sections, some after others.",
+ "use": "Study plans, revision timetables, project plans, coursework schedules.",
+ "keywords": [
+  "gantt",
+  "plan",
+  "schedule",
+  "timetable",
+  "project",
+  "study plan",
+  "deadline"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "startDate": {
+    "type": "string",
+    "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+   },
+   "tasks": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 40,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "section": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 30,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+       "default": ""
+      },
+      "days": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 60
+      },
+      "after": {
+       "type": "string",
+       "pattern": "^([A-Za-z][A-Za-z0-9_]{0,30})?$",
+       "default": ""
+      }
+     },
+     "required": [
+      "id",
+      "name",
+      "days"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 30
+   }
+  },
+  "required": [
+   "startDate",
+   "tasks"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Exam revision",
+  "startDate": "2026-12-01",
+  "tasks": [
+   {
+    "id": "notes",
+    "name": "Rewrite notes",
+    "section": "Week 1",
+    "days": 3,
+    "after": ""
+   },
+   {
+    "id": "cards",
+    "name": "Make flashcards",
+    "section": "Week 1",
+    "days": 2,
+    "after": "notes"
+   },
+   {
+    "id": "past",
+    "name": "Past papers",
+    "section": "Week 2",
+    "days": 4,
+    "after": "cards"
+   },
+   {
+    "id": "mock",
+    "name": "Timed mock",
+    "section": "Week 2",
+    "days": 1,
+    "after": "past"
+   }
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "id": "basic",
+ "file": "basic.py",
+ "title": "Basic question and answer",
+ "summary": "Front and back cards, one question each.",
+ "use": "Facts, definitions and one-step questions. Up to 200 cards.",
+ "keywords": [
+  "basic",
+  "flashcard",
+  "question",
+  "answer",
+  "deck",
+  "card"
+ ],
+ "version": 1,
+ "outputs": [
+  "apkg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "deckName": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "moduleId": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_-]{1,40}$"
+   },
+   "tags": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "cards": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "front": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "back": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 600,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "source": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 80,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "front",
+      "back"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 200
+   }
+  },
+  "required": [
+   "deckName",
+   "moduleId",
+   "cards"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "deckName": "Cell biology",
+  "moduleId": "cellbio",
+  "tags": [
+   "unit1"
+  ],
+  "cards": [
+   {
+    "front": "What does the nucleus contain?",
+    "back": "The cell's DNA, which holds the instructions for making proteins.",
+    "source": "Unit 1"
+   },
+   {
+    "front": "Which organelle makes most of the cell's ATP?",
+    "back": "The mitochondrion."
+   }
+  ]
+ }
+}

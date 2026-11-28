@@ -1,0 +1,18 @@
+{
+ "kind": "choropleth",
+ "title": {
+  "$param": "title"
+ },
+ "unit": {
+  "$param": "unit"
+ },
+ "values": {
+  "$param": "values"
+ },
+ "scale": {
+  "$param": "scale"
+ },
+ "focus": {
+  "$param": "focus"
+ }
+}

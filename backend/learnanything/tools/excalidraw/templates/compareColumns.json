@@ -1,0 +1,85 @@
+{
+ "id": "compareColumns",
+ "file": "compareColumns.spec.json",
+ "title": "Two column comparison",
+ "summary": "Two titled columns with starter points to sort and extend.",
+ "use": "For and against, before and after, advantages and disadvantages.",
+ "keywords": [
+  "for and against",
+  "pros and cons",
+  "advantages",
+  "disadvantages",
+  "columns",
+  "argument"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "prompt": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 160,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "left": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 30,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+   },
+   "right": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 30,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+   },
+   "leftItems": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 50,
+     "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+    },
+    "minItems": 0,
+    "maxItems": 8,
+    "default": []
+   },
+   "rightItems": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 50,
+     "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+    },
+    "minItems": 0,
+    "maxItems": 8,
+    "default": []
+   }
+  },
+  "required": [
+   "left",
+   "right"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "prompt": "Add one more point to each side, then circle the strongest.",
+  "left": "Nuclear power: for",
+  "right": "Nuclear power: against",
+  "leftItems": [
+   "Low carbon emissions",
+   "Reliable base load"
+  ],
+  "rightItems": [
+   "Radioactive waste",
+   "High build cost"
+  ]
+ }
+}

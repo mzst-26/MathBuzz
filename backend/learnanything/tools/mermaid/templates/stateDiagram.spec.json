@@ -1,0 +1,18 @@
+{
+ "kind": "stateDiagram",
+ "title": {
+  "$param": "title"
+ },
+ "states": {
+  "$param": "states"
+ },
+ "start": {
+  "$param": "start"
+ },
+ "ends": {
+  "$param": "ends"
+ },
+ "transitions": {
+  "$param": "transitions"
+ }
+}

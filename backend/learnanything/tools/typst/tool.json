@@ -1,0 +1,77 @@
+{
+  "id": "typst",
+  "name": "Typst",
+  "licence": "Apache-2.0",
+  "homepage": "https://typst.app",
+  "summary": "makes clean PDF formula cards, worked examples, vocabulary sheets, comparison grids and exam covers",
+  "adds": "Fast PDF documents from fixed layouts: a formula card with named symbols, a worked example with the last steps hidden to fill in, a vocabulary sheet with IPA, a compare and contrast grid and a timed exam cover sheet.",
+  "detect": {
+    "commands": [
+      {
+        "name": "typst",
+        "paths": [
+          "/opt/homebrew/bin/typst",
+          "/usr/local/bin/typst",
+          "/usr/bin/typst"
+        ],
+        "versionArgs": [
+          "--version"
+        ],
+        "pattern": "typst ([0-9]+[.][0-9.]+)"
+      }
+    ],
+    "python": []
+  },
+  "install": {
+    "mac": "brew install typst",
+    "linux": "cargo install typst-cli",
+    "notes": "No packages are downloaded; templates use only built in features."
+  },
+  "cost": "fast",
+  "sandbox": "none",
+  "heavy": false,
+  "subjects": [
+    "all",
+    "maths",
+    "physics",
+    "languages"
+  ],
+  "keywords": [
+    "typst",
+    "pdf",
+    "formula",
+    "card",
+    "sheet",
+    "worked example",
+    "table",
+    "print"
+  ],
+  "outputs": [
+    "pdf"
+  ],
+  "actions": [
+    {
+      "id": "render",
+      "summary": "make a PDF from a fixed layout",
+      "keywords": [
+        "pdf",
+        "sheet",
+        "card",
+        "print",
+        "formula",
+        "worked example",
+        "table"
+      ],
+      "outputs": [
+        "pdf"
+      ],
+      "templates": [
+        "formulaCard",
+        "workedExample",
+        "vocabSheet",
+        "conceptGrid",
+        "examCover"
+      ]
+    }
+  ]
+}

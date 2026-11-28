@@ -1,0 +1,351 @@
+{
+  "id": "m-rl",
+  "title": "Reinforcement learning",
+  "subtitle": "From rewards to Q-learning",
+  "lead": "Understand reinforcement learning concepts and applications well enough to build and explain a Q-learning agent. Built from your COMP3003 lecture slides on RL (Lectures 7 and 8).",
+  "goal": "Understand reinforcement learning concepts and applications",
+  "level": "intermediate",
+  "prefs": {
+    "code_language": "python"
+  },
+  "status": "building",
+  "build": {
+    "progress": 0.62,
+    "message": "Writing section 16 of 24: Exploration keeps the agent from settling too early (unit 3)",
+    "phase": "sections",
+    "sections_ready": 15,
+    "sections_total": 24,
+    "units_outlined": 4,
+    "units_total": 5,
+    "current": {
+      "unit_id": "u-q",
+      "section_id": "exploration",
+      "heading": "Exploration keeps the agent from settling too early",
+      "unit_position": 3,
+      "status": "writing"
+    }
+  },
+  "units": [
+    {
+      "id": "u-rl",
+      "position": 1,
+      "title": "Reinforcement learning foundations",
+      "short": "RL foundations",
+      "kind": "lesson",
+      "summary": "What RL is, the agent–environment loop, returns and discounting.",
+      "status": "ready",
+      "progress": 1,
+      "studied": true,
+      "mastery": 0.6,
+      "concept_ids": [
+        "c-rl",
+        "c-sar",
+        "c-return"
+      ],
+      "goal_ids": [
+        "g-task3"
+      ],
+      "document_ids": [
+        "d-l7"
+      ],
+      "sections": [
+        {
+          "id": "what-rl-is",
+          "nav": "What RL is",
+          "kind": "teach",
+          "status": "ready"
+        },
+        {
+          "id": "state,-action,-reward",
+          "nav": "State, action, reward",
+          "kind": "teach",
+          "status": "ready"
+        },
+        {
+          "id": "return-and-discounting",
+          "nav": "Return and discounting",
+          "kind": "teach",
+          "status": "ready"
+        },
+        {
+          "id": "explore-vs-exploit",
+          "nav": "Explore vs exploit",
+          "kind": "teach",
+          "status": "ready"
+        },
+        {
+          "id": "lab-code-walkthrough",
+          "nav": "Lab code walkthrough",
+          "kind": "code",
+          "status": "ready"
+        },
+        {
+          "id": "cheat-sheet",
+          "nav": "Cheat sheet",
+          "kind": "cheatsheet",
+          "status": "ready"
+        },
+        {
+          "id": "quiz",
+          "nav": "Quiz",
+          "kind": "quiz",
+          "status": "ready"
+        }
+      ],
+      "sections_total": 7,
+      "sections_ready": 7
+    },
+    {
+      "id": "u-mdp",
+      "position": 2,
+      "title": "Markov decision processes and Bellman equations",
+      "short": "MDPs and Bellman",
+      "kind": "lesson",
+      "summary": "The Markov property, MDP components, value functions and the Bellman equations.",
+      "status": "ready",
+      "progress": 1,
+      "studied": false,
+      "mastery": 0.1,
+      "concept_ids": [
+        "c-mdp",
+        "c-bellman"
+      ],
+      "goal_ids": [
+        "g-task3"
+      ],
+      "document_ids": [
+        "d-l8"
+      ],
+      "sections": [
+        {
+          "id": "markov-property",
+          "nav": "Markov property",
+          "kind": "teach",
+          "status": "ready"
+        },
+        {
+          "id": "transitions",
+          "nav": "Transitions",
+          "kind": "teach",
+          "status": "ready"
+        },
+        {
+          "id": "bellman-equation",
+          "nav": "Bellman equation",
+          "kind": "teach",
+          "status": "ready"
+        },
+        {
+          "id": "code-walkthrough",
+          "nav": "Code walkthrough",
+          "kind": "code",
+          "status": "ready"
+        },
+        {
+          "id": "cheat-sheet",
+          "nav": "Cheat sheet",
+          "kind": "cheatsheet",
+          "status": "ready"
+        },
+        {
+          "id": "quiz",
+          "nav": "Quiz",
+          "kind": "quiz",
+          "status": "ready"
+        }
+      ],
+      "sections_total": 6,
+      "sections_ready": 6
+    },
+    {
+      "id": "u-q",
+      "position": 3,
+      "title": "Q-learning and exploration",
+      "short": "Q-learning",
+      "kind": "lesson",
+      "summary": "Action values, the Q-learning update, epsilon-greedy exploration.",
+      "status": "outlined",
+      "progress": 0.333,
+      "studied": false,
+      "mastery": 0,
+      "concept_ids": [
+        "c-qlearn",
+        "c-explore"
+      ],
+      "goal_ids": [
+        "g-task3"
+      ],
+      "document_ids": [
+        "d-l7"
+      ],
+      "sections": [
+        {
+          "id": "q-values",
+          "nav": "Q-values",
+          "kind": "teach",
+          "status": "ready"
+        },
+        {
+          "id": "the-update",
+          "nav": "The update",
+          "kind": "teach",
+          "status": "ready"
+        },
+        {
+          "id": "exploration",
+          "nav": "Exploration",
+          "kind": "teach",
+          "status": "writing"
+        },
+        {
+          "id": "code-walkthrough",
+          "nav": "Code walkthrough",
+          "kind": "code",
+          "status": "planned"
+        },
+        {
+          "id": "cheat-sheet",
+          "nav": "Cheat sheet",
+          "kind": "cheatsheet",
+          "status": "planned"
+        },
+        {
+          "id": "quiz",
+          "nav": "Quiz",
+          "kind": "quiz",
+          "status": "planned"
+        }
+      ],
+      "sections_total": 6,
+      "sections_ready": 2
+    },
+    {
+      "id": "u-lab",
+      "position": 4,
+      "title": "Lab: a grid-world agent in Python",
+      "short": "Lab: grid world",
+      "kind": "lab",
+      "summary": "Build and train a tabular Q-learning agent on a small grid world.",
+      "status": "outlined",
+      "progress": 0,
+      "studied": false,
+      "mastery": 0,
+      "concept_ids": [
+        "c-qlearn"
+      ],
+      "goal_ids": [
+        "g-task3"
+      ],
+      "document_ids": [],
+      "sections": [
+        {
+          "id": "the-grid-world",
+          "nav": "The grid world",
+          "kind": "toolkit",
+          "status": "planned"
+        },
+        {
+          "id": "your-agent",
+          "nav": "Your agent",
+          "kind": "code",
+          "status": "planned"
+        },
+        {
+          "id": "testing-it",
+          "nav": "Testing it",
+          "kind": "code",
+          "status": "planned"
+        },
+        {
+          "id": "cheat-sheet",
+          "nav": "Cheat sheet",
+          "kind": "cheatsheet",
+          "status": "planned"
+        },
+        {
+          "id": "quiz",
+          "nav": "Quiz",
+          "kind": "quiz",
+          "status": "planned"
+        }
+      ],
+      "sections_total": 5,
+      "sections_ready": 0
+    },
+    {
+      "id": "u-deep",
+      "position": 5,
+      "title": "From tables to deep RL",
+      "short": "Deep RL",
+      "kind": "lesson",
+      "summary": "Why tables stop scaling and how neural networks approximate Q.",
+      "status": "planned",
+      "progress": 0,
+      "studied": false,
+      "mastery": 0,
+      "concept_ids": [
+        "c-dqn"
+      ],
+      "goal_ids": [],
+      "document_ids": [],
+      "sections": [],
+      "sections_total": 0,
+      "sections_ready": 0
+    }
+  ],
+  "goals": [
+    {
+      "id": "g-task3",
+      "title": "Build and explain a Q-learning agent",
+      "kind": "project",
+      "description": "Implement tabular Q-learning on a chain or grid MDP, tune α, γ and ε, and explain the results.",
+      "weight": null,
+      "due_at": 1799679600,
+      "status": "open",
+      "unit_ids": [
+        "u-rl",
+        "u-mdp",
+        "u-q",
+        "u-lab"
+      ]
+    },
+    {
+      "id": "g-exam",
+      "title": "Explain RL concepts confidently",
+      "kind": "milestone",
+      "description": "Answer conceptual questions on MDPs, value functions and exploration.",
+      "weight": null,
+      "due_at": null,
+      "status": "open",
+      "unit_ids": [
+        "u-rl",
+        "u-mdp",
+        "u-deep"
+      ]
+    }
+  ],
+  "stats": {
+    "units_total": 5,
+    "units_studied": 1,
+    "concepts_total": 9,
+    "concepts_mastered": 2,
+    "reviews_due": 1,
+    "struggles": 2,
+    "next_deadline": {
+      "goal_id": "g-task3",
+      "title": "Build and explain a Q-learning agent",
+      "due_at": 1799679600
+    }
+  },
+  "how_to": [
+    "Work through the units that feed your goal (the table shows which). Each step is tagged Simple, Building up or Harder.",
+    "Answer every quick check before moving on. If you get one wrong, re-read that step.",
+    "Rate each step (Got it / Shaky / Lost) and explain it back in your own words: the module adapts to what you find hard.",
+    "Do your reviews on My learning when they are due."
+  ],
+  "next": {
+    "kind": "learn",
+    "reason": "Markov decision processes. Everything it builds on is in place.",
+    "concept": null
+  }
+}

@@ -1,0 +1,345 @@
+{
+ "id": "piano",
+ "name": "Piano & keys",
+ "title": "Piano tutor",
+ "summary": "See it on the keys, hear it, then play it: every scale, chord and piece is lit up on a keyboard and shown on the staff side by side.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "piano": 8,
+   "keyboard": 4,
+   "keys": 2,
+   "grand staff": 8,
+   "left hand": 6,
+   "right hand": 6,
+   "sheet music": 6,
+   "scales": 4,
+   "arpeggios": 6,
+   "chords": 4,
+   "sight reading": 8,
+   "sight-reading": 8,
+   "pedal": 3,
+   "middle c": 8,
+   "hanon": 8,
+   "czerny": 8,
+   "sonata": 6,
+   "grade 1 piano": 8,
+   "abrsm piano": 8,
+   "synth": 3
+  },
+  "negative": [
+   "keyboard shortcuts",
+   "computer keyboard"
+  ],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "piano.hear",
+   "text": "Play every example before naming it; the student hears first, reads second.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "piano.keys",
+   "text": "Show every note on a keyboard picture next to the staff, with the hand and finger numbers.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "piano.hands",
+   "text": "Teach hands separately, then together at half speed, and say which hand leads.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "piano.patterns",
+   "text": "Teach scales and chords as black-and-white key patterns first and note names second.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "piano.middlec",
+   "text": "Anchor reading to landmarks: middle C, treble G and bass F, then count intervals from them.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "piano.rhythm",
+   "text": "Count aloud with syllables under the notes and tap before playing.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "piano.small",
+   "text": "Work in phrases of one to two bars, repeat at the edge of ability, then join them.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 7,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "piano.noself",
+   "text": "Do not judge touch or tone; offer a self-check: even rhythm, relaxed wrists, right fingers.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 8
+  }
+ ],
+ "checks": [
+  {
+   "kind": "ear",
+   "verify": "auto"
+  },
+  {
+   "kind": "notate",
+   "verify": "auto"
+  },
+  {
+   "kind": "rhythm-tap",
+   "verify": "auto"
+  },
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "score",
+   "grid",
+   "sequence",
+   "cycle"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "abcjs",
+   "actions": [
+    "score"
+   ],
+   "templates": [
+    "scale",
+    "arpeggio",
+    "chordProgression",
+    "clefReading",
+    "keySignatures"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "lilypond",
+   "actions": [
+    "engrave"
+   ],
+   "templates": [
+    "scale",
+    "chordProgression",
+    "cadences",
+    "melodyFromNotes"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "musicInterval",
+    "basic"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "actions": [
+    "process"
+   ],
+   "templates": [
+    "framesToMp4"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "play",
+   "label": "Play it",
+   "strategy": "play",
+   "prompt": "Play the passage or chord being discussed and say what to listen for.",
+   "tool": "abcjs"
+  },
+  {
+   "id": "keys",
+   "label": "Show it on the keys",
+   "strategy": "visual",
+   "prompt": "Light up the notes on the keyboard, with the fingering, and play them in order."
+  },
+  {
+   "id": "staff",
+   "label": "Show it on the staff",
+   "strategy": "visual",
+   "prompt": "Show the same notes on the staff beside the keyboard and name them."
+  },
+  {
+   "id": "slow",
+   "label": "Slower, hands apart",
+   "strategy": "play",
+   "prompt": "Play the right hand alone, then the left, each at about two thirds of the tempo."
+  },
+  {
+   "id": "ear",
+   "label": "Ear quiz",
+   "strategy": "quiz",
+   "prompt": "Play ten short intervals or chords, mixed, one at a time, and ask which each is."
+  },
+  {
+   "id": "simpler",
+   "label": "Explain more simply",
+   "strategy": "simpler",
+   "prompt": "Explain again by sound first, then on the keys, then the term."
+  }
+ ],
+ "creatorHints": [
+  "I can't read music yet",
+  "I want to play by ear and chords",
+  "exam piece for ABRSM",
+  "jazz voicings"
+ ],
+ "workflow": [
+  {
+   "step": "ear",
+   "label": "Listen and name",
+   "minutes": 4
+  },
+  {
+   "step": "keys",
+   "label": "Notes on keys and staff",
+   "minutes": 5
+  },
+  {
+   "step": "hands",
+   "label": "Hands apart, slow",
+   "minutes": 8
+  },
+  {
+   "step": "together",
+   "label": "Hands together",
+   "minutes": 8
+  },
+  {
+   "step": "self",
+   "label": "Self-check list",
+   "minutes": 3
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "blackkeys",
+   "text": "Sharps and flats are only the black keys",
+   "refute": "E sharp is the white key F, and C flat is B.",
+   "concepts": [
+    "accidentals"
+   ]
+  },
+  {
+   "id": "fingers",
+   "text": "Fingers are numbered from the little finger",
+   "refute": "Thumb is 1 on both hands, little finger is 5.",
+   "concepts": [
+    "fingering"
+   ]
+  },
+  {
+   "id": "loud",
+   "text": "Louder means pressing harder only",
+   "refute": "Dynamics come from speed of the key; arm weight and release matter too.",
+   "concepts": [
+    "dynamics"
+   ]
+  }
+ ],
+ "avoid": [
+  "Describe a sound without playing it",
+  "List notes in a table",
+  "Judge touch or tone"
+ ],
+ "differences": [
+  "Keys, staff and sound at the same time",
+  "Hands apart then together",
+  "Landmark reading instead of memorising every line",
+  "Short phrase loops"
+ ],
+ "toolkit": {
+  "first": [
+   "instrument",
+   "note-map",
+   "chord-explorer",
+   "rhythm-grid",
+   "ear-trainer"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

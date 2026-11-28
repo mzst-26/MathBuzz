@@ -1,0 +1,74 @@
+{
+ "id": "checkEssay",
+ "file": "checkEssay.txt",
+ "title": "Check an essay",
+ "summary": "Picky level: also style and clarity.",
+ "use": "An essay draft.",
+ "keywords": [
+  "essay",
+  "draft",
+  "style",
+  "picky",
+  "writing",
+  "report"
+ ],
+ "version": 1,
+ "outputs": [
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "text": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 5000,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "language": {
+    "type": "string",
+    "enum": [
+     "en-GB",
+     "en-US",
+     "fr",
+     "de-DE",
+     "es",
+     "it",
+     "pt-PT",
+     "nl"
+    ],
+    "default": "en-GB"
+   },
+   "ignore": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "STYLE",
+      "TYPOGRAPHY",
+      "REDUNDANCY",
+      "CASING",
+      "PUNCTUATION",
+      "TYPOS",
+      "GRAMMAR",
+      "SEMANTICS"
+     ]
+    },
+    "minItems": 0,
+    "maxItems": 8,
+    "default": []
+   }
+  },
+  "required": [
+   "text"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "text": "The results was clear. Their are many reasons for this.",
+  "language": "en-GB",
+  "ignore": [
+   "TYPOGRAPHY"
+  ]
+ }
+}

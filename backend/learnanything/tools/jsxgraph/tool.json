@@ -1,0 +1,83 @@
+{
+  "id": "jsxgraph",
+  "name": "JSXGraph",
+  "licence": "MIT OR LGPL-3.0",
+  "homepage": "https://jsxgraph.org",
+  "summary": "interactive geometry and graphs with sliders and draggable points, in the browser",
+  "adds": "Hands on maths in the page: function graphs with sliders, tangents, Riemann sums, graph transformations, the unit circle, triangle centres, circle theorems, vectors, parametric curves and normal distribution areas. A free replacement for GeoGebra, bundled with the app.",
+  "detect": {
+    "commands": [],
+    "python": []
+  },
+  "install": {
+    "mac": "bundled with the app (cd web && npm install)",
+    "linux": "bundled with the app (cd web && npm install)",
+    "notes": "Vendored npm package jsxgraph 1.14.3. Formulas are parsed by the app, never by JessieCode."
+  },
+  "cost": "fast",
+  "sandbox": "none",
+  "heavy": false,
+  "runsIn": "browser",
+  "browser": {
+    "package": "jsxgraph",
+    "files": [
+      "node_modules/jsxgraph/package.json",
+      "node_modules/jsxgraph/distrib/jsxgraphcore.mjs",
+      "src/tools/renderers/jsxgraph.tsx"
+    ]
+  },
+  "subjects": [
+    "maths",
+    "physics",
+    "statistics",
+    "engineering",
+    "economics",
+    "all"
+  ],
+  "keywords": [
+    "graph",
+    "geometry",
+    "slider",
+    "function",
+    "interactive",
+    "explore",
+    "tangent",
+    "triangle",
+    "vector"
+  ],
+  "outputs": [
+    "interactive",
+    "plot"
+  ],
+  "actions": [
+    {
+      "id": "explore",
+      "summary": "build an interactive graph or construction from one of 10 vetted templates",
+      "keywords": [
+        "explore",
+        "interactive",
+        "slider",
+        "drag",
+        "graph",
+        "construct",
+        "plot"
+      ],
+      "outputs": [
+        "interactive",
+        "plot"
+      ],
+      "templates": [
+        "sliderFunction",
+        "tangentLine",
+        "unitCircle",
+        "triangleCentres",
+        "vectorAddition",
+        "riemannSums",
+        "transformations",
+        "circleTheorem",
+        "parametricCurve",
+        "normalArea"
+      ]
+    }
+  ]
+}

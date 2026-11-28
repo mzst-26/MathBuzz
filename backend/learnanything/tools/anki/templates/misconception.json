@@ -1,0 +1,98 @@
+{
+ "id": "misconception",
+ "file": "misconception.py",
+ "title": "Fix the misconception",
+ "summary": "Cards from mistakes the student made: a wrong belief, why it is wrong, the right idea.",
+ "use": "After the tutor finds a confident mistake. The front shows the wrong claim, the back corrects it.",
+ "keywords": [
+  "misconception",
+  "mistake",
+  "wrong",
+  "error",
+  "confusion",
+  "correct",
+  "fix"
+ ],
+ "version": 1,
+ "outputs": [
+  "apkg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "deckName": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "moduleId": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_-]{1,40}$"
+   },
+   "tags": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "cards": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "wrong": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "whyWrong": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "correct": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      }
+     },
+     "required": [
+      "wrong",
+      "whyWrong",
+      "correct"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 60
+   }
+  },
+  "required": [
+   "deckName",
+   "moduleId",
+   "cards"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "deckName": "My mistakes",
+  "moduleId": "mistakes",
+  "tags": [],
+  "cards": [
+   {
+    "wrong": "A heavier object falls faster in a vacuum.",
+    "whyWrong": "Gravity gives every mass the same acceleration; only air resistance differs.",
+    "correct": "In a vacuum all objects fall with g = 9.8 m/s^2."
+   }
+  ]
+ }
+}

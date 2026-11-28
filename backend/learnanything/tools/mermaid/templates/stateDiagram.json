@@ -1,0 +1,152 @@
+{
+ "id": "stateDiagram",
+ "file": "stateDiagram.spec.json",
+ "title": "State diagram",
+ "summary": "States and the events that move between them.",
+ "use": "Finite automata, life cycles, protocol states, traffic lights, phases of a process.",
+ "keywords": [
+  "state",
+  "state diagram",
+  "state machine",
+  "automaton",
+  "life cycle",
+  "transition",
+  "fsm"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "states": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 40,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "id"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 15
+   },
+   "start": {
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+   },
+   "ends": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "transitions": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "to": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 40,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "from",
+      "to"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 30
+   }
+  },
+  "required": [
+   "states",
+   "start",
+   "transitions"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Traffic light",
+  "states": [
+   {
+    "id": "red",
+    "label": "Red"
+   },
+   {
+    "id": "redAmber",
+    "label": "Red and amber"
+   },
+   {
+    "id": "green",
+    "label": "Green"
+   },
+   {
+    "id": "amber",
+    "label": "Amber"
+   }
+  ],
+  "start": "red",
+  "ends": [],
+  "transitions": [
+   {
+    "from": "red",
+    "to": "redAmber",
+    "label": "timer"
+   },
+   {
+    "from": "redAmber",
+    "to": "green",
+    "label": "timer"
+   },
+   {
+    "from": "green",
+    "to": "amber",
+    "label": "timer"
+   },
+   {
+    "from": "amber",
+    "to": "red",
+    "label": "timer"
+   }
+  ]
+ }
+}

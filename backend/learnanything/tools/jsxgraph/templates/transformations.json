@@ -1,0 +1,76 @@
+{
+ "id": "transformations",
+ "file": "transformations.spec.json",
+ "title": "Graph transformations",
+ "summary": "y = a f(b (x - c)) + d with sliders for a, b, c and d, next to the original f.",
+ "use": "Stretches, reflections and translations of graphs.",
+ "keywords": [
+  "transformation",
+  "translation",
+  "stretch",
+  "reflection",
+  "shift",
+  "graph transformations"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "function": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 200,
+    "pattern": "^[A-Za-z0-9_ +\\-*/^().,]+$"
+   },
+   "window": {
+    "type": "object",
+    "properties": {
+     "xMin": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "xMax": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "yMin": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "yMax": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     }
+    },
+    "required": [
+     "xMin",
+     "xMax",
+     "yMin",
+     "yMax"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "required": [
+   "function",
+   "window"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "function": "x^2",
+  "window": {
+   "xMin": -6,
+   "xMax": 6,
+   "yMin": -5,
+   "yMax": 8
+  }
+ }
+}

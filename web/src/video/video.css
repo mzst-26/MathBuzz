@@ -1,0 +1,30 @@
+/* Explainer videos in Learn Anything. The panel, progress and player use the Study Hub's own classes from hub.css
+   (.vid-*, .vj-*, .vp-*, .vt-*); this file only adds what the React port needs: the kit's SceneView fitted into
+   the 16:9 stage, a screen-reader-only helper, and the small-screen layout. */
+.la-vid .sr-only,.la-vp .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.la-vid .vid-head>b:focus{outline:none}
+.la-vid .vid-head>b:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:3px}
+.la-vp .vp-stage{cursor:pointer}
+.la-vp .vt-dg{min-height:0;overflow:hidden}
+.la-vp .vt-dg .scene-view{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.la-vp .vt-dg .scene-view>svg,.la-vp .vt-dg .scene-view .dg-svg{width:100%;height:100%;max-height:100%}
+.la-vp .vt-dg .scene-view .dg3-holder{height:100%;width:auto;max-width:100%}
+.la-vp .vt-h2{font-size:1.35em;margin:0 0 .35em}
+.la-vp .vt-pts li{font-size:1.15em}
+.la-vp .vp-speedlab{display:inline-flex}
+.la-vp .vp-chb{border:1px solid var(--line2);border-radius:8px;cursor:pointer;grid-template-columns:minmax(0,1fr)}
+.la-vid .vid-fbrow button[aria-pressed=true]{border-color:var(--blue);background:var(--panel2);color:var(--blue)}
+.la-vid .vid-form legend{padding:0;margin:0 0 4px}
+.vid-step .la-vid{margin:6px 0 12px}
+@media (max-width:560px){
+  .la-vid{padding:10px 10px 12px}
+  .la-vp .vp-scene{padding:2.6cqi 3cqi 2cqi}
+  .la-vp .vt-h2{font-size:1.1em;margin-bottom:.2em}
+  .la-vp .vt-big{font-size:2em}
+  .la-vp .vt-hook{font-size:1.05em}
+  .la-vp .vp-row2{gap:6px}
+  .la-vp .vp-chap{flex-basis:100%;order:-1}
+}
+@media (prefers-reduced-motion:reduce){.la-vp .vt-in,.la-vp .vx{animation:none;transition:none}}
+/* shown while the kit's picture library loads (Player.tsx) */
+.vp-drawing{display:flex;align-items:center;justify-content:center;aspect-ratio:1000/470;margin:0;color:var(--mute)}

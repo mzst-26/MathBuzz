@@ -1,0 +1,55 @@
+{
+ "id": "cycleSketch",
+ "file": "cycleSketch.spec.json",
+ "title": "Cycle sketch",
+ "summary": "Stages in a ring with arrows round it.",
+ "use": "Cycles: water, carbon, cell cycle, the PDCA cycle.",
+ "keywords": [
+  "cycle",
+  "loop",
+  "ring",
+  "water cycle",
+  "carbon cycle",
+  "life cycle"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "prompt": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 160,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "stages": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 30,
+     "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+    },
+    "minItems": 3,
+    "maxItems": 8
+   }
+  },
+  "required": [
+   "stages"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "prompt": "Name the process on each arrow.",
+  "stages": [
+   "Evaporation",
+   "Condensation",
+   "Precipitation",
+   "Collection"
+  ]
+ }
+}

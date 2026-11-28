@@ -1,0 +1,163 @@
+{
+ "id": "classDiagram",
+ "file": "classDiagram.spec.json",
+ "title": "Class diagram",
+ "summary": "Classes with attributes, methods and their relations (UML).",
+ "use": "Object oriented design, inheritance and composition, data structures in code.",
+ "keywords": [
+  "class diagram",
+  "uml",
+  "class",
+  "inheritance",
+  "object oriented",
+  "oop",
+  "composition"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "classes": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "attributes": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60,
+        "pattern": "^[A-Za-z0-9_ +\\-~:,()\\[\\]*.]+$"
+       },
+       "minItems": 0,
+       "maxItems": 10,
+       "default": []
+      },
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60,
+        "pattern": "^[A-Za-z0-9_ +\\-~:,()\\[\\]*.]+$"
+       },
+       "minItems": 0,
+       "maxItems": 10,
+       "default": []
+      }
+     },
+     "required": [
+      "name"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 12
+   },
+   "relations": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "to": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "inherits",
+        "composition",
+        "aggregation",
+        "association",
+        "dependency",
+        "realization"
+       ],
+       "default": "association"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 30,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "from",
+      "to"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0,
+    "maxItems": 20,
+    "default": []
+   }
+  },
+  "required": [
+   "classes"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Shapes",
+  "classes": [
+   {
+    "name": "Shape",
+    "attributes": [
+     "+colour: str"
+    ],
+    "methods": [
+     "+area() float"
+    ]
+   },
+   {
+    "name": "Circle",
+    "attributes": [
+     "+r: float"
+    ],
+    "methods": [
+     "+area() float"
+    ]
+   },
+   {
+    "name": "Square",
+    "attributes": [
+     "+side: float"
+    ],
+    "methods": []
+   }
+  ],
+  "relations": [
+   {
+    "from": "Circle",
+    "to": "Shape",
+    "kind": "inherits"
+   },
+   {
+    "from": "Square",
+    "to": "Shape",
+    "kind": "inherits"
+   }
+  ]
+ }
+}

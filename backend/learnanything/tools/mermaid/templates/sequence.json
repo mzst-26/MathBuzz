@@ -1,0 +1,139 @@
+{
+ "id": "sequence",
+ "file": "sequence.spec.json",
+ "title": "Sequence diagram",
+ "summary": "Messages passed between actors in time order.",
+ "use": "Network protocols, client and server calls, cell signalling, any conversation between parts over time.",
+ "keywords": [
+  "sequence",
+  "sequence diagram",
+  "message",
+  "protocol",
+  "handshake",
+  "request",
+  "signalling"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "autonumber": {
+    "type": "boolean",
+    "default": false
+   },
+   "actors": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 40,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      }
+     },
+     "required": [
+      "id",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 8
+   },
+   "messages": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "to": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "text": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "sync",
+        "async",
+        "reply"
+       ],
+       "default": "sync"
+      }
+     },
+     "required": [
+      "from",
+      "to",
+      "text"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 40
+   }
+  },
+  "required": [
+   "actors",
+   "messages"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "TCP three way handshake",
+  "autonumber": true,
+  "actors": [
+   {
+    "id": "c",
+    "label": "Client"
+   },
+   {
+    "id": "s",
+    "label": "Server"
+   }
+  ],
+  "messages": [
+   {
+    "from": "c",
+    "to": "s",
+    "text": "SYN seq=x",
+    "kind": "sync"
+   },
+   {
+    "from": "s",
+    "to": "c",
+    "text": "SYN-ACK seq=y ack=x+1",
+    "kind": "reply"
+   },
+   {
+    "from": "c",
+    "to": "s",
+    "text": "ACK ack=y+1",
+    "kind": "sync"
+   }
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "capitals",
+ "continent": {
+  "$param": "continent"
+ },
+ "hideNames": {
+  "$param": "hideNames"
+ }
+}

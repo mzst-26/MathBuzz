@@ -1,0 +1,81 @@
+{
+  "id": "mol3d",
+  "name": "3Dmol.js",
+  "licence": "BSD-3-Clause",
+  "homepage": "https://3dmol.csb.pitt.edu",
+  "summary": "rotatable 3D molecules and proteins in the browser: ball and stick, space filling, groups, chirality",
+  "adds": "Rotatable 3D molecules in the page from a bundled library of 47 molecules and 3 proteins: ball and stick, space filling, highlighted functional groups, enantiomers, cis and trans isomers, surfaces and protein cartoons. Bundled with the app.",
+  "detect": {
+    "commands": [],
+    "python": []
+  },
+  "install": {
+    "mac": "bundled with the app (cd web && npm install)",
+    "linux": "bundled with the app (cd web && npm install)",
+    "notes": "Vendored npm package 3dmol 2.5.5. Molecules come from tools/mol3d/data (no network)."
+  },
+  "cost": "fast",
+  "sandbox": "none",
+  "heavy": false,
+  "runsIn": "browser",
+  "browser": {
+    "package": "3dmol",
+    "files": [
+      "node_modules/3dmol/package.json",
+      "node_modules/3dmol/build/3Dmol.es6-min.js",
+      "src/tools/renderers/mol3d.tsx"
+    ]
+  },
+  "subjects": [
+    "chemistry",
+    "biology",
+    "biochemistry",
+    "medicine",
+    "all"
+  ],
+  "keywords": [
+    "molecule",
+    "3d",
+    "chemistry",
+    "protein",
+    "atom",
+    "bond",
+    "structure",
+    "isomer"
+  ],
+  "outputs": [
+    "interactive",
+    "3d"
+  ],
+  "actions": [
+    {
+      "id": "view",
+      "summary": "show a rotatable 3D molecule or protein from one of 11 vetted templates",
+      "keywords": [
+        "show",
+        "3d",
+        "rotate",
+        "view",
+        "model",
+        "molecule"
+      ],
+      "outputs": [
+        "interactive",
+        "3d"
+      ],
+      "templates": [
+        "ballAndStick",
+        "spaceFilling",
+        "skeletal3d",
+        "functionalGroup",
+        "compareMolecules",
+        "enantiomers",
+        "geometricIsomers",
+        "labelledAtoms",
+        "surface",
+        "proteinCartoon",
+        "proteinResidues"
+      ]
+    }
+  ]
+}

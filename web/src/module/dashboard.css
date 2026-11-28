@@ -1,0 +1,140 @@
+/* Module dashboard (docs/DASHBOARD_UX.md). Builds on hub.css tokens only: colours, --f-ui, --tap, --sp, --focus.
+   One accent per screen (the next-step button); everything else is neutral surfaces and hairlines. */
+.la-dash{--dash-max:76rem;--dash-r:12px;--dash-gap:calc(16px*var(--sp));--dash-ease:cubic-bezier(.2,.7,.2,1);--dash-t:180ms}
+.la-dash .wrap{max-width:var(--dash-max)}
+
+/* ---------- head: eyebrow, title, lead; quiet tools on the right ---------- */
+.la-dash .page-head{padding-bottom:0}
+.la-dash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.la-dash-title{min-width:0;max-width:46rem}
+.la-dash-title h1{margin-bottom:.25em}
+.la-dash-title .lead{margin:0;color:var(--mute);font-size:1.05em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.la-eyebrow{font-family:var(--f-ui);font-size:0.8125rem;font-weight:600;letter-spacing:.01em;color:var(--mute);margin:0 0 6px}
+.la-dash-tools{display:flex;gap:8px;flex:none;padding-top:6px}
+.la-dash-tools .btn,.la-dash-listen .listen{min-height:38px;padding:4px 14px;font-size:0.875rem;border-radius:999px}
+/* read-aloud is a tool here, not the main action: neutral instead of the accent fill */
+.la-dash-listen .listen{background:var(--bg);color:var(--ink);border:1px solid var(--line2);font-weight:var(--w-ui);gap:7px}
+.la-dash-listen .listen::before{border-left-width:8px;border-top-width:5px;border-bottom-width:5px}
+.la-dash-listen .listen.on::before{width:8px;height:9px}
+.la-dash-listen .listen:hover,.la-dash-tools .btn:hover{border-color:var(--accent)}
+.la-dash .la-assistant-line{margin:10px 0 0;font-size:0.875rem}
+
+/* ---------- sections: tighter rhythm than the long-form pages ---------- */
+.la-dash .la-dash-sec{padding-block:calc(clamp(20px,2.6vw,40px)*var(--sp))}
+.la-dash #overview{border-top:0;padding-top:calc(clamp(18px,2vw,28px)*var(--sp))}
+.la-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.la-sec-head h2{margin:0;font-size:clamp(1.375rem,calc(1.125rem + .6vw*var(--k)),2rem)}
+.la-sec-sum{margin:0;font-family:var(--f-ui);font-size:0.875rem;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* ---------- today: next step beside the four numbers, one surface ---------- */
+.la-today{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:var(--dash-r);background:var(--bg);overflow:hidden}
+.la-today-next{padding:calc(20px*var(--sp)) 22px;background:var(--cwbg);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.la-today-next .la-eyebrow{color:var(--blue);margin:0}
+.la-today-why{margin:0;font-size:1.05em;line-height:1.45}
+.la-today-why p{margin:0}
+.la-today-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.la-stats.kpis{margin:0;gap:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.la-stats .kpi{border:0;border-radius:0;background:none;padding:14px 18px;margin:0;min-width:0}
+.la-stats .kpi:nth-child(odd){border-right:1px solid var(--line)}
+.la-stats .kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.la-stats dt{color:var(--mute);font-size:0.8125rem;font-weight:500}
+.la-stats dd{margin:0}
+.la-stats b{display:block;font-weight:650;font-size:clamp(1.375rem,calc(1.9vw*var(--k)),1.875rem);letter-spacing:-.015em;font-variant-numeric:tabular-nums;line-height:1.2}
+.la-stats b small{display:inline;font-size:.6em;font-weight:500;color:var(--mute);letter-spacing:0}
+.la-stats b.la-none{color:var(--mute);font-weight:550}
+.la-stats span{display:block;font-size:0.8125rem;line-height:1.4;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- build status: a line, a bar, details on request ---------- */
+.la-dash .la-build{margin:12px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:var(--dash-r);background:var(--bg2)}
+.la-build-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.la-dash .la-build h3{font-family:var(--f-ui);font-size:0.9375rem;font-weight:650;margin:0}
+.la-build-n{font-family:var(--f-ui);font-size:0.8125rem;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.la-dash .la-build .bar{margin:10px 0 8px}
+.la-build-now{margin:0;color:var(--mute)}
+
+/* ---------- unit and goal cards: compact, equal height, two-line summaries ---------- */
+.la-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.la-dash .la-cards .card{border-radius:var(--dash-r);padding:14px 16px;display:flex;flex-direction:column;transition:border-color var(--dash-t) var(--dash-ease),box-shadow var(--dash-t) var(--dash-ease)}
+.la-dash .la-cards a.card:hover{box-shadow:0 2px 10px var(--shadow)}
+.la-dash .la-cards .card .k{display:block;padding-right:88px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.la-dash .la-cards .card h3{font-size:clamp(1.0625rem,calc(.95rem + .2vw*var(--k)),1.25rem)}
+.la-dash .la-cards .card>p:not(.small){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.la-dash .la-cards .card>p:not(.small){margin-bottom:12px}
+.la-dash .la-cards .card>.bar,.la-dash .la-cards .card>.la-secbar{margin-top:auto}
+.la-dash .la-cards .card .la-mast{margin-top:4px}
+
+/* ---------- disclosure rows (grouped list) ---------- */
+.la-group{border:1px solid var(--line);border-radius:var(--dash-r);background:var(--bg);overflow:hidden}
+.la-group+.la-group,.la-group+*{margin-top:14px}
+.la-disc{border-top:1px solid var(--line)}
+.la-group>.la-disc:first-child{border-top:0}
+.la-disc>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:var(--tap);padding:10px 16px;cursor:pointer;font-family:var(--f-ui)}
+.la-disc>summary::-webkit-details-marker{display:none}
+.la-disc>summary:hover{background:var(--bg2)}
+.la-disc>summary:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:calc(-1*var(--focus-w))}
+.la-disc-t{flex:1;min-width:0;font-weight:600;font-size:0.9375rem;color:var(--ink)}
+.la-disc-h{color:var(--mute);font-size:0.8125rem;text-align:right;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.la-disc-chev{flex:none;width:8px;height:8px;border-right:1.5px solid var(--edge);border-bottom:1.5px solid var(--edge);transform:rotate(-45deg);transition:transform var(--dash-t,180ms) ease}
+.la-disc[open]>summary .la-disc-chev{transform:rotate(45deg)}
+.la-disc-b{padding:2px 16px 16px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.la-disc-b .tbl{overflow-x:auto}
+.la-disc-b>:first-child{margin-top:0}
+.la-disc-b .rf-panel{border:0;background:none;padding:0}
+.la-disc-b .rf-panel .rf-phead h3{display:none}
+.la-how{margin:0;padding-left:1.3em}
+/* inline variant: inside the build status and under the goals, no outer frame */
+.la-disc-inline{border-top:0;margin-top:6px}
+.la-disc-inline>summary{padding:6px 0;min-height:36px}
+.la-disc-inline>summary:hover{background:none}
+.la-disc-inline>summary .la-disc-t{flex:0 1 auto;color:var(--blue);font-size:0.875rem}
+.la-disc-inline>summary .la-disc-h{margin-left:auto}
+.la-disc-inline>.la-disc-b{padding:4px 0 0}
+#goals .la-disc-inline{margin-top:12px}
+#goals .matrix th[scope=row]{font-weight:inherit;text-align:left}
+/* opening animates where the browser can (::details-content); instant otherwise */
+@supports selector(::details-content){
+  .la-dash{interpolate-size:allow-keywords}
+  .la-disc::details-content{block-size:0;overflow:hidden;transition:block-size var(--dash-t,180ms) var(--dash-ease,ease),content-visibility var(--dash-t,180ms) allow-discrete}
+  .la-disc[open]::details-content{block-size:auto}
+}
+
+/* ---------- danger zone ---------- */
+.la-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;font-family:var(--f-ui)}
+.la-row b{font-size:0.9375rem}
+.la-row p{margin:2px 0 0}
+.la-danger-zone .la-btn{flex:none}
+.la-danger-zone .la-btn:hover{border-color:var(--red);background:var(--warnbg)}
+
+/* ---------- adapt, not shrink ---------- */
+@media(max-width:860px){
+  .la-today{grid-template-columns:minmax(0,1fr)}
+  .la-today-next{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:600px){
+  .la-dash-head{flex-direction:column;gap:12px}
+  .la-dash-tools{padding-top:0}
+  .la-disc-h{display:none}
+  .la-row{flex-direction:column;align-items:flex-start}
+  .la-stats .kpi{padding:12px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .la-dash *,.la-dash *::details-content{transition:none!important}
+}
+
+/* a failed build: plain words, the fix, Try again; the raw error behind Details */
+.la-fail{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;margin:0 0 14px;border:1px solid color-mix(in srgb,var(--red) 35%,var(--line));border-radius:var(--dash-r,12px);background:var(--warnbg);font-family:var(--f-ui)}
+.la-fail-ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--onacc);font-weight:700}
+.la-fail-body{min-width:0;flex:1}
+.la-fail-body b{font-size:1rem}
+.la-fail-body p{margin:2px 0 10px;font-size:0.9375rem}
+.la-fail-acts{display:flex;flex-wrap:wrap;gap:8px}
+.la-fail-err{color:var(--red);font-size:0.8125rem;margin:8px 0 0}
+.la-fail-more{margin-top:8px;font-size:0.75rem;color:var(--mute)}
+.la-fail-more summary{cursor:pointer}
+.la-fail-more code{display:block;margin-top:4px;white-space:pre-wrap;word-break:break-word}
+
+/* the next concept with a mastery ring instead of a sentence */
+.la-today-concept{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.la-today-concept b{font-family:var(--f-head);font-size:1.375rem;line-height:1.2}
+.la-ring{--p:0;flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}
+.la-ring span{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--cwbg);font-family:var(--f-ui);font-size:0.8125rem;font-weight:650}

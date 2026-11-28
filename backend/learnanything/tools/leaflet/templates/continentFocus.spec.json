@@ -1,0 +1,9 @@
+{
+ "kind": "continent",
+ "continent": {
+  "$param": "continent"
+ },
+ "labels": {
+  "$param": "labels"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "differentiate",
+ "file": "differentiate.py",
+ "title": "Differentiate with rules",
+ "summary": "The derivative with the rule used at each step (sum, product, quotient, chain, power).",
+ "use": "Find a derivative and see which rules apply.",
+ "keywords": [
+  "differentiate",
+  "derivative",
+  "d/dx",
+  "gradient",
+  "slope",
+  "rate of change",
+  "chain rule",
+  "product rule"
+ ],
+ "version": 1,
+ "outputs": [
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "expression": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "variable": {
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$",
+    "default": "x"
+   },
+   "order": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 4,
+    "default": 1
+   }
+  },
+  "required": [
+   "expression"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "expression": "x^2 sin(x)",
+  "variable": "x",
+  "order": 1
+ }
+}

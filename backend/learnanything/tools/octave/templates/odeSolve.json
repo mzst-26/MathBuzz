@@ -1,0 +1,57 @@
+{
+ "id": "odeSolve",
+ "file": "odeSolve.m",
+ "title": "Solve an ODE",
+ "summary": "Solves exponential decay, logistic growth, an oscillator or an SIR epidemic model with ode45.",
+ "use": "Differential equation models and their solutions over time.",
+ "keywords": [
+  "ode",
+  "differential equation",
+  "decay",
+  "logistic",
+  "oscillator",
+  "sir",
+  "epidemic",
+  "model",
+  "simulation"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "model": {
+    "type": "string",
+    "enum": [
+     "decay",
+     "logistic",
+     "oscillator",
+     "sir"
+    ],
+    "default": "decay"
+   },
+   "rate": {
+    "type": "number",
+    "minimum": 0.01,
+    "maximum": 10,
+    "default": 0.5
+   },
+   "tEnd": {
+    "type": "number",
+    "minimum": 0.1,
+    "maximum": 200,
+    "default": 10
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "model": "sir",
+  "rate": 0.4,
+  "tEnd": 100
+ }
+}

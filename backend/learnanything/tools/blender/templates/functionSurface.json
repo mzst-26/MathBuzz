@@ -1,0 +1,89 @@
+{
+ "id": "functionSurface",
+ "file": "functionSurface.py",
+ "title": "Surface z = f(x, y)",
+ "summary": "A 3D surface of a two-variable function, with an optional marked point.",
+ "use": "Functions of two variables, minima, saddle points, loss landscapes.",
+ "keywords": [
+  "surface",
+  "3d",
+  "function",
+  "two variables",
+  "z = f(x, y)",
+  "saddle",
+  "minimum",
+  "landscape",
+  "paraboloid",
+  "gradient"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "glb"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "surface": {
+    "type": "string",
+    "enum": [
+     "paraboloid",
+     "saddle",
+     "ripple",
+     "gaussian",
+     "himmelblau",
+     "rosenbrock",
+     "plane"
+    ],
+    "default": "paraboloid"
+   },
+   "range": {
+    "type": "number",
+    "minimum": 1,
+    "maximum": 10,
+    "default": 3
+   },
+   "resolution": {
+    "type": "integer",
+    "minimum": 16,
+    "maximum": 96,
+    "default": 48
+   },
+   "height": {
+    "type": "number",
+    "minimum": 0.5,
+    "maximum": 5,
+    "default": 2.5
+   },
+   "colour": {
+    "type": "string",
+    "pattern": "^#[0-9a-fA-F]{6}$",
+    "default": "#3b82f6"
+   },
+   "markPoint": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": -10,
+     "maximum": 10
+    },
+    "minItems": 0,
+    "maxItems": 2,
+    "default": []
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "surface": "saddle",
+  "range": 2,
+  "resolution": 48,
+  "height": 2.5,
+  "colour": "#3b82f6",
+  "markPoint": [
+   0,
+   0
+  ]
+ }
+}

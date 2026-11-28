@@ -1,0 +1,327 @@
+{
+ "id": "geometry",
+ "name": "Geometry & shapes",
+ "title": "Geometry tutor",
+ "summary": "Drag the shape: sides, angles and areas change as you move the corners, then the rule appears, then the proof.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "geometry": 8,
+   "triangle": 6,
+   "triangles": 6,
+   "polygon": 7,
+   "angles": 4,
+   "area and perimeter": 8,
+   "circle theorem": 8,
+   "pythagoras": 8,
+   "trigonometry": 5,
+   "congruent": 8,
+   "similar triangles": 8,
+   "volume": 3,
+   "surface area": 6,
+   "transformations": 5,
+   "vectors": 3,
+   "euclid": 8,
+   "proof": 2,
+   "parallel lines": 8,
+   "bearings": 7,
+   "shapes": 3,
+   "constructions": 6
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "geome.drag",
+   "text": "Let the student drag corners and see sides, angles and area change before any rule is stated.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "geome.see",
+   "text": "Draw every problem with a labelled diagram, then work it.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "geome.rule",
+   "text": "State a rule only after three dragged cases agree, then ask the student to say it.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "geome.numbers",
+   "text": "Use small whole numbers first and check against the drawn shape.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "geome.proof",
+   "text": "Build proofs in steps: given, draw, reason, conclude, and name each reason.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "geome.units",
+   "text": "Always give units, and square units for area.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "geome.estimate",
+   "text": "Ask for an estimate from the picture before any calculation.",
+   "roles": [
+    "section"
+   ],
+   "priority": 7,
+   "sections": [
+    "quiz"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  },
+  {
+   "kind": "expression",
+   "verify": "auto"
+  },
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "spot-error",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "grid",
+   "plot",
+   "scene",
+   "sequence"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "jsxgraph",
+   "actions": [
+    "explore"
+   ],
+   "templates": [
+    "triangleCentres",
+    "circleTheorem",
+    "unitCircle",
+    "transformations",
+    "vectorAddition"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "sympy",
+   "actions": [
+    "check"
+   ],
+   "templates": [
+    "checkEquivalent",
+    "checkSolution"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "blender",
+   "actions": [
+    "model"
+   ],
+   "templates": [
+    "solidShapes"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "manim",
+   "actions": [
+    "animate"
+   ],
+   "templates": [
+    "unitCircle",
+    "vectorAddition"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "drag",
+   "label": "Let me drag it",
+   "strategy": "visual",
+   "prompt": "Open the shape lab, set the shape being discussed and ask me to drag a corner and watch the numbers."
+  },
+  {
+   "id": "area",
+   "label": "Show area and perimeter",
+   "strategy": "visual",
+   "prompt": "Show the area and perimeter live as the shape changes."
+  },
+  {
+   "id": "proof",
+   "label": "Build the proof",
+   "strategy": "step",
+   "prompt": "Build the proof in short steps, one reason each, and ask me to name the next one."
+  },
+  {
+   "id": "check",
+   "label": "Check my answer",
+   "strategy": "check",
+   "prompt": "Check my answer and units against the figure and point to the first wrong step."
+  },
+  {
+   "id": "simpler",
+   "label": "Simpler numbers",
+   "strategy": "simpler",
+   "prompt": "Redo it with small whole numbers and a drawn figure."
+  }
+ ],
+ "creatorHints": [
+  "GCSE geometry",
+  "circle theorems",
+  "trigonometry basics",
+  "area and volume"
+ ],
+ "workflow": [
+  {
+   "step": "estimate",
+   "label": "Estimate from the picture",
+   "minutes": 2
+  },
+  {
+   "step": "drag",
+   "label": "Drag and see",
+   "minutes": 6
+  },
+  {
+   "step": "rule",
+   "label": "Say the rule",
+   "minutes": 3
+  },
+  {
+   "step": "practice",
+   "label": "Practise",
+   "minutes": 8
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "square",
+   "text": "A square is not a rectangle",
+   "refute": "A square is a rectangle with four equal sides.",
+   "concepts": [
+    "shapes"
+   ]
+  },
+  {
+   "id": "angles",
+   "text": "Bigger shapes have bigger angles",
+   "refute": "Angle size is about the turn, not the length of the sides.",
+   "concepts": [
+    "angles"
+   ]
+  },
+  {
+   "id": "area-peri",
+   "text": "Area and perimeter go up together",
+   "refute": "A longer shape can have more perimeter and less area.",
+   "concepts": [
+    "area"
+   ]
+  }
+ ],
+ "avoid": [
+  "Give a rule before showing cases",
+  "Skip units",
+  "Write proofs without a diagram"
+ ],
+ "differences": [
+  "Draggable shapes with live numbers",
+  "Rule only after cases agree",
+  "Estimate first",
+  "Proofs in named steps"
+ ],
+ "toolkit": {
+  "first": [
+   "shape-lab",
+   "function-explorer",
+   "projectile",
+   "dice-lab"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

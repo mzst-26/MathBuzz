@@ -1,0 +1,346 @@
+{
+  "id": "biology",
+  "name": "Biology",
+  "title": "Biology tutor",
+  "summary": "Teaches processes as short named stages, each with an input, a change and an output, links the levels from molecule to population, and ends units with a concept map.",
+  "kind": "subject",
+  "extends": "sciences",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "biology": 8,
+      "cell": 3,
+      "cells": 3,
+      "dna": 5,
+      "gene": 4,
+      "genes": 4,
+      "protein": 3,
+      "proteins": 3,
+      "enzyme": 5,
+      "enzymes": 5,
+      "evolution": 5,
+      "ecology": 6,
+      "organism": 4,
+      "organisms": 4,
+      "anatomy": 5,
+      "physiology": 6,
+      "photosynthesis": 7,
+      "respiration": 4,
+      "immune": 5,
+      "neuron": 4,
+      "neurons": 4,
+      "homeostasis": 7,
+      "genetics": 6,
+      "inheritance": 4,
+      "mitosis": 7,
+      "meiosis": 7,
+      "ecosystem": 5,
+      "biochemistry": 5,
+      "microbiology": 7,
+      "heart": 2,
+      "plant": 2,
+      "plants": 2,
+      "natural selection": 7
+    },
+    "negative": [
+      "cell phone",
+      "spreadsheet cell",
+      "neural network",
+      "neural networks",
+      "fuel cell"
+    ],
+    "minScore": 7
+  },
+  "drop": [],
+  "teaching": [
+    {
+      "id": "sci.guided",
+      "text": "Give every simulation or slider a guiding question and an explicit change X, watch Y instruction.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "toolkit",
+        "connections"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "sci.units",
+      "text": "Quantities always carry units in text, worked lines and answers.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "toolkit",
+        "quiz"
+      ],
+      "priority": 3,
+      "lint": "unitsPresent"
+    },
+    {
+      "id": "sci.levels",
+      "text": "When a concept spans levels, link them explicitly: molecule, cell, tissue, organ, organism, population.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "connections"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "bio.stages",
+      "text": "Teach processes as a sequence or cycle of at most 7 named stages, each with input, change and output.",
+      "roles": [
+        "section",
+        "improver",
+        "video"
+      ],
+      "sections": [
+        "teach"
+      ],
+      "priority": 1,
+      "lint": "stagesMax7"
+    },
+    {
+      "id": "bio.teleology",
+      "text": "Describe mechanisms, not purposes: never write in order to for evolution or adaptation; say what caused the change.",
+      "roles": [
+        "section",
+        "tutor",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "connections"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "bio.terms",
+      "text": "Introduce at most 6 new terms per section; the rest go to flashcards.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "teach"
+      ],
+      "priority": 2,
+      "lint": "newTermsMax6"
+    },
+    {
+      "id": "bio.map",
+      "text": "End every unit with a concept-map step where the student links at most 8 terms.",
+      "roles": [
+        "outline",
+        "creator"
+      ],
+      "priority": 2
+    }
+  ],
+  "checks": [
+    {
+      "kind": "label",
+      "verify": "auto"
+    },
+    {
+      "kind": "order",
+      "verify": "auto"
+    },
+    {
+      "kind": "concept-map",
+      "verify": "auto"
+    },
+    {
+      "kind": "numeric",
+      "verify": "auto"
+    },
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "cycle",
+      "process",
+      "sequence",
+      "scene"
+    ],
+    "recipes": [
+      "cycle",
+      "pipeline",
+      "inside-parts",
+      "hierarchy",
+      "count-to-prob",
+      "bell-curve"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "graphviz",
+      "actions": [
+        "draw"
+      ],
+      "templates": [
+        "conceptMap",
+        "foodWeb"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "mermaid",
+      "actions": [
+        "diagram"
+      ],
+      "templates": [
+        "stateDiagram",
+        "mindmap"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "mol3d",
+      "actions": [
+        "view"
+      ],
+      "templates": [
+        "ballAndStick",
+        "spaceFilling"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "blender",
+      "actions": [
+        "model"
+      ],
+      "templates": [
+        "molecule",
+        "functionSurface"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "kiwix",
+      "actions": [
+        "search"
+      ],
+      "templates": [
+        "searchArticles"
+      ],
+      "roles": [
+        "tutor",
+        "creator",
+        "section"
+      ]
+    },
+    {
+      "tool": "anki",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "basic",
+        "imageOcclusionLite",
+        "cloze"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "stages",
+      "label": "Walk me through the stages",
+      "strategy": "step",
+      "prompt": "List the stages of this process in order. For each give the input, the change and the output. Ask the student to name the next stage."
+    },
+    {
+      "id": "connect",
+      "label": "How does this connect to ...",
+      "strategy": "connect",
+      "prompt": "Link this idea to the level above and below it, molecule to organism, in three short sentences."
+    },
+    {
+      "id": "draw-cycle",
+      "label": "Draw the cycle",
+      "strategy": "visual",
+      "tool": "mermaid",
+      "prompt": "Describe the cycle or process as named stages with arrows, at most 7, and say what enters and leaves."
+    },
+    {
+      "id": "quiz-terms",
+      "label": "Quiz me on the terms",
+      "strategy": "quiz",
+      "prompt": "Ask for one term at a time from its meaning, mixing in terms from earlier units."
+    },
+    {
+      "id": "simpler",
+      "label": "Explain it more simply",
+      "strategy": "simpler",
+      "prompt": "Explain again with everyday words and one familiar comparison, then name the scientific term."
+    }
+  ],
+  "creatorHints": [
+    "make flashcards (Anki)",
+    "add a labelled diagram",
+    "add a concept map of the unit",
+    "add a 3D model of ..."
+  ],
+  "misconceptions": [
+    {
+      "id": "goal-evolution",
+      "text": "Evolution is goal-directed",
+      "refute": "Variation is random; selection keeps what happens to work. Giraffes did not stretch to grow long necks.",
+      "concepts": [
+        "evolution",
+        "natural selection"
+      ]
+    },
+    {
+      "id": "plant-soil",
+      "text": "Plants get their mass from the soil",
+      "refute": "Van Helmont found the soil lost almost no mass; most plant mass is carbon from carbon dioxide in the air.",
+      "concepts": [
+        "photosynthesis",
+        "plants"
+      ]
+    },
+    {
+      "id": "respiration-breathing",
+      "text": "Respiration is breathing",
+      "refute": "Respiration is the chemical release of energy in every cell; breathing only moves air in and out of the lungs.",
+      "concepts": [
+        "respiration"
+      ]
+    },
+    {
+      "id": "gene-trait",
+      "text": "One gene makes one trait",
+      "refute": "Height depends on hundreds of genes and on food; most traits are polygenic and shaped by the environment.",
+      "concepts": [
+        "genetics",
+        "inheritance"
+      ]
+    }
+  ],
+  "avoid": [
+    "Drown sections in vocabulary; at most 6 new terms per section",
+    "Use teleological phrasing in generated text"
+  ],
+  "differences": [
+    "Processes as at most 7 stages with input, change, output",
+    "Links levels from molecules to populations",
+    "Every unit ends with a concept map you build",
+    "New terms are capped; the rest become flashcards"
+  ]
+}

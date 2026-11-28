@@ -1,0 +1,149 @@
+{
+ "id": "stateMachine",
+ "file": "stateMachine.py",
+ "title": "State machine",
+ "summary": "States as circles, transitions as labelled arrows, a start arrow and accepting double circles.",
+ "use": "Finite automata, protocols, life cycles, game or traffic light states.",
+ "keywords": [
+  "state",
+  "state machine",
+  "automaton",
+  "dfa",
+  "nfa",
+  "fsm",
+  "transition",
+  "accepting",
+  "life cycle"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "states": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "id"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 20
+   },
+   "start": {
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+   },
+   "accepting": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 20,
+    "default": []
+   },
+   "transitions": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "to": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "symbol": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+      }
+     },
+     "required": [
+      "from",
+      "to",
+      "symbol"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 60
+   }
+  },
+  "required": [
+   "states",
+   "start",
+   "transitions"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Even number of 1s",
+  "states": [
+   {
+    "id": "even",
+    "label": "even"
+   },
+   {
+    "id": "odd",
+    "label": "odd"
+   }
+  ],
+  "start": "even",
+  "accepting": [
+   "even"
+  ],
+  "transitions": [
+   {
+    "from": "even",
+    "to": "odd",
+    "symbol": "1"
+   },
+   {
+    "from": "odd",
+    "to": "even",
+    "symbol": "1"
+   },
+   {
+    "from": "even",
+    "to": "even",
+    "symbol": "0"
+   },
+   {
+    "from": "odd",
+    "to": "odd",
+    "symbol": "0"
+   }
+  ]
+ }
+}

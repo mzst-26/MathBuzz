@@ -1,0 +1,10 @@
+/* Explain it back: while the panel is active the step's content is blurred (still in the DOM, aria-hidden, inert) */
+[data-xblur]{filter:blur(9px);opacity:.85;user-select:none;pointer-events:none;transition:filter .25s ease,opacity .25s ease}
+[data-explaining]{position:relative}
+.xc-panel textarea{width:100%;min-height:7em;box-sizing:border-box}
+.xc-panel .xc-out{outline:none}
+.xc-panel .xc-out:empty{display:none}
+@media (prefers-reduced-motion:reduce){
+  /* the blur itself must stay (it hides the text); only its fade is removed */
+  [data-xblur]{transition:none}
+}

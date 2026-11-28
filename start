@@ -1,0 +1,171 @@
+#!/usr/bin/env bash
+# Learn Anything — one command to set up and run everything locally.
+#
+#   ./start              set up (first run), start Ollama if needed, run the app, open the browser
+#   ./start --demo       run with a built-in stand-in model (no AI runtime needed; for trying the UI)
+#   ./start --pull       also download any recommended models that are missing, without asking
+#   ./start --no-browser don't open a browser tab
+#   ./start --no-setup   skip the first run setup (it installs a starter set: one voice, two models, light tools)
+#   ./start --test       run the automated tests
+#   ./start --get-voice [phonon|pocket|kokoro]
+#                        install a local natural voice (never done automatically; every file is checksum-checked):
+#                        phonon (default): Phonon 31m, the most natural, ~70 MB, runs in the app (Python package ptts)
+#                        pocket: Pocket TTS (Kyutai), optional, ~240 MB + PyTorch
+#                        kokoro: Kokoro-82M, ~170 MB, runs in the browser; copies ../site/models/kokoro when the Study
+#                        Hub has it (options for kokoro: --from PATH, --no-download)
+#
+# Everything stays in this folder: .venv/ (Python packages), data/ (your spaces and files).
+set -euo pipefail
+cd "$(dirname "$0")"
+ROOT="$(pwd)"
+
+DEMO=0; PULL=0; TEST=0; VOICE=0; NOSETUP=0; APP_ARGS=(); VOICE_ARGS=()
+# with --get-voice, the installer's own options (--from PATH, --from=PATH, --no-download) are passed to it
+for a in "$@"; do if [ "$a" = "--get-voice" ]; then VOICE=1; fi; done
+if [ "$VOICE" = 1 ]; then
+  for a in "$@"; do if [ "$a" != "--get-voice" ]; then VOICE_ARGS+=("$a"); fi; done
+  set --
+fi
+for a in "$@"; do
+  case "$a" in
+    --demo) DEMO=1; APP_ARGS+=("--demo") ;;
+    --pull) PULL=1 ;;
+    --test) TEST=1 ;;
+    --no-setup) NOSETUP=1 ;;
+    --get-voice) VOICE=1 ;;
+    -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
+    *) APP_ARGS+=("$a") ;;
+  esac
+done
+
+say()  { printf '\033[1m%s\033[0m\n' "$*"; }
+note() { printf '  %s\n' "$*"; }
+die()  { printf '\033[31m%s\033[0m\n' "$*" >&2; exit 1; }
+
+# ---- 1. Python environment --------------------------------------------------------------------
+if command -v uv >/dev/null 2>&1; then
+  if [ ! -x .venv/bin/learn-anything ] || [ pyproject.toml -nt .venv/.la-stamp ] || { [ -f uv.lock ] && [ uv.lock -nt .venv/.la-stamp ]; }; then
+    say "Setting up Python packages (uv)…"
+    # --inexact keeps the voice runtimes that ./start --get-voice adds (ptts, pocket-tts) when packages re-sync
+    uv sync --inexact --extra dev --quiet
+    touch .venv/.la-stamp
+  fi
+else
+  PY="$(command -v python3.13 || command -v python3.12 || command -v python3.11 || command -v python3 || true)"
+  [ -n "$PY" ] || die "Python 3.11+ is required. Install it (e.g. 'brew install python@3.12' or 'brew install uv') and run ./start again."
+  "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' \
+    || die "Python 3.11 or newer is required (found $("$PY" --version)). Tip: 'brew install uv' and run ./start again."
+  if [ ! -x .venv/bin/learn-anything ] || [ pyproject.toml -nt .venv/.la-stamp ]; then
+    say "Setting up Python packages (pip)…"
+    "$PY" -m venv .venv
+    .venv/bin/python -m pip install --quiet --upgrade pip
+    .venv/bin/python -m pip install --quiet -e ".[dev]"
+    touch .venv/.la-stamp
+  fi
+fi
+PYBIN="$ROOT/.venv/bin/python"
+
+# ---- natural voice (only when asked) --------------------------------------------------------------
+if [ "$VOICE" = 1 ]; then
+  say "Installing a natural voice…"
+  "$PYBIN" -m learnanything.voice_install "${VOICE_ARGS[@]+"${VOICE_ARGS[@]}"}"
+  exit $?
+fi
+
+# ---- 2. Web interface -------------------------------------------------------------------------
+needs_build=0
+if [ ! -f web/dist/index.html ]; then needs_build=1
+elif [ -n "$(find web/src web/index.html web/package.json -newer web/dist/index.html 2>/dev/null | head -1)" ]; then needs_build=1; fi
+if [ "$needs_build" = 1 ]; then
+  if command -v npm >/dev/null 2>&1; then
+    say "Building the web interface…"
+    # Reinstall the interface's packages when package-lock.json changed since they were installed, then build
+    # into dist.new and swap it in only if the build succeeded (a failed build keeps the working interface).
+    deps=0
+    if [ ! -f web/node_modules/.package-lock.json ] || [ web/package-lock.json -nt web/node_modules/.package-lock.json ]; then deps=1; fi
+    if (cd web && { [ "$deps" = 0 ] || npm ci --no-audit --no-fund --silent; } && npx --no-install tsc --noEmit \
+        && npx --no-install vite build --outDir dist.new --emptyOutDir >/dev/null) && [ -f web/dist.new/index.html ]; then
+      rm -rf web/dist.old; [ -d web/dist ] && mv web/dist web/dist.old; mv web/dist.new web/dist; rm -rf web/dist.old
+    else
+      rm -rf web/dist.new
+      if [ -f web/dist/index.html ]; then note "The interface could not be rebuilt; using the previous build."
+      else die "The web interface could not be built. Run: cd web && npm ci && npm run build   and send the error."; fi
+    fi
+  elif [ -f web/dist/index.html ]; then
+    note "Node.js isn't installed, so the interface can't be rebuilt; using the existing build."
+  else
+    die "The web interface needs building and Node.js isn't installed. Install it ('brew install node') and run ./start again."
+  fi
+fi
+
+# ---- tests ------------------------------------------------------------------------------------
+if [ "$TEST" = 1 ]; then
+  say "Running backend tests…"; "$PYBIN" -m pytest -q
+  if command -v npm >/dev/null 2>&1; then say "Running interface tests…"; (cd web && { [ -d node_modules ] || npm ci --silent; } && npm test --silent); fi
+  exit 0
+fi
+
+# ---- first run setup ----------------------------------------------------------------------------
+# No data/setup-done.json yet: detect the system, show what will be installed and its size, install the starter
+# set (Ollama, one natural voice, a small and a medium model for this memory size, light tools), preload the small
+# model. Everything is skipped with --no-setup and never repeated once the marker file exists.
+if [ "$DEMO" = 0 ] && [ "$NOSETUP" = 0 ] && [ ! -f data/setup-done.json ]; then
+  say "First run: setting up this computer…"
+  SETUP_ARGS=(--starter)
+  if [ "$PULL" = 1 ]; then SETUP_ARGS+=(--yes); fi
+  "$PYBIN" -m learnanything.install "${SETUP_ARGS[@]}" \
+    || note "The setup did not finish. Install the rest later from Installs in the app, or run ./start again."
+fi
+
+# ---- 3. Local AI runtime (Ollama) ---------------------------------------------------------------
+STARTED_OLLAMA=""
+cleanup() { if [ -n "$STARTED_OLLAMA" ]; then kill "$STARTED_OLLAMA" 2>/dev/null || true; fi; }
+trap cleanup EXIT INT TERM
+
+# a portable Ollama that the setup unpacked into data/runtimes is used like an installed one
+if [ -x data/runtimes/ollama/bin/ollama ]; then export PATH="$ROOT/data/runtimes/ollama/bin:$PATH"; fi
+
+if [ "$DEMO" = 0 ]; then
+  pf() { "$PYBIN" -m learnanything.preflight; }
+  field() { "$PYBIN" -c "import json,sys; d=json.load(sys.stdin); v=d.get('$1'); print(' '.join(v) if isinstance(v,list) else ('' if v is None else v))"; }
+  STATE="$(pf)"
+  if [ "$(printf '%s' "$STATE" | field reachable)" != "True" ]; then
+    PROVIDER="$(printf '%s' "$STATE" | field provider)"
+    if [ "$PROVIDER" = "ollama" ] && command -v ollama >/dev/null 2>&1; then
+      say "Starting Ollama…"
+      mkdir -p data
+      OLLAMA_KV_CACHE_TYPE="${OLLAMA_KV_CACHE_TYPE:-q8_0}" OLLAMA_FLASH_ATTENTION="${OLLAMA_FLASH_ATTENTION:-1}" \
+        nohup ollama serve >data/ollama.log 2>&1 &
+      STARTED_OLLAMA=$!
+      for _ in $(seq 1 30); do sleep 0.5; STATE="$(pf)"; [ "$(printf '%s' "$STATE" | field reachable)" = "True" ] && break; done
+    fi
+  fi
+  if [ "$(printf '%s' "$STATE" | field reachable)" != "True" ]; then
+    say "No local AI runtime is running."
+    note "$(printf '%s' "$STATE" | field detail)"
+    note "Install Ollama from https://ollama.com (or 'brew install ollama'), then run ./start again."
+    note "Or try the interface now with the built-in demo model:  ./start --demo"
+    exit 1
+  fi
+  MISSING="$(printf '%s' "$STATE" | field pull)"
+  OPTIONAL="$(printf '%s' "$STATE" | field optional_pull)"
+  if [ -n "$MISSING" ]; then
+    say "Learn Anything needs these models: $MISSING"
+    answer="n"
+    if [ "$PULL" = 1 ]; then answer="y"
+    elif [ -t 0 ]; then read -r -p "  Download them now with Ollama? [Y/n] " answer || true; answer="${answer:-y}"; fi
+    case "$answer" in
+      y|Y|yes) for m in $MISSING; do say "ollama pull $m"; ollama pull "$m"; done ;;
+      *) note "Skipped. The app will start, but the tutor needs a model: run 'ollama pull ${MISSING%% *}' when ready." ;;
+    esac
+  fi
+  if [ -n "$OPTIONAL" ]; then
+    note "Optional: 'ollama pull $OPTIONAL' lets Learn Anything read images, scans and picture-only slides."
+  fi
+  ROLES="$("$PYBIN" -m learnanything.preflight | "$PYBIN" -c "import json,sys; r=json.load(sys.stdin)['roles']; print(', '.join(f'{k}: {v or \"none\"}' for k,v in r.items()))")"
+  note "Models: $ROLES"
+fi
+
+# ---- 4. Run -----------------------------------------------------------------------------------
+say "Starting Learn Anything…"
+"$ROOT/.venv/bin/learn-anything" "${APP_ARGS[@]+"${APP_ARGS[@]}"}"

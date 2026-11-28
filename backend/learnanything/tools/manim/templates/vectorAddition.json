@@ -1,0 +1,78 @@
+{
+ "id": "vectorAddition",
+ "file": "vectorAddition.py",
+ "title": "Vector addition",
+ "summary": "Two vectors drawn tip to tail and their sum, on a grid.",
+ "use": "Adding vectors, resultants, displacement and forces.",
+ "keywords": [
+  "vector",
+  "vectors",
+  "addition",
+  "add",
+  "resultant",
+  "tip to tail",
+  "displacement",
+  "force",
+  "sum"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "u": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": -6,
+     "maximum": 6
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "v": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": -6,
+     "maximum": 6
+    },
+    "minItems": 2,
+    "maxItems": 2
+   },
+   "uName": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 12,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$",
+    "default": "u"
+   },
+   "vName": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 12,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$",
+    "default": "v"
+   }
+  },
+  "required": [
+   "u",
+   "v"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "u": [
+   3,
+   1
+  ],
+  "v": [
+   1,
+   2
+  ],
+  "uName": "u",
+  "vName": "v"
+ }
+}

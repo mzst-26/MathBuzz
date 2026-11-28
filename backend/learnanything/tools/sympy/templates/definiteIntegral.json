@@ -1,0 +1,57 @@
+{
+ "id": "definiteIntegral",
+ "file": "definiteIntegral.py",
+ "title": "Definite integral",
+ "summary": "The area under a curve between two limits, with the antiderivative and F(b) - F(a).",
+ "use": "Evaluate an integral between limits; area under a curve.",
+ "keywords": [
+  "definite integral",
+  "area",
+  "area under",
+  "between",
+  "limits",
+  "evaluate",
+  "bounds"
+ ],
+ "version": 1,
+ "outputs": [
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "expression": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "variable": {
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$",
+    "default": "x"
+   },
+   "lower": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 40
+   },
+   "upper": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 40
+   }
+  },
+  "required": [
+   "expression",
+   "lower",
+   "upper"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "expression": "x^2",
+  "variable": "x",
+  "lower": "0",
+  "upper": "3"
+ }
+}

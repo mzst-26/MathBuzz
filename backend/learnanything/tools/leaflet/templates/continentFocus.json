@@ -1,0 +1,48 @@
+{
+ "id": "continentFocus",
+ "file": "continentFocus.spec.json",
+ "title": "Continent outline",
+ "summary": "One continent highlighted with its countries labelled.",
+ "use": "Learning the countries of a continent, an overview before detail.",
+ "keywords": [
+  "continent",
+  "countries of",
+  "outline",
+  "africa",
+  "europe",
+  "asia"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "continent": {
+    "type": "string",
+    "enum": [
+     "Africa",
+     "Asia",
+     "Europe",
+     "North America",
+     "Oceania",
+     "South America",
+     "World"
+    ]
+   },
+   "labels": {
+    "type": "boolean",
+    "default": true
+   }
+  },
+  "required": [
+   "continent"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "continent": "South America",
+  "labels": true
+ }
+}

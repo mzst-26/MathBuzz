@@ -1,0 +1,68 @@
+{
+ "id": "crystalLattice",
+ "file": "crystalLattice.py",
+ "title": "Crystal lattice",
+ "summary": "Atoms of a unit cell repeated in 3D: simple cubic, body centred, face centred or sodium chloride.",
+ "use": "Crystal structures, unit cells, ionic lattices, coordination.",
+ "keywords": [
+  "crystal",
+  "lattice",
+  "unit cell",
+  "cubic",
+  "bcc",
+  "fcc",
+  "sodium chloride",
+  "ionic",
+  "solid",
+  "structure"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "glb"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "lattice": {
+    "type": "string",
+    "enum": [
+     "simpleCubic",
+     "bodyCentred",
+     "faceCentred",
+     "sodiumChloride"
+    ],
+    "default": "sodiumChloride"
+   },
+   "repeats": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 3,
+    "default": 2
+   },
+   "showCell": {
+    "type": "boolean",
+    "default": true
+   },
+   "colourA": {
+    "type": "string",
+    "pattern": "^#[0-9a-fA-F]{6}$",
+    "default": "#7c3aed"
+   },
+   "colourB": {
+    "type": "string",
+    "pattern": "^#[0-9a-fA-F]{6}$",
+    "default": "#16a34a"
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "lattice": "sodiumChloride",
+  "repeats": 2,
+  "showCell": true,
+  "colourA": "#7c3aed",
+  "colourB": "#16a34a"
+ }
+}

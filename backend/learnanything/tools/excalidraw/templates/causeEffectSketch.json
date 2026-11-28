@@ -1,0 +1,81 @@
+{
+ "id": "causeEffectSketch",
+ "file": "causeEffectSketch.spec.json",
+ "title": "Causes and effects",
+ "summary": "Causes on the left, the event in the middle, effects on the right.",
+ "use": "Explaining why something happened and what followed.",
+ "keywords": [
+  "cause",
+  "effect",
+  "consequence",
+  "why",
+  "because",
+  "result"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "prompt": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 160,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "event": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 40,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+   },
+   "causes": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 0,
+     "maxLength": 40,
+     "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+     "default": ""
+    },
+    "minItems": 1,
+    "maxItems": 6
+   },
+   "effects": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 0,
+     "maxLength": 40,
+     "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+     "default": ""
+    },
+    "minItems": 1,
+    "maxItems": 6
+   }
+  },
+  "required": [
+   "event",
+   "causes",
+   "effects"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "prompt": "Complete the empty boxes and draw links between causes.",
+  "event": "Great Depression",
+  "causes": [
+   "Wall Street Crash",
+   "Bank failures",
+   ""
+  ],
+  "effects": [
+   "Mass unemployment",
+   "",
+   ""
+  ]
+ }
+}

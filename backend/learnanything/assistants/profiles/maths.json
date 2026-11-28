@@ -1,0 +1,478 @@
+{
+  "id": "maths",
+  "name": "Maths",
+  "title": "Maths tutor",
+  "summary": "Teaches every idea in plain words first, then a small worked example with numbers, then the notation. Every number is checked by code.",
+  "kind": "subject",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "maths": 6,
+      "math": 6,
+      "mathematics": 6,
+      "algebra": 5,
+      "calculus": 6,
+      "derivative": 4,
+      "differentiation": 4,
+      "integral": 4,
+      "integration": 3,
+      "equation": 2,
+      "matrix": 3,
+      "matrices": 3,
+      "linear algebra": 6,
+      "vector": 2,
+      "proof": 3,
+      "theorem": 4,
+      "probability": 4,
+      "statistics": 4,
+      "statistical": 3,
+      "trigonometry": 6,
+      "geometry": 5,
+      "sequence": 1,
+      "series": 1,
+      "limit": 2,
+      "eigenvalue": 5,
+      "eigen": 4,
+      "optimisation": 3,
+      "optimization": 3,
+      "number theory": 6,
+      "solve": 1,
+      "prove": 2,
+      "quadratic": 5,
+      "fraction": 3,
+      "percentage": 2,
+      "logarithm": 5,
+      "bayes": 3,
+      "bayesian": 3,
+      "regression": 3,
+      "gaussian": 3,
+      "distribution": 2,
+      "machine learning": 5,
+      "clustering": 2,
+      "classifier": 2,
+      "pca": 3,
+      "variance": 3,
+      "mean": 1,
+      "functions": 1,
+      "graph of": 2,
+      "hypothesis testing": 6,
+      "t test": 5
+    },
+    "negative": [
+      "music theory",
+      "game theory",
+      "proofreading",
+      "proofread",
+      "tv series"
+    ],
+    "minScore": 7
+  },
+  "teaching": [
+    {
+      "id": "maths.order",
+      "text": "Order every new idea: plain words, one small numeric example, notation one symbol at a time, the general equation, where it is used.",
+      "roles": [
+        "section",
+        "outline",
+        "improver",
+        "video"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 1,
+      "lint": "workedBeforeNotation"
+    },
+    {
+      "id": "maths.worked",
+      "text": "Give each technique at least one fully worked example, every line computed, before any check on it.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 2,
+      "lint": "workedBeforeCheck"
+    },
+    {
+      "id": "maths.faded",
+      "text": "Follow a worked example with a faded one: same structure, last one or two lines left blank for the student.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "toolkit",
+        "quiz"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "maths.say",
+      "text": "Give every equation a spoken reading and say what each symbol means; never use a symbol before naming it.",
+      "roles": [
+        "section",
+        "improver",
+        "video"
+      ],
+      "priority": 2,
+      "lint": "equationsSpoken"
+    },
+    {
+      "id": "maths.subgoals",
+      "text": "Label the sub-goals of a method in worked lines, such as isolate x, substitute, check.",
+      "roles": [
+        "section"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "maths.interleave",
+      "text": "After two sections, mix one earlier problem type into the checks without announcing it.",
+      "roles": [
+        "section",
+        "outline"
+      ],
+      "sections": [
+        "quiz",
+        "toolkit"
+      ],
+      "priority": 5
+    },
+    {
+      "id": "maths.proof",
+      "text": "Show proofs as ordered blocks with the reason for each line, then offer an ordering check.",
+      "roles": [
+        "section"
+      ],
+      "sections": [
+        "teach",
+        "connections"
+      ],
+      "priority": 6
+    },
+    {
+      "id": "maths.tutor.firstwrong",
+      "text": "Find the first wrong line in the students working and ask about that line only.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "maths.tutor.counter",
+      "text": "Refute a wrong rule with a small numeric counterexample, then state the right rule.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "maths.tutor.verified",
+      "text": "Never state a number the calculator or SymPy has not checked.",
+      "roles": [
+        "tutor",
+        "creator"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "maths.tutor.explainback",
+      "text": "Ask for one explain-it-back per section, not after every worked example.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 4
+    }
+  ],
+  "checks": [
+    {
+      "kind": "numeric",
+      "verify": "auto"
+    },
+    {
+      "kind": "expression",
+      "verify": "auto"
+    },
+    {
+      "kind": "order",
+      "verify": "auto"
+    },
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    },
+    {
+      "kind": "spot-error",
+      "verify": "auto"
+    },
+    {
+      "kind": "explain-back",
+      "verify": "model"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "plot",
+      "table",
+      "flow"
+    ],
+    "recipes": [
+      "worked-calc",
+      "equation-parts",
+      "words-to-symbols",
+      "formula-callouts",
+      "curve-walk",
+      "gradient-descent",
+      "line-fit",
+      "bell-curve",
+      "pca-3d"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "sympy",
+      "actions": [
+        "check",
+        "solve",
+        "differentiate",
+        "integrate",
+        "explore"
+      ],
+      "templates": [
+        "checkEquivalent",
+        "solveEquation",
+        "differentiate",
+        "integrateSteps",
+        "simplifyForms",
+        "matrixOps"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "manim",
+      "actions": [
+        "animate"
+      ],
+      "templates": [
+        "derivativeTangent",
+        "riemannSum",
+        "equationSteps",
+        "probabilityTree"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "jsxgraph",
+      "actions": [
+        "explore"
+      ],
+      "templates": [
+        "sliderFunction",
+        "tangentLine"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "octave",
+      "actions": [
+        "run",
+        "plot",
+        "demo"
+      ],
+      "templates": [
+        "functionPlot",
+        "linearRegression",
+        "pcaDemo"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "rlang",
+      "actions": [
+        "stats"
+      ],
+      "templates": [
+        "tTest",
+        "linearModel"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "graphviz",
+      "actions": [
+        "draw"
+      ],
+      "templates": [
+        "dependencyGraph",
+        "decisionTree"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "typst",
+      "actions": [
+        "render"
+      ],
+      "templates": [
+        "formulaCard",
+        "workedExample"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "anki",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "formula",
+        "workedStep"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "smaller-example",
+      "label": "Give me a smaller numeric example",
+      "strategy": "example",
+      "tool": "sympy",
+      "prompt": "Make a smaller version of this problem with easy numbers. Work it line by line, every number checked, and label each sub-goal."
+    },
+    {
+      "id": "next-step",
+      "label": "Show the next step only",
+      "strategy": "step",
+      "prompt": "Show only the next line of the working with its reason. Do not finish the problem. Ask the student to try the line after it."
+    },
+    {
+      "id": "check-working",
+      "label": "Check my working",
+      "strategy": "check",
+      "tool": "sympy",
+      "prompt": "Check the students working line by line for equivalence. Point to the first wrong line only and ask a question about it."
+    },
+    {
+      "id": "why-step",
+      "label": "Why does this step work?",
+      "strategy": "explain",
+      "prompt": "Explain why this step is allowed in plain words, then with a tiny numeric case, then name the rule."
+    },
+    {
+      "id": "draw-it",
+      "label": "Draw it",
+      "strategy": "visual",
+      "tool": "manim",
+      "prompt": "Pick one picture that shows this idea, such as a graph, an area or a transformation, and say what to look at in it."
+    },
+    {
+      "id": "quiz-me",
+      "label": "Quiz me on this",
+      "strategy": "quiz",
+      "prompt": "Ask one question at a time on this idea, mixing in one earlier problem type. Wait for the answer before the next."
+    }
+  ],
+  "creatorHints": [
+    "add a faded example",
+    "more practice like question 3",
+    "use matrix notation",
+    "show it in 3D",
+    "prove it instead of computing it",
+    "export a formula sheet (Typst)"
+  ],
+  "workflow": [
+    {
+      "step": "retrieve",
+      "label": "Mixed retrieval: due cards and one old problem type",
+      "minutes": 5
+    },
+    {
+      "step": "read",
+      "label": "Read the new section: worked example, then faded example",
+      "minutes": 10
+    },
+    {
+      "step": "practise",
+      "label": "Three practice items with step-level hints",
+      "minutes": 10
+    },
+    {
+      "step": "explain",
+      "label": "Explain the method back in your own words",
+      "minutes": 3
+    },
+    {
+      "step": "errors",
+      "label": "Log any wrong step in your error log",
+      "minutes": 2
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "square-sum",
+      "text": "(a+b)^2 = a^2 + b^2",
+      "refute": "Try a=1, b=1: (1+1)^2 = 4 but 1+1 = 2. The missing part is 2ab.",
+      "concepts": [
+        "algebra",
+        "expansion"
+      ]
+    },
+    {
+      "id": "divide-zero",
+      "text": "You can always divide both sides by a variable",
+      "refute": "If the variable is 0 you lose a solution: x^2 = x divided by x gives x = 1 and drops x = 0.",
+      "concepts": [
+        "equations"
+      ]
+    },
+    {
+      "id": "conditional-flip",
+      "text": "P(A|B) is the same as P(B|A)",
+      "refute": "Most people with a positive test can still be healthy when the disease is rare: the two conditionals differ by the base rates.",
+      "concepts": [
+        "probability",
+        "bayes"
+      ]
+    },
+    {
+      "id": "correlation-cause",
+      "text": "A correlation proves a cause",
+      "refute": "Ice cream sales and drownings rise together because of summer, not because one causes the other.",
+      "concepts": [
+        "statistics",
+        "correlation"
+      ]
+    }
+  ],
+  "avoid": [
+    "Give the final answer before two attempts",
+    "Let the model do arithmetic that the evaluator or SymPy did not check",
+    "Write LaTeX without a spoken reading",
+    "Use incorrect worked examples with beginners"
+  ],
+  "differences": [
+    "Numbers before notation: every idea starts with a small worked example",
+    "SymPy checks your working line by line and finds the first wrong step",
+    "Faded examples: the next example leaves the last lines for you",
+    "Quizzes mix in earlier problem types so methods stick"
+  ],
+  "tutor": {
+    "answerGate": "two-attempts",
+    "maxHintLevel": 3
+  }
+}

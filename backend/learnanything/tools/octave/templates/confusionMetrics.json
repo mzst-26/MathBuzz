@@ -1,0 +1,57 @@
+{
+ "id": "confusionMetrics",
+ "file": "confusionMetrics.m",
+ "title": "Confusion matrix metrics",
+ "summary": "Precision, recall and F1 per class and the accuracy from a confusion matrix.",
+ "use": "Evaluate a classifier from its confusion matrix.",
+ "keywords": [
+  "confusion matrix",
+  "precision",
+  "recall",
+  "f1",
+  "accuracy",
+  "evaluation",
+  "metrics"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "matrix": {
+    "type": "array",
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+     },
+     "minItems": 2,
+     "maxItems": 5
+    },
+    "minItems": 2,
+    "maxItems": 5
+   }
+  },
+  "required": [
+   "matrix"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "matrix": [
+   [
+    50,
+    5
+   ],
+   [
+    10,
+    35
+   ]
+  ]
+ }
+}

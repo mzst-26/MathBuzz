@@ -1,0 +1,76 @@
+{
+ "id": "plotCompare",
+ "file": "plotCompare.py",
+ "title": "Compare functions on one plot",
+ "summary": "Two to four functions drawn on the same axes in different colours.",
+ "use": "Compare growth (x^2 vs 2^x), transformations, a function and its derivative.",
+ "keywords": [
+  "compare",
+  "plot",
+  "graphs",
+  "together",
+  "same axes",
+  "transformation",
+  "versus",
+  "vs",
+  "overlay"
+ ],
+ "version": 1,
+ "outputs": [
+  "json",
+  "svg"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "expressions": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "minItems": 2,
+    "maxItems": 4
+   },
+   "variable": {
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$",
+    "default": "x"
+   },
+   "xMin": {
+    "type": "number",
+    "minimum": -1000,
+    "maximum": 1000,
+    "default": -5
+   },
+   "xMax": {
+    "type": "number",
+    "minimum": -1000,
+    "maximum": 1000,
+    "default": 5
+   },
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   }
+  },
+  "required": [
+   "expressions"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "expressions": [
+   "x^2",
+   "2^x"
+  ],
+  "variable": "x",
+  "xMin": -2,
+  "xMax": 5,
+  "title": "Which grows faster"
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "id": "electronics",
+ "name": "Electronics & circuits",
+ "title": "Electronics tutor",
+ "summary": "Build the circuit in a picture: current and voltage flow, parts light up, then the law, then the number.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "electronics": 8,
+   "circuit": 6,
+   "circuits": 7,
+   "resistor": 8,
+   "capacitor": 8,
+   "transistor": 8,
+   "ohm's law": 8,
+   "arduino": 8,
+   "raspberry pi": 8,
+   "voltage": 5,
+   "current": 3,
+   "diode": 8,
+   "op amp": 8,
+   "logic gates": 8,
+   "breadboard": 8,
+   "pcb": 8,
+   "microcontroller": 8,
+   "sensor": 4,
+   "signal": 2,
+   "oscilloscope": 8,
+   "electrical engineering": 8
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "elect.flow",
+   "text": "Show current as a moving flow around the loop before any law.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "elect.build",
+   "text": "Draw the circuit as a picture with parts and a schematic side by side.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "elect.law",
+   "text": "State Ohm's law only after the picture, then check with numbers from the diagram.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "elect.units",
+   "text": "Use units every time: volts, amps, ohms, farads.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "elect.safe",
+   "text": "Warn about mains voltage, batteries and heat; use low voltage examples only.",
+   "roles": [
+    "section",
+    "tutor"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "elect.predict",
+   "text": "Ask what will happen to the bulb or reading before changing a part.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "predict",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "spot-error",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "scene",
+   "process",
+   "flow",
+   "plot"
+  ],
+  "recipes": [
+   "pipeline",
+   "cycle",
+   "black-box"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "octave",
+   "actions": [
+    "plot"
+   ],
+   "templates": [
+    "signalFft",
+    "odeSolve",
+    "functionPlot"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "stateMachine",
+    "flowchart"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "blender",
+   "actions": [
+    "model"
+   ],
+   "templates": [
+    "lever",
+    "pendulum"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "sympy",
+   "actions": [
+    "solve"
+   ],
+   "templates": [
+    "solveEquation",
+    "solveSystem"
+   ],
+   "roles": []
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "flow",
+   "label": "Show the current",
+   "strategy": "visual",
+   "prompt": "Show the current moving around the circuit and where it splits."
+  },
+  {
+   "id": "what-if",
+   "label": "What if I change it?",
+   "strategy": "example",
+   "prompt": "Change one part and show what happens to the readings."
+  },
+  {
+   "id": "calc",
+   "label": "Check my numbers",
+   "strategy": "check",
+   "prompt": "Check my values and units step by step."
+  },
+  {
+   "id": "debug",
+   "label": "Why doesn't it work?",
+   "strategy": "hint",
+   "prompt": "Ask me to measure one place and say what the reading tells."
+  },
+  {
+   "id": "simpler",
+   "label": "Simpler",
+   "strategy": "simpler",
+   "prompt": "Explain with water in pipes."
+  }
+ ],
+ "creatorHints": [
+  "GCSE electricity",
+  "Arduino projects",
+  "logic gates",
+  "analogue electronics"
+ ],
+ "workflow": [
+  {
+   "step": "flow",
+   "label": "See the flow",
+   "minutes": 4
+  },
+  {
+   "step": "law",
+   "label": "Apply the law",
+   "minutes": 5
+  },
+  {
+   "step": "predict",
+   "label": "Predict, change",
+   "minutes": 6
+  },
+  {
+   "step": "debug",
+   "label": "Debug a circuit",
+   "minutes": 5
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "used",
+   "text": "Current is used up in a bulb",
+   "refute": "Current is the same round a series loop; energy is transferred.",
+   "concepts": [
+    "current"
+   ]
+  },
+  {
+   "id": "battery",
+   "text": "A battery supplies constant current",
+   "refute": "A battery supplies a fairly constant voltage; current depends on the circuit.",
+   "concepts": [
+    "battery"
+   ]
+  },
+  {
+   "id": "short",
+   "text": "Short circuits stop the current",
+   "refute": "They give a very low resistance path with very high current.",
+   "concepts": [
+    "safety"
+   ]
+  }
+ ],
+ "avoid": [
+  "Use mains-voltage examples",
+  "Give a law before a picture",
+  "Skip units"
+ ],
+ "differences": [
+  "Current shown flowing",
+  "Schematic and picture side by side",
+  "Predict then change",
+  "Safe low-voltage builds"
+ ],
+ "toolkit": {
+  "first": [
+   "projectile",
+   "sound-lab",
+   "bit-flipper",
+   "function-explorer"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

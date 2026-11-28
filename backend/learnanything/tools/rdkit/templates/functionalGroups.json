@@ -1,0 +1,68 @@
+{
+ "id": "functionalGroups",
+ "file": "functionalGroups.py",
+ "title": "Functional groups",
+ "summary": "Highlights the chosen groups found in a molecule.",
+ "use": "Find the alcohol, carbonyl, acid, amine, ester, alkene, ring or halide.",
+ "keywords": [
+  "functional group",
+  "alcohol",
+  "carbonyl",
+  "acid",
+  "amine",
+  "ester",
+  "highlight"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "smiles": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9@+\\-\\[\\]\\(\\)=#%/\\\\.:*]{1,200}$"
+   },
+   "label": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "groups": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "hydroxyl",
+      "carbonyl",
+      "carboxylic acid",
+      "amine",
+      "ester",
+      "alkene",
+      "benzene ring",
+      "halide"
+     ]
+    },
+    "minItems": 1,
+    "maxItems": 8
+   }
+  },
+  "required": [
+   "smiles",
+   "groups"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "smiles": "CC(=O)O",
+  "groups": [
+   "carbonyl",
+   "carboxylic acid",
+   "hydroxyl"
+  ]
+ }
+}

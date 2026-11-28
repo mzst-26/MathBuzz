@@ -1,0 +1,82 @@
+{
+ "id": "cadence",
+ "file": "cadence.spec.json",
+ "title": "Cadence",
+ "summary": "A perfect, plagal, imperfect or interrupted cadence in a short four chord phrase.",
+ "use": "Recognising and writing cadences at the end of phrases.",
+ "keywords": [
+  "cadence",
+  "perfect cadence",
+  "plagal",
+  "imperfect cadence",
+  "interrupted cadence",
+  "phrase ending"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "tonic": {
+    "type": "string",
+    "enum": [
+     "C",
+     "C#",
+     "Db",
+     "D",
+     "Eb",
+     "E",
+     "F",
+     "F#",
+     "Gb",
+     "G",
+     "Ab",
+     "A",
+     "Bb",
+     "B"
+    ]
+   },
+   "mode": {
+    "type": "string",
+    "enum": [
+     "major",
+     "minor"
+    ],
+    "default": "major"
+   },
+   "cadence": {
+    "type": "string",
+    "enum": [
+     "perfect",
+     "plagal",
+     "imperfect",
+     "interrupted"
+    ]
+   },
+   "showNumerals": {
+    "type": "boolean",
+    "default": true
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 40,
+    "maximum": 200,
+    "default": 90
+   }
+  },
+  "required": [
+   "tonic",
+   "cadence"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "tonic": "G",
+  "mode": "major",
+  "cadence": "interrupted",
+  "showNumerals": true,
+  "tempo": 70
+ }
+}

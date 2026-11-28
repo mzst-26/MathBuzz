@@ -1,0 +1,91 @@
+{
+ "id": "formulaCard",
+ "file": "formulaCard.typ",
+ "title": "Formula card",
+ "summary": "One formula with its symbols, meanings and units.",
+ "use": "A formula the student should memorise.",
+ "keywords": [
+  "formula",
+  "card",
+  "equation",
+  "symbols",
+  "units"
+ ],
+ "version": 1,
+ "outputs": [
+  "pdf"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "name": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 80,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "formula": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "symbols": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "sym": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 30,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "meaning": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 120,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "unit": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 40,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "sym",
+      "meaning"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 10
+   }
+  },
+  "required": [
+   "name",
+   "formula",
+   "symbols"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "name": "Kinetic energy",
+  "formula": "E_k = 1/2 m v^2",
+  "symbols": [
+   {
+    "sym": "m",
+    "meaning": "mass",
+    "unit": "kg"
+   },
+   {
+    "sym": "v",
+    "meaning": "speed",
+    "unit": "m/s"
+   }
+  ]
+ }
+}

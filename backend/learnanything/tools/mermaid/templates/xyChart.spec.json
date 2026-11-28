@@ -1,0 +1,15 @@
+{
+ "kind": "xyChart",
+ "title": {
+  "$param": "title"
+ },
+ "xLabels": {
+  "$param": "xLabels"
+ },
+ "yLabel": {
+  "$param": "yLabel"
+ },
+ "series": {
+  "$param": "series"
+ }
+}

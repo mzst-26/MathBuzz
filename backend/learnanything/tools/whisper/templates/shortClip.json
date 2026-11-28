@@ -1,0 +1,100 @@
+{
+ "id": "shortClip",
+ "file": "shortClip.txt",
+ "title": "Short clip",
+ "summary": "Text and segments of one recording.",
+ "use": "Voice questions to the tutor and dictation.",
+ "keywords": [
+  "transcribe",
+  "voice",
+  "dictation",
+  "speech to text",
+  "microphone",
+  "recording"
+ ],
+ "version": 1,
+ "outputs": [
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "audio": {
+    "type": "object",
+    "properties": {
+     "artifact": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+     },
+     "upload": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}$"
+     }
+    },
+    "additionalProperties": false,
+    "anyOf": [
+     {
+      "required": [
+       "artifact",
+       "name"
+      ]
+     },
+     {
+      "required": [
+       "upload"
+      ]
+     }
+    ]
+   },
+   "language": {
+    "type": "string",
+    "enum": [
+     "auto",
+     "en",
+     "es",
+     "fr",
+     "de",
+     "it",
+     "pt",
+     "nl",
+     "pl",
+     "ru",
+     "tr",
+     "zh",
+     "ja",
+     "ko",
+     "ar",
+     "hi"
+    ],
+    "default": "en"
+   },
+   "model": {
+    "type": "string",
+    "enum": [
+     "base.en",
+     "small.en",
+     "base",
+     "small",
+     "medium",
+     "large-v3-turbo"
+    ],
+    "default": "base.en"
+   }
+  },
+  "required": [
+   "audio"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "audio": {
+   "upload": "rec1.wav"
+  },
+  "language": "en",
+  "model": "base.en"
+ }
+}

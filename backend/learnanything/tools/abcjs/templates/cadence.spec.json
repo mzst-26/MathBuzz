@@ -1,0 +1,19 @@
+{
+ "kind": "progression",
+ "tonic": {
+  "$param": "tonic"
+ },
+ "mode": {
+  "$param": "mode"
+ },
+ "cadence": {
+  "$param": "cadence"
+ },
+ "voicing": "spread",
+ "showNumerals": {
+  "$param": "showNumerals"
+ },
+ "tempo": {
+  "$param": "tempo"
+ }
+}

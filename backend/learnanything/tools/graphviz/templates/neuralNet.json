@@ -1,0 +1,98 @@
+{
+ "id": "neuralNet",
+ "file": "neuralNet.py",
+ "title": "Neural network layers",
+ "summary": "Layers of units drawn as columns of circles with connections between them.",
+ "use": "Machine learning: a perceptron or small multilayer network architecture.",
+ "keywords": [
+  "neural network",
+  "neural net",
+  "layer",
+  "perceptron",
+  "neuron",
+  "mlp",
+  "deep learning",
+  "architecture"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "layers": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+      },
+      "units": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 8
+      },
+      "kind": {
+       "type": "string",
+       "enum": [
+        "input",
+        "hidden",
+        "output"
+       ],
+       "default": "hidden"
+      }
+     },
+     "required": [
+      "name",
+      "units"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 6
+   },
+   "showAllEdges": {
+    "type": "boolean",
+    "default": true
+   }
+  },
+  "required": [
+   "layers"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "2-3-1 network",
+  "layers": [
+   {
+    "name": "Input",
+    "units": 2,
+    "kind": "input"
+   },
+   {
+    "name": "Hidden",
+    "units": 3,
+    "kind": "hidden"
+   },
+   {
+    "name": "Output",
+    "units": 1,
+    "kind": "output"
+   }
+  ],
+  "showAllEdges": true
+ }
+}

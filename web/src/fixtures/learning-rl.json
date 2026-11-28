@@ -1,0 +1,13 @@
+{
+  "next": {"kind": "review", "reason": "Time to recall Reinforcement learning — spaced review keeps it from fading.", "concept": null},
+  "due": [{"concept_id": "c-rl", "name": "Reinforcement learning", "unit_id": "u-rl", "due_at": 1795200000}],
+  "struggles": [
+    {"unit_id": "u-mdp", "unit": "MDPs and Bellman", "section_id": "bellman", "step_id": "s4", "title": "Step 4: the Bellman expectation equation", "reason": "You rated this step Lost", "kind": "lost"},
+    {"unit_id": "u-rl", "unit": "RL foundations", "section_id": "return", "step_id": "s4", "title": "Return and discounting", "reason": "Confident but wrong on a check", "kind": "confident_error"}
+  ],
+  "explanations": [{"unit_id": "u-rl", "step_id": "s1", "step": "Step 1: three branches of machine learning", "text": "RL has no labels, only a reward signal to maximise.", "verdict": "correct", "at": 1795201000}],
+  "mastery_by_unit": [{"unit_id": "u-rl", "title": "RL foundations", "mastery": 0.6, "studied": true, "checks": 5, "correct": 4}, {"unit_id": "u-mdp", "title": "MDPs and Bellman", "mastery": 0.1, "studied": false, "checks": 2, "correct": 0}],
+  "not_started": [{"unit_id": "u-q", "title": "Q-learning and exploration"}, {"unit_id": "u-deep", "title": "From tables to deep RL"}],
+  "coach": [{"title": "Fix your confident errors now", "text": "You were certain on an answer that was wrong. Those are the most worth fixing: re-read the step, then try the check again tomorrow."}, {"title": "Explain things back in your own words", "text": "Saying a step in your own words beats rereading it."}],
+  "stats": {"units_total": 5, "units_studied": 1, "concepts_total": 9, "concepts_mastered": 2, "reviews_due": 1, "struggles": 2, "next_deadline": null}
+}

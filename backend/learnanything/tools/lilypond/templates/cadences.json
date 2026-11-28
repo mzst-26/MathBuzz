@@ -1,0 +1,78 @@
+{
+ "id": "cadences",
+ "file": "cadences.py",
+ "title": "Cadences",
+ "summary": "Perfect, plagal, imperfect or interrupted cadence in a major key.",
+ "use": "Teach how phrases end.",
+ "keywords": [
+  "cadence",
+  "perfect",
+  "plagal",
+  "imperfect",
+  "interrupted",
+  "phrase",
+  "harmony"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "mid",
+  "ly"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "tonic": {
+    "type": "string",
+    "enum": [
+     "c",
+     "d",
+     "e",
+     "f",
+     "g",
+     "a",
+     "b",
+     "bes",
+     "ees",
+     "aes",
+     "des",
+     "fis",
+     "cis"
+    ],
+    "default": "c"
+   },
+   "cadence": {
+    "type": "string",
+    "enum": [
+     "perfect",
+     "plagal",
+     "imperfect",
+     "interrupted"
+    ]
+   },
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[A-Za-z0-9 .,:'()-]*$",
+    "default": ""
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 30,
+    "maximum": 220,
+    "default": 90
+   }
+  },
+  "required": [
+   "cadence"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "tonic": "c",
+  "cadence": "perfect",
+  "title": "Perfect cadence",
+  "tempo": 60
+ }
+}

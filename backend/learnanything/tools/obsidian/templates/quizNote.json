@@ -1,0 +1,100 @@
+{
+ "id": "quizNote",
+ "file": "quizNote.py",
+ "title": "Quiz note",
+ "summary": "Questions as folded callouts, the answer opens on click.",
+ "use": "A self test for one unit. Write real questions with short answers and an explanation.",
+ "keywords": [
+  "quiz",
+  "questions",
+  "test",
+  "retrieval",
+  "self test",
+  "callout",
+  "practice"
+ ],
+ "version": 1,
+ "outputs": [
+  "zip",
+  "markdown"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "moduleTitle": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 80,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "unitTitle": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 100,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "questions": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "question": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "answer": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "explanation": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 400,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "question",
+      "answer"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 40
+   },
+   "date": {
+    "type": "string",
+    "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+    "default": ""
+   },
+   "exportTo": {
+    "type": "string",
+    "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}(/[A-Za-z0-9][A-Za-z0-9._ -]{0,59}){0,3}$",
+    "default": ""
+   }
+  },
+  "required": [
+   "moduleTitle",
+   "unitTitle",
+   "questions"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "moduleTitle": "Biology 101",
+  "unitTitle": "Cells",
+  "date": "2026-11-21",
+  "questions": [
+   {
+    "question": "What makes ATP?",
+    "answer": "Mitochondria",
+    "explanation": "By cell respiration."
+   }
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "unitCircle",
+ "file": "unitCircle.py",
+ "title": "Unit circle trigonometry",
+ "summary": "A radius turns round the unit circle while sin and cos are read off as its height and width.",
+ "use": "Where sin and cos come from; angles in degrees and radians.",
+ "keywords": [
+  "unit circle",
+  "sin",
+  "cos",
+  "sine",
+  "cosine",
+  "trigonometry",
+  "angle",
+  "radian",
+  "trig"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "angleStart": {
+    "type": "number",
+    "minimum": -720,
+    "maximum": 720,
+    "default": 0
+   },
+   "angleEnd": {
+    "type": "number",
+    "minimum": -720,
+    "maximum": 720,
+    "default": 360
+   },
+   "show": {
+    "type": "string",
+    "enum": [
+     "sin",
+     "cos",
+     "both"
+    ],
+    "default": "both"
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "angleStart": 0,
+  "angleEnd": 360,
+  "show": "both"
+ }
+}

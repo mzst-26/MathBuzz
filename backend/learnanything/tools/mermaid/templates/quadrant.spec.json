@@ -1,0 +1,26 @@
+{
+ "kind": "quadrant",
+ "title": {
+  "$param": "title"
+ },
+ "axes": {
+  "xLow": {
+   "$param": "xLow"
+  },
+  "xHigh": {
+   "$param": "xHigh"
+  },
+  "yLow": {
+   "$param": "yLow"
+  },
+  "yHigh": {
+   "$param": "yHigh"
+  }
+ },
+ "quadrants": {
+  "$param": "quadrants"
+ },
+ "points": {
+  "$param": "points"
+ }
+}

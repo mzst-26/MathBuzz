@@ -1,0 +1,30 @@
+/* Scene visuals (scene.tsx): caption under the picture, play button. */
+.vscene{display:flex;flex-direction:column;gap:6px}
+.vscene .scene-view{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:6px}
+.vscene-cap{margin:2px 0 0;min-height:3.1em;font-size:0.95rem;line-height:1.45;color:var(--ink)}
+.vscene-n{display:inline-block;min-width:2.6em;font-variant-numeric:tabular-nums;font-size:0.8rem;color:var(--mute);font-weight:600}
+.vscene .vscene-play{min-width:6.5em}
+.vscene{container-type:inline-size}
+/* A scene always fits its column: the SVG scales down to the column's width (the unit page's side column is ~367 px at
+   1280 px), and Enlarge shows it full size. Only on a phone-narrow VIEWPORT (not a narrow column on a desktop) does the
+   picture keep a 560 px minimum and scroll sideways, so its labels stay readable; never when enlarged. */
+.vscene .scene-view{overflow-x:auto}
+.vscene .scene-view .dg-svg,.vscene .scene-view .dg3-holder{max-width:100%}
+@media (max-width:520px){.vscene:not(.big) .scene-view .dg-svg,.vscene:not(.big) .scene-view .dg3-holder{min-width:560px;max-width:none}}
+/* the sideways scroll is shown by a soft shadow at the edge that has more picture (the bg gradients travel with the
+   content and cover the shadow once that end is reached) */
+@media (max-width:520px){.vscene:not(.big) .scene-view{background:
+  linear-gradient(to right,var(--bg) 30%,transparent) left center/40px 100% no-repeat local,
+  linear-gradient(to left,var(--bg) 30%,transparent) right center/40px 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%,color-mix(in srgb,var(--ink) 28%,transparent),transparent) left center/16px 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%,color-mix(in srgb,var(--ink) 28%,transparent),transparent) right center/16px 100% no-repeat scroll,
+  var(--bg)}}
+.vscene.big{position:fixed;inset:2vh 2vw;z-index:1000;background:var(--bg);border:1px solid var(--line2);border-radius:14px;
+  padding:14px;overflow:auto;box-shadow:0 10px 40px var(--shadow)}
+.vscene.big .scene-view{max-width:min(100%,calc((96vh - 190px) * 1000 / 540));margin:0 auto}
+.vscene .vscene-big{margin-left:auto}
+@container (max-width:600px){
+  .vscene .vstage-nav{flex-wrap:wrap;gap:8px}
+  .vscene .vstage-nav .vdots{order:-1;flex:1 1 100%}
+  .vscene .vstage-nav>button{flex:1 1 auto;white-space:nowrap;padding:4px 8px}
+}

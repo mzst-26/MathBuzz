@@ -1,0 +1,314 @@
+{
+ "id": "psychology",
+ "name": "Psychology",
+ "title": "Psychology tutor",
+ "summary": "See the experiment: studies are replayed step by step, the brain and senses are pictured, and each claim is checked against the evidence.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "psychology": 8,
+   "cognitive": 6,
+   "behaviour": 3,
+   "behavior": 3,
+   "memory": 3,
+   "perception": 5,
+   "developmental psychology": 8,
+   "social psychology": 8,
+   "neuroscience": 6,
+   "conditioning": 8,
+   "bias": 3,
+   "attachment": 6,
+   "milgram": 8,
+   "stanford prison": 8,
+   "research methods": 6,
+   "personality": 5,
+   "cognitive bias": 8,
+   "a-level psychology": 8
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "psych.study",
+   "text": "Replay each classic study: aim, method, result, limit, in that order.",
+   "roles": [
+    "section"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "psych.see",
+   "text": "Show brain areas and sensory pathways as illustrations.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "psych.try",
+   "text": "Let the student try a small version of the effect, such as a recall list or Stroop.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "psych.evidence",
+   "text": "Separate the claim from the evidence and the size of the effect.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "psych.evaluate",
+   "text": "Evaluate with validity, ethics, sample and replication.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "psych.noself",
+   "text": "Do not diagnose or analyse the student; teach the concepts.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 6
+  },
+  {
+   "id": "psych.apply",
+   "text": "Apply the concept to an everyday example.",
+   "roles": [
+    "section"
+   ],
+   "priority": 7,
+   "sections": [
+    "teach"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "explain-back",
+   "verify": "auto"
+  },
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "exam-question",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "scene",
+   "process",
+   "cycle",
+   "sequence"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "causeEffect",
+    "conceptMap"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "flowchart",
+    "timeline",
+    "mindmap"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "basic",
+    "misconception",
+    "cloze"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "rlang",
+   "actions": [
+    "stats"
+   ],
+   "templates": [
+    "tTest",
+    "distribution"
+   ],
+   "roles": []
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "study",
+   "label": "Replay the study",
+   "strategy": "step",
+   "prompt": "Replay the study: aim, method, result, limits."
+  },
+  {
+   "id": "brain",
+   "label": "Show the brain area",
+   "strategy": "visual",
+   "prompt": "Show the labelled brain and highlight the area."
+  },
+  {
+   "id": "try",
+   "label": "Let me try it",
+   "strategy": "practice",
+   "prompt": "Give me a small version of the effect to try and record."
+  },
+  {
+   "id": "evaluate",
+   "label": "Evaluate it",
+   "strategy": "explain",
+   "prompt": "Evaluate by validity, ethics, sample and replication."
+  },
+  {
+   "id": "mark",
+   "label": "Mark my answer",
+   "strategy": "mark",
+   "prompt": "Mark my answer against the usual criteria."
+  }
+ ],
+ "creatorHints": [
+  "A-level psychology",
+  "research methods",
+  "cognitive biases",
+  "developmental psychology"
+ ],
+ "workflow": [
+  {
+   "step": "study",
+   "label": "The study",
+   "minutes": 5
+  },
+  {
+   "step": "see",
+   "label": "See it",
+   "minutes": 3
+  },
+  {
+   "step": "try",
+   "label": "Try it",
+   "minutes": 5
+  },
+  {
+   "step": "eval",
+   "label": "Evaluate",
+   "minutes": 6
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "left",
+   "text": "Some people are left-brained or right-brained",
+   "refute": "Both sides work together on almost every task.",
+   "concepts": [
+    "brain"
+   ]
+  },
+  {
+   "id": "ten",
+   "text": "We use only ten percent of our brains",
+   "refute": "Imaging shows activity across the whole brain.",
+   "concepts": [
+    "brain"
+   ]
+  },
+  {
+   "id": "learn",
+   "text": "Learning styles improve results",
+   "refute": "Evidence does not support matching teaching to a style.",
+   "concepts": [
+    "learning"
+   ]
+  }
+ ],
+ "avoid": [
+  "Diagnose the student",
+  "Skip limits of a study",
+  "List studies without evaluation"
+ ],
+ "differences": [
+  "Studies replayed in order",
+  "Small effects you can try",
+  "Brain illustrations",
+  "Evaluation built in"
+ ],
+ "toolkit": {
+  "first": [
+   "anatomy",
+   "sketch-scene",
+   "labelled-image",
+   "process-stepper"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

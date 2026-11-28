@@ -1,0 +1,22 @@
+{
+ "kind": "progression",
+ "tonic": {
+  "$param": "tonic"
+ },
+ "mode": {
+  "$param": "mode"
+ },
+ "numerals": {
+  "$param": "progression"
+ },
+ "voicing": {
+  "$param": "voicing"
+ },
+ "showNumerals": {
+  "$param": "showNumerals"
+ },
+ "tempo": {
+  "$param": "tempo"
+ },
+ "caption": ""
+}

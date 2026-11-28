@@ -1,0 +1,9 @@
+{
+ "kind": "board",
+ "prompt": {
+  "$param": "prompt"
+ },
+ "layout": "blank",
+ "boxes": [],
+ "arrows": []
+}

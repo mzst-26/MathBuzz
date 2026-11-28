@@ -1,0 +1,9 @@
+{
+ "kind": "mindmap",
+ "root": {
+  "$param": "root"
+ },
+ "nodes": {
+  "$param": "nodes"
+ }
+}

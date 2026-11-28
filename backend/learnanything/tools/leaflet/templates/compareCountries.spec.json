@@ -1,0 +1,12 @@
+{
+ "kind": "compare",
+ "title": {
+  "$param": "title"
+ },
+ "metrics": {
+  "$param": "metrics"
+ },
+ "rows": {
+  "$param": "rows"
+ }
+}

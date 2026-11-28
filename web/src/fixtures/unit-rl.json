@@ -1,0 +1,682 @@
+{
+ "id": "u-rl",
+ "position": 1,
+ "title": "Reinforcement learning foundations",
+ "short": "RL foundations",
+ "kind": "lesson",
+ "summary": "What RL is, the agent–environment loop, returns and discounting, explore vs exploit, Q-learning.",
+ "status": "ready",
+ "progress": 1,
+ "studied": false,
+ "mastery": 0.2,
+ "concept_ids": [
+  "c-rl",
+  "c-sar",
+  "c-return",
+  "c-qlearn"
+ ],
+ "goal_ids": [
+  "g-task3"
+ ],
+ "document_ids": [
+  "d-l7"
+ ],
+ "error": null,
+ "step_ratings": {
+  "s1": "got"
+ },
+ "page": {
+  "title": "RL learns from rewards, not from correct answers",
+  "lead": "Before any symbols: what problem reinforcement learning solves, and how it differs from the other two branches of machine learning. By the end you can write one episode as a sequence and run a Q-learning update by hand.",
+  "tags": [
+   {
+    "text": "Lecture 7 · slides 1–30",
+    "kind": "source"
+   },
+   {
+    "text": "Feeds: Task 3 RL agent",
+    "kind": "goal"
+   }
+  ],
+  "sections": [
+   {
+    "id": "what-rl-is",
+    "nav": "What RL is",
+    "kind": "teach",
+    "heading": "RL learns from rewards, not from correct answers",
+    "lead": "Before any symbols: what problem RL solves, and how it differs from the other two branches of machine learning.",
+    "source": {
+     "label": "Lecture 7 · slides 4–9",
+     "document_id": "d-l7",
+     "page": 4
+    },
+    "steps": [
+     {
+      "id": "s1",
+      "level": "simple",
+      "title": "Step 1: three branches of machine learning",
+      "concept_id": "c-rl",
+      "blocks": [
+       {
+        "type": "md",
+        "text": "- **Supervised learning** is given inputs $x$ *and* the correct outputs $y$ (labels). Goal: learn the mapping $x \\to y$, such as photo → \"apple\" [slide 4].\n- **Unsupervised learning** is given only inputs $x$, no labels. Goal: find the hidden structure, such as clusters.\n- **Reinforcement learning** is given a goal. The agent learns how to reach it by trial and observation. There is no supervisor, only a **reward signal**, and the goal is to maximise reward."
+       },
+       {
+        "type": "visual",
+        "visual": {
+         "kind": "scene",
+         "title": "An agent learns from the feedback its actions earn",
+         "caption": "",
+         "recipe": "agent-loop",
+         "slots": {
+          "agent_pic": "chicken",
+          "agent": "the chicken",
+          "world_pic": "bullseye",
+          "world": "the target",
+          "action": "pecks somewhere",
+          "state": "what it sees next",
+          "reward_pic": "bread",
+          "reward": "food = +1",
+          "lesson": "Pecks that earned food become more likely next time",
+          "say_agent": "Picture a chicken that nobody can explain the rule to.",
+          "say_world": "In front of it is a pink target.",
+          "say_action": "The chicken tries something: it pecks somewhere.",
+          "say_feedback": "The world answers with what the chicken sees next, and food if the peck hit the target.",
+          "say_lesson": "Over many tries, the pecks that earned food become more likely. That is learning from reward, not from instructions."
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": "s2",
+      "level": "simple",
+      "title": "Step 2: learning from consequences",
+      "concept_id": "c-rl",
+      "blocks": [
+       {
+        "type": "md",
+        "text": "Slide 6 shows a chicken being trained to peck a pink target. Nobody can explain the rule to it. It tries things, and when it happens to peck the target it gets food. Over time it learns that pecking, in that situation, pays.\n\nSlide 5's definition says the same thing formally: RL is a goal-directed computational approach in which an **agent** learns a task by interacting with an unknown, dynamic **environment**."
+       },
+       {
+        "type": "check",
+        "question": {
+         "id": "q-fixture-1",
+         "type": "mcq",
+         "prompt": "What feedback does an RL agent get after each action?",
+         "options": [
+          "The correct action it should have taken",
+          "A single number saying how good the step was",
+          "A label for the current state",
+          "Nothing until the end of training"
+         ],
+         "bloom": "understand",
+         "difficulty": "easy",
+         "has_hint": true,
+         "concept_id": "c-rl"
+        }
+       }
+      ]
+     }
+    ],
+    "panel": {
+     "kind": "cycle",
+     "title": "The agent–environment loop",
+     "nodes": [
+      {
+       "id": "agent",
+       "label": "Agent",
+       "icon": "agent"
+      },
+      {
+       "id": "env",
+       "label": "Environment",
+       "icon": "world"
+      }
+     ],
+     "edges": [
+      {
+       "from": "agent",
+       "to": "env",
+       "label": "action $A_t$"
+      },
+      {
+       "from": "env",
+       "to": "agent",
+       "label": "state $S_{t+1}$ and reward $R_{t+1}$"
+      }
+     ],
+     "cards": [
+      {
+       "title": "State $S_t$",
+       "text": "What the agent observes: a board position, a robot's square."
+      },
+      {
+       "title": "Action $A_t$",
+       "text": "What it chooses to do, picked by its policy $\\pi$."
+      },
+      {
+       "title": "Reward $R_{t+1}$",
+       "text": "One number saying how good that step was."
+      }
+     ]
+    }
+   },
+   {
+    "id": "episode",
+    "nav": "State, action, reward",
+    "kind": "teach",
+    "heading": "An episode is a chain of states, actions and rewards",
+    "lead": "Write what happens over time as one sequence, so the later maths has something concrete to point at.",
+    "source": {
+     "label": "Lecture 7 · slides 10–14",
+     "document_id": "d-l7",
+     "page": 10
+    },
+    "steps": [
+     {
+      "id": "s3",
+      "level": "building",
+      "title": "Step 3: one episode, written as a sequence",
+      "concept_id": "c-sar",
+      "blocks": [
+       {
+        "type": "md",
+        "text": "At each time step $t$ the agent sees a state $S_t$, picks an action $A_t$, and the environment answers with a reward $R_{t+1}$ and the next state $S_{t+1}$."
+       },
+       {
+        "type": "note",
+        "text": "The reward for the action at step $t$ arrives at step $t+1$, together with the next state. That is why it is written $R_{t+1}$."
+       }
+      ]
+     }
+    ],
+    "panel": {
+     "kind": "sequence",
+     "title": "One episode, written as a sequence",
+     "items": [
+      {
+       "text": "$S_0$",
+       "group": "state"
+      },
+      {
+       "text": "$A_0$",
+       "group": "action"
+      },
+      {
+       "text": "$R_1$",
+       "group": "reward"
+      },
+      {
+       "text": "$S_1$",
+       "group": "state"
+      },
+      {
+       "text": "$A_1$",
+       "group": "action"
+      },
+      {
+       "text": "$R_2$",
+       "group": "reward"
+      },
+      {
+       "text": "$S_2$",
+       "group": "state"
+      },
+      {
+       "text": "…",
+       "group": ""
+      }
+     ],
+     "caption": "Colour shows the kind of symbol: state, action, reward."
+    }
+   },
+   {
+    "id": "return",
+    "nav": "Return and discounting",
+    "kind": "teach",
+    "heading": "Discounting keeps the total reward finite",
+    "lead": "The agent maximises the return: all future rewards added up, with later ones counting a little less.",
+    "source": {
+     "label": "Lecture 7 · slides 15–18",
+     "document_id": "d-l7",
+     "page": 15
+    },
+    "steps": [
+     {
+      "id": "s4",
+      "level": "building",
+      "title": "Step 4: the return with a discount factor",
+      "concept_id": "c-return",
+      "blocks": [
+       {
+        "type": "md",
+        "text": "The **return** $G_t$ adds up the rewards from step $t$ onwards. A **discount factor** $\\gamma$ (gamma, between 0 and 1) shrinks rewards that arrive later."
+       },
+       {
+        "type": "visual",
+        "visual": {
+         "kind": "scene",
+         "title": "Later rewards count less: the discounted return",
+         "caption": "",
+         "recipe": "discounted-return",
+         "slots": {
+          "rewards": [
+           {
+            "label": "t+1",
+            "r": "1"
+           },
+           {
+            "label": "t+2",
+            "r": "0"
+           },
+           {
+            "label": "t+3",
+            "r": "0"
+           },
+           {
+            "label": "t+4",
+            "r": "10"
+           }
+          ],
+          "gamma": "0.9",
+          "say_intro": "Here are the rewards the agent will get over the next four steps.",
+          "say_discount": "With gamma equal to nought point nine, each step further away counts a little less.",
+          "say_total": "Weighted and added up, the return is {G}."
+         }
+        }
+       },
+       {
+        "type": "equation",
+        "tex": "G_t = R_{t+1} + \\gamma R_{t+2} + \\gamma^2 R_{t+3} + \\dots",
+        "say": "G sub t equals R sub t plus 1, plus gamma times R sub t plus 2, plus gamma squared times R sub t plus 3, and so on.",
+        "terms": [
+         {
+          "term": "$G_t$",
+          "meaning": "the return from time $t$"
+         },
+         {
+          "term": "$\\gamma$",
+          "meaning": "discount factor, $0 \\le \\gamma \\le 1$"
+         }
+        ]
+       },
+       {
+        "type": "worked",
+        "text": "Rewards $1, 1, 1$ with $\\gamma = 0.9$: $G = 1 + 0.9 \\times 1 + 0.81 \\times 1 = \\mathbf{2.71}$",
+        "say": "With three rewards of one and gamma 0.9, G is 1 plus 0.9 plus 0.81, which is 2.71."
+       },
+       {
+        "type": "check",
+        "question": {
+         "id": "q-fixture-2",
+         "type": "numeric",
+         "prompt": "Rewards are $2, 0, 4$ and $\\gamma = 0.5$. What is $G_0$?",
+         "options": [],
+         "bloom": "apply",
+         "difficulty": "medium",
+         "has_hint": true,
+         "concept_id": "c-return"
+        }
+       }
+      ]
+     },
+     {
+      "id": "s5",
+      "level": "harder",
+      "title": "Step 5: why discounting is needed",
+      "concept_id": "c-return",
+      "blocks": [
+       {
+        "type": "md",
+        "text": "In a task that never ends, an undiscounted sum could grow forever. With $\\gamma < 1$ the sum is a geometric series and stays finite."
+       },
+       {
+        "type": "equation",
+        "tex": "G_t \\le \\frac{R_{\\max}}{1-\\gamma}",
+        "say": "G sub t is at most R max divided by one minus gamma."
+       },
+       {
+        "type": "goal",
+        "title": "Goal link: Task 3 RL agent",
+        "text": "Your report should justify the value of $\\gamma$ you choose and show what changes when you vary it."
+       }
+      ]
+     }
+    ],
+    "panel": {
+     "kind": "plot",
+     "title": "How much is a reward worth k steps later?",
+     "x": {
+      "label": "steps later, k",
+      "min": 0,
+      "max": 20
+     },
+     "y": {
+      "label": "weight γ^k",
+      "min": 0,
+      "max": 1
+     },
+     "series": [
+      {
+       "label": "γ^k",
+       "expr": "g^x"
+      }
+     ],
+     "params": [
+      {
+       "name": "g",
+       "label": "discount γ",
+       "min": 0,
+       "max": 1,
+       "step": 0.01,
+       "value": 0.9
+      }
+     ],
+     "readout": "A reward 10 steps later counts {g^10} of its value. The sum is bounded by {1/(1-g)} × R_max."
+    }
+   },
+   {
+    "id": "explore",
+    "nav": "Explore vs exploit",
+    "kind": "teach",
+    "heading": "Q-learning improves its guesses from each step it takes",
+    "lead": "A table of action values, an update rule, and a way to keep exploring.",
+    "source": {
+     "label": "Lecture 7 · slides 19–26",
+     "document_id": "d-l7",
+     "page": 19
+    },
+    "steps": [
+     {
+      "id": "s6",
+      "level": "harder",
+      "title": "Step 6: the Q-learning update",
+      "concept_id": "c-qlearn",
+      "blocks": [
+       {
+        "type": "equation",
+        "tex": "Q(s,a) \\leftarrow Q(s,a) + \\alpha\\left[r + \\gamma \\max_{a'} Q(s',a') - Q(s,a)\\right]",
+        "say": "Q of s comma a becomes Q of s comma a plus alpha times the difference between r plus gamma times the best Q in the next state, and the old Q."
+       },
+       {
+        "type": "worked",
+        "text": "$Q=0.5$, $r=1$, $\\gamma=0.9$, $\\max Q(s',\\cdot)=2$, $\\alpha=0.1$: $0.5 + 0.1(1 + 1.8 - 0.5) = \\mathbf{0.73}$",
+        "say": "0.5 plus 0.1 times 2.3 is 0.73."
+       }
+      ]
+     },
+     {
+      "id": "s6b",
+      "level": "harder",
+      "title": "Step 6b: the update, line by line in code",
+      "concept_id": "c-qlearn",
+      "blocks": [
+       {
+        "type": "md",
+        "text": "The panel on the right walks through the same update as code, one stage at a time."
+       },
+       {
+        "type": "visual",
+        "visual": {
+         "kind": "scene",
+         "title": "Explore or exploit: the epsilon-greedy choice",
+         "caption": "",
+         "recipe": "choice-split",
+         "slots": {
+          "who_pic": "robot",
+          "who": "the agent",
+          "question": "explore or exploit?",
+          "a_pic": "trophy",
+          "a": "exploit",
+          "a_when": "1 − ε of the time",
+          "b_pic": "game-die",
+          "b": "explore",
+          "b_when": "ε of the time",
+          "say_who": "Each time step, the agent has to choose an action.",
+          "say_question": "It flips a biased coin: explore or exploit?",
+          "say_a": "Most of the time, with probability one minus epsilon, it exploits and takes the action with the highest estimated value.",
+          "say_b": "With a small probability epsilon, it explores and picks an action at random.",
+          "say_why": "Exploiting earns reward now. Exploring keeps the estimates honest, so a better action is not missed."
+         }
+        }
+       },
+       {
+        "type": "check",
+        "question": {
+         "id": "q-fixture-5",
+         "type": "mcq",
+         "prompt": "In the code, which line moves $Q(s,a)$ towards the target?",
+         "options": [
+          "Line 1",
+          "Line 2",
+          "Line 3"
+         ],
+         "bloom": "understand",
+         "difficulty": "easy",
+         "has_hint": false,
+         "concept_id": "c-qlearn"
+        }
+       }
+      ]
+     }
+    ],
+    "panel": {
+     "kind": "code",
+     "title": "The Q-learning update in code",
+     "lang": "python",
+     "file": "update.py",
+     "code": "target = r + gamma * Q[s2].max()\nerror = target - Q[s, a]\nQ[s, a] = Q[s, a] + alpha * error",
+     "stages": [
+      {
+       "lines": [
+        1
+       ],
+       "title": "Stage 1: the target",
+       "text": "What the value *should* be: the reward now plus the discounted best value of the next state.",
+       "visual": {
+        "kind": "bars",
+        "title": "Target = r + γ · max Q(s′)",
+        "bars": [
+         {
+          "label": "r",
+          "value": 1
+         },
+         {
+          "label": "γ·max Q(s′)",
+          "value": 1.8
+         },
+         {
+          "label": "target",
+          "value": 2.8
+         }
+        ]
+       }
+      },
+      {
+       "lines": [
+        2
+       ],
+       "title": "Stage 2: the error",
+       "text": "How far the current estimate is from the target: $2.8 - 0.5 = 2.3$.",
+       "visual": null
+      },
+      {
+       "lines": [
+        3
+       ],
+       "title": "Stage 3: a small step",
+       "text": "Move only a fraction $\\alpha$ of the way: $0.5 + 0.1 \\times 2.3 = 0.73$.",
+       "visual": {
+        "kind": "bars",
+        "title": "Q(s,a) before and after",
+        "bars": [
+         {
+          "label": "before",
+          "value": 0.5
+         },
+         {
+          "label": "after",
+          "value": 0.73
+         },
+         {
+          "label": "target",
+          "value": 2.8
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "code",
+    "nav": "Lab code walkthrough",
+    "kind": "code",
+    "heading": "In Python: a Q-learning step, explained line by line",
+    "lead": "The update rule from Step 6 as code you can run.",
+    "source": null,
+    "steps": [
+     {
+      "id": "s7",
+      "level": "building",
+      "title": "Step 7: one update in code",
+      "concept_id": "c-qlearn",
+      "blocks": [
+       {
+        "type": "md",
+        "text": "What the code does: choose an action with ε-greedy, observe the reward, then move $Q(s,a)$ a fraction $\\alpha$ towards the target."
+       },
+       {
+        "type": "code",
+        "lang": "python",
+        "title": "q_step.py",
+        "code": "import numpy as np\n\n# Q is a table: one row per state, one column per action\ndef q_step(Q, s, env, alpha=0.1, gamma=0.9, eps=0.1):\n    if np.random.rand() < eps:          # explore\n        a = np.random.randint(Q.shape[1])\n    else:                               # exploit\n        a = int(np.argmax(Q[s]))\n    s2, r, done = env.step(a)\n    target = r + (0 if done else gamma * Q[s2].max())\n    Q[s, a] += alpha * (target - Q[s, a])\n    return s2, done",
+        "highlight": [
+         10,
+         11
+        ],
+        "notes": [
+         {
+          "lines": [
+           5,
+           6,
+           7,
+           8
+          ],
+          "text": "ε-greedy: with probability ε pick a random action, otherwise the best one so far."
+         },
+         {
+          "lines": [
+           10
+          ],
+          "text": "The target: reward now plus the discounted best value of the next state (zero if the episode ended)."
+         },
+         {
+          "lines": [
+           11
+          ],
+          "text": "Move a fraction α of the way from the old estimate to the target. This is the update rule from Step 6."
+         }
+        ]
+       },
+       {
+        "type": "warn",
+        "text": "A common mistake: forgetting to use 0 instead of $\\max Q(s')$ when the episode has ended."
+       },
+       {
+        "type": "exercise",
+        "exercise": {
+         "id": "x-fixture-1",
+         "title": "Write it yourself: ε-greedy action choice",
+         "prompt": "Complete `choose_action(Q_row, eps, rng)` so it returns a random action index with probability `eps`, otherwise the index of the largest value in `Q_row`.",
+         "lang": "python",
+         "starter": "def choose_action(Q_row, eps, rng):\n    # Q_row: list of action values; rng: random.Random\n    # TODO: explore with probability eps, otherwise exploit\n    pass\n",
+         "runnable": true,
+         "test_names": [
+          "exploits when eps = 0",
+          "explores sometimes when eps = 1",
+          "returns a valid index"
+         ],
+         "has_hint": true,
+         "concept_id": "c-qlearn"
+        }
+       }
+      ]
+     }
+    ],
+    "panel": null
+   },
+   {
+    "id": "cheatsheet",
+    "nav": "Cheat sheet",
+    "kind": "cheatsheet",
+    "heading": "Cheat sheet",
+    "lead": "The facts and formulas to remember from this unit.",
+    "source": null,
+    "steps": [],
+    "panel": null,
+    "table": {
+     "columns": [
+      "Idea",
+      "Formula or fact",
+      "Use it when"
+     ],
+     "rows": [
+      [
+       "Return",
+       "$G_t = \\sum_k \\gamma^k R_{t+k+1}$",
+       "Comparing how good a sequence of actions is"
+      ],
+      [
+       "Discount",
+       "$0 \\le \\gamma \\le 1$",
+       "Later rewards should count less"
+      ],
+      [
+       "Q-learning",
+       "$Q \\leftarrow Q + \\alpha[r + \\gamma\\max Q' - Q]$",
+       "Learning action values from experience"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "quiz",
+    "nav": "Quiz",
+    "kind": "quiz",
+    "heading": "Check yourself",
+    "lead": "Questions on this unit, mixed. First answers count.",
+    "source": null,
+    "steps": [],
+    "panel": null,
+    "questions": [
+     {
+      "id": "q-fixture-3",
+      "type": "mcq",
+      "prompt": "Which branch of ML learns from a reward signal?",
+      "options": [
+       "Supervised",
+       "Unsupervised",
+       "Reinforcement"
+      ],
+      "bloom": "remember",
+      "difficulty": "easy",
+      "has_hint": false,
+      "concept_id": "c-rl"
+     },
+     {
+      "id": "q-fixture-4",
+      "type": "short",
+      "prompt": "Why does an infinite-horizon task need $\\gamma < 1$?",
+      "options": [],
+      "bloom": "understand",
+      "difficulty": "medium",
+      "has_hint": true,
+      "concept_id": "c-return"
+     }
+    ]
+   }
+  ]
+ }
+}

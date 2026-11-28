@@ -1,0 +1,81 @@
+{
+ "id": "distribution",
+ "file": "distribution.R",
+ "title": "Probability distribution",
+ "summary": "Normal, binomial or Poisson with the chance of a value at or below q.",
+ "use": "Teach probabilities from a distribution.",
+ "keywords": [
+  "distribution",
+  "normal",
+  "binomial",
+  "poisson",
+  "probability",
+  "bell curve",
+  "z score"
+ ],
+ "version": 1,
+ "outputs": [
+  "json",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "distribution": {
+    "type": "string",
+    "enum": [
+     "normal",
+     "binomial",
+     "poisson"
+    ],
+    "default": "normal"
+   },
+   "mean": {
+    "type": "number",
+    "minimum": -1000,
+    "maximum": 1000,
+    "default": 0
+   },
+   "sd": {
+    "type": "number",
+    "minimum": 0.01,
+    "maximum": 1000,
+    "default": 1
+   },
+   "n": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 200,
+    "default": 10
+   },
+   "prob": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1,
+    "default": 0.5
+   },
+   "lambda": {
+    "type": "number",
+    "minimum": 0.01,
+    "maximum": 100,
+    "default": 3
+   },
+   "q": {
+    "type": "number",
+    "minimum": -1000,
+    "maximum": 1000,
+    "default": 0
+   }
+  },
+  "required": [
+   "distribution"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "distribution": "normal",
+  "mean": 100,
+  "sd": 15,
+  "q": 115
+ }
+}

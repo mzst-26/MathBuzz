@@ -1,0 +1,24 @@
+{
+  "id": "sympy",
+  "name": "SymPy",
+  "licence": "BSD-3-Clause",
+  "homepage": "https://www.sympy.org",
+  "summary": "exact maths: checks steps, solves, differentiates and integrates with steps, plots functions",
+  "adds": "Exact algebra and calculus: checks whether a student's step is right (with a counterexample when not), solves equations and systems with steps, derivatives and integrals with the rule used, limits, Taylor series, matrices and clean function plots.",
+  "detect": {"commands": [], "python": [{"module": "sympy", "dist": "sympy"}]},
+  "install": {"mac": "uv pip install sympy", "linux": "uv pip install sympy", "notes": "Install into the app's Python environment (optional dependency). Runs in a worker process inside the OS sandbox."},
+  "cost": "fast",
+  "sandbox": "required",
+  "heavy": false,
+  "subjects": ["maths", "mathematics", "physics", "engineering", "statistics", "machine learning", "economics"],
+  "keywords": ["maths", "math", "algebra", "calculus", "equation", "expression", "formula", "function"],
+  "outputs": ["json", "svg", "check", "maths", "plot"],
+  "actions": [
+    {"id": "check", "summary": "check a rewritten step or proposed answers", "keywords": ["check", "verify", "correct", "right", "wrong", "mistake", "equivalent", "answer"], "outputs": ["check", "json"], "templates": ["checkEquivalent", "checkSolution"]},
+    {"id": "solve", "summary": "solve an equation or a system with steps", "keywords": ["solve", "find", "root", "unknown", "simultaneous", "equation"], "outputs": ["json", "maths"], "templates": ["solveEquation", "solveSystem"]},
+    {"id": "differentiate", "summary": "derivatives with rule names, tangent lines", "keywords": ["differentiate", "derivative", "slope", "tangent", "gradient", "rate of change"], "outputs": ["json", "maths", "svg"], "templates": ["differentiate", "tangentLine"]},
+    {"id": "integrate", "summary": "indefinite integrals with steps, definite integrals", "keywords": ["integrate", "integral", "antiderivative", "area under"], "outputs": ["json", "maths"], "cost": "medium", "templates": ["integrateSteps", "definiteIntegral"]},
+    {"id": "plot", "summary": "plot one or several functions as SVG", "keywords": ["plot", "graph", "sketch", "curve", "draw", "compare"], "outputs": ["svg", "image", "plot"], "templates": ["plotFunction", "plotCompare"]},
+    {"id": "explore", "summary": "simplify or factor, limits, Taylor series, matrix operations", "keywords": ["simplify", "factor", "expand", "limit", "series", "taylor", "matrix", "determinant", "eigen"], "outputs": ["json", "maths", "svg"], "cost": "medium", "templates": ["simplifyForms", "limitSteps", "seriesExpand", "matrixOps"]}
+  ]
+}

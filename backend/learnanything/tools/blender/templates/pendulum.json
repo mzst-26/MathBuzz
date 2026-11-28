@@ -1,0 +1,55 @@
+{
+ "id": "pendulum",
+ "file": "pendulum.py",
+ "title": "Pendulum",
+ "summary": "A rigid pendulum at an angle with its swing arc and optional weight and tension arrows.",
+ "use": "Simple harmonic motion, forces on a pendulum, period and length.",
+ "keywords": [
+  "pendulum",
+  "swing",
+  "oscillation",
+  "simple harmonic",
+  "period",
+  "tension",
+  "gravity",
+  "bob"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "glb"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "length": {
+    "type": "number",
+    "minimum": 0.5,
+    "maximum": 3,
+    "default": 2
+   },
+   "angle": {
+    "type": "number",
+    "minimum": -80,
+    "maximum": 80,
+    "default": 30
+   },
+   "showForces": {
+    "type": "boolean",
+    "default": true
+   },
+   "showArc": {
+    "type": "boolean",
+    "default": true
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "length": 2,
+  "angle": 30,
+  "showForces": true,
+  "showArc": true
+ }
+}

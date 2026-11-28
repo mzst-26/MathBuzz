@@ -1,0 +1,12 @@
+{
+ "kind": "clefReading",
+ "clef": {
+  "$param": "clef"
+ },
+ "notes": {
+  "$param": "notes"
+ },
+ "hideNames": {
+  "$param": "hideNames"
+ }
+}

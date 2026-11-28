@@ -1,0 +1,58 @@
+{
+ "id": "checkEquivalent",
+ "file": "checkEquivalent.py",
+ "title": "Check a step",
+ "summary": "Is the new expression or equation equal to the previous one? Gives a counterexample when not.",
+ "use": "A student rewrote an expression or equation and wants to know if the step is right.",
+ "keywords": [
+  "check",
+  "step",
+  "equivalent",
+  "equal",
+  "same",
+  "correct",
+  "right",
+  "simplify",
+  "verify",
+  "mistake"
+ ],
+ "version": 1,
+ "outputs": [
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "before": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "after": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "variables": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$"
+    },
+    "minItems": 0,
+    "maxItems": 6,
+    "default": []
+   }
+  },
+  "required": [
+   "before",
+   "after"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "before": "(x+1)^2",
+  "after": "x^2 + 2x + 1",
+  "variables": []
+ }
+}

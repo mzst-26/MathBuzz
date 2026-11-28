@@ -1,0 +1,87 @@
+{
+  "id": "abcjs",
+  "name": "abcjs",
+  "licence": "MIT",
+  "homepage": "https://www.abcjs.net",
+  "summary": "music notation in the browser with playback: scales, intervals, chords, rhythms, melodies, ear training",
+  "adds": "Sheet music drawn in the page with a play button: scales and modes, intervals, chord progressions and cadences, arpeggios, rhythm drills, melodies, clef reading, key signatures and ear training with hidden answers. Bundled with the app.",
+  "detect": {
+    "commands": [],
+    "python": []
+  },
+  "install": {
+    "mac": "bundled with the app (cd web && npm install)",
+    "linux": "bundled with the app (cd web && npm install)",
+    "notes": "Vendored npm package abcjs 6.7.3. Playback uses a small built in synth, so no sound fonts are downloaded."
+  },
+  "cost": "fast",
+  "sandbox": "none",
+  "heavy": false,
+  "runsIn": "browser",
+  "browser": {
+    "package": "abcjs",
+    "files": [
+      "node_modules/abcjs/package.json",
+      "node_modules/abcjs/index.js",
+      "src/tools/renderers/abcjs.tsx"
+    ]
+  },
+  "subjects": [
+    "music",
+    "music theory",
+    "languages",
+    "all"
+  ],
+  "keywords": [
+    "music",
+    "notation",
+    "score",
+    "sheet music",
+    "scale",
+    "chord",
+    "rhythm",
+    "melody",
+    "ear training",
+    "interval"
+  ],
+  "outputs": [
+    "interactive",
+    "score",
+    "audio"
+  ],
+  "actions": [
+    {
+      "id": "score",
+      "summary": "show and play a short score from one of 12 vetted music templates",
+      "keywords": [
+        "show",
+        "play",
+        "write",
+        "notation",
+        "score",
+        "hear",
+        "listen",
+        "music"
+      ],
+      "outputs": [
+        "interactive",
+        "score",
+        "audio"
+      ],
+      "templates": [
+        "scale",
+        "intervals",
+        "chordProgression",
+        "arpeggio",
+        "rhythmDrill",
+        "melody",
+        "dictation",
+        "intervalEarTraining",
+        "cadence",
+        "clefReading",
+        "keySignatures",
+        "chordQualities"
+      ]
+    }
+  ]
+}

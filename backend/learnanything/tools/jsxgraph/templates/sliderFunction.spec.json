@@ -1,0 +1,15 @@
+{
+ "kind": "functions",
+ "title": {
+  "$param": "title"
+ },
+ "functions": {
+  "$param": "functions"
+ },
+ "sliders": {
+  "$param": "sliders"
+ },
+ "window": {
+  "$param": "window"
+ }
+}

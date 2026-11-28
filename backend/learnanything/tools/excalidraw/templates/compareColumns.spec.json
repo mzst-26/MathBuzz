@@ -1,0 +1,23 @@
+{
+ "kind": "board",
+ "prompt": {
+  "$param": "prompt"
+ },
+ "layout": "columns",
+ "sets": [
+  {
+   "$param": "left"
+  },
+  {
+   "$param": "right"
+  }
+ ],
+ "columns": [
+  {
+   "$param": "leftItems"
+  },
+  {
+   "$param": "rightItems"
+  }
+ ]
+}

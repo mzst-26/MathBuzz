@@ -1,0 +1,150 @@
+{
+ "id": "sliderFunction",
+ "file": "sliderFunction.spec.json",
+ "title": "Function with sliders",
+ "summary": "Up to three functions of x with up to four parameter sliders.",
+ "use": "How parameters change a graph: gradient and intercept, amplitude, growth rate.",
+ "keywords": [
+  "slider",
+  "function",
+  "graph",
+  "parameter",
+  "explore",
+  "interactive graph"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "functions": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "pattern": "^[A-Za-z0-9_ +\\-*/^().,]+$"
+    },
+    "minItems": 1,
+    "maxItems": 3
+   },
+   "sliders": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "pattern": "^[a-df-wyz]$"
+      },
+      "min": {
+       "type": "number",
+       "minimum": -100,
+       "maximum": 100
+      },
+      "max": {
+       "type": "number",
+       "minimum": -100,
+       "maximum": 100
+      },
+      "value": {
+       "type": "number",
+       "minimum": -100,
+       "maximum": 100
+      },
+      "step": {
+       "type": "number",
+       "minimum": 0.001,
+       "maximum": 10,
+       "default": 0.1
+      }
+     },
+     "required": [
+      "name",
+      "min",
+      "max",
+      "value"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0,
+    "maxItems": 4,
+    "default": []
+   },
+   "window": {
+    "type": "object",
+    "properties": {
+     "xMin": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "xMax": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "yMin": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     },
+     "yMax": {
+      "type": "number",
+      "minimum": -1000,
+      "maximum": 1000
+     }
+    },
+    "required": [
+     "xMin",
+     "xMax",
+     "yMin",
+     "yMax"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "required": [
+   "functions",
+   "window"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "y = a sin(b x)",
+  "functions": [
+   "a*sin(b*x)"
+  ],
+  "sliders": [
+   {
+    "name": "a",
+    "min": 0,
+    "max": 3,
+    "value": 1,
+    "step": 0.1
+   },
+   {
+    "name": "b",
+    "min": 0.5,
+    "max": 4,
+    "value": 1,
+    "step": 0.1
+   }
+  ],
+  "window": {
+   "xMin": -7,
+   "xMax": 7,
+   "yMin": -4,
+   "yMax": 4
+  }
+ }
+}

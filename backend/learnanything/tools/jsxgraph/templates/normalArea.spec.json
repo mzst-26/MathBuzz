@@ -1,0 +1,15 @@
+{
+ "kind": "normal",
+ "mean": {
+  "$param": "mean"
+ },
+ "sd": {
+  "$param": "sd"
+ },
+ "lower": {
+  "$param": "lower"
+ },
+ "upper": {
+  "$param": "upper"
+ }
+}

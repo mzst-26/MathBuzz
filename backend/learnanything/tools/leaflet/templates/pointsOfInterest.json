@@ -1,0 +1,110 @@
+{
+ "id": "pointsOfInterest",
+ "file": "pointsOfInterest.spec.json",
+ "title": "Places of interest",
+ "summary": "Markers at named places with short notes.",
+ "use": "Where things are: sites, discoveries, landmarks, case study locations.",
+ "keywords": [
+  "places",
+  "markers",
+  "locations",
+  "where",
+  "landmarks",
+  "sites"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "places": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 40,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      },
+      "lat": {
+       "type": "number",
+       "minimum": -85,
+       "maximum": 85
+      },
+      "lon": {
+       "type": "number",
+       "minimum": -180,
+       "maximum": 180
+      },
+      "note": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 120,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "name",
+      "lat",
+      "lon"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 50
+   },
+   "focus": {
+    "type": "string",
+    "enum": [
+     "Africa",
+     "Asia",
+     "Europe",
+     "North America",
+     "Oceania",
+     "South America",
+     "World"
+    ]
+   }
+  },
+  "required": [
+   "places"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Wonders of the ancient world",
+  "focus": "World",
+  "places": [
+   {
+    "name": "Great Pyramid of Giza",
+    "lat": 29.98,
+    "lon": 31.13,
+    "note": "The only one still standing"
+   },
+   {
+    "name": "Colossus of Rhodes",
+    "lat": 36.45,
+    "lon": 28.23,
+    "note": "Bronze statue, fell in an earthquake"
+   },
+   {
+    "name": "Hanging Gardens",
+    "lat": 32.54,
+    "lon": 44.42,
+    "note": "Babylon, existence debated"
+   }
+  ]
+ }
+}

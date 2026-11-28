@@ -1,0 +1,90 @@
+{
+ "id": "workedExample",
+ "file": "workedExample.typ",
+ "title": "Worked example",
+ "summary": "A solution in steps; steps from fadeFrom on are left blank.",
+ "use": "Worked then faded practice.",
+ "keywords": [
+  "worked",
+  "example",
+  "steps",
+  "solution",
+  "faded",
+  "practice"
+ ],
+ "version": 1,
+ "outputs": [
+  "pdf"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 80,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "problem": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 400,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "steps": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "line": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "reason": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 150,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      }
+     },
+     "required": [
+      "line",
+      "reason"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 10
+   },
+   "fadeFrom": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 10,
+    "default": 10
+   }
+  },
+  "required": [
+   "title",
+   "problem",
+   "steps"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Solve 3x + 2 = 11",
+  "problem": "Find x.",
+  "steps": [
+   {
+    "line": "3x = 9",
+    "reason": "subtract 2"
+   },
+   {
+    "line": "x = 3",
+    "reason": "divide by 3"
+   }
+  ],
+  "fadeFrom": 1
+ }
+}

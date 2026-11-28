@@ -1,0 +1,167 @@
+{
+ "id": "handout",
+ "file": "handout.py",
+ "title": "Handout",
+ "summary": "Sections with text, key points, formulas and a glossary.",
+ "use": "A study handout of a unit for print or Word.",
+ "keywords": [
+  "handout",
+  "notes",
+  "study notes",
+  "unit",
+  "document",
+  "worksheet",
+  "summary"
+ ],
+ "version": 1,
+ "outputs": [
+  "docx",
+  "epub",
+  "html",
+  "md",
+  "pdf"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 100,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "format": {
+    "type": "string",
+    "enum": [
+     "docx",
+     "epub",
+     "html",
+     "md",
+     "pdf"
+    ],
+    "default": "docx"
+   },
+   "date": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 30,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+    "default": ""
+   },
+   "author": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+    "default": ""
+   },
+   "sections": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "heading": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "text": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 2000,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      },
+      "points": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+       },
+       "minItems": 0,
+       "maxItems": 12,
+       "default": []
+      },
+      "formulas": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+       },
+       "minItems": 0,
+       "maxItems": 6,
+       "default": []
+      }
+     },
+     "required": [
+      "heading"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 15
+   },
+   "glossary": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "term": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "meaning": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      }
+     },
+     "required": [
+      "term",
+      "meaning"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0,
+    "maxItems": 30,
+    "default": []
+   }
+  },
+  "required": [
+   "title",
+   "sections"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "format": "docx",
+  "title": "Cells handout",
+  "sections": [
+   {
+    "heading": "Organelles",
+    "text": "Cells contain organelles.",
+    "points": [
+     "Nucleus holds DNA",
+     "Mitochondria make ATP"
+    ],
+    "formulas": [
+     "E = mc^2"
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "ATP",
+    "meaning": "The energy currency of the cell."
+   }
+  ]
+ }
+}

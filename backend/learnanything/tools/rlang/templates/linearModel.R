@@ -1,0 +1,16 @@
+# a straight line fitted by least squares, with the residuals
+p <- jsonlite::fromJSON("params.json", simplifyVector = FALSE)
+x <- as.numeric(unlist(p$x))
+y <- as.numeric(unlist(p$y))
+fit <- lm(y ~ x)
+s <- summary(fit)
+out <- list(intercept = unname(coef(fit)[1]), slope = unname(coef(fit)[2]), rSquared = s$r.squared,
+            residualSd = s$sigma, slopePValue = s$coefficients[2, 4], n = length(x))
+write(jsonlite::toJSON(out, auto_unbox = TRUE, digits = 6), "out/result.json")
+png("out/plot.png", width = 1200, height = 600, res = 150, type = "cairo")
+par(mfrow = c(1, 2))
+plot(x, y, pch = 19, col = "#475569", main = "Data and fitted line")
+abline(fit, col = "#b91c1c", lwd = 2)
+plot(fitted(fit), resid(fit), pch = 19, col = "#475569", xlab = "fitted", ylab = "residual", main = "Residuals")
+abline(h = 0, lty = 2)
+dev.off()

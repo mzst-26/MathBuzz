@@ -1,0 +1,101 @@
+{
+ "id": "flashcardSheet",
+ "file": "flashcardSheet.py",
+ "title": "Flashcard sheet",
+ "summary": "A printable table of questions and answers to fold or cut.",
+ "use": "Paper flashcards, 10 to 40 cards.",
+ "keywords": [
+  "flashcard",
+  "cards",
+  "print",
+  "cut out",
+  "question answer",
+  "table"
+ ],
+ "version": 1,
+ "outputs": [
+  "docx",
+  "epub",
+  "html",
+  "md",
+  "pdf"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 100,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "format": {
+    "type": "string",
+    "enum": [
+     "docx",
+     "epub",
+     "html",
+     "md",
+     "pdf"
+    ],
+    "default": "docx"
+   },
+   "date": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 30,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+    "default": ""
+   },
+   "author": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+    "default": ""
+   },
+   "cards": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "front": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "back": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      }
+     },
+     "required": [
+      "front",
+      "back"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 60
+   }
+  },
+  "required": [
+   "title",
+   "cards"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "format": "docx",
+  "title": "Cell cards",
+  "cards": [
+   {
+    "front": "What makes ATP?",
+    "back": "Mitochondria"
+   }
+  ]
+ }
+}

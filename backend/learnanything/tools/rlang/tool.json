@@ -1,0 +1,86 @@
+{
+  "id": "rlang",
+  "name": "R",
+  "licence": "GPL-2.0-or-later",
+  "homepage": "https://www.r-project.org",
+  "summary": "runs statistics demos in the sandbox: t test, regression line, ANOVA and probability distributions",
+  "adds": "Statistical tests and plots from fixed R scripts: one sample, two sample and paired t tests, a least squares line with residuals, one way ANOVA and normal, binomial and Poisson probabilities, each with the numbers and a plot.",
+  "detect": {
+    "commands": [
+      {
+        "name": "Rscript",
+        "paths": [
+          "/opt/homebrew/bin/Rscript",
+          "/usr/local/bin/Rscript",
+          "/usr/bin/Rscript",
+          "/Library/Frameworks/R.framework/Resources/bin/Rscript"
+        ],
+        "versionArgs": [
+          "--version"
+        ],
+        "pattern": "version ([0-9]+[.][0-9.]+)"
+      }
+    ],
+    "python": []
+  },
+  "install": {
+    "mac": "brew install r && Rscript -e 'install.packages(\"jsonlite\")'",
+    "linux": "sudo apt install r-base r-cran-jsonlite",
+    "notes": "The jsonlite package is needed once at setup, packages are never installed while running. R runs only inside the OS sandbox."
+  },
+  "cost": "medium",
+  "sandbox": "required",
+  "heavy": false,
+  "subjects": [
+    "statistics",
+    "economics",
+    "psychology",
+    "biology",
+    "maths",
+    "data science"
+  ],
+  "keywords": [
+    "r",
+    "rscript",
+    "statistics",
+    "t test",
+    "anova",
+    "regression",
+    "p value",
+    "distribution",
+    "hypothesis"
+  ],
+  "outputs": [
+    "json",
+    "png"
+  ],
+  "actions": [
+    {
+      "id": "stats",
+      "summary": "run a statistical test or distribution and plot it",
+      "keywords": [
+        "t test",
+        "anova",
+        "regression",
+        "p value",
+        "distribution",
+        "binomial",
+        "normal",
+        "hypothesis",
+        "significant",
+        "poisson"
+      ],
+      "outputs": [
+        "json",
+        "png"
+      ],
+      "templates": [
+        "tTest",
+        "linearModel",
+        "anovaOneWay",
+        "distribution"
+      ],
+      "cost": "medium"
+    }
+  ]
+}

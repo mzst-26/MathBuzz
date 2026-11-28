@@ -1,0 +1,10 @@
+{
+ "kind": "molecule",
+ "pair": {
+  "$param": "pair"
+ },
+ "style": "ballAndStick",
+ "labels": false,
+ "spin": false,
+ "markChiral": true
+}

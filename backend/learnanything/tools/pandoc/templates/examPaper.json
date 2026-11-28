@@ -1,0 +1,140 @@
+{
+ "id": "examPaper",
+ "file": "examPaper.py",
+ "title": "Practice exam paper",
+ "summary": "Questions with marks and space, and an optional marking scheme on its own page.",
+ "use": "A mock exam on PARALLEL questions, never assessed coursework.",
+ "keywords": [
+  "exam",
+  "paper",
+  "mock",
+  "test",
+  "marks",
+  "marking scheme",
+  "practice paper"
+ ],
+ "version": 1,
+ "outputs": [
+  "docx",
+  "epub",
+  "html",
+  "md",
+  "pdf"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 100,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+   },
+   "format": {
+    "type": "string",
+    "enum": [
+     "docx",
+     "epub",
+     "html",
+     "md",
+     "pdf"
+    ],
+    "default": "docx"
+   },
+   "date": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 30,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+    "default": ""
+   },
+   "author": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+    "default": ""
+   },
+   "minutes": {
+    "type": "integer",
+    "minimum": 5,
+    "maximum": 240,
+    "default": 60
+   },
+   "instructions": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 300,
+     "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "markScheme": {
+    "type": "boolean",
+    "default": true
+   },
+   "questions": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 600,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "marks": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 30
+      },
+      "space": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 12,
+       "default": 4
+      },
+      "answer": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 600,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      }
+     },
+     "required": [
+      "text",
+      "marks",
+      "answer"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 30
+   }
+  },
+  "required": [
+   "title",
+   "questions"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "format": "docx",
+  "title": "Biology mock",
+  "minutes": 45,
+  "markScheme": true,
+  "questions": [
+   {
+    "text": "Name the organelle that makes ATP.",
+    "marks": 1,
+    "space": 2,
+    "answer": "Mitochondrion"
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "id": "trimClip",
+ "file": "trimClip.txt",
+ "title": "Trim a clip",
+ "summary": "Cut a part of a video or audio file.",
+ "use": "Keep only a section.",
+ "keywords": [
+  "trim",
+  "cut",
+  "clip",
+  "section",
+  "shorten"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4",
+  "wav"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "input": {
+    "type": "object",
+    "properties": {
+     "artifact": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$"
+     },
+     "upload": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,59}$"
+     }
+    },
+    "additionalProperties": false,
+    "anyOf": [
+     {
+      "required": [
+       "artifact",
+       "name"
+      ]
+     },
+     {
+      "required": [
+       "upload"
+      ]
+     }
+    ]
+   },
+   "start": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 3600,
+    "default": 0
+   },
+   "seconds": {
+    "type": "number",
+    "minimum": 0.1,
+    "maximum": 3600,
+    "default": 10
+   }
+  },
+  "required": [
+   "input"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "input": {
+   "upload": "lecture.mp4"
+  },
+  "start": 5,
+  "seconds": 20
+ }
+}

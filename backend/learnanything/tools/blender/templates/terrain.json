@@ -1,0 +1,67 @@
+{
+ "id": "terrain",
+ "file": "terrain.py",
+ "title": "Terrain relief",
+ "summary": "A landform as a 3D relief: valley, volcano, ridge, hills or a U-shaped glacial valley, with optional water.",
+ "use": "Landforms, relief and contours, erosion features.",
+ "keywords": [
+  "terrain",
+  "landform",
+  "relief",
+  "valley",
+  "volcano",
+  "ridge",
+  "hill",
+  "contour",
+  "geography",
+  "glacier",
+  "mountain"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "glb"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "landform": {
+    "type": "string",
+    "enum": [
+     "valley",
+     "volcano",
+     "ridge",
+     "hills",
+     "glacialValley"
+    ],
+    "default": "volcano"
+   },
+   "exaggeration": {
+    "type": "number",
+    "minimum": 0.5,
+    "maximum": 5,
+    "default": 1.5
+   },
+   "waterLevel": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1,
+    "default": 0
+   },
+   "resolution": {
+    "type": "integer",
+    "minimum": 32,
+    "maximum": 120,
+    "default": 80
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "landform": "volcano",
+  "exaggeration": 1.5,
+  "waterLevel": 0.15,
+  "resolution": 80
+ }
+}

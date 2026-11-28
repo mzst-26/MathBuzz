@@ -1,0 +1,70 @@
+{
+  "id": "rdkit",
+  "name": "RDKit",
+  "licence": "BSD-3-Clause",
+  "homepage": "https://www.rdkit.org",
+  "summary": "draws molecules from SMILES and computes their properties, with SMILES validation",
+  "adds": "Chemistry: a 2D drawing of a molecule, molecular weight, formula, logP, polar surface area, hydrogen bond counts, functional groups highlighted, and isomers side by side.",
+  "detect": {
+    "commands": [],
+    "python": [
+      {
+        "module": "rdkit",
+        "dist": "rdkit"
+      }
+    ]
+  },
+  "install": {
+    "mac": "uv pip install rdkit",
+    "linux": "uv pip install rdkit",
+    "notes": "Installs into the app's Python environment."
+  },
+  "cost": "fast",
+  "sandbox": "none",
+  "heavy": false,
+  "subjects": [
+    "chemistry",
+    "biology",
+    "biochemistry",
+    "pharmacology"
+  ],
+  "keywords": [
+    "molecule",
+    "smiles",
+    "chemical",
+    "structure",
+    "formula",
+    "isomer",
+    "functional group",
+    "organic"
+  ],
+  "outputs": [
+    "svg",
+    "json"
+  ],
+  "actions": [
+    {
+      "id": "molecule",
+      "summary": "draw molecules and compute their properties",
+      "keywords": [
+        "molecule",
+        "draw",
+        "structure",
+        "smiles",
+        "isomer",
+        "functional",
+        "weight"
+      ],
+      "outputs": [
+        "svg",
+        "json"
+      ],
+      "templates": [
+        "molecule2d",
+        "descriptorTable",
+        "isomerCompare",
+        "functionalGroups"
+      ]
+    }
+  ]
+}

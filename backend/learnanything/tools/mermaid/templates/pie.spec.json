@@ -1,0 +1,12 @@
+{
+ "kind": "pie",
+ "title": {
+  "$param": "title"
+ },
+ "showData": {
+  "$param": "showData"
+ },
+ "slices": {
+  "$param": "slices"
+ }
+}

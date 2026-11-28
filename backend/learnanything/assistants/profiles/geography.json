@@ -1,0 +1,321 @@
+{
+ "id": "geography",
+ "name": "Geography & maps",
+ "title": "Geography tutor",
+ "summary": "Maps first: places, regions and processes on an interactive map, with case studies, cross-sections and cause-and-effect chains.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "geography": 8,
+   "map": 3,
+   "maps": 4,
+   "climate": 4,
+   "continent": 6,
+   "capital cities": 8,
+   "river": 4,
+   "tectonic": 7,
+   "erosion": 8,
+   "urbanisation": 8,
+   "population": 3,
+   "gis": 8,
+   "latitude": 7,
+   "longitude": 7,
+   "weather": 3,
+   "ecosystem": 4,
+   "coastal": 6,
+   "glacier": 7,
+   "migration": 3,
+   "development": 2,
+   "cartography": 8,
+   "topography": 8,
+   "biomes": 8
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "geogr.map",
+   "text": "Put the place on a map before describing it.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "geogr.case",
+   "text": "Anchor each process in one named case study with real places and numbers.",
+   "roles": [
+    "section"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "geogr.chain",
+   "text": "Show causes and effects as a chain, not a paragraph.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "geogr.cross",
+   "text": "Use a cross-section sketch for physical processes like rivers, coasts and tectonics.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "geogr.scale",
+   "text": "State the scale: local, regional, national or global.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "geogr.data",
+   "text": "Read graphs and climate data from a chart the student can inspect, not a table.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "geogr.evaluate",
+   "text": "End with a judgement: who gains, who loses, and how sure we are.",
+   "roles": [
+    "section"
+   ],
+   "priority": 7,
+   "sections": [
+    "quiz"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "map-click",
+   "verify": "auto"
+  },
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "scene",
+   "plot",
+   "cycle",
+   "sequence"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "leaflet",
+   "actions": [
+    "map"
+   ],
+   "templates": [
+    "blankMapQuiz",
+    "regionHighlight",
+    "capitalCities",
+    "choropleth",
+    "routeMap",
+    "compareCountries"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "blender",
+   "actions": [
+    "model"
+   ],
+   "templates": [
+    "terrain",
+    "solidShapes"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "causeEffect",
+    "flowchart"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "basic",
+    "imageOcclusionLite"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "map",
+   "label": "Show it on the map",
+   "strategy": "visual",
+   "prompt": "Open the map and mark the place being discussed with its region."
+  },
+  {
+   "id": "chain",
+   "label": "Show cause and effect",
+   "strategy": "visual",
+   "prompt": "Draw the chain of causes and effects as a flow."
+  },
+  {
+   "id": "case",
+   "label": "Give a case study",
+   "strategy": "example",
+   "prompt": "Give one named case study with place, dates and two numbers."
+  },
+  {
+   "id": "quiz",
+   "label": "Map quiz",
+   "strategy": "quiz",
+   "prompt": "Quiz me with a blank map: click the place, one at a time."
+  },
+  {
+   "id": "judge",
+   "label": "Who gains, who loses?",
+   "strategy": "explain",
+   "prompt": "Argue both sides in two short lines each and ask me to decide."
+  }
+ ],
+ "creatorHints": [
+  "GCSE geography",
+  "world capitals and countries",
+  "how rivers and coasts form",
+  "climate change impacts"
+ ],
+ "workflow": [
+  {
+   "step": "map",
+   "label": "Locate on the map",
+   "minutes": 4
+  },
+  {
+   "step": "process",
+   "label": "See the process",
+   "minutes": 6
+  },
+  {
+   "step": "case",
+   "label": "A case study",
+   "minutes": 6
+  },
+  {
+   "step": "quiz",
+   "label": "Map and label quiz",
+   "minutes": 5
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "weather",
+   "text": "Weather and climate are the same",
+   "refute": "Weather is today; climate is the average over decades.",
+   "concepts": [
+    "climate"
+   ]
+  },
+  {
+   "id": "equator",
+   "text": "Hot because it is closer to the Sun",
+   "refute": "The Sun's rays are more direct near the equator.",
+   "concepts": [
+    "climate"
+   ]
+  }
+ ],
+ "avoid": [
+  "Describe places without a map",
+  "List facts in a plain table",
+  "Skip a named case study"
+ ],
+ "differences": [
+  "Interactive map quizzes",
+  "Cross-section sketches of processes",
+  "Named case studies",
+  "Cause-and-effect chains"
+ ],
+ "toolkit": {
+  "first": [
+   "labelled-image",
+   "sketch-scene",
+   "process-stepper",
+   "function-explorer"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

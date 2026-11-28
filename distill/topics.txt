@@ -1,0 +1,45 @@
+# subject | module title | unit title | concepts as name: one sentence ~ a wrong belief (the wrong belief is optional) | code language (optional)
+# concepts are separated by semicolons, lines starting with # are ignored
+statistics | Statistics for data | The mean, variance and standard deviation | mean: the balance point of the data; variance: the average squared distance from the mean ~ variance is the average distance, not squared; standard deviation: the square root of the variance, in the units of the data
+statistics | Probability basics | Conditional probability and Bayes theorem | conditional probability: the chance of A given that B happened; Bayes theorem: reverses a conditional probability using the prior ~ the posterior equals the likelihood | python
+statistics | Hypothesis testing | The p-value and the significance level | p-value: how surprising the data is if the null hypothesis is true ~ the p-value is the chance the null is true; significance level: the cut-off chosen before the test
+maths | Calculus for beginners | Derivatives as slopes | derivative: the slope of a curve at one point; power rule: the derivative of x to the n is n times x to the n minus one
+maths | Calculus for beginners | Integrals as accumulated area | integral: the area under a curve; fundamental theorem: derivative and integral undo each other
+maths | Linear algebra | Vectors and dot products | vector: a list of numbers with a direction and length; dot product: multiply matching entries and add them up ~ the dot product is a vector
+maths | Linear algebra | Matrices as transformations | matrix: a grid of numbers that transforms vectors; matrix product: apply one transformation after another ~ matrix multiplication is commutative | python
+maths | Discrete maths | Counting with permutations and combinations | permutation: an ordered arrangement; combination: an unordered selection ~ order matters in combinations
+machine learning | Machine learning foundations | Linear regression by least squares | model: a line y equals w x plus b; loss: the sum of squared errors; gradient descent: step downhill on the loss ~ a bigger learning rate always trains faster | python
+machine learning | Machine learning foundations | K-means clustering | centroid: the mean of the points in a cluster; assignment step: each point joins its nearest centroid; update step: move each centroid to its cluster mean | python
+machine learning | Machine learning foundations | Overfitting and validation sets | overfitting: fitting noise in the training data; validation set: data held back to measure generalisation ~ a lower training error always means a better model
+machine learning | Neural networks | Neurons, weights and activation functions | neuron: a weighted sum passed through an activation; activation function: adds the bend that lets a network learn curves ~ stacking linear layers gives more power
+programming | Python basics | Loops and lists | list: an ordered collection of values; for loop: repeat a block for each item ~ a loop variable is a copy that changes the list | python
+programming | Python basics | Functions and return values | function: a named block of code with inputs; return value: what a function hands back ~ print and return do the same thing | python
+programming | Algorithms | Binary search | sorted list: the precondition for binary search; halving: compare with the middle and discard half; running time: grows with the log of the list length | python
+programming | Algorithms | Recursion with the factorial | base case: the input where recursion stops; recursive case: reduce the problem and call yourself ~ a recursive function does not need a base case | python
+programming | Data structures | Hash tables | hash function: turns a key into a slot number; collision: two keys that share a slot ~ lookups in a hash table scan every item
+programming | Databases | SQL select, where and group by | select: choose the columns to show; where: keep only the rows that match; group by: collapse rows into one per group | sql
+physics | Mechanics | Newton's second law | force: a push or pull measured in newtons; acceleration: how fast velocity changes; second law: force equals mass times acceleration ~ a moving object needs a constant force
+physics | Mechanics | Kinetic and potential energy | kinetic energy: energy of motion, half m v squared; potential energy: stored energy due to height; conservation: the total stays the same without friction
+physics | Electricity | Ohm's law and simple circuits | voltage: the push on charge in volts; current: the flow of charge in amps; resistance: how much a part resists current ~ current is used up by a bulb
+physics | Waves | Frequency, wavelength and wave speed | frequency: waves per second in hertz; wavelength: the distance of one wave; wave speed: frequency times wavelength ~ a higher frequency means a faster wave
+chemistry | General chemistry | The mole and molar mass | mole: a counting unit of 6.02 times ten to the 23 particles; molar mass: the grams in one mole
+chemistry | General chemistry | Acids, bases and pH | pH: a log scale of hydrogen ion concentration; acid: gives hydrogen ions in water ~ a pH of 3 is only a little more acidic than 4
+chemistry | Organic chemistry | Functional groups | alcohol: a carbon chain with an OH group; carboxylic acid: a chain with a COOH group; functional group: the part that sets the reactions
+biology | Cell biology | Mitosis and the cell cycle | interphase: the cell grows and copies its DNA; mitosis: one cell divides into two identical cells ~ mitosis makes sex cells
+biology | Genetics | Dominant and recessive alleles | allele: a version of a gene; dominant: shows up when one copy is present; Punnett square: a grid of the possible offspring ~ dominant alleles are always more common
+biology | Ecology | Food webs and energy transfer | producer: makes food from sunlight; consumer: eats other organisms; energy transfer: about ten percent passes up each level ~ energy is recycled
+economics | Microeconomics | Supply, demand and equilibrium | demand: how much buyers want at each price; supply: how much sellers offer at each price; equilibrium: the price where they match ~ a price rise always reduces total spending
+economics | Personal finance | Compound interest | principal: the money you start with; compound interest: interest earned on earlier interest ~ simple and compound interest give the same total
+economics | Macroeconomics | Inflation and the price index | inflation: the general rise in prices; price index: tracks the cost of a fixed basket of goods
+history | Modern history | Causes of the First World War | alliances: promises of mutual defence; assassination: the trigger of 1914 in Sarajevo ~ one event alone caused the war
+history | Ancient history | How the Roman Republic was governed | senate: the council of elders; consul: one of two yearly leaders; republic: rule without a king
+languages | Spanish for beginners | Present tense of regular verbs | infinitive: the base verb ending in ar, er or ir; conjugation: the ending changes with the person ~ the ending is the same for every person
+languages | English writing | Writing a clear paragraph | topic sentence: states the point of the paragraph; evidence: facts that support the point
+geography | Earth science | Plate tectonics and earthquakes | tectonic plate: a moving slab of the crust; fault: a crack where plates meet and slip ~ earthquakes happen only at the poles
+computing | Networks | How the web loads a page | DNS: turns a name into an address; HTTP request: a message asking a server for a page; packet: a small chunk of data that travels the network
+computing | Security | Passwords and hashing | hash: a one way scramble of the password; salt: random text added before hashing ~ hashing is the same as encrypting
+computing | Operating systems | Processes and memory | process: a running program with its own memory; scheduler: decides which process runs next
+engineering | Control systems | Feedback and the thermostat | setpoint: the target value; error: the setpoint minus the measured value; feedback: use the error to adjust the output
+music | Music theory | Major scales and intervals | scale: a pattern of whole and half steps; interval: the distance between two notes ~ every scale has the same notes
+health | Nutrition | Macronutrients and energy | protein: builds and repairs tissue, 4 kcal per gram; fat: 9 kcal per gram; carbohydrate: the main fuel, 4 kcal per gram
+psychology | Learning science | Retrieval practice and spacing | retrieval practice: recalling from memory strengthens it ~ rereading is the best way to learn; spacing: spreading study over days beats one long session

@@ -1,0 +1,84 @@
+{
+ "id": "lever",
+ "file": "lever.py",
+ "title": "Lever",
+ "summary": "A beam on a fulcrum with effort and load arrows sized by their forces; first, second or third class.",
+ "use": "Moments, levers, mechanical advantage.",
+ "keywords": [
+  "lever",
+  "fulcrum",
+  "moment",
+  "effort",
+  "load",
+  "pivot",
+  "mechanical advantage",
+  "simple machine",
+  "torque"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "glb"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "leverClass": {
+    "type": "string",
+    "enum": [
+     "first",
+     "second",
+     "third"
+    ],
+    "default": "first"
+   },
+   "beamLength": {
+    "type": "number",
+    "minimum": 2,
+    "maximum": 8,
+    "default": 6
+   },
+   "fulcrum": {
+    "type": "number",
+    "minimum": 0.05,
+    "maximum": 0.95,
+    "default": 0.5
+   },
+   "effortForce": {
+    "type": "number",
+    "minimum": 1,
+    "maximum": 100,
+    "default": 20
+   },
+   "loadForce": {
+    "type": "number",
+    "minimum": 1,
+    "maximum": 100,
+    "default": 40
+   },
+   "effortAt": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1,
+    "default": 1
+   },
+   "loadAt": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1,
+    "default": 0
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "leverClass": "first",
+  "beamLength": 6,
+  "fulcrum": 0.35,
+  "effortForce": 20,
+  "loadForce": 40,
+  "effortAt": 1,
+  "loadAt": 0
+ }
+}

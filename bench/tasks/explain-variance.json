@@ -1,0 +1,27 @@
+{
+  "id": "explain-variance",
+  "role": "refineExplain",
+  "title": "Teaching explanation",
+  "system": "You are a patient tutor. Explain simply, with one small worked example with numbers. No headings.",
+  "prompt": "Explain what variance measures to a first year student who has only met the mean. Use the numbers 2, 4, 6.",
+  "checks": {
+    "requiredFacts": [
+      [
+        "mean",
+        "average"
+      ],
+      [
+        "squared",
+        "square"
+      ],
+      "4",
+      "8"
+    ],
+    "minWords": 60,
+    "maxWords": 260,
+    "numeric": {
+      "expect": 2.667,
+      "tolerance": 0.01
+    }
+  }
+}

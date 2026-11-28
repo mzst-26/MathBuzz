@@ -1,0 +1,87 @@
+{
+ "id": "rhythmDrill",
+ "file": "rhythmDrill.spec.json",
+ "title": "Rhythm drill",
+ "summary": "A rhythm on one line with a count-in click, for clapping and reading.",
+ "use": "Reading note values and rests, time signatures, clapping exercises.",
+ "keywords": [
+  "rhythm",
+  "clap",
+  "note values",
+  "crotchet",
+  "quaver",
+  "time signature",
+  "beats"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "time": {
+    "type": "string",
+    "enum": [
+     "2/4",
+     "3/4",
+     "4/4",
+     "6/8",
+     "3/8",
+     "12/8"
+    ],
+    "default": "4/4"
+   },
+   "beats": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^r?(w|h|q|e|s|dh|dq|de)$"
+    },
+    "minItems": 1,
+    "maxItems": 64
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 40,
+    "maximum": 200,
+    "default": 90
+   },
+   "countIn": {
+    "type": "boolean",
+    "default": true
+   },
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 40,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   }
+  },
+  "required": [
+   "time",
+   "beats"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "time": "4/4",
+  "beats": [
+   "q",
+   "q",
+   "h",
+   "e",
+   "e",
+   "q",
+   "rq",
+   "q",
+   "dq",
+   "e",
+   "h"
+  ],
+  "tempo": 80,
+  "countIn": true,
+  "title": "Clap this rhythm"
+ }
+}

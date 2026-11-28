@@ -1,0 +1,67 @@
+{
+ "id": "plotFunction",
+ "file": "plotFunction.py",
+ "title": "Plot a function",
+ "summary": "A clean SVG graph of y = f(x) on a range, with sampled points for the app chart.",
+ "use": "See the shape of a function: roots, turning points, asymptotes.",
+ "keywords": [
+  "plot",
+  "graph",
+  "sketch",
+  "curve",
+  "function",
+  "draw",
+  "shape",
+  "visualise"
+ ],
+ "version": 1,
+ "outputs": [
+  "json",
+  "svg"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "expression": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "variable": {
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$",
+    "default": "x"
+   },
+   "xMin": {
+    "type": "number",
+    "minimum": -1000,
+    "maximum": 1000,
+    "default": -5
+   },
+   "xMax": {
+    "type": "number",
+    "minimum": -1000,
+    "maximum": 1000,
+    "default": 5
+   },
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   }
+  },
+  "required": [
+   "expression"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "expression": "sin(x)",
+  "variable": "x",
+  "xMin": -6.3,
+  "xMax": 6.3,
+  "title": "y = sin x"
+ }
+}

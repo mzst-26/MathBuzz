@@ -1,0 +1,82 @@
+{
+  "id": "leaflet",
+  "name": "Leaflet maps",
+  "licence": "BSD-2-Clause; data public domain",
+  "homepage": "https://leafletjs.com",
+  "summary": "offline world maps in the browser: shaded data, places, routes, regions, map quizzes, historical events",
+  "adds": "Interactive offline maps built on Natural Earth country outlines (public domain): choropleths of data by country, places and dated events, routes, highlighted alliances, country comparisons, latitude and longitude, capitals and click-the-country quizzes. Bundled, no map server.",
+  "detect": {
+    "commands": [],
+    "python": []
+  },
+  "install": {
+    "mac": "bundled with the app (cd web && npm install)",
+    "linux": "bundled with the app (cd web && npm install)",
+    "notes": "Vendored npm package leaflet 1.9.4 and Natural Earth 1:110m countries. No tile server is used."
+  },
+  "cost": "fast",
+  "sandbox": "none",
+  "heavy": false,
+  "runsIn": "browser",
+  "browser": {
+    "package": "leaflet",
+    "files": [
+      "node_modules/leaflet/package.json",
+      "node_modules/leaflet/dist/leaflet-src.esm.js",
+      "src/tools/renderers/leaflet.tsx",
+      "src/tools/renderers/data/countries110m.json"
+    ]
+  },
+  "subjects": [
+    "geography",
+    "history",
+    "economics",
+    "politics",
+    "biology",
+    "all"
+  ],
+  "keywords": [
+    "map",
+    "world",
+    "country",
+    "countries",
+    "geography",
+    "where",
+    "route",
+    "location"
+  ],
+  "outputs": [
+    "interactive",
+    "map"
+  ],
+  "actions": [
+    {
+      "id": "map",
+      "summary": "show an interactive offline map from one of 10 vetted templates",
+      "keywords": [
+        "map",
+        "show",
+        "where",
+        "locate",
+        "plot",
+        "mark"
+      ],
+      "outputs": [
+        "interactive",
+        "map"
+      ],
+      "templates": [
+        "choropleth",
+        "pointsOfInterest",
+        "routeMap",
+        "regionHighlight",
+        "continentFocus",
+        "blankMapQuiz",
+        "latLongGrid",
+        "compareCountries",
+        "historicalEvents",
+        "capitalCities"
+      ]
+    }
+  ]
+}

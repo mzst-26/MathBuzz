@@ -1,0 +1,21 @@
+{
+  "id": "octave",
+  "name": "GNU Octave",
+  "licence": "GPL-3.0",
+  "homepage": "https://octave.org",
+  "summary": "runs MATLAB-style code in a sandbox, plus machine learning and signal demos with plots",
+  "adds": "Runs the student's own MATLAB or Octave code safely (output and figures) and offers 11 demos on synthetic data: Gaussian data, naive Bayes, k-means, Gaussian mixtures, PCA, k-NN, regression, confusion metrics, ODEs, FFT and function plots.",
+  "detect": {"commands": [{"name": "octave-cli", "paths": ["/opt/homebrew/bin/octave-cli", "/usr/local/bin/octave-cli", "/usr/bin/octave-cli"], "versionArgs": ["--version"], "pattern": "version ([0-9]+[.][0-9.]+)"}], "python": []},
+  "install": {"mac": "brew install octave", "linux": "sudo apt install octave", "notes": "Optional: pkg install -forge statistics for fitcnb, fitgmdist and kmeans. The demos do not need it."},
+  "cost": "medium",
+  "sandbox": "required",
+  "heavy": false,
+  "subjects": ["machine learning", "maths", "engineering", "signals", "statistics", "programming", "physics"],
+  "keywords": ["matlab", "octave", "code", "script", "numerical", "simulation", "m file"],
+  "outputs": ["png", "text", "run", "csv"],
+  "actions": [
+    {"id": "run", "summary": "run the student's own MATLAB or Octave code", "keywords": ["run", "execute", "my code", "debug", "error", "test"], "outputs": ["run", "text", "png"], "templates": ["studentCode"]},
+    {"id": "demo", "summary": "machine learning demos on synthetic data", "keywords": ["demo", "classifier", "cluster", "naive bayes", "k-means", "gmm", "pca", "knn", "regression", "confusion"], "outputs": ["png", "text"], "templates": ["gaussianData2d", "naiveBayesDemo", "kmeansDemo", "gmmDemo", "pcaDemo", "knnBoundary", "linearRegression", "confusionMetrics"]},
+    {"id": "plot", "summary": "function plots, ODE models and signal spectra", "keywords": ["plot", "ode", "differential", "fft", "spectrum", "signal", "simulate"], "outputs": ["png"], "templates": ["functionPlot", "odeSolve", "signalFft"]}
+  ]
+}

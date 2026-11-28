@@ -1,0 +1,9 @@
+{
+ "kind": "journey",
+ "title": {
+  "$param": "title"
+ },
+ "sections": {
+  "$param": "sections"
+ }
+}

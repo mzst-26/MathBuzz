@@ -1,0 +1,86 @@
+{
+ "id": "gmmDemo",
+ "file": "gmmDemo.m",
+ "title": "Gaussian mixture demo",
+ "summary": "A Gaussian mixture fitted with EM written out by hand: density contours, means, weights and the log likelihood per iteration.",
+ "use": "Understand GMMs and EM on a parallel example.",
+ "keywords": [
+  "gmm",
+  "gaussian mixture",
+  "mixture model",
+  "expectation maximisation",
+  "em",
+  "soft clustering",
+  "density",
+  "likelihood"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "dataset": {
+    "type": "string",
+    "enum": [
+     "twoBlobs",
+     "threeBlobs",
+     "elongated",
+     "moons"
+    ],
+    "default": "twoBlobs"
+   },
+   "n": {
+    "type": "integer",
+    "minimum": 20,
+    "maximum": 400,
+    "default": 100
+   },
+   "k": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 6,
+    "default": 2
+   },
+   "covType": {
+    "type": "string",
+    "enum": [
+     "full",
+     "diagonal"
+    ],
+    "default": "full"
+   },
+   "regularisation": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 0.5,
+    "default": 0.001
+   },
+   "iterations": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 100,
+    "default": 30
+   },
+   "seed": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 99999,
+    "default": 1
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "dataset": "elongated",
+  "n": 120,
+  "k": 2,
+  "covType": "full",
+  "regularisation": 0.001,
+  "iterations": 30,
+  "seed": 1
+ }
+}

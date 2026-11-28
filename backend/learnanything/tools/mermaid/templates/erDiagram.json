@@ -1,0 +1,204 @@
+{
+ "id": "erDiagram",
+ "file": "erDiagram.spec.json",
+ "title": "Entity relationship diagram",
+ "summary": "Entities with attributes and the cardinality of their relationships.",
+ "use": "Database design, data modelling, normalisation lessons.",
+ "keywords": [
+  "er diagram",
+  "entity",
+  "relationship",
+  "database",
+  "schema",
+  "table",
+  "cardinality"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "entities": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "attributes": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+         },
+         "type": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,20}$",
+          "default": "string"
+         },
+         "key": {
+          "type": "string",
+          "enum": [
+           "",
+           "PK",
+           "FK"
+          ],
+          "default": ""
+         }
+        },
+        "required": [
+         "name"
+        ],
+        "additionalProperties": false
+       },
+       "minItems": 0,
+       "maxItems": 12,
+       "default": []
+      }
+     },
+     "required": [
+      "name"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 10
+   },
+   "relations": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "to": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "fromCard": {
+       "type": "string",
+       "enum": [
+        "one",
+        "zeroOrOne",
+        "many",
+        "oneOrMany"
+       ],
+       "default": "one"
+      },
+      "toCard": {
+       "type": "string",
+       "enum": [
+        "one",
+        "zeroOrOne",
+        "many",
+        "oneOrMany"
+       ],
+       "default": "one"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 30,
+       "pattern": "^[^\\\\\"<>{}#$`|;\\u0000-\\u001f]+$"
+      }
+     },
+     "required": [
+      "from",
+      "to",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 0,
+    "maxItems": 15,
+    "default": []
+   }
+  },
+  "required": [
+   "entities"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "School",
+  "entities": [
+   {
+    "name": "Student",
+    "attributes": [
+     {
+      "name": "id",
+      "type": "int",
+      "key": "PK"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "key": ""
+     }
+    ]
+   },
+   {
+    "name": "Course",
+    "attributes": [
+     {
+      "name": "code",
+      "type": "string",
+      "key": "PK"
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "key": ""
+     }
+    ]
+   },
+   {
+    "name": "Enrolment",
+    "attributes": [
+     {
+      "name": "studentId",
+      "type": "int",
+      "key": "FK"
+     },
+     {
+      "name": "courseCode",
+      "type": "string",
+      "key": "FK"
+     }
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "from": "Student",
+    "to": "Enrolment",
+    "fromCard": "one",
+    "toCard": "many",
+    "label": "makes"
+   },
+   {
+    "from": "Course",
+    "to": "Enrolment",
+    "fromCard": "one",
+    "toCard": "many",
+    "label": "has"
+   }
+  ]
+ }
+}

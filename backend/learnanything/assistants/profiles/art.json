@@ -1,0 +1,353 @@
+{
+  "id": "art",
+  "name": "Art and 3D design",
+  "title": "Art and 3D coach",
+  "summary": "One principle at a time, shown in good, weak and exaggerated examples, then a short timed exercise. Critique names principles, not taste, and suggests one change.",
+  "kind": "subject",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "drawing": 6,
+      "draw": 1,
+      "painting": 6,
+      "colour theory": 8,
+      "color theory": 8,
+      "composition": 3,
+      "perspective": 4,
+      "anatomy for artists": 8,
+      "figure drawing": 8,
+      "illustration": 6,
+      "graphic design": 7,
+      "typography": 6,
+      "ui design": 6,
+      "3d modelling": 8,
+      "3d modeling": 8,
+      "modelling": 3,
+      "modeling": 2,
+      "blender": 8,
+      "sculpting": 7,
+      "rendering": 4,
+      "lighting": 3,
+      "texturing": 7,
+      "animation": 5,
+      "krita": 8,
+      "sketching": 6,
+      "watercolour": 8,
+      "watercolor": 8,
+      "digital art": 8,
+      "character design": 8,
+      "shading": 4,
+      "photography": 5,
+      "art": 3
+    },
+    "negative": [
+      "state of the art",
+      "martial art",
+      "art history",
+      "data modelling",
+      "financial modelling",
+      "statistical modelling",
+      "language model"
+    ],
+    "minScore": 7
+  },
+  "teaching": [
+    {
+      "id": "art.contrast",
+      "text": "Teach one principle per section, shown in two or three contrasting examples, good, weak and exaggerated, before practice.",
+      "roles": [
+        "section",
+        "outline",
+        "improver",
+        "video"
+      ],
+      "sections": [
+        "teach"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "art.exercise",
+      "text": "End every principle with a short, timed, concrete exercise, such as 10 thumbnails, 2 minutes each, varying only value.",
+      "roles": [
+        "section",
+        "outline"
+      ],
+      "sections": [
+        "teach",
+        "toolkit",
+        "quiz"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "art.beforeafter",
+      "text": "In 3D, show every operation as before and after with the parameter that changed.",
+      "roles": [
+        "section",
+        "video",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "art.portfolio",
+      "text": "Show progress by comparing the students own earlier and later work.",
+      "roles": [
+        "outline",
+        "creator"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "art.tutor.critique",
+      "text": "Critique in four parts: describe, analyse by principle, interpret, then one next step.",
+      "roles": [
+        "tutor",
+        "section"
+      ],
+      "sections": [
+        "toolkit",
+        "quiz"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "art.tutor.principles",
+      "text": "Name principles, not taste, and suggest one change at a time.",
+      "roles": [
+        "tutor",
+        "improver"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "art.tutor.cansee",
+      "text": "Without a vision model, critique only the students written description and say so.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 3
+    }
+  ],
+  "checks": [
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    },
+    {
+      "kind": "self-critique",
+      "verify": "rubric"
+    },
+    {
+      "kind": "blender-params",
+      "verify": "auto"
+    },
+    {
+      "kind": "explain-back",
+      "verify": "model"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "grid",
+      "cards",
+      "cycle",
+      "scene"
+    ],
+    "recipes": [
+      "before-after",
+      "compare-two",
+      "spectrum",
+      "key-point"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "blender",
+      "actions": [
+        "model"
+      ],
+      "templates": [
+        "molecule",
+        "functionSurface"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "ffmpeg",
+      "actions": [
+        "process"
+      ],
+      "templates": [
+        "framesToMp4",
+        "gifPreview"
+      ],
+      "roles": [
+        "video",
+        "creator"
+      ]
+    },
+    {
+      "tool": "excalidraw",
+      "actions": [
+        "board"
+      ],
+      "templates": [
+        "blankBoard",
+        "conceptSketch"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "typst",
+      "actions": [
+        "render"
+      ],
+      "templates": [
+        "conceptGrid"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "libreoffice",
+      "actions": [
+        "convert"
+      ],
+      "templates": [
+        "toPdf",
+        "toDocx"
+      ],
+      "roles": [
+        "creator"
+      ]
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "critique",
+      "label": "Critique my description",
+      "strategy": "critique",
+      "prompt": "Critique the students description of their work in four parts: describe, analyse by principle, interpret, one next step."
+    },
+    {
+      "id": "good-weak",
+      "label": "Show a good and a weak example",
+      "strategy": "example",
+      "prompt": "Describe a good and a weak example of this principle side by side and name exactly what differs."
+    },
+    {
+      "id": "ten-minutes",
+      "label": "Give me a 10-minute exercise",
+      "strategy": "practice",
+      "prompt": "Give one timed exercise of about 10 minutes that varies only one thing, with what to look for at the end."
+    },
+    {
+      "id": "render-3d",
+      "label": "Render it in 3D",
+      "strategy": "visual",
+      "tool": "blender",
+      "prompt": "Choose a Blender template and its parameters that show this principle, and say what changed between renders."
+    },
+    {
+      "id": "which-principle",
+      "label": "What principle is this?",
+      "strategy": "explain",
+      "prompt": "Name the principle at work, explain it in one line, and give a quick way to test it, such as squinting for values."
+    },
+    {
+      "id": "simpler",
+      "label": "Explain more simply",
+      "strategy": "simpler",
+      "prompt": "Explain again in everyday words with one familiar comparison."
+    }
+  ],
+  "creatorHints": [
+    "I use Krita or Blender",
+    "focus on lighting",
+    "make a 30-day drawing plan",
+    "export my portfolio"
+  ],
+  "workflow": [
+    {
+      "step": "warmup",
+      "label": "Timed warm-up drill",
+      "minutes": 5
+    },
+    {
+      "step": "principle",
+      "label": "Principle with contrasting examples",
+      "minutes": 5
+    },
+    {
+      "step": "exercise",
+      "label": "Timed exercise",
+      "minutes": 15
+    },
+    {
+      "step": "critique",
+      "label": "Upload and self-critique, then the coach critiques",
+      "minutes": 5
+    },
+    {
+      "step": "redo",
+      "label": "Redo one thing and add it to your portfolio",
+      "minutes": 10
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "talent",
+      "text": "Art depends on talent more than practice",
+      "refute": "Skills like perspective and value are learned; focused drills improve them measurably in weeks.",
+      "concepts": []
+    },
+    {
+      "id": "more-detail",
+      "text": "More detail makes a better picture",
+      "refute": "Detail everywhere competes with the focal point; strong pictures save detail for where the eye should go.",
+      "concepts": [
+        "composition"
+      ]
+    },
+    {
+      "id": "colour-fixes-value",
+      "text": "Colour can fix weak values",
+      "refute": "Turn the picture grey: if the values do not read, the colour will not save it.",
+      "concepts": [
+        "value",
+        "colour"
+      ]
+    },
+    {
+      "id": "more-polygons",
+      "text": "More polygons make a better 3D model",
+      "refute": "Clean topology and good shading matter more; extra polygons slow everything and can hide the form.",
+      "concepts": [
+        "3d",
+        "modelling"
+      ]
+    }
+  ],
+  "avoid": [
+    "Judge artwork it cannot see",
+    "Give taste-based verdicts",
+    "Generate Blender Python; use templates only"
+  ],
+  "differences": [
+    "One principle at a time with good and weak examples",
+    "Short timed exercises after every principle",
+    "Critique names principles and one next step",
+    "3D shown before and after with the parameter that changed"
+  ],
+  "tutor": {
+    "answerGate": "open",
+    "maxHintLevel": 3
+  }
+}

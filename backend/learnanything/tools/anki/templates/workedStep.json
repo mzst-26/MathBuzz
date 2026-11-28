@@ -1,0 +1,106 @@
+{
+ "id": "workedStep",
+ "file": "workedStep.py",
+ "title": "Next step in a worked example",
+ "summary": "Show the steps so far and ask for the next one with its reason.",
+ "use": "Maths and physics derivations: one card per step, the reason is on the back.",
+ "keywords": [
+  "step",
+  "worked",
+  "derivation",
+  "solution",
+  "next",
+  "algebra",
+  "proof"
+ ],
+ "version": 1,
+ "outputs": [
+  "apkg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "deckName": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "moduleId": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_-]{1,40}$"
+   },
+   "tags": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "cards": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "problem": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "previous": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 500,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "next": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "reason": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      }
+     },
+     "required": [
+      "problem",
+      "previous",
+      "next",
+      "reason"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 60
+   }
+  },
+  "required": [
+   "deckName",
+   "moduleId",
+   "cards"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "deckName": "Solving equations",
+  "moduleId": "alg1",
+  "tags": [],
+  "cards": [
+   {
+    "problem": "Solve 3x + 2 = 11",
+    "previous": "3x + 2 = 11",
+    "next": "3x = 9",
+    "reason": "Subtract 2 from both sides"
+   }
+  ]
+ }
+}

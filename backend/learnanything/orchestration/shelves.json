@@ -1,0 +1,863 @@
+{
+ "interactive": [
+  {
+   "id": "instrument",
+   "name": "Playable keyboard",
+   "domains": [
+    "music"
+   ],
+   "cues": [
+    "piano",
+    "note",
+    "scale",
+    "keyboard",
+    "pitch",
+    "melody"
+   ],
+   "use": "play notes, see a scale or chord marked"
+  },
+  {
+   "id": "chord-explorer",
+   "name": "Chord explorer",
+   "domains": [
+    "music"
+   ],
+   "cues": [
+    "chord",
+    "major",
+    "minor",
+    "harmony",
+    "triad"
+   ],
+   "use": "hear how a chord changes with its quality"
+  },
+  {
+   "id": "ear-trainer",
+   "name": "Ear trainer",
+   "domains": [
+    "music",
+    "language"
+   ],
+   "cues": [
+    "interval",
+    "ear",
+    "listen",
+    "hear",
+    "pitch"
+   ],
+   "use": "hear a sound and name it"
+  },
+  {
+   "id": "metronome",
+   "name": "Metronome",
+   "domains": [
+    "music"
+   ],
+   "cues": [
+    "tempo",
+    "beat",
+    "rhythm",
+    "bar",
+    "time signature"
+   ],
+   "use": "feel a tempo and beats per bar"
+  },
+  {
+   "id": "function-explorer",
+   "name": "Graph with sliders",
+   "domains": [
+    "maths",
+    "science",
+    "coding",
+    "business",
+    "engineering"
+   ],
+   "cues": [
+    "function",
+    "graph",
+    "slope",
+    "wave",
+    "curve",
+    "parameter",
+    "equation",
+    "exponential"
+   ],
+   "use": "move sliders and watch a graph change"
+  },
+  {
+   "id": "labelled-image",
+   "name": "Labelled picture",
+   "domains": [
+    "biology",
+    "science",
+    "health",
+    "art",
+    "humanities",
+    "geography"
+   ],
+   "cues": [
+    "anatomy",
+    "organ",
+    "cell",
+    "parts",
+    "map",
+    "diagram of",
+    "structure"
+   ],
+   "use": "tap the parts of a real picture",
+   "needs": "media"
+  },
+  {
+   "id": "process-stepper",
+   "name": "Process stepper",
+   "domains": [
+    "general"
+   ],
+   "cues": [
+    "process",
+    "stages",
+    "cycle",
+    "how it works",
+    "steps",
+    "mechanism"
+   ],
+   "use": "walk through stages one at a time"
+  },
+  {
+   "id": "predict-reveal",
+   "name": "Predict then reveal",
+   "domains": [
+    "general"
+   ],
+   "cues": [
+    "why",
+    "what happens",
+    "surprising",
+    "misconception",
+    "predict"
+   ],
+   "use": "guess first, then see what really happens"
+  },
+  {
+   "id": "sort",
+   "name": "Sort into groups",
+   "domains": [
+    "general"
+   ],
+   "cues": [
+    "types",
+    "kinds",
+    "classify",
+    "categories",
+    "compare"
+   ],
+   "use": "put items in the right groups"
+  },
+  {
+   "id": "order",
+   "name": "Put in order",
+   "domains": [
+    "general"
+   ],
+   "cues": [
+    "sequence",
+    "timeline",
+    "order",
+    "first",
+    "history",
+    "algorithm"
+   ],
+   "use": "put steps or events in order"
+  },
+  {
+   "id": "match",
+   "name": "Match pairs",
+   "domains": [
+    "general"
+   ],
+   "cues": [
+    "terms",
+    "vocabulary",
+    "definitions",
+    "symbols",
+    "meaning"
+   ],
+   "use": "match each term to its meaning"
+  },
+  {
+   "id": "note-map",
+   "name": "Notes on staff, piano and fretboard",
+   "domains": [
+    "music"
+   ],
+   "cues": [
+    "note",
+    "notes",
+    "scale",
+    "chord",
+    "staff",
+    "notation",
+    "interval",
+    "pitch",
+    "key"
+   ],
+   "use": "the same notes on a staff, a piano and a fretboard, with sound"
+  },
+  {
+   "id": "fretboard",
+   "name": "Guitar fretboard",
+   "domains": [
+    "music"
+   ],
+   "cues": [
+    "guitar",
+    "fret",
+    "string",
+    "chord shape",
+    "bass",
+    "ukulele",
+    "tuning",
+    "strum",
+    "pluck"
+   ],
+   "use": "pluck a fretboard, see notes and chord shapes"
+  },
+  {
+   "id": "rhythm-grid",
+   "name": "Drum pattern grid",
+   "domains": [
+    "music"
+   ],
+   "cues": [
+    "rhythm",
+    "beat",
+    "drum",
+    "groove",
+    "pattern",
+    "time signature",
+    "syncopation",
+    "bar"
+   ],
+   "use": "build a drum pattern and hear it loop"
+  },
+  {
+   "id": "sound-lab",
+   "name": "Sound lab",
+   "domains": [
+    "music",
+    "science",
+    "engineering"
+   ],
+   "cues": [
+    "wave",
+    "harmonic",
+    "timbre",
+    "overtone",
+    "frequency",
+    "pitch",
+    "sound",
+    "vibration",
+    "amplitude"
+   ],
+   "use": "mix harmonics, see the wave, hear the tone"
+  },
+  {
+   "id": "anatomy",
+   "name": "Illustrated organ, cell, atom or planets",
+   "domains": [
+    "biology",
+    "health",
+    "science"
+   ],
+   "cues": [
+    "heart",
+    "lung",
+    "brain",
+    "eye",
+    "cell",
+    "neuron",
+    "dna",
+    "atom",
+    "planet",
+    "organ",
+    "nucleus",
+    "blood",
+    "membrane",
+    "solar"
+   ],
+   "use": "tappable labelled drawing, with animation"
+  },
+  {
+   "id": "shape-lab",
+   "name": "Shape lab",
+   "domains": [
+    "maths",
+    "art",
+    "engineering"
+   ],
+   "cues": [
+    "triangle",
+    "angle",
+    "area",
+    "perimeter",
+    "polygon",
+    "shape",
+    "geometry",
+    "square",
+    "side"
+   ],
+   "use": "drag corners, see sides, angles and area"
+  },
+  {
+   "id": "projectile",
+   "name": "Projectile game",
+   "domains": [
+    "maths",
+    "science",
+    "engineering"
+   ],
+   "cues": [
+    "projectile",
+    "angle",
+    "gravity",
+    "parabola",
+    "quadratic",
+    "trajectory",
+    "velocity",
+    "motion",
+    "range"
+   ],
+   "use": "set angle and speed to hit a target"
+  },
+  {
+   "id": "dice-lab",
+   "name": "Dice and coin lab",
+   "domains": [
+    "maths",
+    "coding",
+    "business"
+   ],
+   "cues": [
+    "probability",
+    "random",
+    "dice",
+    "coin",
+    "distribution",
+    "chance",
+    "expected",
+    "simulation",
+    "sample"
+   ],
+   "use": "roll many times, watch the chances take shape"
+  },
+  {
+   "id": "bit-flipper",
+   "name": "Bit flipper",
+   "domains": [
+    "coding",
+    "maths",
+    "engineering"
+   ],
+   "cues": [
+    "binary",
+    "bit",
+    "byte",
+    "hex",
+    "decimal",
+    "ascii",
+    "base",
+    "logic"
+   ],
+   "use": "flip bits, see decimal, hex and letters"
+  },
+  {
+   "id": "sort-visualiser",
+   "name": "Sorting animation",
+   "domains": [
+    "coding"
+   ],
+   "cues": [
+    "sort",
+    "sorting",
+    "bubble",
+    "insertion",
+    "quick",
+    "selection",
+    "complexity",
+    "algorithm",
+    "array",
+    "loop"
+   ],
+   "use": "watch bars sort, counting steps"
+  },
+  {
+   "id": "pathfinder",
+   "name": "Pathfinding animation",
+   "domains": [
+    "coding",
+    "maths"
+   ],
+   "cues": [
+    "search",
+    "path",
+    "graph",
+    "bfs",
+    "dfs",
+    "a*",
+    "maze",
+    "shortest",
+    "grid",
+    "queue",
+    "stack",
+    "heuristic",
+    "agent"
+   ],
+   "use": "watch a search cross a grid with walls"
+  },
+  {
+   "id": "colour-lab",
+   "name": "Colour lab",
+   "domains": [
+    "art",
+    "humanities"
+   ],
+   "cues": [
+    "colour",
+    "color",
+    "hue",
+    "palette",
+    "harmony",
+    "saturation",
+    "contrast",
+    "warm",
+    "cool",
+    "mixing",
+    "wheel"
+   ],
+   "use": "mix colours and see harmonies"
+  },
+  {
+   "id": "paint-canvas",
+   "name": "Paint canvas",
+   "domains": [
+    "art"
+   ],
+   "cues": [
+    "paint",
+    "painting",
+    "brush",
+    "watercolour",
+    "watercolor",
+    "sketch",
+    "draw",
+    "drawing",
+    "composition",
+    "thirds",
+    "perspective",
+    "ink",
+    "pencil",
+    "landscape"
+   ],
+   "use": "paint with real brush feel over a composition guide"
+  },
+  {
+   "id": "sketch-scene",
+   "name": "Hand-drawn scene",
+   "domains": [
+    "art",
+    "biology",
+    "humanities",
+    "science",
+    "general"
+   ],
+   "cues": [
+    "sketch",
+    "illustration",
+    "scene",
+    "drawing",
+    "simple",
+    "shapes",
+    "form",
+    "light",
+    "shadow",
+    "still life",
+    "landscape"
+   ],
+   "use": "a pencil, watercolour or ink picture that draws itself"
+  },
+  {
+   "id": "play-back",
+   "name": "Play it back",
+   "domains": [
+    "music"
+   ],
+   "cues": [
+    "play",
+    "strum",
+    "sing",
+    "perform",
+    "practise",
+    "practice",
+    "run through",
+    "chord progression",
+    "pattern",
+    "hear yourself",
+    "melody"
+   ],
+   "use": "the learner plays on a real instrument, the microphone listens and says whether it matches"
+  },
+  {
+   "id": "show-work",
+   "name": "Show your work",
+   "domains": [
+    "art",
+    "maths",
+    "coding",
+    "biology",
+    "science",
+    "engineering",
+    "health",
+    "humanities"
+   ],
+   "cues": [
+    "draw",
+    "sketch",
+    "photo",
+    "handwritten",
+    "show your work",
+    "diagram",
+    "paint",
+    "on paper",
+    "screenshot",
+    "label",
+    "copy",
+    "trace"
+   ],
+   "use": "the learner shows a sketch or a photo of their work and gets feedback against a few criteria"
+  }
+ ],
+ "diagram": [
+  {
+   "id": "cycle",
+   "name": "Cycle",
+   "domains": [
+    "general"
+   ],
+   "cues": [
+    "loop",
+    "cycle",
+    "feedback",
+    "repeat"
+   ],
+   "use": "2-6 nodes in a loop"
+  },
+  {
+   "id": "flow",
+   "name": "Flowchart",
+   "domains": [
+    "coding",
+    "general",
+    "business"
+   ],
+   "cues": [
+    "flow",
+    "decision",
+    "pipeline",
+    "if",
+    "branch"
+   ],
+   "use": "nodes and edges"
+  },
+  {
+   "id": "cards",
+   "name": "Cards",
+   "domains": [
+    "general"
+   ],
+   "cues": [
+    "parts",
+    "types",
+    "components",
+    "ideas"
+   ],
+   "use": "3-6 title and text cards"
+  },
+  {
+   "id": "table",
+   "name": "Table",
+   "domains": [
+    "general",
+    "humanities"
+   ],
+   "cues": [
+    "compare",
+    "difference",
+    "dates",
+    "list"
+   ],
+   "use": "columns and rows"
+  },
+  {
+   "id": "sequence",
+   "name": "Sequence",
+   "domains": [
+    "general",
+    "coding",
+    "humanities"
+   ],
+   "cues": [
+    "sequence",
+    "timeline",
+    "series",
+    "episode",
+    "history"
+   ],
+   "use": "items in order, coloured by group"
+  },
+  {
+   "id": "plot",
+   "name": "Plot with sliders",
+   "domains": [
+    "maths",
+    "science",
+    "coding",
+    "business"
+   ],
+   "cues": [
+    "function",
+    "curve",
+    "rate",
+    "growth",
+    "distribution",
+    "relationship"
+   ],
+   "use": "an expression with slider parameters"
+  },
+  {
+   "id": "bars",
+   "name": "Bars",
+   "domains": [
+    "general",
+    "business",
+    "science"
+   ],
+   "cues": [
+    "amount",
+    "compare",
+    "size",
+    "probability",
+    "score"
+   ],
+   "use": "labelled values"
+  },
+  {
+   "id": "grid",
+   "name": "Grid",
+   "domains": [
+    "coding",
+    "maths",
+    "general"
+   ],
+   "cues": [
+    "grid",
+    "board",
+    "matrix",
+    "map",
+    "state",
+    "maze"
+   ],
+   "use": "rows of cells with tones"
+  },
+  {
+   "id": "process",
+   "name": "Numbered process",
+   "domains": [
+    "general"
+   ],
+   "cues": [
+    "steps",
+    "procedure",
+    "method",
+    "recipe"
+   ],
+   "use": "numbered steps"
+  },
+  {
+   "id": "code",
+   "name": "Code walkthrough",
+   "domains": [
+    "coding"
+   ],
+   "cues": [
+    "code",
+    "function",
+    "loop",
+    "python",
+    "algorithm",
+    "implement"
+   ],
+   "use": "code with highlighted stages"
+  }
+ ],
+ "practice": [
+  {
+   "id": "check-mcq",
+   "name": "Multiple choice check",
+   "domains": [
+    "general"
+   ],
+   "cues": [
+    "concept",
+    "idea",
+    "misconception"
+   ],
+   "use": "wrong options from real misconceptions"
+  },
+  {
+   "id": "check-numeric",
+   "name": "Number check",
+   "domains": [
+    "maths",
+    "science",
+    "business",
+    "coding"
+   ],
+   "cues": [
+    "calculate",
+    "compute",
+    "value",
+    "probability",
+    "rate"
+   ],
+   "use": "answer is a number the server recomputes"
+  },
+  {
+   "id": "check-short",
+   "name": "Short answer check",
+   "domains": [
+    "humanities",
+    "language",
+    "general"
+   ],
+   "cues": [
+    "explain",
+    "describe",
+    "why",
+    "define"
+   ],
+   "use": "own-words answer graded against key ideas"
+  },
+  {
+   "id": "exercise-code",
+   "name": "Coding exercise",
+   "domains": [
+    "coding"
+   ],
+   "cues": [
+    "code",
+    "implement",
+    "function",
+    "write",
+    "python"
+   ],
+   "use": "starter, solution and hidden tests"
+  },
+  {
+   "id": "worked-example",
+   "name": "Worked example",
+   "domains": [
+    "maths",
+    "science",
+    "coding",
+    "business"
+   ],
+   "cues": [
+    "example",
+    "calculate",
+    "numbers",
+    "step by step"
+   ],
+   "use": "every intermediate value shown"
+  },
+  {
+   "id": "explain-back",
+   "name": "Explain it back",
+   "domains": [
+    "general"
+   ],
+   "cues": [
+    "understand",
+    "summary",
+    "recap"
+   ],
+   "use": "learner explains in own words"
+  }
+ ],
+ "media": [
+  {
+   "id": "picture",
+   "name": "Open-licensed picture",
+   "domains": [
+    "science",
+    "health",
+    "art",
+    "humanities"
+   ],
+   "cues": [
+    "anatomy",
+    "organ",
+    "painting",
+    "map",
+    "photo",
+    "specimen",
+    "instrument"
+   ],
+   "use": "a real picture with credit",
+   "needs": "media"
+  },
+  {
+   "id": "scene",
+   "name": "Narrated animated scene",
+   "domains": [
+    "general"
+   ],
+   "cues": [
+    "story",
+    "mechanism",
+    "comparison",
+    "worked number",
+    "how it works"
+   ],
+   "use": "one designed, narrated picture for the key step"
+  },
+  {
+   "id": "audio-clip",
+   "name": "Audio clip",
+   "domains": [
+    "music",
+    "language"
+   ],
+   "cues": [
+    "sound",
+    "pronunciation",
+    "recording",
+    "listen"
+   ],
+   "use": "a short open-licensed sound",
+   "needs": "media"
+  },
+  {
+   "id": "video",
+   "name": "Short video",
+   "domains": [
+    "general"
+   ],
+   "cues": [
+    "demonstration",
+    "motion",
+    "process"
+   ],
+   "use": "a generated explainer for the whole step"
+  }
+ ]
+}

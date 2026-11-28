@@ -1,0 +1,12 @@
+{
+ "kind": "molecule",
+ "molecules": [
+  "cisBut2ene",
+  "transBut2ene"
+ ],
+ "style": "ballAndStick",
+ "labels": {
+  "$param": "labels"
+ },
+ "spin": false
+}

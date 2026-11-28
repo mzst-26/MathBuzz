@@ -1,0 +1,88 @@
+{
+ "id": "surface",
+ "file": "surface.spec.json",
+ "title": "Molecular surface",
+ "summary": "A molecule inside a see through surface.",
+ "use": "The outer shape a molecule shows to others, polarity and docking ideas.",
+ "keywords": [
+  "surface",
+  "shape",
+  "outline",
+  "van der waals surface"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "molecule": {
+    "type": "string",
+    "enum": [
+     "ammonia",
+     "aspirin",
+     "benzene",
+     "bromoethane",
+     "butan1ol",
+     "butane",
+     "butanoicAcid",
+     "caffeine",
+     "carbonDioxide",
+     "chloromethane",
+     "cisBut2ene",
+     "cyclohexane",
+     "dAlanine",
+     "dimethylEther",
+     "ethanal",
+     "ethanamide",
+     "ethane",
+     "ethanoicAcid",
+     "ethanol",
+     "ethene",
+     "ethylEthanoate",
+     "ethylamine",
+     "ethyne",
+     "glucose",
+     "glycine",
+     "hydrogenPeroxide",
+     "lAlanine",
+     "methanal",
+     "methane",
+     "methanoicAcid",
+     "methanol",
+     "methylamine",
+     "methylpropane",
+     "paracetamol",
+     "pentane",
+     "phenol",
+     "propan1ol",
+     "propan2ol",
+     "propane",
+     "propanoicAcid",
+     "propanone",
+     "propene",
+     "rLacticAcid",
+     "sLacticAcid",
+     "transBut2ene",
+     "urea",
+     "water"
+    ]
+   },
+   "opacity": {
+    "type": "number",
+    "minimum": 0.3,
+    "maximum": 0.9,
+    "default": 0.6
+   }
+  },
+  "required": [
+   "molecule"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "molecule": "paracetamol",
+  "opacity": 0.6
+ }
+}

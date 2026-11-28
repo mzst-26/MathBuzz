@@ -1,0 +1,152 @@
+{
+ "id": "conceptMap",
+ "file": "conceptMap.py",
+ "title": "Concept map",
+ "summary": "Ideas as boxes joined by labelled arrows, coloured by group.",
+ "use": "A topic overview: how 3 to 40 ideas relate (causes, is a, part of, needs).",
+ "keywords": [
+  "concept",
+  "concept map",
+  "map",
+  "relation",
+  "idea",
+  "overview",
+  "mind map",
+  "connect"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "png"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "title": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "nodes": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]+$"
+      },
+      "group": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 5,
+       "default": 0
+      }
+     },
+     "required": [
+      "id",
+      "label"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 2,
+    "maxItems": 40
+   },
+   "edges": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "to": {
+       "type": "string",
+       "pattern": "^[A-Za-z][A-Za-z0-9_]{0,30}$"
+      },
+      "label": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 60,
+       "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "from",
+      "to"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 80
+   },
+   "layout": {
+    "type": "string",
+    "enum": [
+     "dot",
+     "neato",
+     "fdp"
+    ],
+    "default": "dot"
+   }
+  },
+  "required": [
+   "nodes",
+   "edges"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "title": "Photosynthesis",
+  "nodes": [
+   {
+    "id": "light",
+    "label": "Light energy",
+    "group": 0
+   },
+   {
+    "id": "chloro",
+    "label": "Chlorophyll",
+    "group": 1
+   },
+   {
+    "id": "glucose",
+    "label": "Glucose",
+    "group": 2
+   },
+   {
+    "id": "co2",
+    "label": "Carbon dioxide",
+    "group": 2
+   }
+  ],
+  "edges": [
+   {
+    "from": "light",
+    "to": "chloro",
+    "label": "absorbed by"
+   },
+   {
+    "from": "chloro",
+    "to": "glucose",
+    "label": "helps make"
+   },
+   {
+    "from": "co2",
+    "to": "glucose",
+    "label": "is built into"
+   }
+  ],
+  "layout": "dot"
+ }
+}

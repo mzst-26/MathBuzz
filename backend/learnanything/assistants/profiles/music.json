@@ -1,0 +1,361 @@
+{
+  "id": "music",
+  "name": "Music",
+  "title": "Music tutor",
+  "summary": "Sound before symbol: you hear every idea before it is named, see it in notation and on a keyboard or fretboard, and practise in short, mixed, spaced drills.",
+  "kind": "subject",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "music": 6,
+      "music theory": 8,
+      "scales": 4,
+      "scale": 1,
+      "chords": 5,
+      "chord": 5,
+      "harmony": 5,
+      "intervals": 4,
+      "interval": 2,
+      "rhythm": 5,
+      "sight reading": 8,
+      "sight-reading": 8,
+      "ear training": 8,
+      "composition": 4,
+      "piano": 7,
+      "guitar": 7,
+      "violin": 7,
+      "singing": 6,
+      "sing": 3,
+      "drums": 6,
+      "notation": 3,
+      "key signature": 7,
+      "counterpoint": 7,
+      "abc notation": 8,
+      "midi": 5,
+      "melody": 5,
+      "cadence": 5,
+      "grade 5 theory": 8,
+      "abrsm": 7,
+      "jazz": 5,
+      "ukulele": 7,
+      "bass guitar": 7,
+      "time signature": 7,
+      "treble clef": 7
+    },
+    "negative": [
+      "music industry business",
+      "music marketing"
+    ],
+    "minScore": 7
+  },
+  "teaching": [
+    {
+      "id": "mus.sound",
+      "text": "Sound before symbol: let the student hear every concept with playback before it is named or notated.",
+      "roles": [
+        "section",
+        "outline",
+        "improver",
+        "video"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "mus.twoviews",
+      "text": "Show every theory point in notation and on an instrument picture, a keyboard or a fretboard.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "mus.deliberate",
+      "text": "Make each exercise deliberate: one narrow goal, immediate feedback, repeat at the edge of ability, then slightly harder.",
+      "roles": [
+        "section",
+        "tutor"
+      ],
+      "sections": [
+        "teach",
+        "quiz",
+        "toolkit"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "mus.ear",
+      "text": "Keep ear items under 4 seconds, mixed once two types are known, and spaced across sessions.",
+      "roles": [
+        "section",
+        "outline"
+      ],
+      "sections": [
+        "quiz",
+        "toolkit"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "mus.rhythm",
+      "text": "For rhythm, show counting syllables under the notes and tap along before reading alone.",
+      "roles": [
+        "section"
+      ],
+      "sections": [
+        "teach"
+      ],
+      "priority": 5
+    },
+    {
+      "id": "mus.abc",
+      "text": "Produce notation only through the scale, arpeggio, cadence, interval and rhythm templates, and check it renders.",
+      "roles": [
+        "section",
+        "improver",
+        "creator"
+      ],
+      "priority": 2,
+      "lint": "abcParses"
+    },
+    {
+      "id": "mus.tutor.play",
+      "text": "Never describe a sound without offering to play it.",
+      "roles": [
+        "tutor",
+        "video"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "mus.tutor.selfrate",
+      "text": "Do not judge instrumental performance; offer a self-rating checklist instead.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 2
+    }
+  ],
+  "checks": [
+    {
+      "kind": "ear",
+      "verify": "auto"
+    },
+    {
+      "kind": "notate",
+      "verify": "auto"
+    },
+    {
+      "kind": "rhythm-tap",
+      "verify": "auto"
+    },
+    {
+      "kind": "sing-pitch",
+      "verify": "auto"
+    },
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "score",
+      "grid",
+      "cycle",
+      "table"
+    ],
+    "recipes": [
+      "compare-two",
+      "cycle",
+      "spectrum"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "abcjs",
+      "actions": [
+        "score"
+      ],
+      "templates": [
+        "scale",
+        "chordProgression",
+        "arpeggio",
+        "clefReading"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "lilypond",
+      "actions": [
+        "engrave"
+      ],
+      "templates": [
+        "scale",
+        "chordProgression",
+        "rhythmPattern"
+      ],
+      "roles": []
+    },
+    {
+      "tool": "ffmpeg",
+      "actions": [
+        "process"
+      ],
+      "templates": [
+        "framesToMp4",
+        "trimClip"
+      ],
+      "roles": [
+        "video",
+        "creator"
+      ]
+    },
+    {
+      "tool": "anki",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "musicInterval",
+        "basic"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "play",
+      "label": "Play it",
+      "strategy": "play",
+      "tool": "abcjs",
+      "prompt": "Play the passage or example being discussed and say what to listen for."
+    },
+    {
+      "id": "slower",
+      "label": "Play it slower",
+      "strategy": "play",
+      "tool": "abcjs",
+      "prompt": "Play it again at about two thirds of the tempo, one bar at a time."
+    },
+    {
+      "id": "keyboard",
+      "label": "Show it on the keyboard",
+      "strategy": "visual",
+      "prompt": "Show the notes on a keyboard picture, or a fretboard if the student plays guitar, and name each one."
+    },
+    {
+      "id": "why-chord",
+      "label": "Why does this chord work here?",
+      "strategy": "explain",
+      "prompt": "Play the chord in context, then explain its function in the key with the Roman numeral and the tension it creates or resolves."
+    },
+    {
+      "id": "ear-ten",
+      "label": "Give me 10 ear questions",
+      "strategy": "quiz",
+      "tool": "abcjs",
+      "prompt": "Give ten short ear questions, mixed across the types learned so far, one at a time with playback."
+    },
+    {
+      "id": "simpler",
+      "label": "Explain the theory more simply",
+      "strategy": "simpler",
+      "prompt": "Explain again by ear first, then with the instrument picture, then with the term."
+    }
+  ],
+  "creatorHints": [
+    "I play guitar (fretboard instead of keyboard)",
+    "focus on ear training",
+    "print a practice sheet (LilyPond)",
+    "jazz harmony"
+  ],
+  "workflow": [
+    {
+      "step": "ear",
+      "label": "Ear training, mixed and spaced",
+      "minutes": 5
+    },
+    {
+      "step": "theory",
+      "label": "Theory step with sound",
+      "minutes": 5
+    },
+    {
+      "step": "notate",
+      "label": "Notation exercise",
+      "minutes": 5
+    },
+    {
+      "step": "rhythm",
+      "label": "Rhythm tapping",
+      "minutes": 3
+    },
+    {
+      "step": "instrument",
+      "label": "Practise on your instrument with a printed sheet, then self-rate",
+      "minutes": 10
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "black-keys",
+      "text": "Sharps and flats are only the black keys",
+      "refute": "E sharp is played on the white key F, and C flat on B. A sharp raises any note by a semitone.",
+      "concepts": [
+        "accidentals"
+      ]
+    },
+    {
+      "id": "time-tempo",
+      "text": "The time signature sets the speed",
+      "refute": "The time signature counts beats in a bar; the tempo marking sets how fast those beats go.",
+      "concepts": [
+        "rhythm",
+        "time signature"
+      ]
+    },
+    {
+      "id": "minor-sad",
+      "text": "Minor keys always sound sad",
+      "refute": "Many lively dances are in minor keys; mood comes from tempo, rhythm and style too.",
+      "concepts": [
+        "keys"
+      ]
+    },
+    {
+      "id": "enharmonic",
+      "text": "C sharp and D flat are different pitches",
+      "refute": "On a piano they are the same key; the spelling depends on the key and the chord.",
+      "concepts": [
+        "accidentals"
+      ]
+    }
+  ],
+  "avoid": [
+    "Describe sounds without playing them",
+    "Let the model write ABC notation freehand",
+    "Judge instrumental performance quality"
+  ],
+  "differences": [
+    "You hear every idea before it gets a name",
+    "Notation and keyboard or fretboard side by side",
+    "Short, mixed ear training spaced over days",
+    "Printable practice sheets for your instrument"
+  ],
+  "tutor": {
+    "answerGate": "two-attempts",
+    "maxHintLevel": 3
+  }
+}

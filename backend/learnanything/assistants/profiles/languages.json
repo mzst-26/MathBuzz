@@ -1,0 +1,413 @@
+{
+  "id": "languages",
+  "name": "Languages",
+  "title": "Language coach",
+  "summary": "Starts every section with a short text you can mostly understand, read aloud by a local voice. At most 8 new words, speaking practice every time, and corrections that let you fix it yourself first.",
+  "kind": "subject",
+  "version": 1,
+  "detect": {
+    "keywords": {
+      "spanish": 8,
+      "french": 8,
+      "german": 8,
+      "italian": 8,
+      "portuguese": 8,
+      "japanese": 8,
+      "mandarin": 8,
+      "chinese": 7,
+      "korean": 8,
+      "arabic": 8,
+      "russian": 8,
+      "dutch": 8,
+      "polish": 7,
+      "turkish": 8,
+      "greek": 5,
+      "hindi": 8,
+      "welsh": 8,
+      "swedish": 8,
+      "norwegian": 8,
+      "latin": 4,
+      "esl": 6,
+      "efl": 6,
+      "english as a second language": 8,
+      "vocabulary": 4,
+      "grammar": 3,
+      "conjugation": 6,
+      "pronunciation": 5,
+      "speaking": 3,
+      "listening": 3,
+      "cefr": 6,
+      "a1": 3,
+      "a2": 3,
+      "b1": 3,
+      "b2": 3,
+      "c1": 2,
+      "jlpt": 7,
+      "hsk": 7,
+      "dele": 7,
+      "delf": 7,
+      "phrases": 3,
+      "translate": 2,
+      "fluent": 4,
+      "fluency": 4,
+      "language": 2,
+      "ielts": 3,
+      "toefl": 3,
+      "learn a language": 8,
+      "verb tenses": 5,
+      "travel": 1
+    },
+    "negative": [
+      "programming language",
+      "language model",
+      "body language",
+      "sign language interpreter",
+      "language models",
+      "french revolution",
+      "russian revolution",
+      "spanish civil war",
+      "german history",
+      "chinese history",
+      "italian food",
+      "french cooking",
+      "chinese food",
+      "italian cooking",
+      "french fries",
+      "greek mythology",
+      "latin america"
+    ],
+    "minScore": 7
+  },
+  "teaching": [
+    {
+      "id": "lang.input",
+      "text": "Open each section with a short text or dialogue the learner mostly understands, read aloud by a voice for that language.",
+      "roles": [
+        "section",
+        "outline",
+        "improver"
+      ],
+      "sections": [
+        "teach"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "lang.words",
+      "text": "Teach at most 8 new words per section, each in a sentence from the text, each with audio and a review card.",
+      "roles": [
+        "section",
+        "improver"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 2,
+      "lint": "newWordsMax8"
+    },
+    {
+      "id": "lang.audio",
+      "text": "Give every target-language sentence and new word a reading for the voice in that language.",
+      "roles": [
+        "section",
+        "improver",
+        "video"
+      ],
+      "priority": 2,
+      "lint": "newWordsHaveAudio"
+    },
+    {
+      "id": "lang.grammar",
+      "text": "Teach one grammar point per section from examples in the text: notice, then the rule, then practise.",
+      "roles": [
+        "section",
+        "outline"
+      ],
+      "sections": [
+        "teach",
+        "toolkit"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "lang.speak",
+      "text": "Every section has speaking practice: listen, shadow the audio, then say your own sentence.",
+      "roles": [
+        "section",
+        "outline"
+      ],
+      "sections": [
+        "teach",
+        "quiz"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "lang.ratio",
+      "text": "Write instructions in the learners language at A1 to A2 and in the target language from B1.",
+      "roles": [
+        "section",
+        "tutor"
+      ],
+      "priority": 5
+    },
+    {
+      "id": "lang.tutor.prompts",
+      "text": "Correct with prompts first, such as check the verb ending, and give the form only if they cannot fix it.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "lang.tutor.two",
+      "text": "Correct at most two errors per turn, the ones this section taught.",
+      "roles": [
+        "tutor"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "lang.tutor.notranslate",
+      "text": "Do not translate every sentence; explain unknown words in simpler target language first.",
+      "roles": [
+        "tutor",
+        "video"
+      ],
+      "priority": 3
+    }
+  ],
+  "checks": [
+    {
+      "kind": "cloze",
+      "verify": "auto"
+    },
+    {
+      "kind": "dictation",
+      "verify": "auto"
+    },
+    {
+      "kind": "speak",
+      "verify": "auto"
+    },
+    {
+      "kind": "write",
+      "verify": "rubric"
+    },
+    {
+      "kind": "mcq",
+      "verify": "auto"
+    }
+  ],
+  "visuals": {
+    "kinds": [
+      "table",
+      "cards"
+    ],
+    "recipes": [
+      "words-to-symbols",
+      "compare-two",
+      "spectrum"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "whisper",
+      "actions": [
+        "transcribe"
+      ],
+      "templates": [
+        "shortClip",
+        "speakingPractice"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    },
+    {
+      "tool": "languagetool",
+      "actions": [
+        "check"
+      ],
+      "templates": [
+        "checkText",
+        "checkEssay"
+      ],
+      "roles": [
+        "tutor",
+        "improver"
+      ]
+    },
+    {
+      "tool": "anki",
+      "actions": [
+        "export"
+      ],
+      "templates": [
+        "audioVocab",
+        "basicReversed",
+        "cloze"
+      ],
+      "roles": [
+        "tutor",
+        "creator"
+      ]
+    },
+    {
+      "tool": "kiwix",
+      "actions": [
+        "search"
+      ],
+      "templates": [
+        "searchArticles"
+      ],
+      "roles": [
+        "tutor",
+        "creator",
+        "section"
+      ]
+    },
+    {
+      "tool": "typst",
+      "actions": [
+        "render"
+      ],
+      "templates": [
+        "vocabSheet"
+      ],
+      "roles": [
+        "creator"
+      ]
+    },
+    {
+      "tool": "graphviz",
+      "actions": [
+        "draw"
+      ],
+      "templates": [
+        "conceptMap",
+        "flowchart"
+      ],
+      "roles": []
+    }
+  ],
+  "tutorQuickActions": [
+    {
+      "id": "slower",
+      "label": "Say it slower",
+      "strategy": "simpler",
+      "prompt": "Repeat the last target-language sentence more slowly, split into short chunks, each read by the voice for that language."
+    },
+    {
+      "id": "how-say",
+      "label": "How do I say ...?",
+      "strategy": "example",
+      "prompt": "Give the phrase in the target language with audio, one natural alternative, and a short example sentence."
+    },
+    {
+      "id": "correct-me",
+      "label": "Correct me (prompts first)",
+      "strategy": "check",
+      "tool": "languagetool",
+      "prompt": "Find at most two errors from what this section taught. Prompt the learner to fix each one before showing the correct form."
+    },
+    {
+      "id": "role-play",
+      "label": "Role-play a short conversation",
+      "strategy": "practice",
+      "prompt": "Start a short role-play at the learners level, one line at a time, and wait for their reply each turn."
+    },
+    {
+      "id": "grammar-examples",
+      "label": "Explain this grammar with examples",
+      "strategy": "explain",
+      "prompt": "Show three example sentences from the text, ask what the learner notices, then state the rule in one line."
+    },
+    {
+      "id": "quiz-words",
+      "label": "Quiz me on todays words",
+      "strategy": "quiz",
+      "prompt": "Quiz the new words one at a time with audio, mixing listening and production."
+    }
+  ],
+  "creatorHints": [
+    "I am A2, travelling in 3 weeks",
+    "more listening",
+    "focus on the past tense",
+    "make an Anki deck with audio",
+    "use Latin American Spanish"
+  ],
+  "workflow": [
+    {
+      "step": "review",
+      "label": "Review vocabulary cards with audio",
+      "minutes": 5
+    },
+    {
+      "step": "listen",
+      "label": "Listen to todays text twice, then read it",
+      "minutes": 5
+    },
+    {
+      "step": "speak",
+      "label": "Shadow three sentences, then say two of your own",
+      "minutes": 5
+    },
+    {
+      "step": "write",
+      "label": "Write two or three sentences, fix them after feedback",
+      "minutes": 5
+    },
+    {
+      "step": "deck",
+      "label": "New words go into your deck",
+      "minutes": 1
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "false-friends",
+      "text": "Words that look alike mean the same",
+      "refute": "Spanish embarazada means pregnant, not embarrassed. Check a look-alike word in context before using it.",
+      "concepts": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "overgeneralise",
+      "text": "Every verb follows the regular pattern",
+      "refute": "The most common verbs are often irregular, such as ser and ir in Spanish. Learn them as whole forms.",
+      "concepts": [
+        "verbs",
+        "conjugation"
+      ]
+    },
+    {
+      "id": "word-order",
+      "text": "Word order is the same as in English",
+      "refute": "German puts the verb second and sends the participle to the end: Ich habe das Buch gelesen.",
+      "concepts": [
+        "grammar",
+        "word order"
+      ]
+    }
+  ],
+  "avoid": [
+    "Translate every sentence",
+    "Correct every error at once",
+    "Claim pronunciation accuracy from speech recognition",
+    "Read target-language text with a voice of the wrong language"
+  ],
+  "differences": [
+    "Every section starts with a text read aloud by a local voice",
+    "Speaking practice: listen, shadow, then your own sentence",
+    "Corrections prompt you to fix it yourself first",
+    "New words go into a review deck with audio"
+  ],
+  "tutor": {
+    "answerGate": "one-attempt",
+    "maxHintLevel": 2
+  }
+}

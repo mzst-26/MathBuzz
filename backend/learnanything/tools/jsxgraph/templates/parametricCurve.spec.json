@@ -1,0 +1,18 @@
+{
+ "kind": "parametric",
+ "x": {
+  "$param": "x"
+ },
+ "y": {
+  "$param": "y"
+ },
+ "tMin": {
+  "$param": "tMin"
+ },
+ "tMax": {
+  "$param": "tMax"
+ },
+ "window": {
+  "$param": "window"
+ }
+}

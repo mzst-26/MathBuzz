@@ -1,0 +1,11 @@
+{
+ "kind": "protein",
+ "protein": {
+  "$param": "protein"
+ },
+ "colour": "structure",
+ "spin": false,
+ "highlight": {
+  "$param": "residues"
+ }
+}

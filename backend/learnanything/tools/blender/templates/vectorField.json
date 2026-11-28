@@ -1,0 +1,70 @@
+{
+ "id": "vectorField",
+ "file": "vectorField.py",
+ "title": "Vector field",
+ "summary": "Arrows on a 3D grid showing a field: uniform, radial, curl, dipole-like or saddle.",
+ "use": "Fields in physics (electric, gravitational, flow), divergence and curl.",
+ "keywords": [
+  "vector field",
+  "field",
+  "arrows",
+  "flux",
+  "curl",
+  "divergence",
+  "electric field",
+  "flow",
+  "radial"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "glb"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "field": {
+    "type": "string",
+    "enum": [
+     "uniform",
+     "radial",
+     "curl",
+     "dipole",
+     "saddle"
+    ],
+    "default": "radial"
+   },
+   "gridN": {
+    "type": "integer",
+    "minimum": 3,
+    "maximum": 7,
+    "default": 5
+   },
+   "layers": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 3,
+    "default": 1
+   },
+   "scale": {
+    "type": "number",
+    "minimum": 0.2,
+    "maximum": 2,
+    "default": 1
+   },
+   "colourByStrength": {
+    "type": "boolean",
+    "default": true
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "field": "curl",
+  "gridN": 5,
+  "layers": 1,
+  "scale": 1,
+  "colourByStrength": true
+ }
+}

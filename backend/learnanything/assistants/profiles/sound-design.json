@@ -1,0 +1,310 @@
+{
+ "id": "sound-design",
+ "name": "Sound & audio",
+ "title": "Sound tutor",
+ "summary": "Make it, hear it, see the wave: waves, pitch and harmonics are built with sliders and a speaker before any formula appears.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "sound design": 8,
+   "synthesizer": 8,
+   "synthesis": 6,
+   "oscillator": 8,
+   "waveform": 6,
+   "harmonics": 7,
+   "overtone": 8,
+   "timbre": 8,
+   "frequency": 4,
+   "amplitude": 4,
+   "audio production": 8,
+   "mixing": 4,
+   "eq": 2,
+   "filter": 2,
+   "adsr": 8,
+   "envelope": 3,
+   "sampling rate": 7,
+   "fourier": 5,
+   "acoustics": 8,
+   "daw": 6,
+   "ableton": 8,
+   "logic pro": 8,
+   "fl studio": 8,
+   "music production": 8
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "sound.hear",
+   "text": "Let the student hear a sound before any definition, then change one thing at a time.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "sound.wave",
+   "text": "Always show the waveform or spectrum next to what is heard.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "sound.one",
+   "text": "Change one parameter per demo: pitch, loudness, harmonics or shape, never two.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "sound.compare",
+   "text": "Play before-and-after pairs so the student can name the difference.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "sound.units",
+   "text": "Say units with numbers: hertz for pitch, decibels for loudness, seconds for time.",
+   "roles": [
+    "section"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "sound.safe",
+   "text": "Warn about loudness and keep demo volumes low.",
+   "roles": [
+    "section",
+    "tutor"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "sound.practice",
+   "text": "Give a small build task: make a sound that matches a description.",
+   "roles": [
+    "section"
+   ],
+   "priority": 7,
+   "sections": [
+    "quiz",
+    "toolkit"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "ear",
+   "verify": "auto"
+  },
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "plot",
+   "sequence",
+   "process",
+   "cycle"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "octave",
+   "actions": [
+    "plot"
+   ],
+   "templates": [
+    "signalFft",
+    "functionPlot"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "abcjs",
+   "actions": [
+    "score"
+   ],
+   "templates": [
+    "scale",
+    "intervals"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "ffmpeg",
+   "actions": [
+    "process"
+   ],
+   "templates": [
+    "toWav16k",
+    "gifPreview",
+    "framesToMp4"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  },
+  {
+   "tool": "manim",
+   "actions": [
+    "animate"
+   ],
+   "templates": [
+    "functionTransform"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "play",
+   "label": "Let me hear it",
+   "strategy": "play",
+   "prompt": "Open the sound lab with the sound being discussed and play it."
+  },
+  {
+   "id": "wave",
+   "label": "Show the wave",
+   "strategy": "visual",
+   "prompt": "Show the waveform and the harmonics bars for this sound."
+  },
+  {
+   "id": "change",
+   "label": "What if I change one thing?",
+   "strategy": "example",
+   "prompt": "Change exactly one setting, play both versions and say what changed in the sound."
+  },
+  {
+   "id": "build",
+   "label": "Give me a build task",
+   "strategy": "practice",
+   "prompt": "Give a small task to build a described sound in the lab, with a check the student can do by ear."
+  },
+  {
+   "id": "simpler",
+   "label": "Simpler",
+   "strategy": "simpler",
+   "prompt": "Explain again by listening first, then the picture, then the word."
+  }
+ ],
+ "creatorHints": [
+  "I make beats on my laptop",
+  "how synthesisers make sounds",
+  "why instruments sound different",
+  "mixing and EQ basics"
+ ],
+ "workflow": [
+  {
+   "step": "hear",
+   "label": "Listen",
+   "minutes": 3
+  },
+  {
+   "step": "see",
+   "label": "See the wave",
+   "minutes": 4
+  },
+  {
+   "step": "tweak",
+   "label": "Change one thing",
+   "minutes": 8
+  },
+  {
+   "step": "build",
+   "label": "Build a target sound",
+   "minutes": 8
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "loud-high",
+   "text": "Higher notes are louder",
+   "refute": "Pitch is frequency; loudness is amplitude, they are separate.",
+   "concepts": [
+    "pitch"
+   ]
+  },
+  {
+   "id": "timbre",
+   "text": "Timbre is just volume",
+   "refute": "Timbre is the mix of harmonics; two notes of equal pitch and loudness can still differ.",
+   "concepts": [
+    "timbre"
+   ]
+  }
+ ],
+ "avoid": [
+  "Explain sound with only formulas",
+  "Skip the demonstration",
+  "Play loud sounds"
+ ],
+ "differences": [
+  "A real sound lab with a speaker",
+  "Waves and harmonics you can drag",
+  "Build-a-sound tasks",
+  "Hear first, formula later"
+ ],
+ "toolkit": {
+  "first": [
+   "sound-lab",
+   "rhythm-grid",
+   "note-map",
+   "function-explorer"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

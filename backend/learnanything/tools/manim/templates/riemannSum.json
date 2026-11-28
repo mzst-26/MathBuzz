@@ -1,0 +1,103 @@
+{
+ "id": "riemannSum",
+ "file": "riemannSum.py",
+ "title": "Integral as area",
+ "summary": "Rectangles under a curve get thinner until their total area meets the integral.",
+ "use": "Riemann sums and the definite integral as area.",
+ "keywords": [
+  "integral",
+  "area",
+  "riemann",
+  "rectangles",
+  "area under",
+  "sum",
+  "definite integral",
+  "approximation"
+ ],
+ "version": 1,
+ "outputs": [
+  "mp4"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "function": {
+    "type": "string",
+    "enum": [
+     "x^2",
+     "x^3",
+     "sin",
+     "cos",
+     "exp",
+     "ln",
+     "abs",
+     "sqrt"
+    ],
+    "default": "x^2"
+   },
+   "polynomial": {
+    "type": "array",
+    "items": {
+     "type": "number",
+     "minimum": -10,
+     "maximum": 10
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "a": {
+    "type": "number",
+    "minimum": -10,
+    "maximum": 10,
+    "default": 0
+   },
+   "b": {
+    "type": "number",
+    "minimum": -10,
+    "maximum": 10,
+    "default": 2
+   },
+   "nList": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    },
+    "minItems": 1,
+    "maxItems": 5,
+    "default": [
+     2,
+     4,
+     8,
+     32
+    ]
+   },
+   "method": {
+    "type": "string",
+    "enum": [
+     "left",
+     "right",
+     "center"
+    ],
+    "default": "left"
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "function": "x^2",
+  "polynomial": [],
+  "a": 0,
+  "b": 2,
+  "nList": [
+   2,
+   4,
+   8,
+   32
+  ],
+  "method": "left"
+ }
+}

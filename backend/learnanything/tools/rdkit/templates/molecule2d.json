@@ -1,0 +1,54 @@
+{
+ "id": "molecule2d",
+ "file": "molecule2d.py",
+ "title": "One molecule",
+ "summary": "A clean 2D drawing with formula, weight and atom count.",
+ "use": "Show a structure.",
+ "keywords": [
+  "draw",
+  "structure",
+  "molecule",
+  "skeletal",
+  "2d"
+ ],
+ "version": 1,
+ "outputs": [
+  "svg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "smiles": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9@+\\-\\[\\]\\(\\)=#%/\\\\.:*]{1,200}$"
+   },
+   "label": {
+    "type": "string",
+    "minLength": 0,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$",
+    "default": ""
+   },
+   "highlightAtoms": {
+    "type": "array",
+    "items": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 99
+    },
+    "minItems": 0,
+    "maxItems": 30,
+    "default": []
+   }
+  },
+  "required": [
+   "smiles"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "smiles": "CC(=O)O",
+  "label": "Ethanoic acid"
+ }
+}

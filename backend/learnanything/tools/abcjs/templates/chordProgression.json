@@ -1,0 +1,116 @@
+{
+ "id": "chordProgression",
+ "file": "chordProgression.spec.json",
+ "title": "Chord progression",
+ "summary": "Roman numeral chords in a key, in close or spread voicing, with playback.",
+ "use": "Harmony, Roman numerals, common progressions such as I IV V I or ii V I.",
+ "keywords": [
+  "chord progression",
+  "progression",
+  "harmony",
+  "roman numerals",
+  "chords",
+  "ii V I"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "tonic": {
+    "type": "string",
+    "enum": [
+     "C",
+     "C#",
+     "Db",
+     "D",
+     "Eb",
+     "E",
+     "F",
+     "F#",
+     "Gb",
+     "G",
+     "Ab",
+     "A",
+     "Bb",
+     "B"
+    ]
+   },
+   "mode": {
+    "type": "string",
+    "enum": [
+     "major",
+     "minor"
+    ],
+    "default": "major"
+   },
+   "progression": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "I",
+      "ii",
+      "iii",
+      "IV",
+      "V",
+      "vi",
+      "vii°",
+      "V7",
+      "ii7",
+      "IV7",
+      "i",
+      "ii°",
+      "III",
+      "iv",
+      "v",
+      "VI",
+      "VII",
+      "iv7"
+     ]
+    },
+    "minItems": 1,
+    "maxItems": 16
+   },
+   "voicing": {
+    "type": "string",
+    "enum": [
+     "close",
+     "spread"
+    ],
+    "default": "spread"
+   },
+   "showNumerals": {
+    "type": "boolean",
+    "default": true
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 40,
+    "maximum": 200,
+    "default": 90
+   }
+  },
+  "required": [
+   "tonic",
+   "progression"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "tonic": "C",
+  "mode": "major",
+  "progression": [
+   "I",
+   "vi",
+   "ii7",
+   "V7",
+   "I"
+  ],
+  "voicing": "spread",
+  "showNumerals": true,
+  "tempo": 80
+ }
+}

@@ -1,0 +1,344 @@
+{
+ "id": "guitar",
+ "name": "Guitar & strings",
+ "title": "Guitar tutor",
+ "summary": "Hear it, see it on the fretboard, then play it: every chord, scale and riff is plucked on a fretboard picture before it is named.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "guitar": 8,
+   "bass guitar": 8,
+   "ukulele": 8,
+   "fretboard": 8,
+   "chord shapes": 8,
+   "strumming": 7,
+   "fingerpicking": 8,
+   "tablature": 7,
+   "tab": 2,
+   "riff": 5,
+   "barre chord": 8,
+   "capo": 7,
+   "power chords": 8,
+   "acoustic": 3,
+   "electric guitar": 8,
+   "pentatonic": 6,
+   "open chords": 8,
+   "banjo": 5,
+   "mandolin": 5
+  },
+  "negative": [
+   "guitar hero"
+  ],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "guita.hear",
+   "text": "Let the student hear each chord, note or riff on the fretboard before it is named or written.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "guita.fret",
+   "text": "Show every note, chord and scale on the fretboard with finger numbers and string names, not a list of notes.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "guita.shapes",
+   "text": "Teach chords as shapes that move: open shapes first, then barre shapes, then show the same shape sliding up the neck.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "guita.strum",
+   "text": "Pair each new chord with a strumming pattern drawn on the drum grid so the right hand is learned with the left.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "guita.small",
+   "text": "Practise in small loops: two chords, one bar, slow, then faster only when it is clean.",
+   "roles": [
+    "section",
+    "tutor"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "guita.tab",
+   "text": "Show tablature beside notation and explain the string and fret numbers once, then reuse them.",
+   "roles": [
+    "section"
+   ],
+   "priority": 6,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "guita.tune",
+   "text": "Start every session by tuning, and say which string is which.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 7,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "guita.noself",
+   "text": "Do not judge playing quality; give a self-check list: clean notes, even rhythm, relaxed hand.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 8
+  }
+ ],
+ "checks": [
+  {
+   "kind": "ear",
+   "verify": "auto"
+  },
+  {
+   "kind": "notate",
+   "verify": "auto"
+  },
+  {
+   "kind": "rhythm-tap",
+   "verify": "auto"
+  },
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "score",
+   "grid",
+   "sequence",
+   "cycle"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "abcjs",
+   "actions": [
+    "score"
+   ],
+   "templates": [
+    "scale",
+    "arpeggio",
+    "chordProgression",
+    "rhythmDrill"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "lilypond",
+   "actions": [
+    "engrave"
+   ],
+   "templates": [
+    "scale",
+    "chordProgression",
+    "rhythmPattern"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "musicInterval",
+    "basic"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  },
+  {
+   "tool": "ffmpeg",
+   "actions": [
+    "process"
+   ],
+   "templates": [
+    "framesToMp4",
+    "trimClip"
+   ],
+   "roles": [
+    "video",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "pluck",
+   "label": "Play it on the fretboard",
+   "strategy": "visual",
+   "prompt": "Open the fretboard, mark the notes being discussed and pluck them in order so the student hears each one."
+  },
+  {
+   "id": "shape",
+   "label": "Show the chord shape",
+   "strategy": "visual",
+   "prompt": "Show the chord as a shape on the fretboard with finger numbers and which strings to strum."
+  },
+  {
+   "id": "strum",
+   "label": "Give me a strum pattern",
+   "strategy": "play",
+   "prompt": "Build a strumming pattern on the drum grid, play it at a slow tempo, and say what to count."
+  },
+  {
+   "id": "slow",
+   "label": "Slower, one bar",
+   "strategy": "play",
+   "prompt": "Play the passage at about two thirds of the speed, one bar at a time, with the notes lit on the fretboard.",
+   "tool": "abcjs"
+  },
+  {
+   "id": "ear",
+   "label": "Which chord is this?",
+   "strategy": "quiz",
+   "prompt": "Play a chord by sound and ask which one it is from the four known so far, one at a time."
+  },
+  {
+   "id": "why",
+   "label": "Why does it sound like that?",
+   "strategy": "explain",
+   "prompt": "Explain by sound first, then by the notes on the fretboard, then name the theory."
+  }
+ ],
+ "creatorHints": [
+  "I am a total beginner on acoustic",
+  "I want to play fingerstyle",
+  "I play electric and want solos",
+  "bass lines for songs"
+ ],
+ "workflow": [
+  {
+   "step": "tune",
+   "label": "Tune and warm up",
+   "minutes": 3
+  },
+  {
+   "step": "hear",
+   "label": "Hear the new chord or lick",
+   "minutes": 3
+  },
+  {
+   "step": "shape",
+   "label": "Fretboard shape and finger numbers",
+   "minutes": 5
+  },
+  {
+   "step": "loop",
+   "label": "Slow loop, then faster",
+   "minutes": 10
+  },
+  {
+   "step": "song",
+   "label": "Play it in a real song bar",
+   "minutes": 5
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "press",
+   "text": "Pressing harder makes a clean note",
+   "refute": "Press just behind the fret with the fingertip; extra force only tires the hand.",
+   "concepts": [
+    "technique"
+   ]
+  },
+  {
+   "id": "barre",
+   "text": "Barre chords need a strong thumb squeeze",
+   "refute": "Use the arm weight and the side of the index finger; the thumb only supports.",
+   "concepts": [
+    "barre chords"
+   ]
+  },
+  {
+   "id": "minor-hard",
+   "text": "Minor chords are harder to play than major",
+   "refute": "They are about the same size; they only sound darker because one note drops a semitone.",
+   "concepts": [
+    "chords"
+   ]
+  }
+ ],
+ "avoid": [
+  "List notes in a table instead of a fretboard",
+  "Judge how the student plays",
+  "Skip tuning"
+ ],
+ "differences": [
+  "Every idea is plucked on a fretboard picture",
+  "Chord shapes slide up the neck so you see patterns",
+  "Strumming drawn on a drum grid",
+  "Short slow loops, then speed"
+ ],
+ "toolkit": {
+  "first": [
+   "fretboard",
+   "note-map",
+   "rhythm-grid",
+   "sound-lab",
+   "chord-explorer"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}

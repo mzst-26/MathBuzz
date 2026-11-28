@@ -1,0 +1,45 @@
+{
+  "id": "bayes-update",
+  "title": "Updating a belief with Bayes rule",
+  "kind": "teach",
+  "heading": "Bayes rule turns a test result into an updated probability",
+  "focus": "prior, likelihood and posterior for a rare condition with an imperfect test",
+  "steps": [
+    "the prior is what you believed before",
+    "the test result updates the prior",
+    "the posterior can still be small"
+  ],
+  "concepts": [
+    {
+      "key": "bayes",
+      "name": "Bayes rule",
+      "summary": "Posterior is proportional to likelihood times prior."
+    }
+  ],
+  "passages": "[p. 7] bayes.pdf - Worked example\nA condition affects 1 in 100 people. A test finds it in 90 percent of people who have it and wrongly flags 9 percent of people who do not. Out of 1000 people, 10 have it and 9 of them test positive; of the 990 who do not, about 89 test positive. So a positive result means about 9 in 98 are really ill, roughly 9 percent.",
+  "wordsPerStep": 80,
+  "checks": {
+    "requiredFacts": [
+      [
+        "prior",
+        "before"
+      ],
+      [
+        "posterior",
+        "updated"
+      ],
+      "test"
+    ],
+    "checkKeys": [
+      [
+        "prior",
+        "before"
+      ],
+      [
+        "posterior",
+        "update",
+        "probab"
+      ]
+    ]
+  }
+}

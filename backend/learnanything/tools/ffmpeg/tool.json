@@ -1,0 +1,87 @@
+{
+  "id": "ffmpeg",
+  "name": "FFmpeg",
+  "licence": "GPL-3.0-or-later (the brew build)",
+  "homepage": "https://ffmpeg.org",
+  "summary": "turns frames and audio into an MP4, trims clips, makes GIF previews, posters and 16 kHz WAV for speech input",
+  "adds": "Video and audio export: pictures plus optional narration into an MP4, a trimmed clip, a short GIF preview, a poster frame and a 16 kHz mono WAV that whisper can read.",
+  "detect": {
+    "commands": [
+      {
+        "name": "ffmpeg",
+        "paths": [
+          "/opt/homebrew/bin/ffmpeg",
+          "/usr/local/bin/ffmpeg",
+          "/usr/bin/ffmpeg"
+        ],
+        "versionArgs": [
+          "-version"
+        ],
+        "pattern": "ffmpeg version ([0-9]+[.][0-9.]+)"
+      }
+    ],
+    "python": []
+  },
+  "install": {
+    "mac": "brew install ffmpeg",
+    "linux": "sudo apt install ffmpeg",
+    "notes": "Only file inputs are allowed, network and playlist protocols are switched off."
+  },
+  "cost": "medium",
+  "sandbox": "none",
+  "heavy": false,
+  "subjects": [
+    "all",
+    "video",
+    "languages"
+  ],
+  "keywords": [
+    "ffmpeg",
+    "video",
+    "mp4",
+    "audio",
+    "convert",
+    "trim",
+    "gif",
+    "frames",
+    "narration",
+    "wav"
+  ],
+  "outputs": [
+    "mp4",
+    "gif",
+    "wav",
+    "png"
+  ],
+  "actions": [
+    {
+      "id": "process",
+      "summary": "make or convert a video or audio file",
+      "keywords": [
+        "video",
+        "mp4",
+        "convert",
+        "trim",
+        "cut",
+        "gif",
+        "audio",
+        "wav",
+        "frames",
+        "narration"
+      ],
+      "outputs": [
+        "mp4",
+        "gif",
+        "wav",
+        "png"
+      ],
+      "templates": [
+        "framesToMp4",
+        "trimClip",
+        "toWav16k",
+        "gifPreview",
+        "posterFrame"
+      ]
+    }
+  ]
+}

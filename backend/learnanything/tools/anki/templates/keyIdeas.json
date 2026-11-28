@@ -1,0 +1,105 @@
+{
+ "id": "keyIdeas",
+ "file": "keyIdeas.py",
+ "title": "Key ideas of a section",
+ "summary": "Cards from the key ideas of one section, tagged with the section.",
+ "use": "Turn a section's key ideas into question cards. Write the question yourself; the answer is the idea.",
+ "keywords": [
+  "key ideas",
+  "section",
+  "summary",
+  "ideas",
+  "revise",
+  "recap"
+ ],
+ "version": 1,
+ "outputs": [
+  "apkg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "deckName": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "moduleId": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_-]{1,40}$"
+   },
+   "tags": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "sectionTitle": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 100,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "ideas": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "question": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "answer": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 500,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "example": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "question",
+      "answer"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 40
+   }
+  },
+  "required": [
+   "deckName",
+   "moduleId",
+   "sectionTitle",
+   "ideas"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "deckName": "Newton's laws",
+  "moduleId": "mech",
+  "tags": [],
+  "sectionTitle": "Newton's first law",
+  "ideas": [
+   {
+    "question": "What does Newton's first law say?",
+    "answer": "An object keeps its velocity unless a net force acts on it.",
+    "example": "A puck on ice keeps sliding."
+   }
+  ]
+ }
+}

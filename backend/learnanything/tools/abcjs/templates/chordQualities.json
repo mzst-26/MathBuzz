@@ -1,0 +1,88 @@
+{
+ "id": "chordQualities",
+ "file": "chordQualities.spec.json",
+ "title": "Chord qualities",
+ "summary": "Chords of several qualities on one root, labelled, played one by one.",
+ "use": "Hearing and seeing the difference between major, minor, diminished, augmented and seventh chords.",
+ "keywords": [
+  "chord quality",
+  "major chord",
+  "minor chord",
+  "diminished",
+  "augmented",
+  "seventh chord",
+  "triads"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "root": {
+    "type": "string",
+    "pattern": "^[A-G](##|bb|#|b)?[1-7]$"
+   },
+   "qualities": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "enum": [
+      "maj",
+      "min",
+      "dim",
+      "aug",
+      "dom7",
+      "maj7",
+      "min7",
+      "halfDim7",
+      "dim7"
+     ]
+    },
+    "minItems": 1,
+    "maxItems": 9
+   },
+   "hideNames": {
+    "type": "boolean",
+    "default": false
+   },
+   "clef": {
+    "type": "string",
+    "enum": [
+     "treble",
+     "bass",
+     "alto",
+     "tenor"
+    ],
+    "default": "treble"
+   },
+   "tempo": {
+    "type": "integer",
+    "minimum": 40,
+    "maximum": 200,
+    "default": 90
+   }
+  },
+  "required": [
+   "root",
+   "qualities"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "root": "C4",
+  "qualities": [
+   "maj",
+   "min",
+   "dim",
+   "aug",
+   "dom7",
+   "maj7",
+   "min7"
+  ],
+  "hideNames": false,
+  "clef": "treble",
+  "tempo": 70
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "id": "knnBoundary",
+ "file": "knnBoundary.m",
+ "title": "k nearest neighbours",
+ "summary": "The decision regions of k nearest neighbours written out by hand on synthetic data.",
+ "use": "How k changes the boundary of a k-NN classifier.",
+ "keywords": [
+  "knn",
+  "k nearest neighbours",
+  "nearest neighbor",
+  "decision boundary",
+  "classifier",
+  "classification"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "dataset": {
+    "type": "string",
+    "enum": [
+     "twoBlobs",
+     "threeBlobs",
+     "elongated",
+     "moons"
+    ],
+    "default": "twoBlobs"
+   },
+   "n": {
+    "type": "integer",
+    "minimum": 10,
+    "maximum": 200,
+    "default": 60
+   },
+   "k": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 25,
+    "default": 5
+   },
+   "seed": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 99999,
+    "default": 1
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "dataset": "moons",
+  "n": 60,
+  "k": 5,
+  "seed": 1
+ }
+}

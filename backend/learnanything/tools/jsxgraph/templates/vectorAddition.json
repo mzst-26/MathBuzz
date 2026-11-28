@@ -1,0 +1,89 @@
+{
+ "id": "vectorAddition",
+ "file": "vectorAddition.spec.json",
+ "title": "Vector addition",
+ "summary": "Two draggable vectors, their sum (tip to tail) and optionally their difference.",
+ "use": "Vectors in mechanics and maths: resultant, components, parallelogram rule.",
+ "keywords": [
+  "vector",
+  "vectors",
+  "resultant",
+  "addition",
+  "components",
+  "parallelogram"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "a": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100
+     },
+     "y": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100
+     }
+    },
+    "required": [
+     "x",
+     "y"
+    ],
+    "additionalProperties": false
+   },
+   "b": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100
+     },
+     "y": {
+      "type": "number",
+      "minimum": -100,
+      "maximum": 100
+     }
+    },
+    "required": [
+     "x",
+     "y"
+    ],
+    "additionalProperties": false
+   },
+   "showDifference": {
+    "type": "boolean",
+    "default": false
+   },
+   "showComponents": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [
+   "a",
+   "b"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "a": {
+   "x": 3,
+   "y": 1
+  },
+  "b": {
+   "x": 1,
+   "y": 3
+  },
+  "showDifference": false,
+  "showComponents": true
+ }
+}

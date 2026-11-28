@@ -1,0 +1,46 @@
+{
+ "id": "capitalCities",
+ "file": "capitalCities.spec.json",
+ "title": "Capital cities",
+ "summary": "The capital cities of a continent as markers, names optionally hidden.",
+ "use": "Learning capitals, with names hidden for a quiz.",
+ "keywords": [
+  "capital",
+  "capitals",
+  "capital cities",
+  "cities"
+ ],
+ "version": 1,
+ "outputs": [
+  "interactive"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "continent": {
+    "type": "string",
+    "enum": [
+     "Africa",
+     "Asia",
+     "Europe",
+     "North America",
+     "Oceania",
+     "South America",
+     "World"
+    ]
+   },
+   "hideNames": {
+    "type": "boolean",
+    "default": false
+   }
+  },
+  "required": [
+   "continent"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "continent": "Europe",
+  "hideNames": false
+ }
+}

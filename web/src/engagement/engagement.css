@@ -1,0 +1,44 @@
+/* Engagement Centre. Study Hub tokens only (hub.css), so presets and dark mode follow. */
+.eg{max-width:1100px;margin:0 auto;padding:16px 14px 40px;font-family:var(--f-ui)}
+.eg h2{margin:0 0 8px}
+.eg-h{margin:24px 0 6px;font-size:1.1rem}
+.eg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:10px 0}
+.eg-card{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg2);min-width:0}
+.eg-card h3{margin:0 0 6px;font-size:1rem}
+.eg-card h4{margin:12px 0 4px;font-size:.9375rem}
+.eg-list{list-style:none;margin:0;padding:0}
+.eg-list li{padding:6px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.eg-list li:first-child{border-top:0}
+.eg-why{flex-basis:100%}
+.eg-tag{display:inline-block;padding:0 8px;border-radius:999px;font-size:.75rem;border:1px solid var(--line2);color:var(--mute);white-space:nowrap}
+.eg-tag[data-evidence=demonstrated]{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 50%,var(--line2))}
+button.eg-link{all:unset;color:var(--blue);text-decoration:underline;text-underline-offset:.16em;cursor:pointer;font-size:.875rem}
+button.eg-link:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:var(--focus-off);border-radius:3px}
+.eg-fix{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.eg-row{margin:8px 0 4px}
+.eg-time{margin:0;padding-left:0;list-style:none}
+.eg-time li{padding:3px 0;border-top:1px solid var(--line)}
+.eg-confirm{margin:10px 0;padding:10px 12px;border:1px solid var(--red);border-radius:8px;background:color-mix(in srgb,var(--red) 8%,var(--bg))}
+button.eg-danger{border-color:var(--red);color:var(--red)}
+.eg-error{color:var(--red)}
+
+/* coach: one thing to do now, the week of study, everything else folded below */
+.eg-coach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;margin:0 0 16px;font-family:var(--f-ui)}
+.eg-now{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:14px;background:var(--cwbg);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line))}
+.eg-now h3{margin:0;font-size:1.25rem}
+.eg-now p{margin:0;color:var(--mute);font-size:0.875rem}
+.eg-now .pri{align-self:flex-start;margin-top:auto}
+.eg-k{font-size:0.75rem!important;font-weight:600;color:var(--blue)!important}
+.eg-week{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.eg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.eg-stats b{display:block;font-size:1.5rem;font-weight:650;font-variant-numeric:tabular-nums}
+.eg-stats span{font-size:0.75rem;color:var(--mute)}
+.eg-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:84px;align-items:end}
+.eg-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.eg-bar i{display:block;width:100%;max-width:26px;border-radius:5px 5px 2px 2px;background:var(--line2)}
+.eg-bar i[data-f=good]{background:var(--green)}.eg-bar i[data-f=ok]{background:var(--accent)}.eg-bar i[data-f=low]{background:var(--red)}.eg-bar i[data-f=short]{background:var(--edge)}
+.eg-bar small{font-size:0.6875rem;color:var(--mute)}
+.eg-warn{margin:10px 0 0;font-size:0.8125rem;color:var(--red)}
+.eg-more{margin-top:4px}
+.eg>h2:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.eg-coach{grid-template-columns:minmax(0,1fr)}}

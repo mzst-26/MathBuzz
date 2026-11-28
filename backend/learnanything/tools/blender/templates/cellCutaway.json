@@ -1,0 +1,59 @@
+{
+ "id": "cellCutaway",
+ "file": "cellCutaway.py",
+ "title": "Cell cutaway",
+ "summary": "A simple animal or plant cell with a quarter cut away to show labelled organelles (a teaching model, not to scale).",
+ "use": "Cell structure: nucleus, mitochondria, vacuole, chloroplasts, cell wall.",
+ "keywords": [
+  "cell",
+  "organelle",
+  "nucleus",
+  "mitochondria",
+  "chloroplast",
+  "vacuole",
+  "membrane",
+  "cell wall",
+  "biology",
+  "cutaway"
+ ],
+ "version": 1,
+ "outputs": [
+  "png",
+  "glb"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "cellType": {
+    "type": "string",
+    "enum": [
+     "animal",
+     "plant"
+    ],
+    "default": "animal"
+   },
+   "labels": {
+    "type": "boolean",
+    "default": true
+   },
+   "highlight": {
+    "type": "string",
+    "enum": [
+     "none",
+     "nucleus",
+     "mitochondria",
+     "vacuole",
+     "chloroplast"
+    ],
+    "default": "none"
+   }
+  },
+  "required": [],
+  "additionalProperties": false
+ },
+ "example": {
+  "cellType": "plant",
+  "labels": true,
+  "highlight": "nucleus"
+ }
+}

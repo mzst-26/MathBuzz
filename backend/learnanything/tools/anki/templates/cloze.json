@@ -1,0 +1,89 @@
+{
+ "id": "cloze",
+ "file": "cloze.py",
+ "title": "Fill in the gap",
+ "summary": "Sentences with hidden answers, one card per gap.",
+ "use": "A key sentence where one to three words are the point. Mark answers as [[answer]] or [[answer::hint]].",
+ "keywords": [
+  "cloze",
+  "gap",
+  "fill",
+  "blank",
+  "missing word",
+  "sentence"
+ ],
+ "version": 1,
+ "outputs": [
+  "apkg",
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "deckName": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 60,
+    "pattern": "^[^\\\\\"<>{}#$`|\\u0000-\\u001f]*$"
+   },
+   "moduleId": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_-]{1,40}$"
+   },
+   "tags": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,30}$"
+    },
+    "minItems": 0,
+    "maxItems": 5,
+    "default": []
+   },
+   "cards": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 500,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"
+      },
+      "extra": {
+       "type": "string",
+       "minLength": 0,
+       "maxLength": 300,
+       "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$",
+       "default": ""
+      }
+     },
+     "required": [
+      "text"
+     ],
+     "additionalProperties": false
+    },
+    "minItems": 1,
+    "maxItems": 200
+   }
+  },
+  "required": [
+   "deckName",
+   "moduleId",
+   "cards"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "deckName": "Photosynthesis",
+  "moduleId": "photo",
+  "tags": [],
+  "cards": [
+   {
+    "text": "Plants make [[glucose::a sugar]] from carbon dioxide and [[water]] using light.",
+    "extra": "Happens in the chloroplast."
+   }
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "seriesExpand",
+ "file": "seriesExpand.py",
+ "title": "Taylor series",
+ "summary": "The Taylor (or Maclaurin) polynomial of a function around a point, plotted against the function.",
+ "use": "Approximate a function by a polynomial; see how more terms fit better.",
+ "keywords": [
+  "taylor",
+  "maclaurin",
+  "series",
+  "expansion",
+  "approximation",
+  "polynomial approximation",
+  "power series"
+ ],
+ "version": 1,
+ "outputs": [
+  "json",
+  "svg"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "expression": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "variable": {
+    "type": "string",
+    "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$",
+    "default": "x"
+   },
+   "point": {
+    "type": "number",
+    "minimum": -100,
+    "maximum": 100,
+    "default": 0
+   },
+   "order": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 10,
+    "default": 4
+   }
+  },
+  "required": [
+   "expression"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "expression": "cos(x)",
+  "variable": "x",
+  "point": 0,
+  "order": 6
+ }
+}

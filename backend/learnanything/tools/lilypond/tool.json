@@ -1,0 +1,85 @@
+{
+  "id": "lilypond",
+  "name": "LilyPond",
+  "licence": "GPL-3.0-or-later",
+  "homepage": "https://lilypond.org",
+  "summary": "engraves music notation as SVG with a MIDI file: scales, chords, rhythms, melodies and cadences",
+  "adds": "Print quality notation from fixed templates: scales in 8 modes, chord progressions with roman numerals, rhythm patterns checked bar by bar, a melody from note tokens and the four cadences, each with a MIDI file to hear it.",
+  "detect": {
+    "commands": [
+      {
+        "name": "lilypond",
+        "paths": [
+          "/opt/homebrew/bin/lilypond",
+          "/usr/local/bin/lilypond",
+          "/usr/bin/lilypond"
+        ],
+        "versionArgs": [
+          "--version"
+        ],
+        "pattern": "LilyPond ([0-9]+[.][0-9.]+)"
+      }
+    ],
+    "python": []
+  },
+  "install": {
+    "mac": "brew install lilypond",
+    "linux": "sudo apt install lilypond",
+    "notes": "LilyPond runs only inside the OS sandbox because its Scheme language can run shell commands."
+  },
+  "cost": "medium",
+  "sandbox": "required",
+  "heavy": false,
+  "subjects": [
+    "music",
+    "harmony",
+    "theory"
+  ],
+  "keywords": [
+    "music",
+    "notation",
+    "score",
+    "scale",
+    "chord",
+    "rhythm",
+    "melody",
+    "cadence",
+    "staff",
+    "lilypond",
+    "midi"
+  ],
+  "outputs": [
+    "svg",
+    "mid",
+    "ly"
+  ],
+  "actions": [
+    {
+      "id": "engrave",
+      "summary": "engrave a score and make a MIDI file",
+      "keywords": [
+        "engrave",
+        "notation",
+        "score",
+        "staff",
+        "play",
+        "scale",
+        "chord",
+        "rhythm",
+        "melody",
+        "cadence"
+      ],
+      "outputs": [
+        "svg",
+        "mid"
+      ],
+      "templates": [
+        "scale",
+        "chordProgression",
+        "rhythmPattern",
+        "melodyFromNotes",
+        "cadences"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "simplifyForms",
+ "file": "simplifyForms.py",
+ "title": "Simplify, expand or factor",
+ "summary": "Rewrites an expression: simplify, expand, factor, partial fractions, cancel or trig simplify.",
+ "use": "Show an equivalent form of an expression.",
+ "keywords": [
+  "simplify",
+  "expand",
+  "factor",
+  "factorise",
+  "partial fractions",
+  "cancel",
+  "rewrite",
+  "form",
+  "trig identity"
+ ],
+ "version": 1,
+ "outputs": [
+  "json"
+ ],
+ "schema": {
+  "type": "object",
+  "properties": {
+   "expression": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "form": {
+    "type": "string",
+    "enum": [
+     "simplify",
+     "expand",
+     "factor",
+     "partialFractions",
+     "cancel",
+     "trigSimplify"
+    ],
+    "default": "simplify"
+   },
+   "variables": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[A-Za-z][A-Za-z0-9]{0,10}$"
+    },
+    "minItems": 0,
+    "maxItems": 6,
+    "default": []
+   }
+  },
+  "required": [
+   "expression"
+  ],
+  "additionalProperties": false
+ },
+ "example": {
+  "expression": "x^2 - 9",
+  "form": "factor",
+  "variables": []
+ }
+}

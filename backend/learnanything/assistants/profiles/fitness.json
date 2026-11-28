@@ -1,0 +1,310 @@
+{
+ "id": "fitness",
+ "name": "Fitness & movement",
+ "title": "Fitness tutor",
+ "summary": "See the movement: muscles and joints are pictured in action, form is shown step by step, and progress is planned in small loops.",
+ "kind": "subject",
+ "version": 1,
+ "detect": {
+  "keywords": {
+   "fitness": 8,
+   "strength training": 8,
+   "workout": 7,
+   "exercise": 4,
+   "running": 4,
+   "mobility": 6,
+   "cardio": 6,
+   "hypertrophy": 8,
+   "weightlifting": 8,
+   "yoga": 6,
+   "stretching": 6,
+   "warm up": 4,
+   "training plan": 8,
+   "calisthenics": 8,
+   "sports science": 8,
+   "biomechanics": 8,
+   "marathon": 6,
+   "squat": 7
+  },
+  "negative": [],
+  "minScore": 7
+ },
+ "teaching": [
+  {
+   "id": "fitne.see",
+   "text": "Show every movement as a step picture with the muscles involved.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 1,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "fitne.form",
+   "text": "Teach form first with three cues, then load.",
+   "roles": [
+    "section"
+   ],
+   "priority": 2,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "fitne.plan",
+   "text": "Plan in small progressive steps and a rest day, and say why.",
+   "roles": [
+    "section"
+   ],
+   "priority": 3,
+   "sections": [
+    "teach"
+   ]
+  },
+  {
+   "id": "fitne.measure",
+   "text": "Use simple measures: reps, time, effort out of ten.",
+   "roles": [
+    "section"
+   ],
+   "priority": 4,
+   "sections": [
+    "teach",
+    "quiz"
+   ]
+  },
+  {
+   "id": "fitne.why",
+   "text": "Link each move to the body part with an anatomy picture.",
+   "roles": [
+    "section",
+    "improver"
+   ],
+   "priority": 5,
+   "sections": [
+    "teach",
+    "toolkit"
+   ]
+  },
+  {
+   "id": "fitne.noadvice",
+   "text": "Do not give medical or injury advice; point to a clinician for pain.",
+   "roles": [
+    "tutor"
+   ],
+   "priority": 6
+  },
+  {
+   "id": "fitne.safe",
+   "text": "State a safety cue for every exercise.",
+   "roles": [
+    "section",
+    "tutor"
+   ],
+   "priority": 7,
+   "sections": [
+    "teach"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "kind": "mcq",
+   "verify": "auto"
+  },
+  {
+   "kind": "order",
+   "verify": "auto"
+  },
+  {
+   "kind": "label",
+   "verify": "auto"
+  },
+  {
+   "kind": "short",
+   "verify": "auto"
+  },
+  {
+   "kind": "numeric",
+   "verify": "auto"
+  }
+ ],
+ "visuals": {
+  "kinds": [
+   "scene",
+   "sequence",
+   "process",
+   "cycle"
+  ],
+  "recipes": [
+   "cycle",
+   "pipeline"
+  ]
+ },
+ "tools": [
+  {
+   "tool": "graphviz",
+   "actions": [
+    "draw"
+   ],
+   "templates": [
+    "flowchart",
+    "causeEffect"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "mermaid",
+   "actions": [
+    "diagram"
+   ],
+   "templates": [
+    "timeline",
+    "gantt"
+   ],
+   "roles": []
+  },
+  {
+   "tool": "pandoc",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "handout"
+   ],
+   "roles": [
+    "creator"
+   ]
+  },
+  {
+   "tool": "anki",
+   "actions": [
+    "export"
+   ],
+   "templates": [
+    "basic"
+   ],
+   "roles": [
+    "tutor",
+    "creator"
+   ]
+  }
+ ],
+ "tutorQuickActions": [
+  {
+   "id": "move",
+   "label": "Show the movement",
+   "strategy": "visual",
+   "prompt": "Show the movement as steps with the muscles involved."
+  },
+  {
+   "id": "why",
+   "label": "Which muscles?",
+   "strategy": "visual",
+   "prompt": "Open the anatomy picture and highlight the muscles."
+  },
+  {
+   "id": "plan",
+   "label": "Plan my week",
+   "strategy": "plan",
+   "prompt": "Plan a simple progressive week with a rest day."
+  },
+  {
+   "id": "form",
+   "label": "Form cues",
+   "strategy": "explain",
+   "prompt": "Give three form cues for this move and one common error."
+  },
+  {
+   "id": "safe",
+   "label": "Is that safe?",
+   "strategy": "check",
+   "prompt": "Say the safety cue and when to stop."
+  }
+ ],
+ "creatorHints": [
+  "beginner strength",
+  "couch to 5k",
+  "mobility routine",
+  "bodyweight training"
+ ],
+ "workflow": [
+  {
+   "step": "see",
+   "label": "See the move",
+   "minutes": 3
+  },
+  {
+   "step": "cue",
+   "label": "Form cues",
+   "minutes": 3
+  },
+  {
+   "step": "do",
+   "label": "Do the set",
+   "minutes": 10
+  },
+  {
+   "step": "note",
+   "label": "Note effort and plan",
+   "minutes": 3
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "spot",
+   "text": "You can burn fat from one area",
+   "refute": "Fat loss happens across the body.",
+   "concepts": [
+    "fat"
+   ]
+  },
+  {
+   "id": "sore",
+   "text": "No pain, no gain",
+   "refute": "Sharp pain is a stop sign.",
+   "concepts": [
+    "training"
+   ]
+  },
+  {
+   "id": "bulk",
+   "text": "Lifting makes women bulky",
+   "refute": "Muscle gain is slow and shaped by training and diet.",
+   "concepts": [
+    "strength"
+   ]
+  }
+ ],
+ "avoid": [
+  "Give medical or injury advice",
+  "Skip safety",
+  "Plans without rest"
+ ],
+ "differences": [
+  "Movement as picture steps",
+  "Muscles shown in action",
+  "Safety cue every move",
+  "Progress in small loops"
+ ],
+ "toolkit": {
+  "first": [
+   "anatomy",
+   "sketch-scene",
+   "labelled-image",
+   "process-stepper"
+  ],
+  "avoid": [
+   "table",
+   "cards"
+  ]
+ },
+ "tutor": {
+  "answerGate": "two-attempts",
+  "maxHintLevel": 3
+ }
+}
