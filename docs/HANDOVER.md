@@ -46,3 +46,16 @@ start.cmd          # Windows (start.ps1 untested: no PowerShell on the build mac
 - Manim clips exist for 3 lessons only (straight lines, quadratics, fractions); re-render with tools/manim/render.sh.
 - Study session summary is shown, not saved (no MathBuzz endpoint for it).
 - The leak check flags numbers that appear inside formulas echoed from the question (false positives).
+
+## Update 16:15 — one platform with maths specialists
+- `/` is one home: "What do you want to learn?" (Learn Anything module pipeline, maths only; non-maths topics are
+  refused) and a module grid with **Maths fundamentals** first (13 built-in units: idea, interactive 2D/3D widget,
+  worked example, SymPy-graded check; progress from BKT). The placement check is optional.
+- Generated modules: AI popup recommends missing fundamentals; an expandable **Specialists** panel shows which maths
+  specialist did each part. Picker lists only maths specialists, marked fine-tuned / not trained.
+- Six specialist models trained on this Mac (`mathbuzz-tiny-{linear-algebra,calculus,statistics,algebra,trigonometry,geometry}`,
+  Qwen3-0.6B LoRA, ~400 MB, ~20–30 s training). They handle tutor and summary roles; outlines and sections use the
+  default model. None meets the "good" bar yet (10–25 training examples each; validity 33–100% on 2–5 held-out
+  prompts; 1.0–1.7× faster than qwen3:1.7b). See docs/MATHBUZZ_TINY_MODELS.md. More teacher data is the next step.
+- `./start` installs Python (uv), Node if needed, Ollama, the hint model and all 11 maths tools automatically;
+  non-maths tools are dropped. Windows/Linux paths reviewed, not run.
