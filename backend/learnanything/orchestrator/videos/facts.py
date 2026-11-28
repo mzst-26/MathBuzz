@@ -1,6 +1,7 @@
 #what a video may say, the content as the planner reads it with its numbers, symbols and the page questions
 import json
 
+from ..recipe_fit import mathsOnly
 from ..video_facts import allText
 from ..video_facts import contentUnits
 from ..video_facts import factText
@@ -61,7 +62,8 @@ class Facts:
             kinds = set()
             for u in factUnits:
                 kinds.add(u.get("kind", ""))
-            self.recipesOk = rec.allowed(factText(self.lead, factUnits, self.title), sorted(kinds))
+            #maths videos show the maths (graphs, equations, sums), never icon or box scenes
+            self.recipesOk = mathsOnly(rec.allowed(factText(self.lead, factUnits, self.title), sorted(kinds)))
         return self.recipesOk
 
     def steps(self):

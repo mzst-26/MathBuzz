@@ -123,6 +123,30 @@ def precondition(recipeId, text, feats=None):
     return False
 
 
+#recipes that draw the maths itself: graphs that move, 3d surfaces, equations built part by part, worked sums and
+#tables; MathBuzz videos use only these, never the story, icon and box recipes
+mathsRecipes = ["curve-walk", "line-fit", "bell-curve", "gradient-descent", "descent-3d", "pca-3d", "equation-parts",
+                "formula-callouts", "words-to-symbols", "worked-calc", "weighted-sum", "running-mean",
+                "count-to-prob", "bayes-update", "table-read"]
+#offered when the content passes no maths precondition, the model fills them from the page
+mathsDefaults = ["curve-walk", "equation-parts", "formula-callouts"]
+
+
+#only the maths recipes of a list, in its order, with the defaults when none are left
+def mathsOnly(ids):
+    out = []
+    for rid in ids:
+        if rid in mathsRecipes:
+            out.append(rid)
+    if out:
+        return out
+    known = recipeIds()
+    for rid in mathsDefaults:
+        if rid in known:
+            out.append(rid)
+    return out
+
+
 #the recipes whose preconditions hold for this content, in catalogue order
 def allowedRecipes(text, kinds=()):
     feats = contentFeatures(text, kinds)
