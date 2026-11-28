@@ -46,7 +46,7 @@ function useView3D(box: [[number, number], [number, number], [number, number]], 
         const el = host.current;
         const c = { line: css(el, "--line2", "#888"), ink: css(el, "--ink", "#222"), blue: css(el, "--blue", "#a3492a"), teal: css(el, "--teal", "#2c6b63"), warm: css(el, "--warm", "#b8860b") };
         const b = J.JSXGraph.initBoard(id.current, { boundingbox: [-8, 8, 8, -8], axis: false, showCopyright: false, showNavigation: false, pan: { enabled: false }, zoom: { enabled: false } });
-        const view = b.create("view3d", [opts.pos ?? [[-6, -6], [12, 12]], box], {
+        const view = b.create("view3d", [...(opts.pos ?? [[-6, -6], [12, 12]]), box], {
           trackball: { enabled: true }, projection: "parallel",
           axesPosition: "center", xAxis: { strokeColor: c.line }, yAxis: { strokeColor: c.line }, zAxis: { strokeColor: c.line },
           xPlaneRear: { visible: false }, yPlaneRear: { visible: false }, zPlaneRear: { fillColor: c.line, fillOpacity: 0.08 },
