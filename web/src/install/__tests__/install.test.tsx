@@ -4,7 +4,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { installApi, sizeText, type InstallCatalogue, type InstallEntry, type InstallJob } from "../api";
 import { InstallButton } from "../InstallButton";
-import { InstallsPage, groupEntries, starterRemaining } from "../InstallsPage";
+import { HardwareCard, InstallsPage, groupEntries, starterRemaining } from "../InstallsPage";
 import { buttonView, followJob } from "../installView";
 
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -136,5 +136,12 @@ describe("the button in the browser", () => {
     expect(box.textContent).toContain("Unknown component");
     expect(box.textContent).toContain("Retry");
     root.unmount();
+  });
+
+  it("shows this computer", () => {
+    const hw = { gpu: "metal" as const, gpuName: "Apple M1 Max", vramGb: 64, cpuCores: 10, ramGb: 64, ollama: [{ name: "m", gpuPercent: 100 }] };
+    const html = renderToString(<HardwareCard hw={hw} />).replace(/<!-- -->/g, "");
+    expect(html).toContain("Apple M1 Max");
+    expect(html).toContain("AI runs on GPU (100% of model in GPU memory)");
   });
 });
