@@ -209,17 +209,18 @@ class ToolRouter:
             ranked.append(item[2])
         return ranked
 
-    #the json schema the model fills, exact for one template, else template plus params checked after
+    #the json schema the model fills, exact for every template: one branch per card, so the grammar of a small
+    #model can only write the params of the template it picked, never unknown keys or values out of range
     def planSchema(self, cards):
-        if len(cards) == 1:
-            card = cards[0]
+        branches = []
+        for card in cards:
             properties = {"template": {"type": "string", "const": card["id"]}, "params": card["schema"]}
+            branches.append({"type": "object", "properties": properties, "required": ["template", "params"]})
+        if len(branches) == 1:
+            out = branches[0]
         else:
-            ids = []
-            for card in cards:
-                ids.append(card["id"])
-            properties = {"template": {"type": "string", "enum": ids}, "params": {"type": "object"}}
-        return {"title": "ToolParams", "type": "object", "properties": properties, "required": ["template", "params"]}
+            out = {"type": "object", "anyOf": branches}
+        return dict(out, title="ToolParams")
 
     #fill the params of one tool action for a request, one model call with one repair round
     async def planCall(self, toolId, actionId, request, context=None):

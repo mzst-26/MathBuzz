@@ -28,6 +28,9 @@ def pickReply(request):
 #the example params of the first offered template, read from the guide in the prompt
 def paramsReply(request):
     schema = request["schema"] or {}
+    #several templates come as one schema branch each
+    if schema.get("anyOf"):
+        schema = schema["anyOf"][0]
     template = schema.get("properties", {}).get("template", {})
     templateId = template.get("const")
     if templateId is None:
