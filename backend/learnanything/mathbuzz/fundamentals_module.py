@@ -97,7 +97,7 @@ def ensure(db):
             prof = json.loads(row["profile_json"]) or {}
         except ValueError:
             prof = {}
-    prof.update({"module": True, "builtin": True, "level": "beginner", "subtitle": "Twelve skills, in order",
+    prof.update({"module": True, "builtin": True, "level": "beginner", "subtitle": f"{len(skills)} skills, in order, from zero",
                  "lead": "The maths that later topics lean on: arithmetic up to exponentials. Each unit has the idea, "
                          "a widget to play with, a worked example and a short check.",
                  "build": {"state": "ready", "error": ""}})
