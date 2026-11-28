@@ -133,8 +133,36 @@ def fallbackSlots(rec, u, sc, facts):
         return tableScene(rec, u)
     if k == "eq":
         return equationScene(rec, u)
-    #worked examples and steps would only make icon cards, maths videos skip them
+    #a step or worked example becomes a graph a marker walks along while the sentences of the page are read
+    if k in ("step", "work"):
+        return graphScene(rec, u, sc)
     return None
+
+
+#the curve shape that fits the words of a step, a straight line when nothing else fits
+curveWords = [("u-shape", r"quadratic|parabola|squared|x\^2|x²"), ("growth", r"exponential|grow|compound|double"),
+              ("decay", r"decay|halv|shrink|falls? off"), ("gaussian", r"normal|bell|standard deviation|spread"),
+              ("sigmoid", r"sigmoid|logistic|probabilit"), ("log", r"logarithm|\blog\b|\bln\b")]
+stopPlaces = ["left", "middle", "right"]
+
+
+#a graph scene from one unit: the curve its words suggest, one stop per sentence of the page text
+def graphScene(rec, u, sc):
+    ss = sentencesOf(rec, u.get("say") or "") or sentencesOf(rec, u.get("text") or "")
+    if len(ss) < 2:
+        return None
+    low = str(u.get("text") or "").lower()
+    curve = "line"
+    for name, pattern in curveWords:
+        if re.search(pattern, low):
+            curve = name
+            break
+    stops = []
+    for i in range(min(3, len(ss) - 1)):
+        stops.append({"at": stopPlaces[i], "say": ss[i + 1]})
+    name = clip(re.sub(r"[:;]", "", str(sc.get("title") or u.get("title") or "The rule")), 18).rstrip("…").strip()
+    return "curve-walk", {"curve": curve, "xlabel": "x", "ylabel": "y", "name": name or "The rule", "stops": stops,
+                          "say_intro": ss[0]}
 
 
 #the steps with text, in order

@@ -178,13 +178,7 @@ class PlanBuilder:
             last = self.scenes[-1]["recipe"]
         if recipe == "key-point":
             recipe = self.general()
-            #a maths plan never repeats a recipe in a row, the next offered one is used instead
-            if recipe == last and recipe != "key-point":
-                for other in self.enum:
-                    if other != last:
-                        recipe = other
-                        break
-        if self.has(recipe) and (last is None or last != recipe or recipe == "key-point"):
+        if self.has(recipe) and (last is None or last != recipe or recipe == self.general()):
             self.scenes.append({"title": title, "move": move, "recipe": recipe, "idea": idea, "uses": uses})
 
 
@@ -281,12 +275,7 @@ def makePlan(user, schema, bad=False):
                     firstSentence(st, "The next idea."), [st["uid"]])
     fillerTitles = ["The big picture", "Why it matters", "Putting it together"]
     while len(scenes) < lo:
-        filler = builder.general()
-        if scenes and filler != "key-point":
-            filler = builder.enum[len(scenes) % len(builder.enum)]
-            if filler == scenes[-1]["recipe"]:
-                filler = builder.enum[(len(scenes) + 1) % len(builder.enum)]
-        scenes.append({"title": fillerTitles[len(scenes) % 3], "move": "summary", "recipe": filler,
+        scenes.append({"title": fillerTitles[len(scenes) % 3], "move": "summary", "recipe": builder.general(),
                        "idea": f"How {topic.lower()} fits together.", "uses": []})
     while len(scenes) > hi:
         drop = scenes[-1]
@@ -300,6 +289,7 @@ def makePlan(user, schema, bad=False):
             scenes = list(reversed(scenes))
         else:
             scenes = [scenes[0]] + list(reversed(scenes[1:]))
+    #a maths plan has no key-point to repeat, so repeats in a row take other offered recipes
     spreadRecipes(scenes, builder.enum)
     seen = set()
     for s in scenes:

@@ -133,6 +133,9 @@ async def makeVideoScene(ctx, rec, facts, plan, i, note="", previous=None, used=
                 return modelResult(ctx, rid, f, tries, started)
             review = {"notes": verdict["notes"], "slots": f.slots}
     for frid, slots in fallbackCandidates(rec, facts, sc):
+        #a fix edit must draw the flagged scene differently, never the same page fallback again
+        if isinstance(previous, dict) and previous.get("recipe") == frid and previous.get("slots") == slots:
+            continue
         why, f = sceneIssues(rec, facts, frid, slots)
         nar = " ".join(f.says)
         if why or nar in used:
