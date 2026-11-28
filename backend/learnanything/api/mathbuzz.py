@@ -1,0 +1,161 @@
+#mathbuzz routes, adaptive diagnostic, learning path, graded quizzes and hints
+import asyncio
+
+from starlette.responses import JSONResponse
+from starlette.routing import Route
+
+from ..mathbuzz import bkt, diagnostic, grade, hint, store
+from .http import httpError, readJson
+
+sessions = {}
+langs = {"type": "string", "enum": ["en", "es"], "default": "en"}
+startSchema = {"type": "object", "properties": {"goal": {"type": ["string", "null"]}, "lang": langs}}
+answerSchema = {"type": "object", "properties": {"sessionId": {"type": "string"}, "questionId": {"type": "string"},
+                                                  "answer": {"type": "string"}},
+                "required": ["sessionId", "questionId", "answer"]}
+checkSchema = {"type": "object", "properties": {"questionId": {"type": "string"}, "answer": {"type": "string"}},
+               "required": ["questionId", "answer"]}
+hintSchema = {"type": "object", "properties": {"questionId": {"type": "string"}, "answer": {"type": "string"},
+                                                "lang": langs}, "required": ["questionId", "answer"]}
+
+
+#point the store at the app data folder
+def prep(request):
+    ctx = getattr(request.app.state, "ctx", None)
+    if ctx is not None and store.dataDir is None:
+        store.setDataDir(ctx.settings.dataDir)
+
+
+def lang(request):
+    value = request.query_params.get("lang", "en")
+    return value if value in ("en", "es") else "en"
+
+
+def fullMastery(state):
+    out = {s: bkt.prior for s in diagnostic.skillsById()}
+    out.update(state.get("mastery", {}))
+    return out
+
+
+async def getSkills(request):
+    code = lang(request)
+    out = []
+    for s in diagnostic.skillsById().values():
+        out.append({"id": s["id"], "title": s["title"][code], "idea": s["idea"][code], "prereqs": s["prereqs"],
+                    "widget": s["widget"],
+                    "tasks": [{"text": t["text"][code], "target": t["target"]} for t in s["tasks"]]})
+    return JSONResponse({"skills": out})
+
+
+async def startDiagnostic(request):
+    body, problem = await readJson(request, startSchema)
+    if problem is not None:
+        return problem
+    body = body or {}
+    goal = body.get("goal")
+    if goal is not None and goal not in diagnostic.skillsById():
+        return httpError(404, "Unknown skill")
+    session = diagnostic.Diagnostic(goal, body.get("lang", "en"))
+    question = session.nextQuestion()
+    sessions[session.id] = session
+    while len(sessions) > 50:
+        sessions.pop(next(iter(sessions)))
+    return JSONResponse({"sessionId": session.id, "question": diagnostic.publicQuestion(question, session.lang),
+                         "progress": session.progress()})
+
+
+async def answerDiagnostic(request):
+    prep(request)
+    body, problem = await readJson(request, answerSchema)
+    if problem is not None:
+        return problem
+    session = sessions.get(body["sessionId"])
+    if session is None:
+        return httpError(404, "Unknown session")
+    current = session.current
+    if current is None or current["id"] != body["questionId"]:
+        return httpError(409, "That is not the current question")
+    correct = grade.isCorrect(body["answer"], current["answer"], current["kind"])
+    question = session.answer(current["id"], correct)
+    out = {"correct": correct, "done": question is None, "progress": session.progress()}
+    if question is not None:
+        out["question"] = diagnostic.publicQuestion(question, session.lang)
+    else:
+        out["path"] = session.result()
+        out["mastery"] = {k: round(v, 3) for k, v in session.mastery.items()}
+        store.save({"mastery": session.mastery, "goal": session.goal})
+        sessions.pop(session.id, None)
+    return JSONResponse(out)
+
+
+async def getState(request):
+    prep(request)
+    state = store.load()
+    if not state.get("mastery"):
+        return JSONResponse({"path": [], "mastery": {}, "goal": state.get("goal")})
+    mastery = fullMastery(state)
+    return JSONResponse({"path": diagnostic.path(mastery, state.get("goal"), lang(request)),
+                         "mastery": mastery, "goal": state.get("goal")})
+
+
+async def getQuiz(request):
+    skill = request.path_params["skillId"]
+    skills = diagnostic.skillsById()
+    if skill not in skills:
+        return httpError(404, "Unknown skill")
+    code = lang(request)
+    pool = sorted(skills[skill]["questions"], key=lambda q: q["difficulty"])
+    picks = pool[:1] + pool[len(pool) // 2:len(pool) // 2 + 1] + pool[-1:]
+    picks = list({q["id"]: q for q in picks}.values())
+    for q in pool:
+        if len(picks) < 3 and q not in picks:
+            picks.append(q)
+    return JSONResponse({"questions": [diagnostic.publicQuestion(q, code) for q in picks[:3]]})
+
+
+async def checkAnswer(request):
+    prep(request)
+    body, problem = await readJson(request, checkSchema)
+    if problem is not None:
+        return problem
+    q = diagnostic.questionsById().get(body["questionId"])
+    if q is None:
+        return httpError(404, "Unknown question")
+    correct = grade.isCorrect(body["answer"], q["answer"], q["kind"])
+    state = store.load()
+    mastery = fullMastery(state)
+    bkt.observe(diagnostic.skillsById(), mastery, q["skill"], correct, q["kind"])
+    state["mastery"] = mastery
+    store.save(state)
+    return JSONResponse({"correct": correct, "mastery": mastery,
+                         "path": diagnostic.path(mastery, state.get("goal"))})
+
+
+async def postHint(request):
+    body, problem = await readJson(request, hintSchema)
+    if problem is not None:
+        return problem
+    q = diagnostic.questionsById().get(body["questionId"])
+    if q is None:
+        return httpError(404, "Unknown question")
+    result = await asyncio.to_thread(hint.makeHint, q, body["answer"], body.get("lang", "en"))
+    return JSONResponse(result)
+
+
+async def getAnswer(request):
+    q = diagnostic.questionsById().get(request.path_params["questionId"])
+    if q is None:
+        return httpError(404, "Unknown question")
+    return JSONResponse({"answer": q["answer"]})
+
+
+routes = [
+    Route("/api/mathbuzz/skills", getSkills, methods=["GET"]),
+    Route("/api/mathbuzz/diagnostic/start", startDiagnostic, methods=["POST"]),
+    Route("/api/mathbuzz/diagnostic/answer", answerDiagnostic, methods=["POST"]),
+    Route("/api/mathbuzz/state", getState, methods=["GET"]),
+    Route("/api/mathbuzz/quiz/{skillId}", getQuiz, methods=["GET"]),
+    Route("/api/mathbuzz/check", checkAnswer, methods=["POST"]),
+    Route("/api/mathbuzz/hint", postHint, methods=["POST"]),
+    Route("/api/mathbuzz/answer/{questionId}", getAnswer, methods=["GET"]),
+]
