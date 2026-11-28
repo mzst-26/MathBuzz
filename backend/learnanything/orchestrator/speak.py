@@ -166,3 +166,33 @@ def speakIssues(say, where="a spoken line", part=False):
         elif functionEnd.search(w):
             out.append(f'{where}: "{w[-30:]}" breaks off (finish the sentence)')
     return out
+
+
+#symbols a small model often writes in a spoken line, and the words a voice reads instead
+sayWords = [(r"\s*≤\s*", " is at most "), (r"\s*≥\s*", " is at least "), (r"\s*<\s*", " is less than "),
+            (r"\s*>\s*", " is more than "), (r"\s*=\s*", " equals "), (r"\s*\+\s*", " plus "),
+            (r"\s*[×*·]\s*", " times "), (r"\s*÷\s*", " divided by "), (r"\^\s*2\b", " squared"),
+            (r"\^\s*3\b", " cubed"), (r"\s*\^\s*", " to the power of "), (r"\s+[−–]\s+", " minus "),
+            (r"(?<=\d)\s*/\s*(?=\d)", " over "), (r"\s*√\s*", " the square root of "), (r"π", "pi"), (r"\$", "")]
+
+
+#a spoken line with the fixes code can make itself, so the one repair round is kept for real mistakes
+def tidySay(say, part=False):
+    s = str(say or "").strip()
+    if not s:
+        return s
+    #placeholders like {mean} are kept as they are, only the text around them is tidied
+    pieces = re.split(r"(\{[^{}]*\})", s)
+    for i in range(0, len(pieces), 2):
+        t = pieces[i]
+        for pattern, words in sayWords:
+            t = re.sub(pattern, words, t)
+        pieces[i] = t
+    s = re.sub(r"[ \t]{2,}", " ", "".join(pieces)).strip()
+    if part or not s:
+        return s
+    if "a" <= s[0] <= "z":
+        s = s[0].upper() + s[1:]
+    if not re.search(r"[.?!][\"”)]?\Z", s):
+        s = s.rstrip(",;:") + "."
+    return s

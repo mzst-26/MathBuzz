@@ -25,6 +25,7 @@ from .replies import ThinkFilter
 from .tinyformat import isStudent
 from .tinyformat import roleOfSchema
 from .tinyformat import studentChat
+from .tiers import isTiny
 
 log = logging.getLogger("learnanything.ai")
 
@@ -51,6 +52,10 @@ taskRoutes = {
 #set by the background improver, its calls do not count as foreground activity
 backgroundCall = contextvars.ContextVar("la_background_call", default=False)
 repairLimit = 6000
+#a small model loses the task under a long bad reply, it sees only the start of it
+smallRepairLimit = 1200
+#at temperature 0 a grammar-constrained small model tends to write the same wrong reply again
+smallRepairHeat = 0.2
 
 
 #reads a reply against a json schema dict
@@ -105,6 +110,11 @@ def withHint(messages, hint):
         first = ChatMessage("system", messages[0].content + "\n\n" + hint)
         return [first] + list(messages[1:])
     return [ChatMessage("system", hint)] + list(messages)
+
+
+#a distilled specialist or a model in the tiny tier, it gets a gentler repair round
+def smallModel(model):
+    return isStudent(model) or isTiny(model)
 
 
 #milliseconds since a start time
@@ -295,6 +305,8 @@ class Router:
                 heat = temperature
                 if attempt > 0:
                     heat = 0.0
+                    if smallModel(model):
+                        heat = min(temperature, smallRepairHeat)
                 opts = GenOptions(temperature=heat, maxTokens=maxTokens, numCtx=self.numCtx, schema=jsonSchema,
                                   think=think)
                 try:
@@ -320,7 +332,10 @@ class Router:
                 self.emit({"kind": "ai_call", "task": task, "model": model, "ok": False, "attempt": attempt,
                            "error": lastError[:300], "ms": elapsedMs(started)})
                 repair = f"That output was invalid: {lastError}\nReturn the corrected JSON object only."
-                convo = convo + [ChatMessage("assistant", raw[:repairLimit]), ChatMessage("user", repair)]
+                limit = repairLimit
+                if smallModel(model):
+                    limit = smallRepairLimit
+                convo = convo + [ChatMessage("assistant", raw[:limit]), ChatMessage("user", repair)]
         if not answered:
             self.markDown(lastError)
             raise RuntimeUnavailable(f"The local AI runtime could not be reached: {lastError}"[:500])

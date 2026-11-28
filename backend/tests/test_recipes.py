@@ -13,6 +13,7 @@ from learnanything.modules.visuals import sceneIssues
 from learnanything.orchestrator.scenes import makeScene
 from learnanything.orchestrator.speak import speakIssues
 from learnanything.orchestrator.speak import speakable
+from learnanything.orchestrator.recipe_validate import tidyExpr
 
 root = Path(__file__).resolve().parents[2]
 cases = json.loads((root / "web" / "src" / "kit" / "speak-cases.json").read_text("utf-8"))["cases"]
@@ -147,7 +148,19 @@ class TestValidation(unittest.TestCase):
         s["say_main"] = "α(r − Q) is the step"
         issues = R.validateSlots("key-point", s)[1]
         self.assertTrue(hasText(issues, "symbols the voice cannot read"))
-        self.assertTrue(hasText(issues, "must end with a full stop"))
+        #the missing full stop and the minus sign are fixed by code, only the alpha goes back to the model
+        clean, issues = R.validateSlots("key-point", s)
+        self.assertFalse(hasText(issues, "must end with a full stop"))
+        self.assertEqual(clean["say_main"], "α(r minus Q) is the step.")
+
+    def testTidyKeepsTheRepairForRealMistakes(self):
+        s = good("key-point")
+        s["say_main"] = "the gradient = 4/2 = 2"
+        clean, issues = R.validateSlots("key-point", s)
+        self.assertFalse(hasText(issues, "symbols the voice cannot read"))
+        self.assertEqual(clean["say_main"], "The gradient equals 4 over 2 equals 2.")
+        self.assertEqual(tidyExpr("20% of 150"), "20 / 100 × 150")
+        self.assertEqual(tidyExpr("3 x 4 = 12"), "3 × 4")
 
     def testPicturesNumbersCalcAndFormulas(self):
         s = good("key-point")

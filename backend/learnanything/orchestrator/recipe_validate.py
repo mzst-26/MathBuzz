@@ -12,6 +12,7 @@ from .recipe_catalogue import findArt
 from .recipe_catalogue import recipe
 from .speak import speakIssues
 from .speak import speakable
+from .speak import tidySay
 
 numberPattern = re.compile(r"^-?\d{1,6}(\.\d{1,4})?$")
 #what the formula rules default to when the catalogue does not list them
@@ -169,12 +170,29 @@ def qTableFits(s):
     return True
 
 
+#a worked line in the arithmetic code computes: 20% of 150 is 20 / 100 × 150, 3 x 4 is 3 × 4
+def tidyExpr(expr):
+    t = str(expr or "").strip()
+    t = re.sub(r"(\d+(?:\.\d+)?)\s*%\s*of\s*", r"\1 / 100 × ", t)
+    t = re.sub(r"(\d+(?:\.\d+)?)\s*%", r"(\1 / 100)", t)
+    t = re.sub(r"(?<=[\d)])\s*[xX*]\s*(?=[\d(])", " × ", t)
+    t = re.sub(r"\s*=.*\Z", "", t)
+    return t.strip()
+
+
 #the problems of each worked line that code cannot compute
 def workedIssues(s):
     out = []
+    results = {}
     for i in range(len(s["lines"])):
-        expr = s["lines"][i]["expr"]
-        if not math.isfinite(evalExpr(expr)):
+        expr = tidyExpr(s["lines"][i]["expr"])
+        #a small model reuses an earlier answer as {r1}, code puts that line's value in its place
+        expr = re.sub(r"\{r(\d)\}", lambda m: results.get(m.group(1), m.group(0)), expr)
+        s["lines"][i]["expr"] = expr
+        value = evalExpr(expr)
+        if math.isfinite(value):
+            results[str(i + 1)] = f"{value:g}"
+        if not math.isfinite(value):
             out.append(f'line {i + 1}: "{expr}" is not arithmetic code can compute (use numbers and + − × ÷ ( ) ^ '
                        "sqrt( ) exp( ) ln( ))")
     return out
@@ -366,7 +384,8 @@ class SlotChecker:
         if not isinstance(x, list):
             self.issues.append(f"{w} must be a list")
             return []
-        if len(x) < sl["min"] or len(x) > sl["max"]:
+        #too many items are cut to the most allowed below, only too few is a problem to send back
+        if len(x) < sl["min"]:
             self.issues.append(f"{w} needs {sl['min']} to {sl['max']} items (has {len(x)})")
         items = []
         kept = x[:sl["max"]]
@@ -391,7 +410,8 @@ class SlotChecker:
                 continue
             if sl["t"] != "say" or not str(v.get(k) or "").strip():
                 continue
-            t = str(v[k]).strip()
+            t = tidySay(v[k], part=bool(sl.get("part")))
+            v[k] = t
             reader = PlaceholderReader(names, self.issues, w)
             t = placeholderPattern.sub(reader.replace, t)
             self.issues.extend(speakIssues(t, w, part=bool(sl.get("part"))))

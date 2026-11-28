@@ -4,6 +4,7 @@ import os
 import shutil
 import sys
 
+from learnanything.mathbuzz.stepcheck import stepProblems
 from learnanything.tools.safety import latexProblems
 
 #latex is often installed here on a mac
@@ -71,8 +72,12 @@ def check(action, params):
     template = action.get("template")
     if template == "equationSteps":
         problems = []
+        plains = []
         for step in params["steps"]:
             problems.extend(latexProblems(step["tex"]))
+            plains.append(step["plain"])
+        #a small model writes confident wrong algebra, sympy checks each step follows from the one before
+        problems.extend(stepProblems(plains))
         return problems
     if template == "probabilityTree":
         return treeProblems(params)

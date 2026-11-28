@@ -71,6 +71,13 @@ class TestManim(unittest.IsolatedAsyncioTestCase):
         params = {"steps": [{"tex": "x = 1", "plain": "x = 1"}, {"tex": r"\input{/etc/passwd}", "plain": "x"}]}
         self.assertNotEqual(self.module.check(call, params), [])
 
+    def testWrongAlgebraIsCaught(self):
+        call = {"template": "equationSteps"}
+        steps = [{"tex": "2x + 3 = 11", "plain": "2x + 3 = 11"}, {"tex": "2x = 9", "plain": "2x = 9"}]
+        self.assertIn("does not follow", self.module.check(call, {"steps": steps})[0])
+        steps[1] = {"tex": "2x = 8", "plain": "2x = 8"}
+        self.assertEqual(self.module.check(call, {"steps": steps}), [])
+
 
 if __name__ == "__main__":
     unittest.main()
