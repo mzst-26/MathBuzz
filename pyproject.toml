@@ -18,6 +18,7 @@ dependencies = [
   "beautifulsoup4>=4.12",
   "fsrs>=6,<7",
   "python-multipart>=0.0.9",
+  "sympy>=1.14",
 ]
 
 [project.optional-dependencies]
