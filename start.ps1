@@ -1,10 +1,9 @@
-# Learn Anything for Windows PowerShell, the same steps as ./start.
+# MathBuzz for Windows PowerShell, the same steps as ./start.
 #
 #   .\start.cmd              set up (first run), start Ollama if needed, run the app, open the browser
 #   .\start.cmd --demo       run with a built-in stand-in model (no AI runtime needed)
-#   .\start.cmd --pull       also download missing recommended models without asking
 #   .\start.cmd --no-browser do not open a browser tab
-#   .\start.cmd --no-setup   skip the first run setup (one voice, two models, light tools)
+#   .\start.cmd --no-setup   skip the first run setup (it only installs Ollama if it is missing)
 #   .\start.cmd --test       run the automated tests
 #   .\start.cmd --get-voice [phonon|pocket|kokoro]   install a local natural voice
 #
@@ -94,15 +93,24 @@ if ($Test) {
 }
 
 # ---- first run setup -------------------------------------------------------------------------
-# No data\setup-done.json yet: detect the system, show what will be installed and its size, install the starter
-# set (Ollama, one natural voice, a small and a medium model, light tools) and preload the small model.
+# No data\setup-done.json yet: install Ollama (the local AI runtime) if it is missing, then mark setup done.
+# Skipped with -Demo and -NoSetup. No Learn Anything starter set is downloaded.
 $Marker = Join-Path $Root "data\setup-done.json"
 if ((-not $Demo) -and (-not $NoSetup) -and (-not (Test-Path $Marker))) {
   Say "First run: setting up this computer..."
-  $setupArgs = @("--starter")
-  if ($Pull) { $setupArgs += "--yes" }
-  & $PyBin -m learnanything.install @setupArgs
-  if ($LASTEXITCODE -ne 0) { Note "The setup did not finish. Install the rest later from Installs in the app, or run start.cmd again." }
+  $localOllama = Join-Path $Root "data\runtimes\ollama\ollama.exe"
+  if ((-not (Get-Command ollama -ErrorAction SilentlyContinue)) -and (-not (Test-Path $localOllama))) {
+    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
+      Note "winget is not available. Install Ollama from https://ollama.com/download, then run start.cmd again."
+      exit 1
+    }
+    Say "Installing Ollama (winget)..."
+    winget install --id Ollama.Ollama -e --accept-source-agreements --accept-package-agreements
+    if ($LASTEXITCODE -ne 0) { Die "Ollama could not be installed. Install it from https://ollama.com/download, then run start.cmd again." }
+    $env:Path = "$env:LOCALAPPDATA\Programs\Ollama;$env:Path"
+  }
+  New-Item -ItemType Directory -Force -Path (Join-Path $Root "data") | Out-Null
+  New-Item -ItemType File -Force -Path $Marker | Out-Null
 }
 
 # ---- 3. Local AI runtime (Ollama) ------------------------------------------------------------
@@ -139,14 +147,7 @@ if (-not $Demo) {
   }
   $missing = @($state.pull)
   if ($missing.Count -gt 0) {
-    Say ("Learn Anything needs these models: " + ($missing -join " "))
-    $answer = "n"
-    if ($Pull) { $answer = "y" } else { $answer = Read-Host "  Download them now with Ollama? [Y/n]"; if ($answer -eq "") { $answer = "y" } }
-    if ($answer -match "^(y|yes)$") {
-      foreach ($m in $missing) { Say "ollama pull $m"; ollama pull $m }
-    } else {
-      Note "Skipped. The app will start, but the tutor needs a model: ollama pull $($missing[0])"
-    }
+    Note ("Extra models not installed (MathBuzz does not need them, so none are downloaded): " + ($missing -join " "))
   }
 }
 
@@ -164,7 +165,7 @@ if ((-not $Demo) -and (Get-Command ollama -ErrorAction SilentlyContinue)) {
 }
 
 # ---- 4. Run ----------------------------------------------------------------------------------
-Say "Starting Learn Anything..."
+Say "Starting MathBuzz..."
 try {
   & (Join-Path $Venv "Scripts\learn-anything.exe") @AppArgs
 } finally {

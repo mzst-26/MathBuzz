@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
-# Learn Anything — one command to set up and run everything locally.
+# MathBuzz — one command to set up and run everything locally.
 #
 #   ./start              set up (first run), start Ollama if needed, run the app, open the browser
 #   ./start --demo       run with a built-in stand-in model (no AI runtime needed; for trying the UI)
-#   ./start --pull       also download any recommended models that are missing, without asking
 #   ./start --no-browser don't open a browser tab
-#   ./start --no-setup   skip the first run setup (it installs a starter set: one voice, two models, light tools)
+#   ./start --no-setup   skip the first run setup (it only installs Ollama if it is missing)
 #   ./start --test       run the automated tests
 #   ./start --get-voice [phonon|pocket|kokoro]
 #                        install a local natural voice (never done automatically; every file is checksum-checked):
