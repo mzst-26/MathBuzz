@@ -85,7 +85,8 @@ node_ok() { have node && have npm && [ "$(node -p 'process.versions.node.split("
 # Node is only needed to (re)build the web interface; a prebuilt web/dist usually makes it unnecessary.
 NEED_NODE=0
 if [ ! -f web/dist/index.html ]; then NEED_NODE=1
-elif [ -n "$(find web/src web/index.html web/package.json -newer web/dist/index.html 2>/dev/null | head -1)" ]; then NEED_NODE=1; fi
+# a prebuilt web/dist ships in git; after a fresh clone file times are arbitrary, so only a missing build needs Node
+fi
 
 NEEDS=("Python 3.11+ (via uv)"); MISSING_ITEMS=()
 have uv || MISSING_ITEMS+=("Python 3.11+ (via uv)")

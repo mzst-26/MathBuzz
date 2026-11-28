@@ -12,7 +12,6 @@ _to_delete/
 distill/data/
 distill/work/
 distill/reports/
-web/dist/
 web/web/
 docs/context/owner-uploads/
 HANDOFF.md

@@ -1,0 +1,1 @@
+import{Tt as e,wt as t}from"./Middleware-CliIGyf8.js";var n=(n,r)=>e.lang.round(t.parse(n)[r]);export{n as t};
