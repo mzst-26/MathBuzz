@@ -13,6 +13,7 @@ from .guide import guideSections
 from .guide import requiredHeadings
 from .manifest import templateCardSchema
 from .manifest import toolSchema
+from .mathset import isMathsTool
 
 log = logging.getLogger("learnanything.tools")
 defaultToolsDir = Path(__file__).resolve().parent
@@ -41,7 +42,9 @@ def firstWords(text, count):
 #every tool definition, its templates, its guide and its install status
 class ToolRegistry:
 
-    def __init__(self, toolsDir=None, detector=None):
+    def __init__(self, toolsDir=None, detector=None, mathsOnly=False):
+        #true hides and never reports the tools that are not maths tools, see mathset.py
+        self.mathsOnly = mathsOnly
         if toolsDir is None:
             toolsDir = defaultToolsDir
         if detector is None:
@@ -224,6 +227,8 @@ class ToolRegistry:
         for toolId in self.tools:
             if allowed is not None and toolId not in allowed:
                 continue
+            if self.mathsOnly and not isMathsTool(toolId):
+                continue
             if self.installed(toolId):
                 ids.append(toolId)
         return ids
@@ -264,6 +269,8 @@ class ToolRegistry:
     def toolInfo(self):
         info = []
         for toolId in self.tools:
+            if self.mathsOnly and not isMathsTool(toolId):
+                continue
             entry = self.tools[toolId]
             manifest = entry["manifest"]
             status = self.status(toolId)

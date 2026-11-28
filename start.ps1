@@ -138,6 +138,19 @@ if ($needsEnv) {
   New-Item -ItemType File -Force -Path $Stamp | Out-Null
 }
 
+# ---- maths tools: installed automatically, no prompts, a failure never stops the start ----------
+# Only the maths tool set (backend/learnanything/tools/mathset.py); installed ones are skipped. Under 8 GB of
+# memory the heavy ones (Manim, Blender, Whisper) are left out.
+if ((-not $Demo) -and (-not $NoSetup) -and (-not $Voice) -and (-not $Test)) {
+  Say "Checking the maths tools (installs what is missing; the first time can take a few minutes)..."
+  try {
+    & $PyBin -m learnanything.install --tools maths --yes
+  } catch {
+    Note "Some maths tools could not be installed; the app still works."
+  }
+  $global:LASTEXITCODE = 0
+}
+
 # ---- natural voice (only when asked) ---------------------------------------------------------
 if ($Voice) {
   Say "Installing a natural voice..."
