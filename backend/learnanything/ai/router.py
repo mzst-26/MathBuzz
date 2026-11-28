@@ -44,9 +44,10 @@ taskRoutes = {
     "module": ["tutor", "fast"],
     #creator chat reads the edit request of the student
     "edit": ["fast", "tutor"],
-    #explainer videos, the plan, one scene and a cheap review of each scene
-    "video_plan": ["tutor", "fast"],
-    "video_scene": ["tutor"],
+    #explainer videos, the plan, one scene and a cheap review of each scene; MathBuzz writes them with the fast
+    #model first (about 3x quicker on the GPU than the large tutor model) and keeps the tutor model as fallback
+    "video_plan": ["fast", "tutor"],
+    "video_scene": ["fast", "tutor"],
     "video_critic": ["fast", "tutor"],
 }
 #set by the background improver, its calls do not count as foreground activity

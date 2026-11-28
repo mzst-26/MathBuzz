@@ -1,4 +1,5 @@
 #the conversation turn, first message intake, sources, streaming, saving and the quiet observation afterwards
+import asyncio
 import json
 import time
 
@@ -36,6 +37,7 @@ from .store import TutorStore
 from ..assistants.prompting import assistantRules
 from ..assistants.specialists import pickFor
 from ..assistants.specialists import record
+from ..mathbuzz import hardware
 
 
 #a question for the engagement record, a selection question is recorded as a selection instead
@@ -49,6 +51,24 @@ def recordQuestion(db, spaceId, text, conceptId, selection):
         #a missing engagement area must not stop the answer
         return None
     return None
+
+
+#a live progress line of one turn, the student sees these before the first token
+def stage(id, text, **more):
+    event = {"type": "stage", "id": id, "text": text}
+    event.update(more)
+    return event
+
+
+#where a model runs: Ollama's own view of a loaded model when it has one, else the detected GPU
+def deviceOf(model):
+    try:
+        for loaded in hardware.ollamaPs():
+            if loaded["name"] == model and loaded["sizeMb"]:
+                return "GPU" if loaded["vramMb"] > 0 else "CPU"
+        return "GPU" if hardware.detect()["gpu"] != "none" else "CPU"
+    except Exception:
+        return "CPU"
 
 
 #the intake used when the model is not available, a title from the first words
@@ -163,11 +183,19 @@ class Tutor:
                 #the whole message was the memory request, nothing goes to the model
                 yield {"type": "done", "message_id": None, "content": "", "memory_only": True}
                 return
+        special = None
+        if not model:
+            special = pickFor(self.ctx, spaceId, text)
+        who = "Maths tutor"
+        if special is not None and special.get("name"):
+            who = special["name"]
+        yield stage("reading", f"{who} is reading your question")
         userId = self.store.save(spaceId, "user", text, conceptId=focusId)
         if first:
             async for event in self.startSpace(spaceId, text):
                 yield event
         yield {"type": "status", "text": "Looking through your materials…"}
+        yield stage("context", "Looking at your lesson and progress")
         gathered = await self.gather(spaceId, text, mode, focusId, context, strategy, chip)
         #the answer knows what the learner already understands and struggles with, the question is recorded
         gathered["extra"] += learnerLines(self.db, spaceId)
@@ -191,12 +219,11 @@ class Tutor:
         if selection:
             base["selection"] = {"kind": selection["kind"], "stepId": selection["stepId"],
                                  "action": selection["action"]}
-        special = None
-        if not model:
-            special = pickFor(self.ctx, spaceId, text)
         tries = [chosen]
         if special is not None:
             tries = [special["model"], chosen]
+        device = await asyncio.to_thread(deviceOf, tries[0])
+        yield stage("model", f"Starting {tries[0]}", model=tries[0], device=device)
         began = time.perf_counter()
         try:
             for at in range(len(tries)):
@@ -204,6 +231,8 @@ class Tutor:
                     async for piece in self.ctx.router.streamText("teach", messages, temperature=settings["temperature"],
                                                                   maxTokens=settings["maxTokens"], model=tries[at],
                                                                   stats=stats):
+                        if not parts:
+                            yield stage("writing", "Writing the answer…")
                         parts.append(piece)
                         yield {"type": "token", "text": piece}
                     break
