@@ -48,6 +48,7 @@ export function Diagnostic({ goal, onDone, onBack }: { goal: string | null; onDo
         <input ref={input} value={val} onChange={(e) => setVal(e.target.value)} placeholder={t("answerPh")} aria-label={t("answerPh")} autoComplete="off" spellCheck={false} disabled={busy} />
         <button type="submit" className="la-btn pri" disabled={busy || !val.trim()}>{t("check")}</button>
       </form>
+      <p className="mb-fmt">{t("fmtHint")}</p>
       <p className="mb-fb" aria-live="polite" data-fb={fb === null ? undefined : fb ? "ok" : "no"}>{fb === null ? t("answerHint") : fb ? `✓ ${t("right")}` : `✗ ${t("wrong")}`}</p>
     </section>
   );

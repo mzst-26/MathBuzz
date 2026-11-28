@@ -117,5 +117,10 @@ export function FunctionWidget({ spec, tasks }: { spec: Fn; tasks: Task[] }) {
 export function Goals({ tasks, done }: { tasks: Task[]; done: (i: number) => boolean }) {
   const { t } = useLang();
   if (!tasks.length) return null;
-  return <ul className="mb-goals" aria-label={t("goalsLive")}>{tasks.map((k, i) => <li key={i} data-ok={done(i)}><span className="mb-tick" aria-hidden="true">{done(i) ? "✓" : ""}</span>{k.text}</li>)}</ul>;
+  return (
+    <div className="mb-goalbox" role="group" aria-label={t("goalsTitle")}>
+      <p className="mb-goaltitle">{t("goalsTitle")}</p>
+      <ul className="mb-goals">{tasks.map((k, i) => <li key={i} data-ok={done(i)}><span className="mb-tick" aria-hidden="true">{done(i) ? "✓" : ""}</span><span className="sr-only">{done(i) ? "done: " : "to do: "}</span>{k.text}</li>)}</ul>
+    </div>
+  );
 }

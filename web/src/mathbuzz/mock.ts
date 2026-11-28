@@ -25,5 +25,5 @@ export const mock = {
   quiz: (_s: string) => wait({ questions: qs }),
   check: (_q: string, a: string): Promise<CheckResult> => wait({ correct: a.trim() === "2", mastery, path: path() }),
   hint: (): Promise<HintResult> => wait({ hint: "Add the two numbers.", model: "mock", ms: 1, source: "canned" }),
-  reveal: (_q: string) => wait({ answer: "2" }),
+  reveal: (_q: string) => wait({ answer: "2", steps: ["Add: $1+1$", "So $2$"] }),
 };

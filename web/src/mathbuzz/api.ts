@@ -17,7 +17,7 @@ export interface Progress { asked: number; max: number }
 export interface DiagStart { sessionId: string; question: Question; progress: Progress }
 export interface DiagAnswer { correct: boolean; done: boolean; question?: Question; progress: Progress; path?: PathItem[]; mastery?: Record<string, number> }
 export interface State { path: PathItem[]; mastery: Record<string, number>; goal: string | null }
-export interface CheckResult { correct: boolean; mastery: Record<string, number>; path: PathItem[] }
+export interface CheckResult { correct: boolean; steps?: string[]; mastery: Record<string, number>; path: PathItem[] }
 export interface HintResult { hint: string; model: string; ms: number; source: "model" | "canned" }
 
 const useMock = () => { try { return localStorage.getItem("mathbuzz:mock") === "1"; } catch { return false; } };
@@ -29,7 +29,7 @@ export const mb = {
     useMock() ? mock.answer(questionId, answer) : req<DiagAnswer>("POST", `${B}/diagnostic/answer`, { sessionId, questionId, answer }),
   state: (lang: Lang) => useMock() ? mock.state() : req<State>("GET", `${B}/state?lang=${lang}`),
   quiz: (skillId: string, lang: Lang) => useMock() ? mock.quiz(skillId) : req<{ questions: Question[] }>("GET", `${B}/quiz/${encodeURIComponent(skillId)}?lang=${lang}`),
-  check: (questionId: string, answer: string) => useMock() ? mock.check(questionId, answer) : req<CheckResult>("POST", `${B}/check`, { questionId, answer }),
+  check: (questionId: string, answer: string, lang: Lang) => useMock() ? mock.check(questionId, answer) : req<CheckResult>("POST", `${B}/check`, { questionId, answer, lang }),
   hint: (questionId: string, answer: string, lang: Lang) => useMock() ? mock.hint() : req<HintResult>("POST", `${B}/hint`, { questionId, answer, lang }),
-  reveal: (questionId: string) => useMock() ? mock.reveal(questionId) : req<{ answer: string }>("GET", `${B}/answer/${encodeURIComponent(questionId)}`),
+  reveal: (questionId: string, lang: Lang) => useMock() ? mock.reveal(questionId) : req<{ answer: string; steps?: string[] }>("GET", `${B}/answer/${encodeURIComponent(questionId)}?lang=${lang}`),
 };
