@@ -6,7 +6,7 @@ import json
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
-from ..mathbuzz import bkt, diagnostic, grade, hint, store
+from ..mathbuzz import bkt, diagnostic, grade, hint, recommend, store
 from .http import httpError, readJson
 
 sessions = {}
@@ -102,6 +102,15 @@ async def getState(request):
 
 
 #the saved progress as a json download
+#the fundamentals a module builds on that the learner has not shown yet
+async def getRecommend(request):
+    prep(request)
+    moduleId = request.query_params.get("moduleId", "")
+    if not moduleId:
+        return httpError(422, "moduleId is required")
+    return JSONResponse(recommend.recommend(request.app.state.ctx.db, moduleId, store.load()))
+
+
 async def exportProgress(request):
     prep(request)
     body = json.dumps(store.load(), indent=2, ensure_ascii=False)
@@ -176,6 +185,7 @@ routes = [
     Route("/api/mathbuzz/diagnostic/answer", answerDiagnostic, methods=["POST"]),
     Route("/api/mathbuzz/state", getState, methods=["GET"]),
     Route("/api/mathbuzz/state", deleteProgress, methods=["DELETE"]),
+    Route("/api/mathbuzz/recommend", getRecommend, methods=["GET"]),
     Route("/api/mathbuzz/export", exportProgress, methods=["GET"]),
     Route("/api/mathbuzz/quiz/{skillId}", getQuiz, methods=["GET"]),
     Route("/api/mathbuzz/check", checkAnswer, methods=["POST"]),

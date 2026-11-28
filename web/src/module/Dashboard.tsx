@@ -9,6 +9,7 @@ import { daysLabel, daysTo, fmtDate, GOAL_KIND, LEVEL_LABEL, pct, plural, sectio
 import { navigate, paths } from "./router";
 import { RefinePanel } from "../refine/RefinePanel";
 import { AssistantBadge } from "../assistants/AssistantBadge";
+import { FundamentalsNudge } from "./FundamentalsNudge";
 import { SpecialistsPanel } from "./specialists/SpecialistsPanel";
 import { BuildFailed, ModuleSources, NeedsContextPanel, ShareButton } from "./DashboardExtras";
 import { BuildPanel, Disclosure, GoalMatrix, StatsStrip } from "./DashboardParts";
@@ -192,7 +193,7 @@ export function DashboardRoute() {
     if (!confirm(`Delete “${module.title}” and everything in it (units, progress, files)? This can't be undone.`)) return;
     try { await mapi.remove(moduleId); navigate(paths.home()); } catch (e) { setErr(errText(e)); }
   };
-  return <>{err && <p className="warn">{err}</p>}<DashboardView m={module} onDelete={del} /></>;
+  return <>{err && <p className="warn">{err}</p>}<DashboardView m={module} onDelete={del} /><FundamentalsNudge moduleId={moduleId} /></>;
 }
 
 export function Loading({ what = "Loading the module…" }: { what?: string }) {

@@ -304,3 +304,94 @@ def test_all_wrong_path_reports_zero_correct():
     asked = [i for i in items if i["asked"]]
     assert asked, "the diagnostic asked nothing"
     assert all(i["correct"] == 0 for i in asked)
+
+
+class RecommendTests(AppTestCase, unittest.TestCase):
+
+    def setUp(self):
+        store.dataDir = None
+        self.addCleanup(setattr, store, "dataDir", None)
+        self.startApp()
+        db = self.client.app.state.ctx.db
+        db.execute("INSERT INTO spaces(id, title, goal, created_at, updated_at) VALUES (?,?,?,?,?)",
+                   ("eig", "Eigenvectors", "Understand eigenvectors of a matrix", 1.0, 1.0))
+
+    def ask(self, moduleId):
+        return self.client.get(f"/api/mathbuzz/recommend?moduleId={moduleId}")
+
+    def test_eigenvectors_map_to_simultaneous_equations(self):
+        data = self.ask("eig").json()
+        skills = [n["skill"] for n in data["needed"]]
+        self.assertIn("simultaneous-equations", skills)
+        self.assertLessEqual(len(skills), 4)
+        self.assertFalse(data["placementTaken"])
+        self.assertEqual(data["moduleId"], "eig")
+        self.assertTrue(all(n["reason"] and n["title"] for n in data["needed"]))
+        order = diagnostic.topoOrder(diagnostic.skillsById(), set(skills))
+        self.assertEqual(skills, order)
+
+    def test_known_skills_are_left_out(self):
+        mastery = {s: 0.95 for s in diagnostic.skillsById()}
+        mastery["simultaneous-equations"] = 0.3
+        store.setDataDir(self.folder)
+        store.save({"mastery": mastery, "goal": None, "direct": {}})
+        data = self.ask("eig").json()
+        self.assertEqual([n["skill"] for n in data["needed"]], ["simultaneous-equations"])
+        self.assertTrue(data["placementTaken"])
+
+    def test_fundamentals_and_unknown_modules_need_nothing(self):
+        self.assertEqual(self.ask("fundamentals").json()["needed"], [])
+        self.assertEqual(self.ask("nope").json()["needed"], [])
+        self.assertEqual(self.client.get("/api/mathbuzz/recommend").status_code, 422)
+
+
+class FundamentalsModuleTests(AppTestCase, unittest.TestCase):
+
+    def setUp(self):
+        self.startApp()
+
+    def unitsOf(self):
+        return self.client.get("/api/modules/fundamentals").json()
+
+    def test_created_once_with_twelve_units_of_four_sections(self):
+        m = self.unitsOf()
+        self.assertEqual(m["title"], "Maths fundamentals")
+        self.assertEqual(m["status"], "ready")
+        self.assertEqual(len(m["units"]), 12)
+        self.assertEqual(m["units"][0]["title"], diagnostic.skillsById()["arithmetic"]["title"]["en"])
+        for u in m["units"]:
+            self.assertEqual([s["nav"] for s in u["sections"]], ["The idea", "Try it", "Worked example", "Check yourself"])
+            self.assertEqual({s["status"] for s in u["sections"]}, {"ready"})
+        d = self.client.get(f"/api/units/{m['units'][1]['id']}").json()
+        blocks = [s["steps"][0]["blocks"][0] for s in d["page"]["sections"]]
+        self.assertEqual(blocks[1], {"type": "mathbuzz-widget", "skill": "fractions"})
+        self.assertEqual(blocks[3], {"type": "mathbuzz-quiz", "skill": "fractions"})
+
+    def test_idempotent_across_restart(self):
+        from learnanything.mathbuzz import fundamentals_module as fm
+        ctx = self.client.app.state.ctx
+        ctx.db.execute("UPDATE units SET studied=1 WHERE id=?", ("fundamentals-arithmetic",))
+        fm.ensure(ctx.db)
+        fm.ensure(ctx.db)
+        self.assertEqual(ctx.db.one("SELECT COUNT(*) AS n FROM spaces WHERE id='fundamentals'")["n"], 1)
+        self.assertEqual(ctx.db.one("SELECT COUNT(*) AS n FROM units WHERE space_id='fundamentals'")["n"], 12)
+        self.assertEqual(ctx.db.one("SELECT studied FROM units WHERE id='fundamentals-arithmetic'")["studied"], 1)
+        with makeClient(self.settings, self.provider) as again:
+            m = again.get("/api/modules/fundamentals").json()
+            self.assertEqual(len(m["units"]), 12)
+            cards = [c for c in again.get("/api/modules").json() if c["id"] == "fundamentals"]
+            self.assertEqual(len(cards), 1)
+
+    def test_progress_comes_from_bkt_mastery(self):
+        store.setDataDir(self.folder)
+        store.save({"mastery": {"arithmetic": 0.9, "fractions": 0.5}, "goal": None})
+        m = self.unitsOf()
+        by = {u["id"]: u for u in m["units"]}
+        self.assertTrue(by["fundamentals-arithmetic"]["studied"])
+        self.assertFalse(by["fundamentals-fractions"]["studied"])
+        self.assertEqual(by["fundamentals-fractions"]["mastery"], 0.5)
+        self.assertEqual(m["stats"]["units_studied"], 1)
+
+    def test_never_regenerated(self):
+        r = self.client.post("/api/units/fundamentals-arithmetic/regenerate", json={})
+        self.assertEqual(r.status_code, 409)
