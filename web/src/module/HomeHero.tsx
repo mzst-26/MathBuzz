@@ -60,7 +60,9 @@ export function HomeHero() {
     const X = (x: number) => ((x + 2 * Math.PI) / (4 * Math.PI)) * w;
     const Y = (y: number) => h / 2 - (y / 1.9) * (h / 2);
 
-    const frame = (now: number) => {
+    const frame = (raw: number) => {
+      // a rAF timestamp can be a little earlier than the start time: never let the clock go negative
+      const now = Math.max(0, raw);
       const cyc = Math.floor(now / CYCLE);
       const t = now % CYCLE;
       const cur = CURVES[cyc % CURVES.length];
@@ -121,11 +123,15 @@ export function HomeHero() {
       return cyc;
     };
 
-    let raf = 0, lastCyc = -1, start = performance.now(), paused = false;
+    let raf = 0, lastCyc = -1, start = -1, paused = false;
     const loop = (ts: number) => {
-      const c = frame(ts - start);
-      if (c !== lastCyc) { lastCyc = c; setLabel(CURVES[c % CURVES.length].label); }
-      if (!paused) raf = requestAnimationFrame(loop);
+      if (start < 0) start = ts;
+      try {
+        const c = frame(ts - start);
+        if (c !== lastCyc) { lastCyc = c; setLabel(CURVES[c % CURVES.length].label); }
+      } finally {
+        if (!paused) raf = requestAnimationFrame(loop);
+      }
     };
     if (still) frame(0); else raf = requestAnimationFrame(loop);
 
