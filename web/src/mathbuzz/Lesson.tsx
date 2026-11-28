@@ -9,7 +9,7 @@ import { FractionWidget, NumberLineWidget } from "./SimpleWidgets";
 import type { Skill } from "./api";
 
 // Skills that have a pre-rendered Manim clip in web/public/mathbuzz/clips/<id>.mp4.
-const CLIPS = ["straight-lines", "quadratics", "fractions"];
+const CLIPS = ["straight-lines", "quadratics", "fractions", "linear-equations", "transformations", "exponentials", "negatives"];
 
 export function Lesson({ skillId, skills, testing }: { skillId: string; skills: Skill[]; testing: boolean }) {
   const { t } = useLang();

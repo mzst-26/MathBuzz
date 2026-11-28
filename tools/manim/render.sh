@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 OUT=../../web/public/mathbuzz/clips; mkdir -p "$OUT"
-for pair in StraightLines:straight-lines Quadratics:quadratics Fractions:fractions; do
+for pair in StraightLines:straight-lines Quadratics:quadratics Fractions:fractions LinearEquations:linear-equations Transformations:transformations Exponentials:exponentials Negatives:negatives; do
   scene=${pair%%:*}; id=${pair##*:}
   PATH=/opt/homebrew/bin:$PATH .venv/bin/manim -qm --media_dir media clips.py "$scene" -o "$id.mp4" >/dev/null 2>&1
   f=media/videos/clips/720p30/$id.mp4
