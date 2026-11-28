@@ -166,6 +166,17 @@ if [ "$DEMO" = 0 ]; then
   note "Models: $ROLES"
 fi
 
+# ---- MathBuzz hint model: a small local model picked by RAM, downloaded automatically -------------
+if [ "$DEMO" = 0 ] && command -v ollama >/dev/null 2>&1; then
+  RAM_GB="$("$PYBIN" -c 'import os; print(int(os.sysconf("SC_PAGE_SIZE")*os.sysconf("SC_PHYS_PAGES")/2**30))' 2>/dev/null || echo 8)"
+  if [ "${RAM_GB:-8}" -ge 8 ]; then HINT_MODEL="qwen3:1.7b"; else HINT_MODEL="qwen3:0.6b"; fi
+  if ! ollama list 2>/dev/null | awk '{print $1}' | grep -qx "$HINT_MODEL"; then
+    say "Downloading the MathBuzz hint model ($HINT_MODEL, ${RAM_GB} GB RAM)…"
+    ollama pull "$HINT_MODEL" || note "Could not download $HINT_MODEL; hints fall back to built-in ones."
+  fi
+  export MATHBUZZ_HINT_MODEL="${MATHBUZZ_HINT_MODEL:-$HINT_MODEL}"
+fi
+
 # ---- 4. Run -----------------------------------------------------------------------------------
 say "Starting Learn Anything…"
 "$ROOT/.venv/bin/learn-anything" "${APP_ARGS[@]+"${APP_ARGS[@]}"}"
