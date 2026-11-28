@@ -1,5 +1,5 @@
-#scene visual validity and latency on small models: pick a recipe then fill its slots, like orchestrator/scenes.makeScene
-#run from the repo root: .venv/bin/python bench/visual_bench.py --models mathbuzz-tiny-calculus,qwen3:1.7b --label before
+#scene visual validity and latency on small models: pick a recipe then fill its slots, like scenes.makeScene
+#from the repo root: .venv/bin/python bench/visual_bench.py --models mathbuzz-tiny-calculus,qwen3:1.7b --label x
 import argparse
 import asyncio
 import json
@@ -97,12 +97,22 @@ async def main():
     out = root / "bench" / "results" / f"visual_{a.label}.json"
     out.write_text(json.dumps(rows, indent=1))
     for model in a.models.split(","):
-        mine = [r for r in rows if r["model"] == model]
-        valid = sum(1 for r in mine if r["valid"])
-        first = sum(1 for r in mine if r["firstTry"] and r["valid"])
-        ms = sorted(r["ms"] for r in mine)
+        mine = []
+        for r in rows:
+            if r["model"] == model:
+                mine.append(r)
+        valid = 0
+        first = 0
+        calls = 0
+        ms = []
+        for r in mine:
+            valid += int(r["valid"])
+            first += int(r["firstTry"] and r["valid"])
+            calls += r["calls"]
+            ms.append(r["ms"])
+        ms.sort()
         print(f"{a.label} {model}: valid {valid}/{len(mine)}, first-try {first}/{len(mine)}, "
-              f"median {ms[len(ms) // 2]} ms, calls {sum(r['calls'] for r in mine)}")
+              f"median {ms[len(ms) // 2]} ms, calls {calls}")
 
 
 asyncio.run(main())
