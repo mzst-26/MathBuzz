@@ -1,0 +1,80 @@
+/* Home page polish (module/Home.tsx, HomeHero.tsx): a live maths plot beside the title, a calmer composer,
+   cards that rise in, and small hover and focus motion. Design tokens only, so every Display preset still works.
+   Everything that moves stops under prefers-reduced-motion. */
+.la-home{--home-ease:cubic-bezier(.2,.7,.2,1)}
+
+/* ---------- head: title on the left, the plot on the right ---------- */
+.la-home-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);align-items:center;gap:clamp(20px,4vw,56px)}
+.la-home-head .la-dash-title{max-width:40rem}
+.la-home-head .la-dash-tools{padding-top:14px}
+.la-home-eyebrow{display:inline-flex;align-items:center;gap:2px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);margin-bottom:10px}
+.la-home-head h1{font-size:clamp(2.5rem,calc(2rem + 2vw*var(--k)),4rem);letter-spacing:-.025em;line-height:1.02;margin-bottom:.2em}
+.la-home-buzz{color:var(--accent);position:relative;display:inline-block}
+.la-home-buzz::after{content:"";position:absolute;left:.04em;right:.04em;bottom:.04em;height:.09em;border-radius:99px;background:currentColor;opacity:.35;transform-origin:left;animation:la-home-underline .9s .35s var(--home-ease) backwards}
+
+.la-hero{position:relative;margin:0;padding:12px 12px 10px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 1px 0 var(--line),0 12px 32px -18px var(--shadow);animation:la-home-rise .7s .1s var(--home-ease) backwards}
+.la-hero-plot{position:relative;height:clamp(150px,16vw,210px);border-radius:10px;overflow:hidden;background:var(--bg2)}
+.la-hero-plot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.la-hero-label{margin:8px 2px 0;font-family:var(--f-math);font-style:italic;font-size:0.9375rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:la-home-fade .5s var(--home-ease) backwards}
+
+/* ---------- entrance: head, composer, then the cards one after another ---------- */
+.la-home-head .la-dash-title>*{animation:la-home-rise .6s var(--home-ease) backwards}
+.la-home-head .la-dash-title>:nth-child(2){animation-delay:.05s}
+.la-home-head .la-dash-title>:nth-child(3){animation-delay:.1s}
+.la-home-head .la-dash-title>:nth-child(4){animation-delay:.15s}
+.la-home #create .la-composer{animation:la-home-rise .6s .18s var(--home-ease) backwards}
+.la-home .la-mcards>*{animation:la-home-rise .55s var(--home-ease) backwards;animation-delay:calc(.25s + var(--i,0)*70ms)}
+.la-home .la-mcards>:nth-child(2){--i:1}.la-home .la-mcards>:nth-child(3){--i:2}.la-home .la-mcards>:nth-child(4){--i:3}
+.la-home .la-mcards>:nth-child(5){--i:4}.la-home .la-mcards>:nth-child(6){--i:5}.la-home .la-mcards>:nth-child(n+7){--i:6}
+
+/* ---------- composer: one clean surface, roomy but not empty ---------- */
+.la-home .la-composer{background:var(--bg);border-color:var(--line);border-radius:18px;padding:calc(clamp(18px,2.2vw,28px)*var(--sp));box-shadow:0 1px 0 var(--line),0 18px 40px -28px var(--shadow);max-width:52rem}
+.la-home .la-composer .la-q-label{margin-bottom:14px}
+.la-home .la-qbox{background:var(--bg2);border-radius:14px;transition:border-color .2s ease,box-shadow .25s ease,background-color .2s ease}
+.la-home .la-qbox:focus-within{background:var(--bg);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent),0 10px 30px -16px color-mix(in srgb,var(--accent) 45%,transparent)}
+.la-home .la-qbox textarea{min-height:4.75rem}
+.la-home .la-qbox textarea::placeholder{transition:color .2s ease}
+.la-home .la-next-btn{transition:transform .15s ease,box-shadow .2s ease,filter .15s ease}
+.la-home .la-next-btn svg{transition:transform .2s var(--home-ease)}
+.la-home .la-next-btn:hover{box-shadow:0 6px 16px -8px var(--accent);filter:brightness(1.05)}
+.la-home .la-next-btn:hover svg{transform:translateX(3px)}
+.la-home .la-next-btn:active{transform:scale(.97)}
+.la-home .la-attach{transition:color .15s ease,background-color .15s ease}
+.la-home .la-attach:hover svg{animation:la-home-wiggle .4s ease}
+.la-home .la-examples button{border-radius:999px;transition:transform .15s var(--home-ease),border-color .15s ease,color .15s ease,background-color .15s ease}
+.la-home .la-examples button:hover{transform:translateY(-1px);background:var(--cwbg)}
+.la-home .la-placement{margin-top:14px}
+
+/* ---------- module cards: lift, an accent edge that grows in, a filling progress bar ---------- */
+.la-home .la-mcard{overflow:hidden;transition:transform .2s var(--home-ease),border-color .2s ease,box-shadow .25s ease}
+.la-home .la-mcard::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--home-ease)}
+.la-home .la-mcard:hover,.la-home .la-mcard:focus-within{transform:translateY(-3px);box-shadow:0 14px 30px -18px var(--shadow)}
+.la-home .la-mcard:hover::before,.la-home .la-mcard:focus-within::before{transform:scaleX(1)}
+.la-home .la-mcard h3{transition:color .2s ease}
+.la-home .la-mcard:hover h3 .la-mcard-link{color:var(--blue)}
+.la-home .la-mcard .bar i{animation:la-home-grow 1s .5s var(--home-ease) backwards;transform-origin:left}
+.la-home .la-iconbtn{transition:transform .15s ease,color .15s ease}
+.la-home .la-iconbtn:hover{transform:scale(1.1)}
+
+@keyframes la-home-rise{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes la-home-fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes la-home-underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes la-home-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes la-home-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg)}70%{transform:rotate(10deg)}}
+
+@media(max-width:820px){
+  .la-home-head{grid-template-columns:minmax(0,1fr)}
+  .la-hero-plot{height:140px}
+}
+@media(max-width:600px){
+  .la-hero{padding:8px 8px 6px}
+  .la-hero-plot{height:110px}
+}
+@media(prefers-reduced-motion:reduce){
+  .la-home *,.la-home *::before,.la-home *::after{animation:none!important;transition:none!important}
+  .la-home .la-mcard:hover,.la-home .la-mcard:focus-within{transform:none}
+}
+
+/* one column width for the whole home, so the plot's right edge lines up with the composer's */
+.la-home .wrap{max-width:66rem}
+.la-home .la-composer{max-width:none}
