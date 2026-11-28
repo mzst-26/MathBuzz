@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AssistantCardData, AssistantChoice, AssistantsApi, ModuleAssistant } from "../api";
 import { AssistantBadge, AssistantPanel } from "../AssistantBadge";
 import { AssistantCard } from "../AssistantCard";
-import { badgeText, choiceOf, pickerStateOf, whyLine } from "../text";
+import { badgeText, choiceOf, modelLine, pickerStateOf, rolesText, whyLine } from "../text";
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 function card(id: string, title: string, kind: AssistantCardData["kind"] = "subject"): AssistantCardData {
@@ -16,7 +16,7 @@ function card(id: string, title: string, kind: AssistantCardData["kind"] = "subj
   };
 }
 const cards = [card("general", "General tutor", "fallback"), card("maths", "Maths tutor"), card("programming", "Programming tutor"),
-  card("physics", "Physics tutor"), card("exam", "Exam coach", "overlay")];
+  card("algebra", "Algebra tutor"), card("exam", "Exam coach", "overlay")];
 
 function assistant(o: Partial<ModuleAssistant> = {}): ModuleAssistant {
   return {
@@ -76,6 +76,23 @@ describe("text helpers", () => {
   });
 });
 
+describe("specialist text", () => {
+  it("says whether the tiny model is trained and what it handles", () => {
+    expect(modelLine({ model: "mathbuzz-tiny-algebra", trained: true })).toBe("Fine-tuned 0.6B model · trained");
+    expect(modelLine({ model: "mathbuzz-tiny-algebra", trained: false })).toBe("Fine-tuned 0.6B model · not trained yet (uses qwen3:1.7b)");
+    expect(rolesText(["tutor", "summary"])).toBe("tutor & summaries");
+  });
+  it("shows the model line and chips on a specialist card", () => {
+    const c = { ...cards[1], model: "mathbuzz-tiny-algebra", trained: false, modelRoles: ["tutor", "summary"], visuals: ["graph"] };
+    mount(<AssistantCard card={c} compact />);
+    const text = host!.textContent ?? "";
+    expect(text).toContain("not trained yet (uses qwen3:1.7b)");
+    expect(text).toContain("tutor & summaries");
+    expect(text).toContain("numeric");
+    expect(text).toContain("graph");
+  });
+});
+
 describe("AssistantCard", () => {
   it("shows what the assistant does differently, its workflow and its tools", () => {
     mount(<AssistantCard card={cards[1]} role="Main" />);
@@ -103,15 +120,15 @@ describe("AssistantBadge", () => {
     await until(() => (host!.textContent ?? "").includes("Maths tutor + Programming"));
     expect(host!.textContent).toContain("Assistant: Maths tutor + Programming");
     act(() => btn("change").click());
-    await until(() => !!document.querySelector("[role=dialog]") && !!radio("physics", "p"));
-    expect(document.querySelector("[role=dialog]")!.textContent).toContain("recommended: Maths tutor");
+    await until(() => !!document.querySelector("[role=dialog]") && !!radio("algebra", "p"));
+    expect(document.querySelector("[role=dialog]")!.textContent).toContain("routes each unit to the best specialist");
     expect(radio("exam", "p")).toBeUndefined();
-    act(() => radio("physics", "p").click());
-    expect(document.querySelector(".as-dialog [data-assistant=physics]")).not.toBeNull();
+    act(() => radio("algebra", "p").click());
+    expect(document.querySelector(".as-dialog [data-assistant=algebra]")).not.toBeNull();
     act(() => radio("on", "e").click());
     await act(async () => btn("Save").click());
     await until(() => (host!.textContent ?? "").includes("Physics tutor + Exam coach"));
-    expect(api.sent).toEqual([{ profile: "physics", secondary: null, exam: true }]);
+    expect(api.sent).toEqual([{ profile: "algebra", secondary: null, exam: true }]);
     expect(changed).toHaveBeenCalledTimes(1);
     expect(document.querySelector("[role=dialog]")).toBeNull();
   });
@@ -147,7 +164,7 @@ describe("AssistantPanel", () => {
     mount(<AssistantPanel assistant={assistant({ overlay: "exam", overlay_card: cards[4] })} />);
     const text = host!.textContent ?? "";
     expect(text).toContain("Main");
-    expect(text).toContain("Also helping");
+    expect(text).toContain("Collaborating specialist");
     expect(text).toContain("Exam coach");
   });
 });

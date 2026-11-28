@@ -37,3 +37,19 @@ export function choiceOf(s: PickerState): AssistantChoice {
 export function minutesText(n: number): string {
   return n > 0 ? `${n} min` : "";
 }
+
+//the fallback model a specialist uses until its own tiny model is trained
+export const fallbackModel = "qwen3:1.7b";
+
+//the model line of a specialist card
+export function modelLine(c: { model?: string | null; trained?: boolean }): string {
+  if (!c.model) return "";
+  return c.trained ? "Fine-tuned 0.6B model · trained" : `Fine-tuned 0.6B model · not trained yet (uses ${fallbackModel})`;
+}
+
+//the roles the tiny model handles, such as "tutor & summaries"
+export function rolesText(roles: string[] | undefined): string {
+  const names = (roles ?? []).map((r) => (r === "summary" ? "summaries" : r));
+  if (names.length === 0) return "";
+  return names.length === 1 ? names[0] : names.slice(0, -1).join(", ") + " & " + names[names.length - 1];
+}

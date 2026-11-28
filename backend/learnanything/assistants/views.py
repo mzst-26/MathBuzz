@@ -2,6 +2,8 @@
 from .compile import combine
 from .compile import quickActions
 from .load import loadProfiles
+from .select import mathsProfiles
+from .specialists import isInstalled
 from .toolref import toolName
 
 #the order the picker lists assistants in
@@ -37,17 +39,27 @@ def profileCard(profile):
             "avoid": list(profile["avoid"])}
 
 
-#every assistant for the picker, subjects first in a fixed order
-def assistantList(profiles=None):
+#the maths specialists for the picker, the router first then the specialists, each with its model and whether it is trained
+def assistantList(profiles=None, installed=None):
     if profiles is None:
         profiles = loadProfiles()
     cards = []
-    for profileId in listOrder:
-        if profileId in profiles:
-            cards.append(profileCard(profiles[profileId]))
-    for profileId in sorted(profiles):
-        if profileId not in listOrder:
-            cards.append(profileCard(profiles[profileId]))
+    for profileId in mathsProfiles:
+        profile = profiles.get(profileId)
+        if profile is None:
+            continue
+        card = profileCard(profile)
+        model = profile.get("model")
+        card["automatic"] = profileId == "maths"
+        if card["automatic"]:
+            card["name"] = "Automatic (maths router)"
+            card["title"] = "Automatic (maths router)"
+            card["summary"] = "Routes each unit to the best specialist."
+        card["model"] = model
+        card["trained"] = bool(model) and isInstalled(model, installed)
+        card["modelRoles"] = list(profile.get("modelRoles") or [])
+        card["visuals"] = list((profile.get("visuals") or {}).get("kinds", []))
+        cards.append(card)
     return {"assistants": cards}
 
 

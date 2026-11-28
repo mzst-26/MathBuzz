@@ -57,13 +57,17 @@ class TestAssistantsApi(AppTestCase, unittest.TestCase):
         ids = []
         for card in cards:
             ids.append(card["id"])
-        self.assertEqual(ids[0], "general")
-        self.assertIn("exam", ids)
-        self.assertEqual(len(ids), 49)
+        self.assertEqual(ids, ["maths", "algebra", "calculus", "linear-algebra", "statistics", "trigonometry", "geometry"])
+        self.assertTrue(cards[0]["automatic"])
+        for card in cards[1:]:
+            self.assertEqual(card["model"], "mathbuzz-tiny-" + card["id"])
+            self.assertFalse(card["trained"])
+            self.assertIn("tutor", card["modelRoles"])
+            self.assertIn("visuals", card)
         maths = cards[ids.index("maths")]
         for key in ("title", "summary", "differences", "workflow", "tools", "checks", "quick_actions"):
             self.assertIn(key, maths)
-        self.assertEqual(maths["title"], "Maths tutor")
+        self.assertEqual(maths["title"], "Automatic (maths router)")
 
     #a module gets its automatic pick with the why and the combined chips
     def testGetAuto(self):
@@ -94,20 +98,20 @@ class TestAssistantsApi(AppTestCase, unittest.TestCase):
     #the student override is stored, wins, and auto goes back
     def testOverride(self):
         addModule(self.db, "m3", "calculus derivatives", extra={"prefs": {"level": "beginner"}})
-        response = self.client.post("/api/modules/m3/assistant", json={"profile": "physics", "exam": True})
+        response = self.client.post("/api/modules/m3/assistant", json={"profile": "algebra", "exam": True})
         self.assertEqual(response.status_code, 200)
         view = response.json()
-        self.assertEqual(view["primary"], "physics")
+        self.assertEqual(view["primary"], "algebra")
         self.assertEqual(view["overlay"], "exam")
         self.assertEqual(view["source"], "student")
         self.assertEqual(view["method"], "student")
         again = self.client.get("/api/modules/m3/assistant").json()
-        self.assertEqual(again["primary"], "physics")
+        self.assertEqual(again["primary"], "algebra")
         row = self.db.one("SELECT profile_json FROM spaces WHERE id = ?", ("m3",))
         profile = json.loads(row["profile_json"])
         self.assertEqual(profile["prefs"], {"level": "beginner"})
         self.assertEqual(profile["module"], True)
-        self.assertEqual(profile["assistant"]["override"]["profile"], "physics")
+        self.assertEqual(profile["assistant"]["override"]["profile"], "algebra")
         back = self.client.post("/api/modules/m3/assistant", json={"profile": "auto", "exam": None}).json()
         self.assertEqual(back["primary"], "calculus")
         self.assertIsNone(back["overlay"])
@@ -116,6 +120,7 @@ class TestAssistantsApi(AppTestCase, unittest.TestCase):
     #bad choices and bad ids are refused
     def testErrors(self):
         addModule(self.db, "m4", "calculus")
+        self.assertEqual(self.client.post("/api/modules/m4/assistant", json={"profile": "physics"}).status_code, 422)
         addModule(self.db, "old", "old space", module=False)
         self.assertEqual(self.client.get("/api/modules/nothere/assistant").status_code, 404)
         self.assertEqual(self.client.get("/api/modules/old/assistant").status_code, 409)
