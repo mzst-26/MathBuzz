@@ -127,10 +127,13 @@ class TestSpecialists(AppTestCase, unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         body = response.json()
         self.assertEqual(set(body), {"specialists", "events"})
-        byId = {item["id"]: item for item in body["specialists"]}
-        self.assertEqual(set(byId["maths"]), {"id", "name", "model", "installed"})
-        self.assertTrue(byId["maths"]["installed"])
-        self.assertFalse(byId["statistics"]["installed"])
+        #only this module's team comes back, with its part
+        with self.pick(fakePick("maths", "statistics", {"maths": 20, "statistics": 12})):
+            with mock.patch("learnanything.api.assistants.specialists.loadProfiles", lambda: self.profiles):
+                body = self.client.get("/api/spaces/m1/specialists").json()
+        self.assertEqual([(i["id"], i["role"], i["installed"]) for i in body["specialists"]],
+                         [("maths", "primary", True), ("statistics", "secondary", False)])
+        self.assertEqual(set(body["specialists"][0]), {"id", "name", "model", "role", "installed"})
         self.assertEqual(body["events"][0]["specialist"], "maths")
         self.assertEqual(self.client.get("/api/spaces/nope/specialists").status_code, 404)
 

@@ -116,7 +116,7 @@ async def getSpecialists(request):
     if events is None:
         return httpError(404, "Module not found")
     installed = getattr(ctx.router, "installed", [])
-    return JSONResponse({"specialists": specialists.roster(installed), "events": events})
+    return JSONResponse({"specialists": specialists.teamRoster(ctx.db, spaceId, installed), "events": events})
 
 
 routes = [
