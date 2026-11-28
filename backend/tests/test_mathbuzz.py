@@ -384,6 +384,13 @@ class FundamentalsModuleTests(AppTestCase, unittest.TestCase):
     def unitsOf(self):
         return self.client.get("/api/modules/fundamentals").json()
 
+    #the fundamentals have a concept map: one concept per skill and the prerequisite edges between them
+    def test_concept_map(self):
+        m = self.client.get("/api/spaces/fundamentals/map").json()
+        self.assertEqual(len(m["concepts"]), 13)
+        self.assertIn({"src": "fund-fractions", "dst": "fund-negatives", "weight": 1.0},
+                      [dict(e) for e in m["edges"]])
+
     def test_created_once_with_twelve_units_of_four_sections(self):
         m = self.unitsOf()
         self.assertEqual(m["title"], "Maths fundamentals")
