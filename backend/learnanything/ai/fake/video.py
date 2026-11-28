@@ -163,12 +163,44 @@ class PlanBuilder:
     def has(self, recipe):
         return recipe in self.enum
 
+    #the general scene of this plan, key-point, or the first offered recipe when a maths video has no key-point
+    def general(self):
+        if self.has("key-point"):
+            return "key-point"
+        for rid in ("equation-parts", "formula-callouts", "words-to-symbols", "table-read"):
+            if self.has(rid):
+                return rid
+        return self.enum[0]
+
     def add(self, title, move, recipe, idea, uses):
         last = None
         if self.scenes:
             last = self.scenes[-1]["recipe"]
+        if recipe == "key-point":
+            recipe = self.general()
+            #a maths plan never repeats a recipe in a row, the next offered one is used instead
+            if recipe == last and recipe != "key-point":
+                for other in self.enum:
+                    if other != last:
+                        recipe = other
+                        break
         if self.has(recipe) and (last is None or last != recipe or recipe == "key-point"):
             self.scenes.append({"title": title, "move": move, "recipe": recipe, "idea": idea, "uses": uses})
+
+
+#no two scenes in a row with the same recipe (key-point may repeat), a repeat takes another offered recipe
+def spreadRecipes(scenes, enum):
+    for i in range(1, len(scenes)):
+        rid = scenes[i]["recipe"]
+        if rid == "key-point" or rid != scenes[i - 1]["recipe"]:
+            continue
+        after = ""
+        if i + 1 < len(scenes):
+            after = scenes[i + 1]["recipe"]
+        for other in enum:
+            if other not in (rid, after):
+                scenes[i]["recipe"] = other
+                break
 
 
 #the topic of the first step as a short phrase
@@ -240,7 +272,7 @@ def makePlan(user, schema, bad=False):
                     [check["uid"]])
     keyPoints = 0
     for x in scenes:
-        if x["recipe"] == "key-point":
+        if x["recipe"] == builder.general():
             keyPoints += 1
     for st in steps[keyPoints:]:
         if len(scenes) >= lo:
@@ -249,7 +281,12 @@ def makePlan(user, schema, bad=False):
                     firstSentence(st, "The next idea."), [st["uid"]])
     fillerTitles = ["The big picture", "Why it matters", "Putting it together"]
     while len(scenes) < lo:
-        scenes.append({"title": fillerTitles[len(scenes) % 3], "move": "summary", "recipe": "key-point",
+        filler = builder.general()
+        if scenes and filler != "key-point":
+            filler = builder.enum[len(scenes) % len(builder.enum)]
+            if filler == scenes[-1]["recipe"]:
+                filler = builder.enum[(len(scenes) + 1) % len(builder.enum)]
+        scenes.append({"title": fillerTitles[len(scenes) % 3], "move": "summary", "recipe": filler,
                        "idea": f"How {topic.lower()} fits together.", "uses": []})
     while len(scenes) > hi:
         drop = scenes[-1]
@@ -263,6 +300,7 @@ def makePlan(user, schema, bad=False):
             scenes = list(reversed(scenes))
         else:
             scenes = [scenes[0]] + list(reversed(scenes[1:]))
+    spreadRecipes(scenes, builder.enum)
     seen = set()
     for s in scenes:
         while s["title"].lower() in seen:

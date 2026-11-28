@@ -100,8 +100,8 @@ def modelResult(ctx, rid, f, tries, started):
 #fill the planned recipe with one repair in the router, then the critic, one refill on redo, then the page fallback
 async def makeVideoScene(ctx, rec, facts, plan, i, note="", previous=None, used=None):
     sc = plan["scenes"][i]
-    rid = "key-point"
-    if sc.get("recipe") in set(rec.ids()):
+    rid = facts.allowedRecipes(rec)[0]
+    if sc.get("recipe") in set(facts.allowedRecipes(rec)):
         rid = sc.get("recipe")
     if used is None:
         used = set()

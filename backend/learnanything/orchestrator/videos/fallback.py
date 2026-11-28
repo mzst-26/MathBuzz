@@ -126,37 +126,6 @@ def equationScene(rec, u):
                                 "say_end": end}
 
 
-#a worked example scene as a key point
-def workScene(rec, u):
-    said = sentencesOf(rec, u.get("say") or "") or sentencesOf(rec, u.get("text") or "")
-    if not said:
-        return None
-    detail = clip(texText(u.get("text") or ""), 60).rstrip("…")
-    second = "Work through it on paper, one line at a time."
-    if len(said) > 1:
-        second = said[1]
-    return "key-point", {"pic": "calculator", "headline": "The worked example", "detail": detail,
-                         "say_main": said[0], "say_detail": second}
-
-
-#a step scene as a key point in the own sentences of the page
-def stepScene(rec, u, sc):
-    ss = sentencesOf(rec, u.get("text") or "")
-    if not ss:
-        return None
-    detail = ""
-    for x in ss[1:]:
-        if len(x) <= 60:
-            detail = x
-            break
-    head = clip(re.sub(r"[:;]", "", str(sc.get("title") or "The key idea")), 44).rstrip("…").strip()
-    second = "Hold on to this idea before the next step."
-    if len(ss) > 1:
-        second = ss[1]
-    return "key-point", {"pic": "light-bulb", "headline": head or clip(u.get("title") or "The key idea", 44),
-                         "detail": detail.rstrip("."), "say_main": ss[0], "say_detail": second}
-
-
 #one scene built from one unit, or None when the unit cannot make one
 def fallbackSlots(rec, u, sc, facts):
     k = u["kind"]
@@ -164,10 +133,7 @@ def fallbackSlots(rec, u, sc, facts):
         return tableScene(rec, u)
     if k == "eq":
         return equationScene(rec, u)
-    if k == "work":
-        return workScene(rec, u)
-    if k == "step":
-        return stepScene(rec, u, sc)
+    #worked examples and steps would only make icon cards, maths videos skip them
     return None
 
 
@@ -197,10 +163,12 @@ def stepTitle(st, fallback):
 #the planner job without a model, a plan from the structure of the page
 def autoPlan(rec, facts):
     lo, hi = facts.sceneRange()
+    #the model fills each scene later, so a step gets a maths recipe rather than an icon card
+    maths = facts.allowedRecipes(rec)[0]
     scenes = []
     steps = stepsWithText(facts)
     for st in steps[:2]:
-        scenes.append({"title": stepTitle(st, "The idea"), "move": "picture", "recipe": "key-point",
+        scenes.append({"title": stepTitle(st, "The idea"), "move": "picture", "recipe": maths,
                        "idea": clip(st["text"], 200), "uses": [st["uid"]]})
     t = firstUnit(facts, "table")
     if t:
@@ -212,16 +180,16 @@ def autoPlan(rec, facts):
                        "idea": "Read the equation one part at a time.", "uses": [e["uid"]]})
     w = firstUnit(facts, "work")
     if w:
-        scenes.append({"title": "The worked example", "move": "numbers", "recipe": "key-point",
+        scenes.append({"title": "The worked example", "move": "numbers", "recipe": maths,
                        "idea": "Work through the example one line at a time.", "uses": [w["uid"]]})
     for st in steps[2:]:
         if len(scenes) >= lo:
             break
         scenes.append({"title": clip((st.get("title") or "Next").replace(":", ""), 48), "move": "mechanism",
-                       "recipe": "key-point", "idea": clip(st["text"], 200), "uses": [st["uid"]]})
+                       "recipe": maths, "idea": clip(st["text"], 200), "uses": [st["uid"]]})
     if not scenes:
         scenes.append({"title": clip(facts.title.replace(":", ""), 48) or "The key idea", "move": "summary",
-                       "recipe": "key-point", "idea": "The key idea of this part.", "uses": []})
+                       "recipe": maths, "idea": "The key idea of this part.", "uses": []})
     lead = sentencesOf(rec, facts.lead)
     if lead:
         hook = lead[0]
