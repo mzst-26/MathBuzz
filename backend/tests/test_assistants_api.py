@@ -134,13 +134,15 @@ class TestAssistantsApi(AppTestCase, unittest.TestCase):
 
     #a module made through the real create route gets a pick from its request
     def testRealModule(self):
-        response = self.client.post("/api/modules", data={"request": "A-level chemistry organic mechanisms"})
+        #MathBuzz builds maths modules only: a chemistry request is refused, a maths one gets a maths specialist
+        refused = self.client.post("/api/modules", data={"request": "A-level chemistry organic mechanisms"})
+        self.assertEqual(refused.status_code, 422)
+        response = self.client.post("/api/modules", data={"request": "A-level calculus differentiation exam"})
         self.assertEqual(response.status_code, 200)
         moduleId = response.json()["id"]
         waitJobs(self.client, moduleId)
         view = self.client.get(f"/api/modules/{moduleId}/assistant").json()
-        self.assertEqual(view["primary"], "chemistry")
-        self.assertEqual(view["overlay"], "exam")
+        self.assertEqual(view["primary"], "calculus")
 
 
 class TestStore(unittest.IsolatedAsyncioTestCase):

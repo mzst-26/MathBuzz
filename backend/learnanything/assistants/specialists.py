@@ -204,3 +204,20 @@ def pickFor(ctx, moduleId, text):
     except Exception:
         log.debug("specialist choice failed", exc_info=True)
         return None
+
+
+#the specialists of this module only, in team order with their part, installed or not
+def teamRoster(db, moduleId, installed, profiles=None):
+    profiles = profiles if profiles is not None else loadProfiles()
+    pick = choiceForModule(db, moduleId)
+    if pick is None:
+        return []
+    items = []
+    for profileId in team(pick, profiles):
+        profile = profiles.get(profileId)
+        if not profile or not profile.get("model"):
+            continue
+        part = "primary" if not items else ("secondary" if len(items) == 1 else "helper")
+        items.append({"id": profileId, "name": profile["name"], "model": profile["model"], "role": part,
+                      "installed": isInstalled(profile["model"], installed)})
+    return items
