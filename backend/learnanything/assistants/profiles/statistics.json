@@ -322,5 +322,6 @@
     "answerGate": "two-attempts",
     "maxHintLevel": 3
   },
-  "model": "mathbuzz-tiny-statistics"
+  "model": "mathbuzz-tiny-statistics",
+  "modelRoles": ["tutor", "summary"]
 }

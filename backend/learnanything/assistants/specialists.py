@@ -6,14 +6,12 @@ from ..ai.errors import AIUnavailable
 from ..mathbuzz import guard
 from .load import loadProfiles
 from .select import scoreProfile
-from .select import secondaryShare
 from .store import choiceForModule
 from .store import parseProfile
 
 log = logging.getLogger("learnanything.assistants")
-#the most specialists that share a module, other subjects keep the two of the old blend
+#the most specialists that share a module
 maxSpecialists = 3
-oldLimit = 2
 #the most events kept per module
 maxEvents = 300
 #the key inside the stored assistant data
@@ -61,16 +59,12 @@ def team(pick, profiles):
     for profileId, score in ranked:
         if profileId in ordered or profileId not in profiles or not profiles[profileId].get("model"):
             continue
-        minimum = profiles[profileId]["detect"]["minScore"]
-        if score >= minimum and score >= secondaryShare * top and top > 0:
+        #every specialist whose keywords match the request or the unit titles joins the team
+        if score > 0:
             ordered.append(profileId)
-    allSpecial = True
-    for profileId in ordered[:maxSpecialists]:
-        if not (profiles.get(profileId) or {}).get("model"):
-            allSpecial = False
-    if allSpecial:
-        return ordered[:maxSpecialists]
-    return ordered[:oldLimit]
+    #only the profiles that carry a model can work, the best three by order
+    workers = [profileId for profileId in ordered if (profiles.get(profileId) or {}).get("model")]
+    return workers[:maxSpecialists]
 
 
 #the specialists of a module that can work now, each with its profile id, name and installed model
@@ -83,7 +77,8 @@ def moduleTeam(db, moduleId, installed, profiles=None):
     for profileId in team(pick, profiles):
         profile = profiles.get(profileId)
         if profile and profile.get("model") and isInstalled(profile["model"], installed):
-            members.append({"id": profileId, "name": profile["name"], "model": profile["model"]})
+            members.append({"id": profileId, "name": profile["name"], "model": profile["model"],
+                            "modelRoles": profile.get("modelRoles")})
     return members
 
 
@@ -161,6 +156,12 @@ async def runSpecialist(ctx, moduleId, role, target, defaults, call, unitId=None
     if chosen is None:
         return await call(defaults)
     started = time.perf_counter()
+    #the tiny models only know some roles, the others go to the default models and the panel still shows the owner
+    roles = chosen.get("modelRoles")
+    if roles is not None and role not in roles:
+        shown = dict(chosen, model=(defaults[0] if defaults else chosen["model"]))
+        record(ctx, moduleId, shown, role, target, started, "ok", f"default model for {role}", unitId)
+        return await call(defaults)
     ok, reason = guard.canRunModel()
     if not ok:
         record(ctx, moduleId, chosen, role, target, started, "fallback", f"skipped: {reason}", unitId)

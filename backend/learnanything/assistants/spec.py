@@ -142,6 +142,7 @@ profileSchema = {
         "summary": {"type": "string", "minLength": 10, "maxLength": 240},
         "kind": {"type": "string", "enum": ["subject", "overlay", "fallback"], "default": "subject"},
         "model": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,80}$"},
+        "modelRoles": {"type": "array", "items": {"type": "string", "maxLength": 30}, "maxItems": 20},
         "extends": {"anyOf": [{"type": "string", "pattern": idPattern}, {"type": "null"}], "default": None},
         "version": {"type": "integer", "minimum": 1, "default": 1},
         "detect": detectSchema,
