@@ -125,15 +125,18 @@ class BlueprintBuild:
 
     #a new module from a request, preferences and files, the files are read first
     def create(self, request, prefs, files):
+        from ..assistants.select import mathsRejection
+        from ..assistants.select import mathsRequest
         from ..ingest.extract import UnsupportedFile
         from ..ingest.pipeline import Ingestor
         request = (request or "").strip()[:4000]
         if not request and not files:
             raise ModuleError("Say what you want to learn, or attach some material.")
         clean = cleanPrefs(prefs)
-        #the one subject scope there is, set by MathBuzz: prompts then speak to a foundation-year maths student
-        if str((prefs or {}).get("subject", "")).lower() == "maths":
-            clean["subject"] = "maths"
+        #MathBuzz only teaches maths, so every new module is a maths one whatever the request says
+        clean["subject"] = "maths"
+        if request and not mathsRequest(request):
+            raise ModuleError(mathsRejection)
         first = request
         if not first:
             names = []
