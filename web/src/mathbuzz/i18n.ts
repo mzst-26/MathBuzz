@@ -1,0 +1,69 @@
+// All MathBuzz UI strings, English and Spanish. Skill/question text comes localised from the backend.
+import { useEffect, useState } from "react";
+
+export type Lang = "en" | "es";
+export const en = {
+  tagline: "Find out what you know. Learn what's next.",
+  goalTitle: "I have a goal", goalSub: "Pick a skill and we'll check what stands in the way.",
+  lostTitle: "I don't know where to start", lostSub: "A short quiz places you on the map.",
+  cont: "Continue your path", contSub: "Pick up where you left off.", pickSkill: "Choose your goal skill", back: "Back",
+  loading: "Loading…", error: "Something went wrong. Is the app running?", retry: "Try again",
+  diagTitle: "Quick check", answerPh: "Your answer", check: "Check", of: "of", upTo: "up to",
+  right: "Correct", wrong: "Not quite", next: "Next", answerHint: "Press Enter to submit",
+  yourPath: "Your path", known: "Known", knownN: "known skills", start: "Start", nextUp: "Next", later: "Later",
+  mapView: "Map", routeView: "Route", redo: "Retake the check", allKnown: "You know everything on this path.",
+  mastery: "Mastery", home: "Home", path: "Path",
+  idea: "The idea", tryIt: "Try it", test: "Test yourself", startTest: "Start the test", question: "Question",
+  hint: "Hint", showAnswer: "Show answer", answerWas: "Answer", tryAgain: "Try again", submit: "Submit",
+  done: "Finished", score: "Correct", newMastery: "New mastery", nextOnPath: "Next on your path", backToPath: "Back to path",
+  slider: "Slider", goalsLive: "Goals", keyPoints: "Key points", intercept: "y-intercept", vertex: "vertex", roots: "roots",
+  fracOf: "of the whole", equivalent: "Equivalent fraction", jumps: "Jumps", start0: "Start", end0: "Lands on",
+  study: "Study mode", studyReady: "Ready to study?", studySession: "Study session", len: "Session length", minutes: "min",
+  silence: "Silence notifications", full: "Full screen", notNow: "Not now", pause: "Pause", resume: "Resume", end: "End",
+  timesUp: "Time's up", contStudy: "Continue studying?", leftIn: "Ending in", seconds: "s", continue: "Continue", endSession: "End session",
+  saved: "Session saved", studied: "Studied", quizzes: "Answers", focus: "Focus", good: "Good", fair: "Fair", low: "Low", short: "Too short",
+  doneBtn: "Done", dndFail: "Notifications could not be silenced.", model: "model", lang: "Language",
+} as const;
+export type Key = keyof typeof en;
+export const es: Record<Key, string> = {
+  tagline: "Descubre lo que sabes. Aprende lo siguiente.",
+  goalTitle: "Tengo una meta", goalSub: "Elige una habilidad y vemos qué te falta.",
+  lostTitle: "No sé por dónde empezar", lostSub: "Un test corto te ubica en el mapa.",
+  cont: "Continúa tu camino", contSub: "Sigue donde lo dejaste.", pickSkill: "Elige tu habilidad meta", back: "Atrás",
+  loading: "Cargando…", error: "Algo salió mal. ¿Está la app en marcha?", retry: "Reintentar",
+  diagTitle: "Revisión rápida", answerPh: "Tu respuesta", check: "Comprobar", of: "de", upTo: "hasta",
+  right: "Correcto", wrong: "No del todo", next: "Siguiente", answerHint: "Pulsa Enter para enviar",
+  yourPath: "Tu camino", known: "Sabido", knownN: "habilidades sabidas", start: "Empezar", nextUp: "Siguiente", later: "Después",
+  mapView: "Mapa", routeView: "Ruta", redo: "Repetir la revisión", allKnown: "Dominas todo este camino.",
+  mastery: "Dominio", home: "Inicio", path: "Camino",
+  idea: "La idea", tryIt: "Pruébalo", test: "Ponte a prueba", startTest: "Empezar el test", question: "Pregunta",
+  hint: "Pista", showAnswer: "Ver respuesta", answerWas: "Respuesta", tryAgain: "Inténtalo de nuevo", submit: "Enviar",
+  done: "Terminado", score: "Correctas", newMastery: "Nuevo dominio", nextOnPath: "Siguiente en tu camino", backToPath: "Volver al camino",
+  slider: "Control", goalsLive: "Metas", keyPoints: "Puntos clave", intercept: "corte con y", vertex: "vértice", roots: "raíces",
+  fracOf: "del total", equivalent: "Fracción equivalente", jumps: "Saltos", start0: "Inicio", end0: "Llega a",
+  study: "Modo estudio", studyReady: "¿Listo para estudiar?", studySession: "Sesión de estudio", len: "Duración", minutes: "min",
+  silence: "Silenciar notificaciones", full: "Pantalla completa", notNow: "Ahora no", pause: "Pausa", resume: "Seguir", end: "Fin",
+  timesUp: "Se acabó el tiempo", contStudy: "¿Sigues estudiando?", leftIn: "Termina en", seconds: "s", continue: "Continuar", endSession: "Terminar sesión",
+  saved: "Sesión guardada", studied: "Estudiado", quizzes: "Respuestas", focus: "Enfoque", good: "Bueno", fair: "Regular", low: "Bajo", short: "Muy corta",
+  doneBtn: "Listo", dndFail: "No se pudieron silenciar las notificaciones.", model: "modelo", lang: "Idioma",
+};
+
+const KEY = "mathbuzz:lang";
+const EVT = "mathbuzz:lang";
+export function getLang(): Lang {
+  try { const v = localStorage.getItem(KEY); if (v === "en" || v === "es") return v; } catch { /* storage unavailable */ }
+  return "en";
+}
+export function setLang(l: Lang): void {
+  try { localStorage.setItem(KEY, l); } catch { /* storage unavailable */ }
+  document.documentElement.lang = l;
+  window.dispatchEvent(new Event(EVT));
+}
+export function tr(l: Lang, k: Key): string { return l === "es" ? es[k] : en[k]; }
+
+/** The current language, a translator, and a setter; re-renders when the language changes. */
+export function useLang() {
+  const [lang, setL] = useState<Lang>(getLang);
+  useEffect(() => { const on = () => setL(getLang()); window.addEventListener(EVT, on); return () => window.removeEventListener(EVT, on); }, []);
+  return { lang, t: (k: Key) => tr(lang, k), setLang };
+}
