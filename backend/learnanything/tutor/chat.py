@@ -1,5 +1,6 @@
 #the conversation turn, first message intake, sources, streaming, saving and the quiet observation afterwards
 import json
+import time
 
 from ..ai.errors import AIUnavailable
 from ..ai.fence import fence
@@ -33,6 +34,8 @@ from .sources import cleanCitations
 from .sources import formatSources
 from .store import TutorStore
 from ..assistants.prompting import assistantRules
+from ..assistants.specialists import pickFor
+from ..assistants.specialists import record
 
 
 #a question for the engagement record, a selection question is recorded as a selection instead
@@ -188,11 +191,33 @@ class Tutor:
         if selection:
             base["selection"] = {"kind": selection["kind"], "stepId": selection["stepId"],
                                  "action": selection["action"]}
+        special = None
+        if not model:
+            special = pickFor(self.ctx, spaceId, text)
+        tries = [chosen]
+        if special is not None:
+            tries = [special["model"], chosen]
+        began = time.perf_counter()
         try:
-            async for piece in self.ctx.router.streamText("teach", messages, temperature=settings["temperature"],
-                                                          maxTokens=settings["maxTokens"], model=chosen, stats=stats):
-                parts.append(piece)
-                yield {"type": "token", "text": piece}
+            for at in range(len(tries)):
+                try:
+                    async for piece in self.ctx.router.streamText("teach", messages, temperature=settings["temperature"],
+                                                                  maxTokens=settings["maxTokens"], model=tries[at],
+                                                                  stats=stats):
+                        parts.append(piece)
+                        yield {"type": "token", "text": piece}
+                    break
+                except AIUnavailable as error:
+                    if parts or at == len(tries) - 1:
+                        if special is not None:
+                            record(self.ctx, spaceId, special, "tutor", {"id": spaceId, "title": text[:80]}, began,
+                                   "failed", str(error)[:200])
+                        raise
+                    record(self.ctx, spaceId, special, "tutor", {"id": spaceId, "title": text[:80]}, began,
+                           "fallback", str(error)[:200])
+                    began = time.perf_counter()
+            if special is not None and len(tries) == 2 and stats.get("model") == special["model"]:
+                record(self.ctx, spaceId, special, "tutor", {"id": spaceId, "title": text[:80]}, began, "ok", "")
             finished = True
         except AIUnavailable as error:
             yield {"type": "error", "text": str(error)}

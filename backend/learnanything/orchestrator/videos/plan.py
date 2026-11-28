@@ -9,6 +9,7 @@ from .check import planIssues
 from .fallback import autoPlan
 from ...assistants.prompting import assistantRules
 from ...assistants.prompting import withRules
+from ...assistants.specialists import runSpecialist
 
 log = logging.getLogger("learnanything.videos")
 
@@ -48,8 +49,13 @@ async def makePlan(ctx, rec, facts, avoid=None, note=""):
     if avoid:
         heat = 0.75
     try:
-        plan = await ctx.router.askJson("video_plan", planSchema(ok, facts.scope), messages,
-                                        check=PlanCheck(rec, facts, note).run, temperature=heat, maxTokens=1400)
+        async def call(route):
+            return await ctx.router.askJson("video_plan", planSchema(ok, facts.scope), messages,
+                                            check=PlanCheck(rec, facts, note).run, temperature=heat, maxTokens=1400,
+                                            models=route)
+
+        target = {"id": getattr(facts, "sectionId", "") or facts.title, "title": facts.sectionTitle or facts.title}
+        plan = await runSpecialist(ctx, getattr(facts, "spaceId", None), "video", target, None, call)
     except AIUnavailable as error:
         if ctx.router.status == "offline" or not ctx.router.has("tutor"):
             raise

@@ -1,0 +1,139 @@
+#tests for the maths specialist routing, the fallback, the collaboration log and the specialists endpoint
+import asyncio
+import copy
+import unittest
+from types import SimpleNamespace
+from unittest import mock
+
+from test_assistants_api import addModule
+from testing import AppTestCase
+
+from learnanything import app as appModule
+from learnanything.ai.errors import StructuredOutputError
+from learnanything.assistants import specialists
+from learnanything.assistants.load import loadProfiles
+
+
+#the real profiles with specialist models on three subjects
+def specialistProfiles():
+    profiles = copy.deepcopy(loadProfiles())
+    for profileId, model in (("maths", "mathbuzz-tiny-maths"), ("statistics", "mathbuzz-tiny-stats"),
+                             ("physics", "mathbuzz-tiny-physics")):
+        profiles[profileId]["model"] = model
+    return profiles
+
+
+def fakePick(primary, secondary=None, scores=None):
+    return {"primary": primary, "secondary": secondary, "overlay": None, "method": "blend", "scores": scores or {}}
+
+
+class TestSpecialists(AppTestCase, unittest.TestCase):
+
+    def setUp(self):
+        self.profiles = specialistProfiles()
+        self.enterContext(mock.patch.object(specialists, "loadProfiles", lambda: self.profiles))
+        self.enterContext(mock.patch.object(appModule, "apiAreas",
+                                            appModule.apiAreas + ("learnanything.api.assistants",)
+                                            if "learnanything.api.assistants" not in appModule.apiAreas
+                                            else appModule.apiAreas))
+        self.startApp()
+        self.db = self.client.app.state.ctx.db
+        addModule(self.db, "m1", "maths and statistics", units=["Probability and statistics", "Algebra"])
+        self.router = SimpleNamespace(installed=["mathbuzz-tiny-maths:latest", "mathbuzz-tiny-stats"],
+                                      status="ready")
+        self.ctx = SimpleNamespace(db=self.db, router=self.router)
+        self.calls = []
+
+    def pick(self, pick):
+        return mock.patch.object(specialists, "choiceForModule", lambda db, moduleId: pick)
+
+    def run_(self, role, target, failing=(), scoreText=None, unitId=None):
+        async def call(route):
+            self.calls.append(route)
+            if route and route[0] in failing:
+                raise StructuredOutputError("bad json")
+            return {"route": route}
+        return asyncio.run(specialists.runSpecialist(self.ctx, "m1", role, target, ["qwen3:1.7b"], call, unitId,
+                                                     scoreText))
+
+    def events(self):
+        return specialists.readEvents(self.db, "m1")
+
+    def testSingleSpecialist(self):
+        with self.pick(fakePick("maths", None, {"maths": 20})):
+            out = self.run_("outline", {"id": "u1", "title": "Algebra"})
+        self.assertEqual(out["route"], ["mathbuzz-tiny-maths"])
+        event = self.events()[0]
+        self.assertEqual((event["specialist"], event["outcome"], event["role"]), ("maths", "ok", "outline"))
+        self.assertEqual(event["model"], "mathbuzz-tiny-maths")
+        self.assertEqual(event["target"]["id"], "u1")
+
+    def testNoSpecialistInstalledUsesDefault(self):
+        self.router.installed = ["qwen3:1.7b"]
+        with self.pick(fakePick("maths", None, {"maths": 20})):
+            out = self.run_("outline", {"id": "u1", "title": "Algebra"})
+        self.assertEqual(out["route"], ["qwen3:1.7b"])
+        self.assertEqual(self.events(), [])
+
+    def testBlendAssignsUnitsByKeyword(self):
+        self.router.installed.append("mathbuzz-tiny-physics")
+        scores = {"maths": 20, "statistics": 12, "physics": 9}
+        members = None
+        with self.pick(fakePick("maths", "statistics", scores)):
+            members = specialists.moduleTeam(self.db, "m1", self.router.installed, self.profiles)
+        self.assertEqual([m["id"] for m in members], ["maths", "statistics", "physics"])
+        stats = specialists.bestMember(members, "Probability, mean, variance and standard deviation", self.profiles)
+        maths = specialists.bestMember(members, "Solving quadratic equations in algebra", self.profiles)
+        self.assertEqual(stats["id"], "statistics")
+        self.assertEqual(maths["id"], "maths")
+
+    def testThreeWhenAllSpecialistsElseTwo(self):
+        scores = {"maths": 20, "statistics": 12, "physics": 9}
+        pick = fakePick("maths", "statistics", scores)
+        self.assertEqual(specialists.team(pick, self.profiles), ["maths", "statistics", "physics"])
+        plain = copy.deepcopy(self.profiles)
+        del plain["physics"]["model"]
+        self.assertEqual(specialists.team(pick, plain), ["maths", "statistics"])
+
+    def testFallbackRecordedAndHandoff(self):
+        with self.pick(fakePick("maths", "statistics", {"maths": 20, "statistics": 12})):
+            self.run_("outline", {"id": "u1", "title": "Algebra equations"}, unitId="u1")
+            out = self.run_("section", {"id": "u1/s1", "title": "Spread", "unit": {"id": "u1", "title": "Algebra"}},
+                            failing=("mathbuzz-tiny-stats",), scoreText="Probability variance standard deviation",
+                            unitId="u1")
+        self.assertEqual(out["route"], ["qwen3:1.7b"])
+        self.assertEqual(self.calls[-2:], [["mathbuzz-tiny-stats"], ["qwen3:1.7b"]])
+        events = self.events()
+        self.assertEqual([e["outcome"] for e in events], ["ok", "fallback"])
+        self.assertIn("bad json", events[1]["note"])
+        self.assertEqual(events[1]["handoff"], "outline by maths to section by statistics")
+
+    def testBothFailRecordsFailed(self):
+        async def call(route):
+            raise StructuredOutputError("nope")
+        with self.pick(fakePick("maths", None, {"maths": 20})):
+            with self.assertRaises(StructuredOutputError):
+                asyncio.run(specialists.runSpecialist(self.ctx, "m1", "outline", {"id": "u1", "title": "x"},
+                                                      ["qwen3:1.7b"], call))
+        self.assertEqual(self.events()[0]["outcome"], "failed")
+
+    def testEndpointShape(self):
+        self.client.app.state.ctx.router.installed = ["mathbuzz-tiny-maths"]
+        with mock.patch("learnanything.api.assistants.specialists.loadProfiles", lambda: self.profiles):
+            specialists.addEvent(self.db, "m1", {"at": 1.0, "specialist": "maths", "model": "mathbuzz-tiny-maths",
+                                                 "role": "outline", "target": {"id": "u1", "title": "A"}, "ms": 5,
+                                                 "outcome": "ok", "note": ""})
+            response = self.client.get("/api/spaces/m1/specialists")
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(set(body), {"specialists", "events"})
+        byId = {item["id"]: item for item in body["specialists"]}
+        self.assertEqual(set(byId["maths"]), {"id", "name", "model", "installed"})
+        self.assertTrue(byId["maths"]["installed"])
+        self.assertFalse(byId["statistics"]["installed"])
+        self.assertEqual(body["events"][0]["specialist"], "maths")
+        self.assertEqual(self.client.get("/api/spaces/nope/specialists").status_code, 404)
+
+
+if __name__ == "__main__":
+    unittest.main()
