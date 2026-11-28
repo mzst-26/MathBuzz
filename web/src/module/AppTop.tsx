@@ -9,10 +9,10 @@ export function AppTop({ here }: { here?: "installs" | "import" | string }) {
   return (
     <>
     <header className="hub-top la-apptop">
-      <a className="brand" href="/">Learn Anything</a>
+      <a className="brand" href="/">MathBuzz</a>
       <div className="crumbs">{crumb ? <span>{crumb}</span> : null}</div>
       <nav className="la-topgroup la-applinks" aria-label="Learn Anything">
-        <a href="/" aria-current={!here ? "page" : undefined}>Modules</a>
+        <a href={paths.home()} aria-current={!here ? "page" : undefined}>Modules</a>
         <a href={paths.import()} aria-current={here === "import" ? "page" : undefined}>Import</a>
         <a href={paths.installs()} aria-current={here === "installs" ? "page" : undefined}>Installs</a>
       </nav>
