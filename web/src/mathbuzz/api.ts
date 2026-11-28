@@ -8,7 +8,9 @@ export interface Param { name: string; min: number; max: number; value: number; 
 export type Widget =
   | { kind: "function"; expr: string; params: Param[]; xmin: number; xmax: number; ymin: number; ymax: number; points?: string[] }
   | { kind: "fraction"; num: number; den: number; maxDen: number }
-  | { kind: "numberline"; min: number; max: number; a: number; b: number; op: string };
+  | { kind: "numberline"; min: number; max: number; a: number; b: number; op: string }
+  | { kind: "vectors3d"; [k: string]: unknown }
+  | { kind: "surface3d"; [k: string]: unknown };
 export interface Task { text: string; target: { param?: string; value?: number; passesThrough?: [number, number]; vertex?: [number, number]; num?: number; den?: number; result?: number; [k: string]: unknown } }
 export interface Skill { id: string; title: string; idea: string; prereqs: string[]; widget: Widget; tasks: Task[] }
 export interface Question { id: string; skill: string; prompt: string; kind: string }
