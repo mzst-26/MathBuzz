@@ -311,7 +311,7 @@ def run():
     if settings.openBrowser:
         opener = threading.Thread(target=openLater, args=(url,), daemon=True)
         opener.start()
-    print(f"\n  Learn Anything is running at {url}\n  Data: {settings.dataDir}\n  Press Ctrl+C to stop.\n", flush=True)
+    print(f"\n  MathBuzz is running at {url}\n  Data: {settings.dataDir}\n  Press Ctrl+C to stop.\n", flush=True)
     uvicorn.run(app, host=settings.host, port=settings.port, log_level="warning")
 
 
