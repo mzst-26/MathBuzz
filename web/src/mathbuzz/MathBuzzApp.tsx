@@ -7,6 +7,7 @@ import { Diagnostic } from "./Diagnostic";
 import { useLang } from "./i18n";
 import { Lesson } from "./Lesson";
 import { PathView } from "./PathView";
+import { TopicBox } from "./TopicBox";
 import "./mathbuzz.css";
 
 export function MathBuzzApp({ page, skillId, test }: { page: "start" | "diagnostic" | "path" | "learn"; skillId?: string; test?: boolean }) {
@@ -49,7 +50,7 @@ export function MathBuzzApp({ page, skillId, test }: { page: "start" | "diagnost
           : err ? <div className="mb-center"><p className="mb-err">{t("error")}</p><button type="button" onClick={() => location.reload()}>{t("retry")}</button></div>
           : page === "diagnostic" ? <Diagnostic key={goal ?? ""} goal={goal} onBack={() => navigate(paths.mathbuzz())} onDone={(p) => { setPath(p); navigate(paths.mbpath()); }} />
           : page === "path" ? (!loaded ? <div className="mb-center"><p className="mb-dim">{t("loading")}</p></div>
-            : path.length ? <PathView path={path} skills={skills} onStart={start} onRedo={() => navigate(paths.mathbuzz())} />
+            : path.length ? <><PathView path={path} skills={skills} onStart={start} onRedo={() => navigate(paths.mathbuzz())} /><TopicBox title={t("topicTitle")} /></>
             : <div className="mb-center"><p className="mb-dim">{t("allKnown")}</p><button type="button" onClick={() => navigate(paths.mathbuzz())}>{t("back")}</button></div>)
           : picking ? (
             <section className="mb-pick">
@@ -65,6 +66,7 @@ export function MathBuzzApp({ page, skillId, test }: { page: "start" | "diagnost
                 <button type="button" className="mb-choice" onClick={() => setPicking(true)}><b>{t("goalTitle")}</b><span>{t("goalSub")}</span></button>
                 <button type="button" className="mb-choice" onClick={() => navigate(paths.diagnostic())}><b>{t("lostTitle")}</b><span>{t("lostSub")}</span></button>
               </div>
+              <TopicBox title={t("topicTitle")} />
             </section>
           )}
       </main>

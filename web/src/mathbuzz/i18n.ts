@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 export type Lang = "en" | "es";
 export const en = {
-  tagline: "Find out what you know. Learn what's next.",
+  tagline: "Find out what you know. Learn what's next.", topicTitle: "Learn any maths topic",
   goalTitle: "I have a goal", goalSub: "Pick a skill and we'll check what stands in the way.",
   lostTitle: "I don't know where to start", lostSub: "A short quiz places you on the map.",
   cont: "Continue your path", contSub: "Pick up where you left off.", pickSkill: "Choose your goal skill", back: "Back",
@@ -27,7 +27,7 @@ export const en = {
 } as const;
 export type Key = keyof typeof en;
 export const es: Record<Key, string> = {
-  tagline: "Descubre lo que sabes. Aprende lo siguiente.",
+  tagline: "Descubre lo que sabes. Aprende lo siguiente.", topicTitle: "Aprende cualquier tema de matemáticas",
   goalTitle: "Tengo una meta", goalSub: "Elige una habilidad y vemos qué te falta.",
   lostTitle: "No sé por dónde empezar", lostSub: "Un test corto te ubica en el mapa.",
   cont: "Continúa tu camino", contSub: "Sigue donde lo dejaste.", pickSkill: "Elige tu habilidad meta", back: "Atrás",

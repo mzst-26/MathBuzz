@@ -7,6 +7,19 @@ from ..orchestrator.curriculum import cleanField
 
 passageTokens = 2500
 sectionMaxTokens = 3000
+#the MathBuzz scope, put before the request of a module whose subject preference is maths
+mathsScope = ("[Scope: the learner is a foundation-year maths student. Teach it as maths with exact notation and "
+              "worked numeric examples. Prefer function plots, JSXGraph or SymPy figures for visuals, and give "
+              "answers as a value or expression that SymPy can check.] ")
+
+
+#the request with the maths scope in front when the module is a maths one
+def scoped(request, prefs):
+    if str((prefs or {}).get("subject", "")).lower() == "maths":
+        return mathsScope + (request or "")
+    return request
+
+
 allowedPrefs = ("code_language", "level", "deadline")
 codeLanguages = ("python", "matlab", "javascript", "r", "java", "cpp", "julia")
 levels = ("beginner", "intermediate", "advanced")
