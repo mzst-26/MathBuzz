@@ -132,17 +132,16 @@ mathsRecipes = ["curve-walk", "line-fit", "bell-curve", "gradient-descent", "des
 mathsDefaults = ["curve-walk", "equation-parts", "formula-callouts"]
 
 
-#only the maths recipes of a list, in its order, with the defaults when none are left
+#only the maths recipes of a list, in its order, plus the defaults so a plan of three or more scenes never has to
+#repeat a recipe in a row
 def mathsOnly(ids):
     out = []
     for rid in ids:
         if rid in mathsRecipes:
             out.append(rid)
-    if out:
-        return out
     known = recipeIds()
     for rid in mathsDefaults:
-        if rid in known:
+        if rid in known and rid not in out:
             out.append(rid)
     return out
 
