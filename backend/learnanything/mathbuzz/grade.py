@@ -1,4 +1,5 @@
 #sympy grading of maths answers, safe parsing and equivalent forms
+import math
 import re
 
 import sympy
@@ -18,8 +19,12 @@ names = {"x": sympy.Symbol("x"), "y": sympy.Symbol("y"), "a": sympy.Symbol("a"),
 def clean(text):
     text = str(text).strip().replace("−", "-").replace("×", "*").replace("·", "*").replace("÷", "/")
     text = text.replace("²", "**2").replace("³", "**3").replace("^", "**").replace("$", "")
-    text = re.sub(r"(\d),(\d{3})(?!\d)", r"\1\2", text)
+    text = text.replace("\u00a0", " ")
+    #a decimal comma, but 1,234 with exactly three digits after a comma stays a thousands separator
+    text = re.sub(r"(\d),(\d{3})(?![\d,])", r"\1\2", text) if re.search(r"\d,\d{3}(?![\d,])", text) and "." not in text else text
     text = re.sub(r"(\d),(\d+)", r"\1.\2", text)
+    text = re.sub(r"^\+\s*", "", text)
+    text = re.sub(r"(?<=\d)\.$", "", text)
     return text
 
 
@@ -53,13 +58,20 @@ def sideOf(text, kind):
     left, right = [part.strip() for part in text.split("=")]
     if left == "" or right == "":
         return text
-    if kind == "equation" and left in ("x", "y", "n", "a", "b"):
+    if kind in ("equation", "number") and left in ("x", "y", "n", "a", "b"):
         return right
-    if kind == "equation" and right in ("x", "y", "n", "a", "b"):
+    if kind in ("equation", "number") and right in ("x", "y", "n", "a", "b"):
         return left
     if kind != "equation" and left in ("y", "f(x)", "f x"):
         return right
     return text
+
+
+#number of decimals when the learner typed a plain decimal, else None
+def decimalPlaces(text):
+    text = re.sub(r"\s+", "", clean(text))
+    found = re.fullmatch(r"[+-]?\d*\.(\d+)", text)
+    return len(found.group(1)) if found else None
 
 
 #true when the learner answer is equivalent to the expected one, never raises
@@ -73,6 +85,16 @@ def isCorrect(answer, expected, kind="expr"):
             #a number never matches an expression with letters unless it simplifies away
             if sympy.simplify(given - want) != 0:
                 return False
+        typed = decimalPlaces(sideOf(answer, kind))
+        if typed is not None and not want.free_symbols:
+            places = max(2, typed)
+            exact = sympy.N(want, 30)
+            if abs(sympy.N(given - want)) < tolerance:
+                return True
+            # accept the value rounded or cut off at the decimals typed: students write 0.66 or 0.67 for 2/3
+            rounded = round(float(exact), places)
+            cut = math.trunc(float(exact) * 10**places) / 10**places
+            return any(abs(sympy.N(sympy.Float(str(v), 30) - given)) < 1e-9 for v in (rounded, cut))
         if kind in ("number", "equation") or (not given.free_symbols and not want.free_symbols):
             diff = sympy.N(given - want)
             return bool(abs(diff) < tolerance)
