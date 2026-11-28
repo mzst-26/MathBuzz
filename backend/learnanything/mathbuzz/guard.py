@@ -1,0 +1,27 @@
+#resource guards: stop the local AI from overloading a weak laptop; MathBuzz then uses its built-in hints
+import os
+
+import psutil
+
+minFreeGb = 1.5
+maxLoadPerCpu = 1.5
+
+
+#(ok, reason): False when memory is low, the machine is busy, or MATHBUZZ_AI=off
+def canRunModel():
+    if os.environ.get("MATHBUZZ_AI", "").strip().lower() == "off":
+        return False, "AI turned off (MATHBUZZ_AI=off)"
+    freeGb = psutil.virtual_memory().available / 2**30
+    if freeGb < minFreeGb:
+        return False, "low memory"
+    cpus = os.cpu_count() or 1
+    if hasattr(os, "getloadavg") and os.name != "nt":
+        load1 = os.getloadavg()[0]
+        if load1 > maxLoadPerCpu * cpus:
+            return False, "high load"
+    return True, "ok"
+
+
+#Ollama options that keep the model light: half the cores, a small context window
+def modelOptions():
+    return {"num_thread": max(1, (os.cpu_count() or 1) // 2), "num_ctx": 1024}

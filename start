@@ -143,6 +143,7 @@ if [ "$DEMO" = 0 ]; then
       say "Starting Ollama…"
       mkdir -p data
       OLLAMA_KV_CACHE_TYPE="${OLLAMA_KV_CACHE_TYPE:-q8_0}" OLLAMA_FLASH_ATTENTION="${OLLAMA_FLASH_ATTENTION:-1}" \
+        OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=1 OLLAMA_KEEP_ALIVE=2m \
         nohup ollama serve >data/ollama.log 2>&1 &
       STARTED_OLLAMA=$!
       for _ in $(seq 1 30); do sleep 0.5; STATE="$(pf)"; [ "$(printf '%s' "$STATE" | field reachable)" = "True" ] && break; done
@@ -168,14 +169,20 @@ if [ "$DEMO" = 0 ]; then
 fi
 
 # ---- MathBuzz hint model: a small local model picked by RAM, downloaded automatically -------------
-if [ "$DEMO" = 0 ] && command -v ollama >/dev/null 2>&1; then
+if [ "$DEMO" = 0 ]; then
   RAM_GB="$("$PYBIN" -c 'import os; print(int(os.sysconf("SC_PAGE_SIZE")*os.sysconf("SC_PHYS_PAGES")/2**30))' 2>/dev/null || echo 8)"
-  if [ "${RAM_GB:-8}" -ge 8 ]; then HINT_MODEL="qwen3:1.7b"; else HINT_MODEL="qwen3:0.6b"; fi
-  if ! ollama list 2>/dev/null | awk '{print $1}' | grep -qx "$HINT_MODEL"; then
-    say "Downloading the MathBuzz hint model ($HINT_MODEL, ${RAM_GB} GB RAM)…"
-    ollama pull "$HINT_MODEL" || note "Could not download $HINT_MODEL; hints fall back to built-in ones."
+  if [ "${RAM_GB:-8}" -lt 4 ]; then
+    # too little memory for any model: no download, built-in hints only
+    note "This computer has ${RAM_GB} GB of RAM, so MathBuzz will use built-in hints to protect this computer."
+    export MATHBUZZ_AI=off
+  elif command -v ollama >/dev/null 2>&1; then
+    if [ "${RAM_GB:-8}" -ge 8 ]; then HINT_MODEL="qwen3:1.7b"; else HINT_MODEL="qwen3:0.6b"; fi
+    if ! ollama list 2>/dev/null | awk '{print $1}' | grep -qx "$HINT_MODEL"; then
+      say "Downloading the MathBuzz hint model ($HINT_MODEL, ${RAM_GB} GB RAM)…"
+      ollama pull "$HINT_MODEL" || note "Could not download $HINT_MODEL; hints fall back to built-in ones."
+    fi
+    export MATHBUZZ_HINT_MODEL="${MATHBUZZ_HINT_MODEL:-$HINT_MODEL}"
   fi
-  export MATHBUZZ_HINT_MODEL="${MATHBUZZ_HINT_MODEL:-$HINT_MODEL}"
 fi
 
 # ---- 4. Run -----------------------------------------------------------------------------------

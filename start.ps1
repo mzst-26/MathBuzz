@@ -129,6 +129,7 @@ if (-not $Demo) {
       New-Item -ItemType Directory -Force -Path data | Out-Null
       if (-not $env:OLLAMA_KV_CACHE_TYPE) { $env:OLLAMA_KV_CACHE_TYPE = "q8_0" }
       if (-not $env:OLLAMA_FLASH_ATTENTION) { $env:OLLAMA_FLASH_ATTENTION = "1" }
+      $env:OLLAMA_MAX_LOADED_MODELS = "1"; $env:OLLAMA_NUM_PARALLEL = "1"; $env:OLLAMA_KEEP_ALIVE = "2m"
       $Started = Start-Process -FilePath $path -ArgumentList "serve" -WindowStyle Hidden -PassThru `
         -RedirectStandardOutput (Join-Path $Root "data\ollama.log") -RedirectStandardError (Join-Path $Root "data\ollama.err.log")
       for ($i = 0; $i -lt 30; $i++) {
@@ -152,16 +153,22 @@ if (-not $Demo) {
 }
 
 # ---- MathBuzz hint model: a small local model picked by RAM, downloaded automatically ---------
-if ((-not $Demo) -and (Get-Command ollama -ErrorAction SilentlyContinue)) {
+if (-not $Demo) {
   $RamGb = [math]::Floor((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
-  if ($RamGb -ge 8) { $HintModel = "qwen3:1.7b" } else { $HintModel = "qwen3:0.6b" }
-  $installed = ollama list 2>$null | ForEach-Object { ($_ -split '\s+')[0] }
-  if ($installed -notcontains $HintModel) {
-    Say "Downloading the MathBuzz hint model ($HintModel, $RamGb GB RAM)..."
-    ollama pull $HintModel
-    if ($LASTEXITCODE -ne 0) { Note "Could not download $HintModel; hints fall back to built-in ones." }
+  if ($RamGb -lt 4) {
+    # too little memory for any model: no download, built-in hints only
+    Note "This computer has $RamGb GB of RAM, so MathBuzz will use built-in hints to protect this computer."
+    $env:MATHBUZZ_AI = "off"
+  } elseif (Get-Command ollama -ErrorAction SilentlyContinue) {
+    if ($RamGb -ge 8) { $HintModel = "qwen3:1.7b" } else { $HintModel = "qwen3:0.6b" }
+    $installed = ollama list 2>$null | ForEach-Object { ($_ -split '\s+')[0] }
+    if ($installed -notcontains $HintModel) {
+      Say "Downloading the MathBuzz hint model ($HintModel, $RamGb GB RAM)..."
+      ollama pull $HintModel
+      if ($LASTEXITCODE -ne 0) { Note "Could not download $HintModel; hints fall back to built-in ones." }
+    }
+    if (-not $env:MATHBUZZ_HINT_MODEL) { $env:MATHBUZZ_HINT_MODEL = $HintModel }
   }
-  if (-not $env:MATHBUZZ_HINT_MODEL) { $env:MATHBUZZ_HINT_MODEL = $HintModel }
 }
 
 # ---- 4. Run ----------------------------------------------------------------------------------

@@ -85,6 +85,14 @@ The hint model is Qwen3, run through Ollama. The start script picks it from your
 
 To choose a different model, set `MATHBUZZ_HINT_MODEL` before you start.
 
+## Protecting your laptop
+
+- Under 4 GB of RAM, no model is downloaded and MathBuzz uses its built-in hints (`MATHBUZZ_AI=off`).
+- Before each hint, MathBuzz skips the model if free memory is under 1.5 GB or the 1-minute load is above 1.5 per CPU core, and uses the built-in hint instead.
+- Ollama runs one model at a time, one request at a time, and unloads the model after 2 idle minutes.
+- The model uses half your CPU cores and a 1024-token context, to keep the machine responsive.
+- Set `MATHBUZZ_AI=off` at any time to turn the model off.
+
 ## Privacy
 
 Everything runs locally. Your progress is saved in `data/mathbuzz.json` on your own computer. The

@@ -19,6 +19,7 @@ dependencies = [
   "fsrs>=6,<7",
   "python-multipart>=0.0.9",
   "sympy>=1.14",
+  "psutil>=5.9",
 ]
 
 [project.optional-dependencies]
