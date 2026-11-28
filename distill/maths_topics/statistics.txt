@@ -1,0 +1,5 @@
+maths | Sequences and series | The binomial theorem | binomial coefficient: the number of ways to choose k items from n; Pascal triangle: each entry is the sum of the two above ~ a plus b all squared equals a squared plus b squared
+maths | Probability | Probability rules and conditional probability | addition rule: P of A or B is P A plus P B minus P of A and B; conditional probability: the chance of A given B ~ the chance of A and B is always the product of the two chances
+maths | Probability | The binomial distribution | binomial distribution: the count of successes in a fixed number of independent trials; mean: n times p ~ trials in a binomial distribution can depend on each other
+maths | Probability | The normal distribution | normal distribution: a bell shaped curve set by its mean and standard deviation; z-score: how many standard deviations a value is from the mean ~ the normal curve touches zero at finite values
+maths | Statistics | Mean, median and standard deviation | mean: the balance point of the data; median: the middle value; standard deviation: the typical distance from the mean ~ the mean and the median are always equal

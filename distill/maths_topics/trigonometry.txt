@@ -1,0 +1,3 @@
+maths | Trigonometry | Sine, cosine and tangent in right triangles | sine: opposite over hypotenuse; cosine: adjacent over hypotenuse; tangent: opposite over adjacent ~ the sine can be bigger than one
+maths | Trigonometry | Radians and the unit circle | radian: the angle whose arc length equals the radius; unit circle: a circle of radius one whose point is cosine and sine ~ a full turn is 180 radians
+maths | Trigonometry | Trigonometric identities | Pythagorean identity: sine squared plus cosine squared equals one; double angle formula: sine of two x equals two sine x cosine x ~ sine of two x equals two sine x

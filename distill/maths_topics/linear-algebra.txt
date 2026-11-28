@@ -1,0 +1,5 @@
+maths | Trigonometry | The sine and cosine rules | sine rule: sides are proportional to the sines of opposite angles; cosine rule: c squared equals a squared plus b squared minus two a b cosine C ~ the cosine rule only works in right triangles
+maths | Vectors | Vectors in two and three dimensions | vector: a quantity with magnitude and direction; magnitude: the length found with Pythagoras; unit vector: a vector of length one ~ a vector is just a point
+maths | Vectors | The cross product | cross product: a vector perpendicular to both inputs; magnitude: the area of the parallelogram they span ~ the order of a cross product does not matter
+maths | Linear algebra | Matrix multiplication and the determinant | matrix product: rows of the first times columns of the second; determinant: the scale factor of area under the matrix ~ matrix multiplication is commutative
+maths | Linear algebra | Solving linear systems with matrices | augmented matrix: the coefficients and constants in one grid; row operations: steps that keep the solution the same ~ a system always has exactly one solution

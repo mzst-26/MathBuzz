@@ -1,0 +1,5 @@
+maths | Algebra | Laws of logarithms | logarithm: the power a base must be raised to; product law: log of a product is the sum of the logs ~ log of a plus b equals log a plus log b
+maths | Algebra | Exponential growth and decay | exponential function: a constant base raised to a variable power; growth factor: the number you multiply by each step ~ exponential growth is the same as linear growth
+maths | Algebra | Solving quadratics and the discriminant | quadratic formula: gives the roots of a x squared plus b x plus c; discriminant: b squared minus four a c decides how many real roots ~ every quadratic has two real roots
+maths | Algebra | Partial fractions | partial fractions: splitting one rational expression into simpler ones; common denominator: the product that lets the pieces add back up ~ you can split a sum in the denominator into separate fractions
+maths | Algebra | Inequalities and the modulus | modulus: the distance of a number from zero; inequality: a statement that one value is bigger than another ~ multiplying both sides by a negative number keeps the sign
