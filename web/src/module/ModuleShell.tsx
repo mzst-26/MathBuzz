@@ -57,7 +57,7 @@ export function ModuleShell({ route, children }: { route: ModuleRoute; children:
     return () => { clearInterval(t); document.removeEventListener("visibilitychange", vis); };
   }, [generating, refresh]);
 
-  useEffect(() => { document.title = module ? `${module.title} · Learn Anything` : "Learn Anything"; }, [module]);
+  useEffect(() => { document.title = module ? `${module.title} · MathBuzz` : "MathBuzz"; }, [module]);
 
   // mobile drawer (hub.css body.side-open)
   useEffect(() => { document.body.classList.toggle("side-open", sideOpen); }, [sideOpen]);
@@ -153,7 +153,7 @@ export function ModuleShell({ route, children }: { route: ModuleRoute; children:
           aria-expanded={narrow() ? sideOpen : !sideHidden} onClick={() => (narrow() ? setSideOpen((o) => !o) : setSideHidden((h) => !h))}>
           <TopIcon d="M2.5 3h11v10h-11zM6.5 3v10" /><span className="lg-only">Sidebar</span>
         </button>
-        <a className="brand" href="/modules">Learn Anything</a>
+        <a className="brand" href="/modules">MathBuzz</a>
         <div className="crumbs">
           {module && <span><a href={paths.dashboard(id)}>{module.title}</a></span>}
           {crumb && <span>{crumb}</span>}
