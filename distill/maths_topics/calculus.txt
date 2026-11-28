@@ -1,0 +1,5 @@
+maths | Calculus | Differentiation from first principles | derivative: the limit of the slope of a chord as the gap shrinks to zero; gradient: the slope of the tangent at a point ~ the derivative of a function is a number
+maths | Calculus | The power, product and quotient rules | power rule: the derivative of x to the n is n times x to the n minus one; product rule: differentiate one factor at a time and add ~ the derivative of a product is the product of the derivatives
+maths | Calculus | The chain rule | composite function: a function applied to the output of another; chain rule: the derivative of the outside times the derivative of the inside ~ you only differentiate the outer function
+maths | Calculus | Stationary points and optimisation | stationary point: where the derivative is zero; second derivative test: positive means a minimum, negative a maximum ~ every stationary point is a maximum or a minimum
+maths | Calculus | Definite integrals and area | definite integral: the signed area under a curve between two limits; fundamental theorem: evaluate the antiderivative at the limits and subtract ~ area below the axis counts as positive
