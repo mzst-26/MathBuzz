@@ -31,8 +31,9 @@ let lib: Promise<Jxg> | null = null;
 const loadJxg = () => (lib ??= import("jsxgraph").then((m) => ((m as { default?: Jxg }).default ?? m) as Jxg));
 const css = (el: Element, v: string, d: string) => getComputedStyle(el).getPropertyValue(v).trim() || d;
 
-/** Mount a JSXGraph board with a view3d inside `host`; build(view, colours) adds the elements. Guarded so a jsdom/SVG failure never throws. */
-function useView3D(box: [[number, number], [number, number], [number, number]], build: (v: View, c: Record<string, string>) => void, deps: unknown[]) {
+/** Mount a JSXGraph board with a view3d inside `host`; build(view, colours) adds the elements. Guarded so a jsdom/SVG failure never throws.
+ *  opts.pos = [lower-left, size] of the view on the board; opts.az / opts.el = initial camera angles (radians). */
+function useView3D(box: [[number, number], [number, number], [number, number]], build: (v: View, c: Record<string, string>) => void, deps: unknown[], opts: { pos?: [[number, number], [number, number]]; az?: number; el?: number } = {}) {
   const host = useRef<HTMLDivElement>(null);
   const id = useRef("mb-3d-" + Math.random().toString(36).slice(2, 8));
   const board = useRef<Board | null>(null);
@@ -45,11 +46,13 @@ function useView3D(box: [[number, number], [number, number], [number, number]], 
         const el = host.current;
         const c = { line: css(el, "--line2", "#888"), ink: css(el, "--ink", "#222"), blue: css(el, "--blue", "#a3492a"), teal: css(el, "--teal", "#2c6b63"), warm: css(el, "--warm", "#b8860b") };
         const b = J.JSXGraph.initBoard(id.current, { boundingbox: [-8, 8, 8, -8], axis: false, showCopyright: false, showNavigation: false, pan: { enabled: false }, zoom: { enabled: false } });
-        const view = b.create("view3d", [[-6, -6], [12, 12], box], {
+        const view = b.create("view3d", [opts.pos ?? [[-6, -6], [12, 12]], box], {
           trackball: { enabled: true }, projection: "parallel",
           axesPosition: "center", xAxis: { strokeColor: c.line }, yAxis: { strokeColor: c.line }, zAxis: { strokeColor: c.line },
           xPlaneRear: { visible: false }, yPlaneRear: { visible: false }, zPlaneRear: { fillColor: c.line, fillOpacity: 0.08 },
-          az: { slider: { visible: true } }, el: { slider: { visible: true } }, bank: { slider: { visible: false } },
+          az: { ...(opts.az !== undefined ? { start: opts.az } : {}), slider: { visible: true } },
+          el: { ...(opts.el !== undefined ? { start: opts.el } : {}), slider: { visible: true } },
+          bank: { slider: { visible: false } },
         });
         build(view, c);
         board.current = b; b.update();
@@ -63,6 +66,8 @@ function useView3D(box: [[number, number], [number, number], [number, number]], 
 
 const COMP = ["x", "y", "z"] as const;
 const ARROW = { lastArrow: { type: 2, size: 6 }, straightFirst: false, straightLast: false, point1: { visible: false }, point2: { visible: false }, highlight: false };
+const VEC_RANGE = 5; // components are in -5..5
+const VEC_CAMERA = { az: 1.0, el: 0.3 };
 
 export function Vectors3DWidget({ spec, tasks }: { spec: Vectors3DSpec; tasks: Task[] }) {
   const names = spec.vectors.map((v) => v.name);
@@ -70,12 +75,15 @@ export function Vectors3DWidget({ spec, tasks }: { spec: Vectors3DSpec; tasks: T
   const ref = useRef(vals); ref.current = vals;
   const show = spec.show ?? [];
   const [u, v] = [vals[names[0]], vals[names[1]]];
-  const { host, id, board, failed } = useView3D([[-6, 6], [-6, 6], [-6, 6]], (view, c) => {
+  const { host, id, board, failed } = useView3D([[-VEC_RANGE, VEC_RANGE], [-VEC_RANGE, VEC_RANGE], [-VEC_RANGE, VEC_RANGE]], (view, c) => {
     const g = (n: string) => ref.current[n];
     const pt = (f: () => V3) => view.create("point3d", [() => f()[0], () => f()[1], () => f()[2]], { visible: false, fixed: true });
     const O = view.create("point3d", [0, 0, 0], { visible: false, fixed: true });
-    const arrow = (f: () => V3, color: string, label: string, extra: Record<string, unknown> = {}) =>
-      view.create("line3d", [O, pt(f)], { ...ARROW, strokeColor: color, strokeWidth: 3, ...extra, point2: { visible: false, name: label, withLabel: true } });
+    const arrow = (f: () => V3, color: string, label: string, extra: Record<string, unknown> = {}) => {
+      view.create("line3d", [O, pt(f)], { ...ARROW, strokeColor: color, strokeWidth: 3, ...extra });
+      // label sits just beyond the tip
+      view.create("text3d", [() => f()[0] + 0.3, () => f()[1] + 0.3, () => f()[2] + 0.3, label], { fontSize: 14, strokeColor: color, fixed: true });
+    };
     const [a, b] = names;
     arrow(() => g(a), c.blue, a);
     arrow(() => g(b), c.teal, b);
@@ -87,9 +95,9 @@ export function Vectors3DWidget({ spec, tasks }: { spec: Vectors3DSpec; tasks: T
       view.create("line3d", [pt(() => g(a)), S], { straightFirst: false, straightLast: false, dash: 2, strokeColor: c.teal, strokeWidth: 1, point1: { visible: false }, point2: { visible: false } });
       view.create("line3d", [pt(() => g(b)), S], { straightFirst: false, straightLast: false, dash: 2, strokeColor: c.blue, strokeWidth: 1, point1: { visible: false }, point2: { visible: false } });
     }
-    if (show.includes("cross")) arrow(() => cross(g(a), g(b)).map((x) => Math.max(-6, Math.min(6, x))) as V3, c.warm, `${a}×${b}`);
+    if (show.includes("cross")) arrow(() => cross(g(a), g(b)).map((x) => Math.max(-VEC_RANGE, Math.min(VEC_RANGE, x))) as V3, c.warm, `${a}×${b}`);
     if (show.includes("plane")) view.create("plane3d", [O, () => g(a), () => g(b), [-1, 1], [-1, 1]], { fillColor: c.blue, fillOpacity: 0.15, strokeColor: c.line, strokeWidth: 1 });
-  }, [spec]);
+  }, [spec], { pos: [[-8, -8], [16, 16]], ...VEC_CAMERA });
   useEffect(() => { board.current?.update(); }, [vals, board]);
   const ang = u && v ? angleDeg(u, v) : NaN;
   return (
