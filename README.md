@@ -127,9 +127,13 @@ This runs the backend tests with pytest and the interface tests with Vitest.
 
 ## Roadmap
 
+Maths subject specialists exist. Linear algebra and calculus are trained and run as `mathbuzz-tiny-*` Ollama models
+(about 400 MB each). Algebra, statistics and trigonometry have profiles but fall back to `qwen3:1.7b` until they are
+trained. Results are in [docs/MATHBUZZ_TINY_MODELS.md](docs/MATHBUZZ_TINY_MODELS.md). "Learn any maths topic" uses the
+Learn Anything module pipeline, with an expandable Specialists panel that shows who did each step.
+
 Not built yet:
 
-- small per-subject LoRA adapters for the hint model;
 - pre-rendered Manim clips for explanations;
 - more languages and more skills.
 

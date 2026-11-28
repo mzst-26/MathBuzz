@@ -12,6 +12,7 @@ from learnanything import app as appModule
 from learnanything.ai.errors import StructuredOutputError
 from learnanything.assistants import specialists
 from learnanything.assistants.load import loadProfiles
+from learnanything.mathbuzz import guard
 
 
 #the real profiles with specialist models on three subjects
@@ -36,6 +37,7 @@ class TestSpecialists(AppTestCase, unittest.TestCase):
                                             appModule.apiAreas + ("learnanything.api.assistants",)
                                             if "learnanything.api.assistants" not in appModule.apiAreas
                                             else appModule.apiAreas))
+        self.enterContext(mock.patch.object(guard, "canRunModel", lambda: (True, "ok")))
         self.startApp()
         self.db = self.client.app.state.ctx.db
         addModule(self.db, "m1", "maths and statistics", units=["Probability and statistics", "Algebra"])
@@ -107,6 +109,16 @@ class TestSpecialists(AppTestCase, unittest.TestCase):
         self.assertEqual([e["outcome"] for e in events], ["ok", "fallback"])
         self.assertIn("bad json", events[1]["note"])
         self.assertEqual(events[1]["handoff"], "outline by maths to section by statistics")
+
+    def testLowMemorySkipsSpecialist(self):
+        with self.pick(fakePick("maths", None, {"maths": 20})):
+            with mock.patch.object(guard, "canRunModel", lambda: (False, "low memory")):
+                out = self.run_("outline", {"id": "u1", "title": "Algebra"})
+        self.assertEqual(out["route"], ["qwen3:1.7b"])
+        self.assertEqual(self.calls, [["qwen3:1.7b"]])
+        event = self.events()[0]
+        self.assertEqual((event["specialist"], event["outcome"]), ("maths", "fallback"))
+        self.assertEqual(event["note"], "skipped: low memory")
 
     def testBothFailRecordsFailed(self):
         async def call(route):

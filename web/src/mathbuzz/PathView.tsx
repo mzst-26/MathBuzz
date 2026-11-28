@@ -1,6 +1,7 @@
 // The learning path: a numbered vertical route with mastery bars, plus a compact SVG skill graph.
 import { useState } from "react";
-import type { PathItem, Skill } from "./api";
+import { navigate, paths } from "../module/router";
+import { exportProgress, mb, type PathItem, type Skill } from "./api";
 import { useLang } from "./i18n";
 
 const pct = (p: number) => Math.round(Math.max(0, Math.min(1, p)) * 100);
@@ -97,6 +98,22 @@ function SkillGraph({ skills, path, onStart }: { skills: Skill[]; path: PathItem
 export function PathView({ path, skills, onStart, onRedo }: { path: PathItem[]; skills: Skill[]; onStart: (id: string) => void; onRedo: () => void }) {
   const { t } = useLang();
   const [view, setView] = useState<"route" | "map">("route");
+  const [err, setErr] = useState("");
+  const download = async () => {
+    setErr("");
+    try {
+      const url = URL.createObjectURL(await exportProgress());
+      const a = document.createElement("a");
+      a.href = url; a.download = "mathbuzz-progress.json";
+      document.body.appendChild(a); a.click(); a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch { setErr(t("progressErr")); }
+  };
+  const remove = async () => {
+    if (!window.confirm(t("deleteConfirm"))) return;
+    setErr("");
+    try { await mb.deleteProgress(); navigate(paths.mathbuzz()); } catch { setErr(t("progressErr")); }
+  };
   return (
     <section className="mb-path">
       <div className="mb-pathhead">
@@ -107,7 +124,12 @@ export function PathView({ path, skills, onStart, onRedo }: { path: PathItem[]; 
         </div>
       </div>
       {view === "route" ? <Route path={path} onStart={onStart} /> : <SkillGraph skills={skills} path={path} onStart={onStart} />}
-      <p><button type="button" onClick={onRedo}>{t("redo")}</button></p>
+      <p>
+        <button type="button" onClick={onRedo}>{t("redo")}</button>{" "}
+        <button type="button" className="mb-linkbtn" onClick={download}>{t("exportProgress")}</button>{" "}
+        <button type="button" className="mb-linkbtn mb-danger" onClick={remove}>{t("deleteProgress")}</button>
+      </p>
+      {err && <p className="mb-err" role="alert">{err}</p>}
     </section>
   );
 }

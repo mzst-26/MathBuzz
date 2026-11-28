@@ -255,6 +255,18 @@ class ApiTests(AppTestCase, unittest.TestCase):
         bad = self.client.post("/api/mathbuzz/check", json={"questionId": "fractions-1", "answer": "1", "lang": "es"}).json()
         self.assertNotIn("steps", bad)
 
+    def test_export_and_delete_progress(self):
+        self.client.post("/api/mathbuzz/check", json={"questionId": "fractions-1", "answer": "0.75"})
+        exported = self.client.get("/api/mathbuzz/export")
+        self.assertEqual(exported.status_code, 200)
+        self.assertEqual(exported.headers["content-disposition"], "attachment; filename=\"mathbuzz-progress.json\"")
+        self.assertIn("mastery", exported.json())
+        self.assertTrue((self.settings.dataDir / "mathbuzz.json").exists())
+        self.assertEqual(self.client.delete("/api/mathbuzz/state").json(), {"ok": True})
+        self.assertFalse((self.settings.dataDir / "mathbuzz.json").exists())
+        self.assertEqual(self.client.get("/api/mathbuzz/state").json()["path"], [])
+        self.assertEqual(self.client.delete("/api/mathbuzz/state").json(), {"ok": True})
+
     def test_check_and_hint(self):
         c = self.client.post("/api/mathbuzz/check", json={"questionId": "fractions-1", "answer": "0.75"}).json()
         self.assertTrue(c["correct"])

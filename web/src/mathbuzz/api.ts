@@ -1,6 +1,6 @@
 // MathBuzz API client (docs/MATHBUZZ_CONTRACT.md). Real calls go through req() in lib/api.ts.
 // Set localStorage "mathbuzz:mock" = "1" to use the small in-file mock instead (development only).
-import { req } from "../lib/api";
+import { apiToken, req } from "../lib/api";
 import type { Lang } from "./i18n";
 import { mock } from "./mock";
 
@@ -22,7 +22,15 @@ export interface HintResult { hint: string; model: string; ms: number; source: "
 
 const useMock = () => { try { return localStorage.getItem("mathbuzz:mock") === "1"; } catch { return false; } };
 const B = "/mathbuzz";
+/** The saved progress as a json blob; the token travels in the header, so this cannot be a plain link. */
+export async function exportProgress(): Promise<Blob> {
+  const r = await fetch(`/api${B}/export`, { headers: { "x-la-token": apiToken() } });
+  if (!r.ok) throw new Error(`Request failed (${r.status})`);
+  return r.blob();
+}
+
 export const mb = {
+  deleteProgress: () => useMock() ? Promise.resolve({ ok: true }) : req<{ ok: boolean }>("DELETE", `${B}/state`),
   skills: (lang: Lang) => useMock() ? mock.skills(lang) : req<{ skills: Skill[] }>("GET", `${B}/skills?lang=${lang}`),
   start: (goal: string | null, lang: Lang) => useMock() ? mock.start(goal) : req<DiagStart>("POST", `${B}/diagnostic/start`, { goal, lang }),
   answer: (sessionId: string, questionId: string, answer: string) =>

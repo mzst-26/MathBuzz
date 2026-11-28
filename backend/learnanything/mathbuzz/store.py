@@ -39,3 +39,12 @@ def save(state):
         temp = target.with_suffix(".tmp")
         temp.write_text(json.dumps(state), encoding="utf-8")
         temp.replace(target)
+
+
+#delete the saved learner, the next load starts from nothing
+def remove():
+    with lock:
+        try:
+            filePath().unlink()
+        except FileNotFoundError:
+            pass
