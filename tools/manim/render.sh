@@ -2,6 +2,9 @@
 # Re-render the lesson clips into web/public/mathbuzz/clips/ (720p30, <2 MB each).
 set -e
 cd "$(dirname "$0")"
+# Manim CE renders on the CPU (Cairo); this only reports a hardware h264 encoder that ffmpeg could use
+enc=$(PATH=/opt/homebrew/bin:$PATH ffmpeg -hide_banner -encoders 2>/dev/null | grep -oE "h264_(videotoolbox|nvenc)" | head -1 || true)
+[ -n "$enc" ] && echo "note: ffmpeg offers $enc (Manim itself renders on the CPU)"
 OUT=../../web/public/mathbuzz/clips; mkdir -p "$OUT"
 for pair in StraightLines:straight-lines Quadratics:quadratics Fractions:fractions LinearEquations:linear-equations Transformations:transformations Exponentials:exponentials Negatives:negatives; do
   scene=${pair%%:*}; id=${pair##*:}

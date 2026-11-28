@@ -79,3 +79,14 @@ export function sizeText(mb: number): string {
   if (mb <= 0) return "";
   return mb >= 1000 ? `${(mb / 1000).toFixed(1)} GB` : `${mb} MB`;
 }
+
+export interface HardwareInfo {
+  gpu: "metal" | "cuda" | "rocm" | "vulkan" | "none";
+  gpuName: string;
+  vramGb: number;
+  cpuCores: number;
+  ramGb: number;
+  ollama: { name: string; gpuPercent: number }[];
+}
+
+export const hardwareApi = { get: () => req<HardwareInfo>("GET", "/mathbuzz/hardware") };

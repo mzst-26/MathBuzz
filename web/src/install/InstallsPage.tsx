@@ -1,7 +1,7 @@
 // The Installs page: everything that can be installed, by group, each with an Install button, plus one button for
 // the starter set. On a narrow screen the rows stack.
 import { useCallback, useEffect, useState } from "react";
-import { installApi, jobEnded, sizeText, type InstallCatalogue, type InstallEntry, type InstallJob } from "./api";
+import { hardwareApi, installApi, jobEnded, sizeText, type InstallCatalogue, type InstallEntry, type InstallJob, type HardwareInfo } from "./api";
 import { followJob } from "./installView";
 import { Precheck } from "./Precheck";
 import { InstallButton } from "./InstallButton";
@@ -52,6 +52,22 @@ export function InstallRow({ entry, onChange }: { entry: InstallEntry; onChange?
   );
 }
 
+// "This computer": GPU, memory, cores and how much of the loaded model sits in GPU memory
+export function HardwareCard({ hw }: { hw: HardwareInfo }) {
+  const model = hw.ollama[0];
+  const gpu = hw.gpu === "none" ? "No GPU found (runs on the CPU)" : `${hw.gpuName} (${hw.gpu})`;
+  const mem = hw.gpu === "metal" ? `${hw.ramGb} GB unified memory` : `${hw.vramGb || "?"} GB GPU memory · ${hw.ramGb} GB RAM`;
+  return (
+    <div className="la-inst-hero" aria-label="This computer">
+      <span className="la-inst-chip"><b>This computer</b></span>
+      <span className="la-inst-chip">{gpu}</span>
+      <span className="la-inst-chip">{mem}</span>
+      <span className="la-inst-chip">{hw.cpuCores} CPU cores</span>
+      {model ? <span className="la-inst-chip">{model.gpuPercent > 0 ? `AI runs on GPU (${model.gpuPercent}% of model in GPU memory)` : "AI runs on the CPU"}</span> : null}
+    </div>
+  );
+}
+
 export function InstallsPage({ initial }: { initial?: InstallCatalogue }) {
   const [cat, setCat] = useState<InstallCatalogue | null>(initial ?? null);
   const [error, setError] = useState("");
@@ -61,6 +77,8 @@ export function InstallsPage({ initial }: { initial?: InstallCatalogue }) {
   const [starter, setStarter] = useState<InstallJob | null>(null);
   const [gen, setGen] = useState(0);
   const [asking, setAsking] = useState(false);
+  const [hw, setHw] = useState<HardwareInfo | null>(null);
+  useEffect(() => { hardwareApi.get().then(setHw).catch(() => {}); }, []);
 
   const load = useCallback(async () => {
     setError("");
@@ -115,6 +133,7 @@ export function InstallsPage({ initial }: { initial?: InstallCatalogue }) {
         <span className="la-inst-chip">{done} of {cat.components.length} installed</span>
         <span className="la-inst-chip mute">Free · local · nothing installs until you click</span>
       </div>
+      {hw ? <HardwareCard hw={hw} /> : null}
       {error ? <p role="alert" className="la-inst-err">{error}</p> : null}
       {rest.ids.length > 0 || (starter && !jobEnded(starter)) ? (
         <div className="la-inst-starter">
