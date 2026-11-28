@@ -1118,8 +1118,8 @@
       "tasks": [
         {
           "text": {
-            "en": "Shift y = x^2 so the vertex is at (3, 2).",
-            "es": "Desplaza y = x^2 para que el vértice esté en (3, 2)."
+            "en": "Shift y = x² so the vertex is at (3, 2).",
+            "es": "Desplaza y = x² para que el vértice esté en (3, 2)."
           },
           "target": {
             "vertex": [
@@ -1130,8 +1130,8 @@
         },
         {
           "text": {
-            "en": "Shift y = x^2 left by 2.",
-            "es": "Desplaza y = x^2 a la izquierda 2."
+            "en": "Shift y = x² left by 2.",
+            "es": "Desplaza y = x² a la izquierda 2."
           },
           "target": {
             "param": "h",
@@ -1232,49 +1232,42 @@
       ],
       "widget": {
         "kind": "function",
-        "expr": "b**n",
+        "expr": "b**x",
         "params": [
           {
             "name": "b",
             "min": 1,
-            "max": 5,
-            "value": 2,
-            "step": 1
-          },
-          {
-            "name": "n",
-            "min": -3,
-            "max": 5,
+            "max": 4,
             "value": 3,
-            "step": 1
+            "step": 0.5
           }
         ],
         "xmin": -1,
         "xmax": 6,
-        "ymin": -1,
-        "ymax": 30
+        "ymin": -2,
+        "ymax": 40
       },
       "tasks": [
         {
           "text": {
-            "en": "Make the power equal 32.",
-            "es": "Haz que la potencia valga 32."
+            "en": "Make b⁵ = 32: pass through (5, 32).",
+            "es": "Haz que b⁵ = 32: pasa por (5, 32)."
           },
           "target": {
             "passesThrough": [
-              0,
+              5,
               32
             ]
           }
         },
         {
           "text": {
-            "en": "Make b^n equal 1 with n = 0.",
-            "es": "Haz que b^n valga 1 con n = 0."
+            "en": "Make the base 3 and read off 3³.",
+            "es": "Pon la base en 3 y lee 3³."
           },
           "target": {
-            "param": "n",
-            "value": 0
+            "param": "b",
+            "value": 3
           }
         }
       ],
