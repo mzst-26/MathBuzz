@@ -246,7 +246,7 @@ class PageServer:
 #the built web files, voice runtime files are loaded only when the student uses the voice
 def staticMounts():
     mounts = []
-    for name in ("assets", "vendor", "voice"):
+    for name in ("assets", "vendor", "voice", "mathbuzz"):
         folder = webDist / name
         if folder.exists():
             mounts.append(Mount(f"/{name}", app=StaticFiles(directory=folder), name=name))
