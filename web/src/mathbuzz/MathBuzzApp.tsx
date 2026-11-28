@@ -7,7 +7,7 @@ import { Diagnostic } from "./Diagnostic";
 import { useLang } from "./i18n";
 import { Lesson } from "./Lesson";
 import { PathView } from "./PathView";
-import { TopicBox } from "./TopicBox";
+import { ModuleGrid, TopicBox } from "./TopicBox";
 import "./mathbuzz.css";
 
 export function MathBuzzApp({ page, skillId, test }: { page: "start" | "diagnostic" | "path" | "learn"; skillId?: string; test?: boolean }) {
@@ -60,13 +60,14 @@ export function MathBuzzApp({ page, skillId, test }: { page: "start" | "diagnost
             </section>
           ) : (
             <section className="mb-start">
-              <h1>{t("tagline")}</h1>
-              <div className="mb-choices">
-                {hasPath && <button type="button" className="mb-choice cont" onClick={() => navigate(paths.mbpath())}><b>{t("cont")}</b><span>{t("contSub")}</span></button>}
-                <button type="button" className="mb-choice" onClick={() => setPicking(true)}><b>{t("goalTitle")}</b><span>{t("goalSub")}</span></button>
-                <button type="button" className="mb-choice" onClick={() => navigate(paths.diagnostic())}><b>{t("lostTitle")}</b><span>{t("lostSub")}</span></button>
+              <h1>{t("whatLearn")}</h1>
+              <TopicBox title={t("topicTitle")} showTitle={false} />
+              <div className="mb-secondary">
+                <span>{t("unsure")} <button type="button" className="mb-linkbtn" onClick={() => navigate(paths.diagnostic())}>{t("placement")}</button></span>
+                {hasPath && <button type="button" className="mb-chip" onClick={() => navigate(paths.mbpath())}>{t("contFund")}</button>}
+                <button type="button" className="mb-linkbtn" onClick={() => setPicking(true)}>{t("checkSkill")}</button>
               </div>
-              <TopicBox title={t("topicTitle")} />
+              <ModuleGrid />
             </section>
           )}
       </main>
