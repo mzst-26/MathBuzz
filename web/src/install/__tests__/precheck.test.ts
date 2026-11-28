@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { estimate, timeText } from "../precheck";
+import { estimate, timeText } from "../precheckRules";
 
 describe("download check", () => {
   it("estimates time and battery and advises", () => {

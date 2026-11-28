@@ -1,7 +1,7 @@
 // The small check shown when Install is pressed: speed, time, battery and advice, then Download or Not now.
 import { useEffect, useState } from "react";
 import { sizeText } from "./api";
-import { estimate, runCheck, timeText, type Check } from "./precheck";
+import { estimate, runCheck, timeText, type Check } from "./precheckRules";
 
 export function Precheck({ sizeMb, onGo, onCancel }: { sizeMb: number; onGo: () => void; onCancel: () => void }) {
   const [check, setCheck] = useState<Check | null>(null);
