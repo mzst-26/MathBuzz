@@ -1,0 +1,85 @@
+{
+  "id": "linear-algebra",
+  "name": "Linear algebra specialist",
+  "title": "Linear algebra tutor",
+  "summary": "Draws the vectors and the transformed grid first, then the matrix arithmetic, then checks each eigenvector by multiplying.",
+  "kind": "subject",
+  "version": 1,
+  "extends": "maths",
+  "model": "mathbuzz-tiny-linear-algebra",
+  "detect": {
+    "keywords": {
+      "linear algebra": 8,
+      "matrix": 6,
+      "matrices": 6,
+      "vector": 4,
+      "vectors": 4,
+      "eigen": 6,
+      "eigenvalue": 8,
+      "eigenvalues": 8,
+      "eigenvector": 8,
+      "eigenvectors": 8,
+      "determinant": 8,
+      "determinants": 8,
+      "linear transformation": 8,
+      "span": 5,
+      "basis": 6,
+      "vector space": 8,
+      "row reduction": 8,
+      "gaussian elimination": 8,
+      "dot product": 6,
+      "cross product": 6,
+      "diagonalise": 8,
+      "diagonalize": 8
+    },
+    "negative": [],
+    "minScore": 7
+  },
+  "drop": ["maths.subgoals"],
+  "teaching": [
+    {
+      "id": "la.picture",
+      "text": "Draw the vectors and the transformed grid before the matrix arithmetic, then name the rule.",
+      "roles": ["section"],
+      "sections": ["teach", "toolkit"],
+      "priority": 1
+    },
+    {
+      "id": "la.check",
+      "text": "Check an eigenvector by multiplying it by the matrix and comparing with lambda times itself.",
+      "roles": ["section"],
+      "sections": ["quiz"],
+      "priority": 2
+    },
+    {
+      "id": "la.tutor.shape",
+      "text": "Ask for the shape of each matrix before any product, and which products exist.",
+      "roles": ["tutor"],
+      "priority": 5
+    },
+    {
+      "id": "la.tutor.det",
+      "text": "Ask what a zero determinant means for the picture before the student uses an inverse.",
+      "roles": ["tutor"],
+      "priority": 6
+    }
+  ],
+  "checks": [
+    {"kind": "numeric", "verify": "auto"},
+    {"kind": "expression", "verify": "auto"},
+    {"kind": "mcq", "verify": "auto"}
+  ],
+  "visuals": {
+    "kinds": ["grid", "plot", "scene"],
+    "recipes": ["pca-3d", "worked-calc", "formula-callouts"]
+  },
+  "tools": [],
+  "tutorQuickActions": [],
+  "creatorHints": [],
+  "workflow": [],
+  "misconceptions": [],
+  "avoid": [],
+  "differences": [],
+  "tutor": {},
+  "toolkit": {}
+}

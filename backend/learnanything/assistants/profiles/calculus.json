@@ -1,0 +1,81 @@
+{
+  "id": "calculus",
+  "name": "Calculus specialist",
+  "title": "Calculus tutor",
+  "summary": "Shows the curve and its slope or area first, then the rule, then a numeric check of every derivative or integral.",
+  "kind": "subject",
+  "version": 1,
+  "extends": "maths",
+  "model": "mathbuzz-tiny-calculus",
+  "detect": {
+    "keywords": {
+      "calculus": 8,
+      "derivative": 6,
+      "derivatives": 6,
+      "differentiation": 6,
+      "differentiate": 6,
+      "integral": 6,
+      "integrals": 6,
+      "integration": 6,
+      "integrate": 6,
+      "limit": 4,
+      "limits": 4,
+      "chain rule": 8,
+      "product rule": 8,
+      "quotient rule": 8,
+      "differential equation": 8,
+      "rate of change": 4,
+      "area under a curve": 8,
+      "tangent line": 6
+    },
+    "negative": [],
+    "minScore": 7
+  },
+  "drop": ["maths.subgoals"],
+  "teaching": [
+    {
+      "id": "calc.picture",
+      "text": "Draw the curve and mark the slope or the area before any formula, then name the rule that fits.",
+      "roles": ["section"],
+      "sections": ["teach", "toolkit"],
+      "priority": 1
+    },
+    {
+      "id": "calc.numeric",
+      "text": "Check each derivative or integral with a numeric difference or a sample point, not by eye.",
+      "roles": ["section"],
+      "sections": ["quiz"],
+      "priority": 2
+    },
+    {
+      "id": "calc.tutor.units",
+      "text": "Ask what each rate or area means, with units, before the student differentiates or integrates.",
+      "roles": ["tutor"],
+      "priority": 5
+    },
+    {
+      "id": "calc.tutor.rule",
+      "text": "Ask which rule applies, chain, product or quotient, before the first line of working.",
+      "roles": ["tutor"],
+      "priority": 6
+    }
+  ],
+  "checks": [
+    {"kind": "numeric", "verify": "auto"},
+    {"kind": "expression", "verify": "auto"},
+    {"kind": "mcq", "verify": "auto"}
+  ],
+  "visuals": {
+    "kinds": ["plot", "sequence"],
+    "recipes": ["curve-walk", "gradient-descent", "formula-callouts"]
+  },
+  "tools": [],
+  "tutorQuickActions": [],
+  "creatorHints": [],
+  "workflow": [],
+  "misconceptions": [],
+  "avoid": [],
+  "differences": [],
+  "tutor": {},
+  "toolkit": {}
+}

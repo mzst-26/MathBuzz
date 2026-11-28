@@ -59,7 +59,7 @@ class TestAssistantsApi(AppTestCase, unittest.TestCase):
             ids.append(card["id"])
         self.assertEqual(ids[0], "general")
         self.assertIn("exam", ids)
-        self.assertEqual(len(ids), 45)
+        self.assertEqual(len(ids), 49)
         maths = cards[ids.index("maths")]
         for key in ("title", "summary", "differences", "workflow", "tools", "checks", "quick_actions"):
             self.assertIn(key, maths)
@@ -109,7 +109,7 @@ class TestAssistantsApi(AppTestCase, unittest.TestCase):
         self.assertEqual(profile["module"], True)
         self.assertEqual(profile["assistant"]["override"]["profile"], "physics")
         back = self.client.post("/api/modules/m3/assistant", json={"profile": "auto", "exam": None}).json()
-        self.assertEqual(back["primary"], "maths")
+        self.assertEqual(back["primary"], "calculus")
         self.assertIsNone(back["overlay"])
         self.assertEqual(back["source"], "auto")
 

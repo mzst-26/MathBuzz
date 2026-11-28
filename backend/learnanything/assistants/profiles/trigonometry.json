@@ -1,0 +1,83 @@
+{
+  "id": "trigonometry",
+  "name": "Trigonometry specialist",
+  "title": "Trigonometry tutor",
+  "summary": "Draws the unit circle or the right triangle first, labels the angle and sides, then tests every identity with a number.",
+  "kind": "subject",
+  "version": 1,
+  "extends": "maths",
+  "model": "mathbuzz-tiny-trigonometry",
+  "detect": {
+    "keywords": {
+      "trigonometry": 8,
+      "trigonometric": 8,
+      "trig": 6,
+      "sine": 7,
+      "cosine": 7,
+      "tangent": 4,
+      "sin": 4,
+      "cos": 4,
+      "tan": 4,
+      "unit circle": 8,
+      "radians": 6,
+      "sine rule": 8,
+      "cosine rule": 8,
+      "trig identity": 8,
+      "pythagorean identity": 8,
+      "inverse trig": 8,
+      "arcsin": 7,
+      "arccos": 7,
+      "arctan": 7
+    },
+    "negative": [],
+    "minScore": 7
+  },
+  "drop": ["maths.subgoals"],
+  "teaching": [
+    {
+      "id": "trig.circle",
+      "text": "Draw the unit circle or the right triangle first, and label the angle and the sides.",
+      "roles": ["section"],
+      "sections": ["teach", "toolkit"],
+      "priority": 1
+    },
+    {
+      "id": "trig.mode",
+      "text": "Check the calculator is in degrees or radians, as the question says, before any answer.",
+      "roles": ["section"],
+      "sections": ["quiz"],
+      "priority": 2
+    },
+    {
+      "id": "trig.tutor.identity",
+      "text": "Test a trig identity with one numeric angle before trying to prove it.",
+      "roles": ["tutor"],
+      "priority": 5
+    },
+    {
+      "id": "trig.tutor.quadrant",
+      "text": "Ask which quadrant the angle lies in before the student takes an inverse trig value.",
+      "roles": ["tutor"],
+      "priority": 6
+    }
+  ],
+  "checks": [
+    {"kind": "numeric", "verify": "auto"},
+    {"kind": "expression", "verify": "auto"},
+    {"kind": "mcq", "verify": "auto"},
+    {"kind": "label", "verify": "auto"}
+  ],
+  "visuals": {
+    "kinds": ["grid", "plot", "scene"],
+    "recipes": ["cycle", "curve-walk", "formula-callouts"]
+  },
+  "tools": [],
+  "tutorQuickActions": [],
+  "creatorHints": [],
+  "workflow": [],
+  "misconceptions": [],
+  "avoid": [],
+  "differences": [],
+  "tutor": {},
+  "toolkit": {}
+}

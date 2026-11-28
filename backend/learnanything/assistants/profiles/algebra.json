@@ -1,0 +1,85 @@
+{
+  "id": "algebra",
+  "name": "Algebra specialist",
+  "title": "Algebra tutor",
+  "summary": "Keeps the balance of every equation visible: each step is one operation on both sides, checked by substitution.",
+  "kind": "subject",
+  "version": 1,
+  "extends": "maths",
+  "model": "mathbuzz-tiny-algebra",
+  "detect": {
+    "keywords": {
+      "algebra": 8,
+      "algebraic": 7,
+      "equation": 5,
+      "equations": 5,
+      "quadratic": 7,
+      "quadratics": 7,
+      "factorise": 7,
+      "factorize": 7,
+      "factorising": 7,
+      "factoring": 6,
+      "expand brackets": 8,
+      "simultaneous equations": 8,
+      "inequality": 6,
+      "inequalities": 6,
+      "polynomial": 7,
+      "polynomials": 7,
+      "surds": 8,
+      "index laws": 8,
+      "completing the square": 8,
+      "factor theorem": 8,
+      "rearrange": 5,
+      "solve for x": 6
+    },
+    "negative": [],
+    "minScore": 7
+  },
+  "drop": ["maths.subgoals"],
+  "teaching": [
+    {
+      "id": "alg.balance",
+      "text": "Treat an equation as a balance: do the same operation to both sides and say which operation it is.",
+      "roles": ["section"],
+      "sections": ["teach", "toolkit"],
+      "priority": 1
+    },
+    {
+      "id": "alg.check",
+      "text": "Substitute the answer back into the original equation before calling it right.",
+      "roles": ["section"],
+      "sections": ["quiz"],
+      "priority": 2
+    },
+    {
+      "id": "alg.tutor.signs",
+      "text": "Look for dropped minus signs and unexpanded brackets first; most algebra slips are one of those.",
+      "roles": ["tutor"],
+      "priority": 5
+    },
+    {
+      "id": "alg.tutor.method",
+      "text": "Ask whether a quadratic factorises or needs the formula before the student picks a method.",
+      "roles": ["tutor"],
+      "priority": 6
+    }
+  ],
+  "checks": [
+    {"kind": "numeric", "verify": "auto"},
+    {"kind": "expression", "verify": "auto"},
+    {"kind": "mcq", "verify": "auto"}
+  ],
+  "visuals": {
+    "kinds": ["plot", "table"],
+    "recipes": ["equation-parts", "worked-calc", "formula-callouts"]
+  },
+  "tools": [],
+  "tutorQuickActions": [],
+  "creatorHints": [],
+  "workflow": [],
+  "misconceptions": [],
+  "avoid": [],
+  "differences": [],
+  "tutor": {},
+  "toolkit": {}
+}
