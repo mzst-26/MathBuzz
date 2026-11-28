@@ -7,6 +7,7 @@ from starlette.routing import Route
 from ..assistants import store
 from ..assistants import specialists
 from ..assistants.load import loadProfiles
+from ..assistants.select import mathsProfiles
 from ..assistants.views import assistantList
 from ..assistants.views import moduleView
 from .http import httpError
@@ -52,19 +53,19 @@ def choiceProblems(change, profiles):
     chosen = change.get("profile")
     if chosen is not None and chosen != "auto":
         found = profiles.get(chosen)
-        if found is None or found["kind"] == "overlay":
+        if found is None or found["kind"] == "overlay" or chosen not in mathsProfiles:
             problems.append(f"Unknown assistant: {chosen}")
     secondary = change.get("secondary")
     if secondary is not None and secondary != "none":
         found = profiles.get(secondary)
-        if found is None or found["kind"] != "subject":
-            problems.append(f"Unknown second assistant: {secondary}")
+        if found is None or found["kind"] != "subject" or secondary not in mathsProfiles:
+            problems.append(f"Unknown collaborating specialist: {secondary}")
     return problems
 
 
 #every assistant with what it does differently, its workflow and its tools
 async def listAssistants(request):
-    return JSONResponse(assistantList())
+    return JSONResponse(assistantList(None, getattr(request.app.state.ctx.router, "installed", [])))
 
 
 #the assistant of one module and why it was picked

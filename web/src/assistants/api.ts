@@ -7,6 +7,7 @@ export interface AssistantCardData {
   id: string; name: string; title: string; summary: string; kind: "subject" | "overlay" | "fallback";
   extends: string | null; differences: string[]; workflow: WorkflowStep[]; tools: ToolRef[]; checks: string[];
   quick_actions: string[]; avoid: string[];
+  automatic?: boolean; model?: string | null; trained?: boolean; modelRoles?: string[]; visuals?: string[];
 }
 export type PickMethod = "clear" | "blend" | "ambiguous" | "general" | "model" | "student";
 export interface AssistantOverride { profile?: string; secondary?: string; exam?: boolean }

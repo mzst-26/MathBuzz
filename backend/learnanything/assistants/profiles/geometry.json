@@ -3,7 +3,7 @@
  "name": "Geometry & shapes",
  "title": "Geometry tutor",
  "summary": "Drag the shape: sides, angles and areas change as you move the corners, then the rule appears, then the proof.",
- "kind": "subject",
+ "kind": "subject", "model": "mathbuzz-tiny-geometry", "modelRoles": ["tutor", "summary"],
  "version": 1,
  "detect": {
   "keywords": {

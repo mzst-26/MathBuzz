@@ -39,7 +39,7 @@ export function AssistantBadge({ moduleId, api = assistantsApi, onChange }: {
   );
 }
 
-//the panel that explains the module's assistants: primary, second and exam coach
+//the panel that explains the module's assistants: primary, collaborating specialist and exam coach
 export function AssistantPanel({ assistant }: { assistant: ModuleAssistant }) {
   return (
     <div className="panel as-panel">
@@ -47,7 +47,7 @@ export function AssistantPanel({ assistant }: { assistant: ModuleAssistant }) {
       <p className="small as-why">{whyLine(assistant)}</p>
       <div className="as-cards">
         <AssistantCard card={assistant.card} role="Main" />
-        {assistant.secondary_card && <AssistantCard card={assistant.secondary_card} role="Also helping" compact />}
+        {assistant.secondary_card && <AssistantCard card={assistant.secondary_card} role="Collaborating specialist" compact />}
         {assistant.overlay_card && <AssistantCard card={assistant.overlay_card} role="Exam coach" compact />}
       </div>
     </div>

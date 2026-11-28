@@ -1,8 +1,8 @@
-//The picker dialog: choose the assistant, a second one, and whether the exam coach joins.
+//The picker dialog: choose the maths specialist, a collaborating one, and whether the exam coach joins.
 import { useEffect, useId, useRef, useState } from "react";
 import type { AssistantCardData, AssistantsApi, ModuleAssistant } from "./api";
 import { AssistantCard } from "./AssistantCard";
-import { choiceOf, pickerStateOf, whyLine, type PickerState } from "./text";
+import { choiceOf, modelLine, pickerStateOf, rolesText, whyLine, type PickerState } from "./text";
 
 const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
@@ -23,7 +23,7 @@ export function AssistantPicker({ current, api, onSaved, onClose }: {
   }, [api]);
   useEffect(() => { box.current?.focus(); }, []);
 
-  const subjects = (cards ?? []).filter((c) => c.kind !== "overlay");
+  const subjects = (cards ?? []).filter((c) => c.kind !== "overlay" && !c.automatic);
   const seconds = subjects.filter((c) => c.kind === "subject" && c.id !== state.profile);
   const shownId = state.profile === "auto" ? current.primary : state.profile;
   const shown = subjects.find((c) => c.id === shownId) ?? current.card;
@@ -44,31 +44,31 @@ export function AssistantPicker({ current, api, onSaved, onClose }: {
       <div className="as-dialog" role="dialog" aria-modal="true" aria-labelledby={`${id}-h`} tabIndex={-1} ref={box}
         onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}>
         <div className="as-dhead">
-          <h3 id={`${id}-h`}>Choose your assistant</h3>
+          <h3 id={`${id}-h`}>Choose your maths specialist</h3>
           <button type="button" className="as-x" aria-label="Close" onClick={onClose}>×</button>
         </div>
         <p className="as-why">{whyLine(current)}</p>
         {err && <p className="as-err" role="alert">{err}</p>}
         <div className="as-cols">
           <fieldset className="as-list">
-            <legend>Assistant</legend>
+            <legend>Specialist</legend>
             <label className="as-opt">
               <input type="radio" name={`${id}-p`} value="auto" checked={state.profile === "auto"}
                 onChange={() => set({ profile: "auto" })} />
-              <span><b>Automatic</b> <small>recommended: {current.card.title}</small></span>
+              <span><b>Automatic</b> <small>routes each unit to the best specialist (now: {current.card.title})</small></span>
             </label>
-            {cards === null && !err && <p className="small">Loading assistants…</p>}
+            {cards === null && !err && <p className="small">Loading specialists…</p>}
             {subjects.map((c) => (
               <label className="as-opt" key={c.id}>
                 <input type="radio" name={`${id}-p`} value={c.id} checked={state.profile === c.id}
                   onChange={() => set({ profile: c.id, secondary: state.secondary === c.id ? "auto" : state.secondary })} />
-                <span>{c.title}</span>
+                <span><b>{c.name}</b> <small>{modelLine(c)}{rolesText(c.modelRoles) ? ` · ${rolesText(c.modelRoles)}` : ""}</small></span>
               </label>
             ))}
           </fieldset>
           <div className="as-side">
             <label className="as-field">
-              <span>Second assistant (adds its checks, visuals and tools)</span>
+              <span>Collaborating specialist (adds its checks, visuals and tools)</span>
               <select value={state.secondary} onChange={(e) => set({ secondary: e.target.value })}>
                 <option value="auto">Automatic</option>
                 <option value="none">None</option>

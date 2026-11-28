@@ -1,7 +1,7 @@
 //The description card of one assistant: what it does differently, its workflow, its tools and its quick actions.
 import { useId } from "react";
 import type { AssistantCardData } from "./api";
-import { minutesText } from "./text";
+import { minutesText, modelLine, rolesText } from "./text";
 import "./assistants.css";
 
 export function AssistantCard({ card, role, compact = false }: {
@@ -15,6 +15,12 @@ export function AssistantCard({ card, role, compact = false }: {
         {role && <span className="as-role">{role}</span>}
       </header>
       <p className="as-sum">{card.summary}</p>
+      {card.model && (
+        <p className="as-model" data-trained={card.trained ? "yes" : "no"}>
+          {modelLine(card)}
+          {rolesText(card.modelRoles) && <small> · handles {rolesText(card.modelRoles)}</small>}
+        </p>
+      )}
       {card.differences.length > 0 && (
         <>
           <h5>What it does differently</h5>
@@ -29,6 +35,18 @@ export function AssistantCard({ card, role, compact = false }: {
               <li key={s.step}><span>{s.label}</span>{s.minutes > 0 && <small>{minutesText(s.minutes)}</small>}</li>
             ))}
           </ol>
+        </>
+      )}
+      {card.checks.length > 0 && (
+        <>
+          <h5>Checks</h5>
+          <ul className="as-tags">{card.checks.map((k) => <li key={k}>{k}</li>)}</ul>
+        </>
+      )}
+      {(card.visuals ?? []).length > 0 && (
+        <>
+          <h5>Visuals</h5>
+          <ul className="as-tags">{(card.visuals ?? []).map((k) => <li key={k}>{k}</li>)}</ul>
         </>
       )}
       {!compact && card.tools.length > 0 && (
