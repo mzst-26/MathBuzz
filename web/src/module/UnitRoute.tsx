@@ -8,6 +8,7 @@ import { useShell } from "./context";
 import { Loading } from "./Dashboard";
 import { pct, unitLabel } from "./format";
 import { paths } from "./router";
+import { SpecialistsPanel } from "./specialists/SpecialistsPanel";
 import { RefineContext, useImprovements } from "../refine/Improvements";
 
 export function UnitPlaceholder({ u, onRetry }: { u: UnitDetail; onRetry?: () => void }) {
@@ -147,6 +148,7 @@ export function UnitRoute({ unitId }: { unitId: string }) {
   return (
     <>
       {body}
+      <div className="wrap"><SpecialistsPanel moduleId={moduleId} unitId={unitId} /></div>
       {(prev || next) && (
         <nav className="hub-pager" aria-label="Previous and next">
           {prev ? <a href={paths.unit(moduleId, prev.id)}><small>Previous</small>{prev.short || prev.title}</a> : <span />}
