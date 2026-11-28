@@ -65,3 +65,12 @@ class OptionsTests(unittest.TestCase):
         self.assertEqual(opts["num_thread"], 4)
         with mock.patch.object(hardware, "detect", return_value={"gpu": "cuda", "cpuCores": 1}):
             self.assertEqual(guard.modelOptions()["num_thread"], 1)
+
+
+#the tutor and every other Ollama call carry the GPU offload options when a GPU is found
+def test_provider_options_offload_to_gpu():
+    from unittest import mock
+    from learnanything.ai import providers
+    with mock.patch("learnanything.mathbuzz.guard.modelOptions", return_value={"num_gpu": 999, "num_thread": 9, "num_ctx": 1024}):
+        out = providers.computeOptions()
+    assert out == {"num_gpu": 999, "num_thread": 9}
