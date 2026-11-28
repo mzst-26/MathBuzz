@@ -5,7 +5,11 @@ describe("parseRoute", () => {
   it("parses every module route", () => {
     expect(parseRoute("/")).toEqual({ name: "mathbuzz" });
     expect(parseRoute("/modules")).toEqual({ name: "home" });
-    expect(parseRoute("/learn/fractions")).toEqual({ name: "learn", skillId: "fractions" });
+    expect(parseRoute("/learn/fractions")).toEqual({ name: "learn", skillId: "fractions", test: false });
+    expect(parseRoute("/learn/fractions/test")).toEqual({ name: "learn", skillId: "fractions", test: true });
+    expect(parseRoute("/diagnostic")).toEqual({ name: "diagnostic" });
+    expect(parseRoute("/path")).toEqual({ name: "mbpath" });
+    expect(paths.diagnostic("a b")).toBe("/diagnostic?goal=a%20b");
     expect(parseRoute("/m/m-rl")).toEqual({ name: "dashboard", id: "m-rl" });
     expect(parseRoute("/m/m-rl/")).toEqual({ name: "dashboard", id: "m-rl" });
     expect(parseRoute("/m/m-rl/u/u-rl")).toEqual({ name: "unit", id: "m-rl", unitId: "u-rl" });

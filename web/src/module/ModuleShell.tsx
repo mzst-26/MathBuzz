@@ -15,7 +15,7 @@ import { TutorDock } from "./TutorDock";
 import { openStudy, StudyLayer } from "../study/StudyLayer";
 import { FeedbackSpace } from "../kit/Feedback";
 
-type ModuleRoute = Exclude<Route, { name: "home" } | { name: "mathbuzz" } | { name: "learn"; skillId: string } | { name: "redirect" } | { name: "notfound" } | { name: "import" } | { name: "installs" }>;
+type ModuleRoute = Exclude<Route, { name: "home" } | { name: "mathbuzz" } | { name: "learn"; skillId: string; test: boolean } | { name: "diagnostic" } | { name: "mbpath" } | { name: "redirect" } | { name: "notfound" } | { name: "import" } | { name: "installs" }>;
 
 export function ModuleShell({ route, children }: { route: ModuleRoute; children: ReactNode }) {
   const id = route.id;

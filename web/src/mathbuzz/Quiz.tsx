@@ -5,6 +5,19 @@ import { useLang } from "./i18n";
 import { M } from "./Math";
 
 interface Hint { hint: string; model: string; ms: number }
+interface Fb { ok: boolean | null; hint?: Hint; answer?: string; steps?: string[] }
+
+function FeedbackCard({ fb, t }: { fb: Fb; t: (k: "right" | "wrong" | "hint" | "answerWas" | "howTo") => string }) {
+  const kind = fb.answer !== undefined ? "ans" : fb.ok ? "ok" : fb.ok === false ? "no" : "hint";
+  return (
+    <div className="mb-fbcard" data-kind={kind} aria-live="polite">
+      {fb.ok !== null && fb.answer === undefined && <p className="mb-verdict">{fb.ok ? `✓ ${t("right")}` : `✗ ${t("wrong")}`}</p>}
+      {fb.answer !== undefined && <p className="mb-verdict">{t("answerWas")}: <M tex={`$${fb.answer}$`} /></p>}
+      {fb.hint && <div className="mb-fbsec"><b>{t("hint")}</b><p><M tex={fb.hint.hint} /></p><small>{fb.hint.model} · {fb.hint.ms} ms</small></div>}
+      {!!fb.steps?.length && <div className="mb-fbsec"><b>{t("howTo")}</b><ol>{fb.steps.map((x, i) => <li key={i}><M tex={x} /></li>)}</ol></div>}
+    </div>
+  );
+}
 export const ANSWER_EVT = "mb:answer";
 
 export function Quiz({ skillId, onDone }: { skillId: string; onDone: (mastery: number | null, next: PathItem | null) => void }) {
@@ -15,7 +28,8 @@ export function Quiz({ skillId, onDone }: { skillId: string; onDone: (mastery: n
   const [wrong, setWrong] = useState(0);
   const [ok, setOk] = useState<boolean | null>(null);
   const [hint, setHint] = useState<Hint | null>(null);
-  const [shown, setShown] = useState("");
+  const [shown, setShown] = useState<{ answer: string; steps?: string[] } | null>(null);
+  const [steps, setSteps] = useState<string[] | undefined>();
   const [score, setScore] = useState(0);
   const [fin, setFin] = useState<{ m: number | null; next: PathItem | null } | null>(null);
   const [last, setLast] = useState<{ mastery: Record<string, number>; path: PathItem[] } | null>(null);
@@ -40,19 +54,19 @@ export function Quiz({ skillId, onDone }: { skillId: string; onDone: (mastery: n
 
   const submit = async () => {
     if (!val.trim() || ok) return;
-    const r = await mb.check(q.id, val.trim()).catch(() => null);
+    const r = await mb.check(q.id, val.trim(), lang).catch(() => null);
     if (!r) { setErr(true); return; }
     window.dispatchEvent(new Event(ANSWER_EVT));
-    setOk(r.correct); setLast(r);
+    setOk(r.correct); setLast(r); setSteps(r.steps);
     if (r.correct) setScore((s) => s + 1); else setWrong((w) => w + 1);
   };
   const next = () => {
-    if (i + 1 < qs.length) { setI(i + 1); setVal(""); setWrong(0); setOk(null); setHint(null); setShown(""); return; }
+    if (i + 1 < qs.length) { setI(i + 1); setVal(""); setWrong(0); setOk(null); setHint(null); setShown(null); setSteps(undefined); return; }
     const m = last ? last.mastery[skillId] ?? null : null;
     setFin({ m, next: last?.path.find((p) => p.status === "next") ?? null });
   };
   const askHint = async () => { const h = await mb.hint(q.id, val, lang).catch(() => null); if (h) setHint(h); };
-  const reveal = async () => { const a = await mb.reveal(q.id).catch(() => null); if (a) setShown(a.answer); };
+  const reveal = async () => { const a = await mb.reveal(q.id, lang).catch(() => null); if (a) setShown(a); };
 
   return (
     <div className="mb-quiz">
@@ -62,13 +76,13 @@ export function Quiz({ skillId, onDone }: { skillId: string; onDone: (mastery: n
         <input value={val} onChange={(e) => { setVal(e.target.value); if (ok === false) setOk(null); }} placeholder={t("answerPh")} aria-label={t("answerPh")} autoComplete="off" spellCheck={false} disabled={ok === true} />
         {ok ? <button type="button" className="la-btn pri" onClick={next} autoFocus>{t("next")}</button> : <button type="submit" className="la-btn pri" disabled={!val.trim()}>{t("submit")}</button>}
       </form>
-      <p className="mb-fb" aria-live="polite" data-fb={ok === null ? undefined : ok ? "ok" : "no"}>{ok === null ? "" : ok ? `✓ ${t("right")}` : `✗ ${t("wrong")}. ${t("tryAgain")}`}</p>
+      <p className="mb-fmt">{t("fmtHint")}</p>
       <div className="mb-quizacts">
         {ok !== true && <button type="button" onClick={askHint}>{t("hint")}</button>}
         {ok !== true && wrong >= 2 && !shown && <button type="button" onClick={reveal}>{t("showAnswer")}</button>}
-        {shown && <><span>{t("answerWas")}: <b><M tex={`$${shown}$`} /></b></span><button type="button" onClick={next}>{t("next")}</button></>}
+        {shown && <button type="button" onClick={next}>{t("next")}</button>}
       </div>
-      {hint && <p className="mb-hint"><M tex={hint.hint} /><small>{hint.model} · {hint.ms} ms</small></p>}
+      {(ok !== null || hint || shown) && <FeedbackCard t={t} fb={{ ok, hint: hint ?? undefined, answer: shown?.answer, steps: shown ? shown.steps : ok ? steps : undefined }} />}
     </div>
   );
 }

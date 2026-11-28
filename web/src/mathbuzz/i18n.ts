@@ -22,6 +22,7 @@ export const en = {
   silence: "Silence notifications", full: "Full screen", notNow: "Not now", pause: "Pause", resume: "Resume", end: "End",
   timesUp: "Time's up", contStudy: "Continue studying?", leftIn: "Ending in", seconds: "s", continue: "Continue", endSession: "End session",
   saved: "Session saved", studied: "Studied", quizzes: "Answers", focus: "Focus", good: "Good", fair: "Fair", low: "Low", short: "Too short",
+  goalsTitle: "Goals — move the sliders to complete", fmtHint: "Type 3/4, 0.75 or 2x+1 — any equivalent form works", howTo: "How to get there",
   doneBtn: "Done", dndFail: "Notifications could not be silenced.", model: "model", lang: "Language",
 } as const;
 export type Key = keyof typeof en;
@@ -45,6 +46,7 @@ export const es: Record<Key, string> = {
   silence: "Silenciar notificaciones", full: "Pantalla completa", notNow: "Ahora no", pause: "Pausa", resume: "Seguir", end: "Fin",
   timesUp: "Se acabó el tiempo", contStudy: "¿Sigues estudiando?", leftIn: "Termina en", seconds: "s", continue: "Continuar", endSession: "Terminar sesión",
   saved: "Sesión guardada", studied: "Estudiado", quizzes: "Respuestas", focus: "Enfoque", good: "Bueno", fair: "Regular", low: "Bajo", short: "Muy corta",
+  goalsTitle: "Metas — mueve los controles para completarlas", fmtHint: "Escribe 3/4, 0.75 o 2x+1 — vale cualquier forma equivalente", howTo: "Cómo llegar",
   doneBtn: "Listo", dndFail: "No se pudieron silenciar las notificaciones.", model: "modelo", lang: "Idioma",
 };
 

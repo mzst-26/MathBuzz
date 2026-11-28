@@ -33,8 +33,10 @@ export default function App() {
 
   switch (route.name) {
     case "home": return <Home />;
-    case "mathbuzz": return <MathBuzzApp />;
-    case "learn": return <MathBuzzApp skillId={route.skillId} />;
+    case "mathbuzz": return <MathBuzzApp page="start" />;
+    case "diagnostic": return <MathBuzzApp page="diagnostic" />;
+    case "mbpath": return <MathBuzzApp page="path" />;
+    case "learn": return <MathBuzzApp page="learn" skillId={route.skillId} test={route.test} />;
     case "import": return (
       <>
         <AppTop here="import" />

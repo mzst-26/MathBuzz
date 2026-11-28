@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 export type Route =
   | { name: "home" }
   | { name: "mathbuzz" }
-  | { name: "learn"; skillId: string }
+  | { name: "diagnostic" }
+  | { name: "mbpath" }
+  | { name: "learn"; skillId: string; test: boolean }
   | { name: "dashboard"; id: string }
   | { name: "unit"; id: string; unitId: string }
   | { name: "map"; id: string }
@@ -26,7 +28,10 @@ export function parseRoute(pathname: string): Route {
   if (clean === "/" || clean === "/index.html") return { name: "mathbuzz" };
   if (clean === "/modules") return { name: "home" };
   const p = clean.split("/").slice(1).map(dec);
-  if (p[0] === "learn" && p[1] && p.length === 2) return { name: "learn", skillId: p[1] };
+  if (clean === "/diagnostic") return { name: "diagnostic" };
+  if (clean === "/path") return { name: "mbpath" };
+  if (p[0] === "learn" && p[1] && p.length === 2) return { name: "learn", skillId: p[1], test: false };
+  if (p[0] === "learn" && p[1] && p.length === 3 && p[2] === "test") return { name: "learn", skillId: p[1], test: true };
   if (clean === "/import") return { name: "import" };
   if (clean === "/installs") return { name: "installs" };
   if (p[0] === "s" && p[1] && p.length === 2) return { name: "redirect", to: `/m/${encodeURIComponent(p[1])}` };
@@ -49,7 +54,9 @@ export function parseRoute(pathname: string): Route {
 export const paths = {
   home: () => "/modules",
   mathbuzz: () => "/",
-  learn: (skillId: string) => `/learn/${encodeURIComponent(skillId)}`,
+  learn: (skillId: string, test = false) => `/learn/${encodeURIComponent(skillId)}${test ? "/test" : ""}`,
+  diagnostic: (goal?: string | null) => `/diagnostic${goal ? `?goal=${encodeURIComponent(goal)}` : ""}`,
+  mbpath: () => "/path",
   dashboard: (id: string) => `/m/${encodeURIComponent(id)}`,
   unit: (id: string, unitId: string, anchor?: string) => `/m/${encodeURIComponent(id)}/u/${encodeURIComponent(unitId)}${anchor ? `#${anchor}` : ""}`,
   map: (id: string) => `/m/${encodeURIComponent(id)}/map`,

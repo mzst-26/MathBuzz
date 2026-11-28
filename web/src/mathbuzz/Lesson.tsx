@@ -1,5 +1,4 @@
 // A lesson: the one-sentence idea, the interactive widget, then the test; all inside study mode.
-import { useState } from "react";
 import { navigate, paths } from "../module/router";
 import { FunctionWidget } from "./FunctionWidget";
 import { useLang } from "./i18n";
@@ -9,9 +8,8 @@ import { Quiz } from "./Quiz";
 import { FractionWidget, NumberLineWidget } from "./SimpleWidgets";
 import type { Skill } from "./api";
 
-export function Lesson({ skillId, skills }: { skillId: string; skills: Skill[] }) {
+export function Lesson({ skillId, skills, testing }: { skillId: string; skills: Skill[]; testing: boolean }) {
   const { t } = useLang();
-  const [testing, setTesting] = useState(false);
   const skill = skills.find((s) => s.id === skillId);
   if (!skill) return <div className="mb-center"><p className="mb-dim">{skills.length ? <a href="/">{t("backToPath")}</a> : t("loading")}</p></div>;
   const w = skill.widget;
@@ -24,8 +22,8 @@ export function Lesson({ skillId, skills }: { skillId: string; skills: Skill[] }
         : w.kind === "fraction" ? <FractionWidget spec={w} tasks={skill.tasks} />
         : <NumberLineWidget spec={w} tasks={skill.tasks} />}
       <h2 className="mb-h2">{t("test")}</h2>
-      {testing ? <Quiz skillId={skill.id} onDone={(_m, next) => navigate(next ? paths.learn(next.skill) : paths.mathbuzz())} />
-        : <p><button type="button" className="la-btn pri" onClick={() => setTesting(true)}>{t("startTest")}</button></p>}
+      {testing ? <Quiz skillId={skill.id} onDone={(_m, next) => navigate(next ? paths.learn(next.skill) : paths.mbpath())} />
+        : <p><button type="button" className="la-btn pri" onClick={() => navigate(paths.learn(skill.id, true))}>{t("startTest")}</button></p>}
     </article>
   );
 }
