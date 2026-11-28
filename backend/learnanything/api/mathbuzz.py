@@ -6,7 +6,7 @@ import json
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
 
-from ..mathbuzz import bkt, diagnostic, grade, hint, recommend, store
+from ..mathbuzz import bkt, diagnostic, grade, hardware, hint, recommend, store
 from .http import httpError, readJson
 
 sessions = {}
@@ -179,7 +179,12 @@ async def getAnswer(request):
     return JSONResponse({"answer": q["answer"], "steps": q["steps"][lang(request)]})
 
 
+async def getHardware(request):
+    return JSONResponse(await asyncio.to_thread(hardware.report))
+
+
 routes = [
+    Route("/api/mathbuzz/hardware", getHardware, methods=["GET"]),
     Route("/api/mathbuzz/skills", getSkills, methods=["GET"]),
     Route("/api/mathbuzz/diagnostic/start", startDiagnostic, methods=["POST"]),
     Route("/api/mathbuzz/diagnostic/answer", answerDiagnostic, methods=["POST"]),

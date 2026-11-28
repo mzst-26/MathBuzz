@@ -22,6 +22,11 @@ def canRunModel():
     return True, "ok"
 
 
-#Ollama options that keep the model light: half the cores, a small context window
+#Ollama options that keep the model light. With a GPU: every layer on it and one CPU core spared for the OS;
+#without: half the cores. 999 means "all layers" (Ollama clamps it to the model's layer count)
 def modelOptions():
+    from . import hardware
+    hw = hardware.detect()
+    if hw["gpu"] != "none":
+        return {"num_gpu": 999, "num_thread": max(1, hw["cpuCores"] - 1), "num_ctx": 1024}
     return {"num_thread": max(1, (os.cpu_count() or 1) // 2), "num_ctx": 1024}
