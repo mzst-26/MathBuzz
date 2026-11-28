@@ -68,7 +68,11 @@ body.study-mode .mb-main{padding-top:56px}
 .mb-goalbox{padding:14px 16px;border-radius:12px;background:var(--bg);border:1px dashed var(--line2)}
 .mb-goaltitle{margin:0 0 10px;font-size:.8125rem;font-weight:600;color:var(--mute)}
 .mb-goalbox .mb-goals li{padding:4px 0;border:0;background:none;cursor:default;pointer-events:none}
-.mb-goalbox .mb-tick{border-radius:4px}
+/* targets are status, not controls: no box, no border, no pointer; a target symbol turns into a filled tick */
+.mb-goalbox .mb-tick{border:0;width:auto;height:auto;background:none;color:var(--mute);font-size:1rem}
+.mb-goalbox .mb-goals li[data-ok=true] .mb-tick{background:none;color:var(--green)}
+.mb-target{font-weight:600;color:var(--mute)}.mb-goalbox li[data-ok=true] .mb-target{color:var(--green)}
+.mb-goalbox{user-select:none}
 .mb-goalbox .mb-goals li[data-ok=true]{color:var(--green)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mb-fbcard{margin:20px 0;padding:24px 28px;border-radius:16px;background:var(--bg2);border:1px solid var(--line2);border-left-width:5px;display:grid;gap:18px}

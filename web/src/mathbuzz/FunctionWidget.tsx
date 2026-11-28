@@ -130,8 +130,8 @@ export function Goals({ tasks, done }: { tasks: Task[]; done: (i: number) => boo
   if (!tasks.length) return null;
   return (
     <div className="mb-goalbox" role="group" aria-label={t("goalsTitle")}>
-      <p className="mb-goaltitle">{t("goalsTitle")}</p>
-      <ul className="mb-goals">{tasks.map((k, i) => <li key={i} data-ok={done(i)}><span className="mb-tick" aria-hidden="true">{done(i) ? "✓" : ""}</span><span className="sr-only">{done(i) ? "done: " : "to do: "}</span>{k.text}</li>)}</ul>
+      <p className="mb-goaltitle">{t("goalsTitle")} · <b>{tasks.filter((_, i) => done(i)).length}/{tasks.length} {t("reached")}</b></p>
+      <ul className="mb-goals">{tasks.map((k, i) => <li key={i} data-ok={done(i)}><span className="mb-tick" aria-hidden="true">{done(i) ? "✓" : "◎"}</span><span className="mb-target">{t("target")}:</span><span className="sr-only">{done(i) ? "done: " : "to do: "}</span>{k.text}</li>)}</ul>
     </div>
   );
 }

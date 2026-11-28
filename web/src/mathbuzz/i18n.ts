@@ -3,10 +3,10 @@ import { useEffect, useState } from "react";
 
 export type Lang = "en" | "es";
 export const en = {
-  tagline: "Find out what you know. Learn what's next.", topicTitle: "Learn any maths topic",
-  goalTitle: "I have a goal", goalSub: "Pick a skill and we'll check what stands in the way.",
-  lostTitle: "I don't know where to start", lostSub: "A short quiz places you on the map.",
-  cont: "Continue your path", contSub: "Pick up where you left off.", pickSkill: "Choose your goal skill", back: "Back",
+  whatLearn: "What do you want to learn?", topicTitle: "Learn any maths topic",
+  unsure: "Not sure where to start?", placement: "Take the 2-minute placement check", contFund: "Continue fundamentals", checkSkill: "Check a specific skill",
+  yourModules: "Your modules", fundTitle: "Maths fundamentals", fundSub: "The core course. Start here if you're unsure.", unitsDone: "units studied",
+  pickSkill: "Choose your goal skill", back: "Back",
   loading: "Loading…", error: "Something went wrong. Is the app running?", retry: "Try again",
   diagTitle: "Quick check", answerPh: "Your answer", check: "Check", of: "of", upTo: "up to",
   right: "Correct", correctOf: "correct", notTested: "not tested yet", notYet: "not yet", wrong: "Not quite", next: "Next", answerHint: "Press Enter to submit",
@@ -24,15 +24,15 @@ export const en = {
   silence: "Silence notifications", full: "Full screen", notNow: "Not now", pause: "Pause", resume: "Resume", end: "End",
   timesUp: "Time's up", contStudy: "Continue studying?", leftIn: "Ending in", seconds: "s", continue: "Continue", endSession: "End session",
   saved: "Session saved", studied: "Studied", quizzes: "Answers", focus: "Focus", good: "Good", fair: "Fair", low: "Low", short: "Too short",
-  goalsTitle: "Goals — move the sliders to complete", fmtHint: "Type 3/4, 0.75 or 2x+1 — any equivalent form works", howTo: "How to get there",
+  goalsTitle: "Targets — reach them by moving the sliders", target: "Target", reached: "reached", fmtHint: "Type 3/4, 0.75 or 2x+1 — any equivalent form works", howTo: "How to get there",
   doneBtn: "Done", dndFail: "Notifications could not be silenced.", model: "model", lang: "Language",
 } as const;
 export type Key = keyof typeof en;
 export const es: Record<Key, string> = {
-  tagline: "Descubre lo que sabes. Aprende lo siguiente.", topicTitle: "Aprende cualquier tema de matemáticas",
-  goalTitle: "Tengo una meta", goalSub: "Elige una habilidad y vemos qué te falta.",
-  lostTitle: "No sé por dónde empezar", lostSub: "Un test corto te ubica en el mapa.",
-  cont: "Continúa tu camino", contSub: "Sigue donde lo dejaste.", pickSkill: "Elige tu habilidad meta", back: "Atrás",
+  whatLearn: "¿Qué quieres aprender?", topicTitle: "Aprende cualquier tema de matemáticas",
+  unsure: "¿No sabes por dónde empezar?", placement: "Haz el test de ubicación de 2 minutos", contFund: "Continuar fundamentos", checkSkill: "Revisar una habilidad concreta",
+  yourModules: "Tus módulos", fundTitle: "Fundamentos de matemáticas", fundSub: "El curso base. Empieza aquí si no estás seguro.", unitsDone: "unidades estudiadas",
+  pickSkill: "Elige tu habilidad meta", back: "Atrás",
   loading: "Cargando…", error: "Algo salió mal. ¿Está la app en marcha?", retry: "Reintentar",
   diagTitle: "Revisión rápida", answerPh: "Tu respuesta", check: "Comprobar", of: "de", upTo: "hasta",
   right: "Correcto", correctOf: "correctas", notTested: "aún sin evaluar", notYet: "aún no", wrong: "No del todo", next: "Siguiente", answerHint: "Pulsa Enter para enviar",
@@ -50,7 +50,7 @@ export const es: Record<Key, string> = {
   silence: "Silenciar notificaciones", full: "Pantalla completa", notNow: "Ahora no", pause: "Pausa", resume: "Seguir", end: "Fin",
   timesUp: "Se acabó el tiempo", contStudy: "¿Sigues estudiando?", leftIn: "Termina en", seconds: "s", continue: "Continuar", endSession: "Terminar sesión",
   saved: "Sesión guardada", studied: "Estudiado", quizzes: "Respuestas", focus: "Enfoque", good: "Bueno", fair: "Regular", low: "Bajo", short: "Muy corta",
-  goalsTitle: "Metas — mueve los controles para completarlas", fmtHint: "Escribe 3/4, 0.75 o 2x+1 — vale cualquier forma equivalente", howTo: "Cómo llegar",
+  goalsTitle: "Objetivos — alcánzalos moviendo los controles", target: "Objetivo", reached: "alcanzados", fmtHint: "Escribe 3/4, 0.75 o 2x+1 — vale cualquier forma equivalente", howTo: "Cómo llegar",
   doneBtn: "Listo", dndFail: "No se pudieron silenciar las notificaciones.", model: "modelo", lang: "Idioma",
 };
 
