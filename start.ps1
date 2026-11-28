@@ -150,6 +150,19 @@ if (-not $Demo) {
   }
 }
 
+# ---- MathBuzz hint model: a small local model picked by RAM, downloaded automatically ---------
+if ((-not $Demo) -and (Get-Command ollama -ErrorAction SilentlyContinue)) {
+  $RamGb = [math]::Floor((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+  if ($RamGb -ge 8) { $HintModel = "qwen3:1.7b" } else { $HintModel = "qwen3:0.6b" }
+  $installed = ollama list 2>$null | ForEach-Object { ($_ -split '\s+')[0] }
+  if ($installed -notcontains $HintModel) {
+    Say "Downloading the MathBuzz hint model ($HintModel, $RamGb GB RAM)..."
+    ollama pull $HintModel
+    if ($LASTEXITCODE -ne 0) { Note "Could not download $HintModel; hints fall back to built-in ones." }
+  }
+  if (-not $env:MATHBUZZ_HINT_MODEL) { $env:MATHBUZZ_HINT_MODEL = $HintModel }
+}
+
 # ---- 4. Run ----------------------------------------------------------------------------------
 Say "Starting Learn Anything..."
 try {
