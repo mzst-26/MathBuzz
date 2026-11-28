@@ -9,6 +9,7 @@ import { daysLabel, daysTo, fmtDate, GOAL_KIND, LEVEL_LABEL, pct, plural, sectio
 import { navigate, paths } from "./router";
 import { RefinePanel } from "../refine/RefinePanel";
 import { AssistantBadge } from "../assistants/AssistantBadge";
+import { SpecialistsPanel } from "./specialists/SpecialistsPanel";
 import { BuildFailed, ModuleSources, NeedsContextPanel, ShareButton } from "./DashboardExtras";
 import { BuildPanel, Disclosure, GoalMatrix, StatsStrip } from "./DashboardParts";
 import "./dashboard.css";
@@ -99,6 +100,7 @@ export function DashboardView({ m, onDelete }: { m: Module; onDelete?: () => voi
           </div>
         </div>
         <p className="la-assistant-line"><AssistantBadge moduleId={m.id} /></p>
+        <SpecialistsPanel moduleId={m.id} />
       </div></div>
 
       <section className="sec la-dash-sec" id="overview" data-title="Overview"><div className="wrap">
