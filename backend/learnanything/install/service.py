@@ -1,4 +1,5 @@
 #builds the install manager for the app and describes components with their status and plan
+from .catalogue import catalogue
 from .catalogue import publicComponent
 from .jobs import InstallJobs
 from .ollama import OllamaClient
@@ -22,8 +23,8 @@ def buildManager(dataDir, ollamaUrl="http://127.0.0.1:11434", env=None, runner=N
         ollama = OllamaClient(ollamaUrl)
     status = Status(env, ollama, detectorFactory)
     if sleep is None:
-        return InstallJobs(env, runner, ollama, status)
-    return InstallJobs(env, runner, ollama, status, sleep=sleep)
+        return InstallJobs(env, runner, ollama, status, components=catalogue(mathsOnly=True))
+    return InstallJobs(env, runner, ollama, status, components=catalogue(mathsOnly=True), sleep=sleep)
 
 
 #the public form of a plan, the steps themselves are not sent

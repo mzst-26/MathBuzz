@@ -1,5 +1,6 @@
 #install jobs, one at a time in the background, with progress, a log, cancel and safe repeats
 import asyncio
+import subprocess
 import threading
 import time
 import uuid
@@ -34,6 +35,8 @@ class InstallJobs:
         self.threads = {}
         #the component ids that a queued or running job will install
         self.active = {}
+        #true lets a plan that needs administrator rights run when sudo works without a password prompt
+        self.allowAdmin = False
 
     #the ids a request needs in install order, what a component needs comes first
     def expand(self, ids):
@@ -212,7 +215,7 @@ class InstallJobs:
             if not plan["available"]:
                 self.update(job, item, state="manual", message=plan["note"])
                 return
-            if plan["admin"]:
+            if plan["admin"] and not self.adminReady():
                 item["command"] = plan["command"]
                 item["admin"] = True
                 self.update(job, item, state="needsAdmin", message=plan["note"])
@@ -226,6 +229,17 @@ class InstallJobs:
             #a bug or an odd system must end the item, never leave the job running for ever
             text = f"Unexpected error: {e}"
             self.update(job, item, state="failed", message=text, line=text)
+
+    #true when administrator rights were allowed and sudo needs no password right now
+    def adminReady(self):
+        if not self.allowAdmin:
+            return False
+        if self.env.isRoot:
+            return True
+        try:
+            return subprocess.run(["sudo", "-n", "true"], capture_output=True, check=False, timeout=10).returncode == 0
+        except (OSError, subprocess.SubprocessError):
+            return False
 
     #run the steps of a plan and check the result
     def runSteps(self, job, item, component, plan, cancel):

@@ -4,6 +4,8 @@ import sys
 import time
 
 from ..config import loadSettings
+from ..tools.mathset import installSet
+from .recipes import planFor
 from .service import buildManager
 from .starter import loadStarter
 from .starter import preloadId
@@ -21,6 +23,7 @@ stateMarks = {"installed": "installed", "skipped": "already installed", "needsAd
 def readArgs(argv):
     parser = argparse.ArgumentParser(prog="python -m learnanything.install")
     parser.add_argument("--starter", action="store_true", help="install the starter set")
+    parser.add_argument("--tools", choices=["maths"], help="install the tools of this set, skipping installed ones")
     parser.add_argument("--list", action="store_true", help="show what the starter set would install and exit")
     parser.add_argument("--yes", action="store_true", help="do not ask before installing")
     parser.add_argument("--no-preload", action="store_true", help="do not load the small model into memory")
@@ -50,13 +53,13 @@ def confirm(args):
 
 
 #print progress lines of a job until it ends
-def follow(manager, jobId):
+def follow(manager, jobId, quiet=False):
     shown = {}
     while True:
         job = manager.get(jobId)
         for item in job["items"]:
             key = (item["state"], int(item["percent"] // 10))
-            if shown.get(item["id"]) != key and item["state"] != "pending":
+            if not quiet and shown.get(item["id"]) != key and item["state"] != "pending":
                 shown[item["id"]] = key
                 print(f"  {item['name']}: {stateMarks.get(item['state'], item['state'])} {item['percent']:.0f}%")
         if job["state"] in ("done", "failed", "cancelled"):
@@ -121,8 +124,48 @@ def runStarter(args, manager):
     return 0
 
 
+#one line per tool, a failed tool prints the command to run by hand and never fails the run
+def runTools(args, manager):
+    ids = []
+    for toolId in installSet(manager.env.memoryGb):
+        #tools that run in the browser need no install and are not in the catalogue
+        if "tool:" + toolId in manager.components:
+            ids.append("tool:" + toolId)
+    if args.list:
+        for cid in ids:
+            print(f"  {manager.components[cid]['name']}")
+        return 0
+    manager.allowAdmin = True
+    job = manager.start(ids)
+    try:
+        job = follow(manager, job["id"], quiet=True)
+    except KeyboardInterrupt:
+        manager.cancel(job["id"])
+        manager.wait(job["id"], 30)
+        return 0
+    for item in job["items"]:
+        mark = stateMarks.get(item["state"], item["state"])
+        print(f"  {item['name']}: {mark}")
+        if item["state"] == "needsAdmin":
+            print(f"    run by hand: {item['command']}")
+        elif item["state"] in ("failed", "manual", "blocked"):
+            plan = planFor(manager.components[item["id"]], manager.env)
+            print(f"    {item['message']}")
+            if plan["command"]:
+                print(f"    run by hand: {plan['command']}")
+    return 0
+
+
 def main(argv=None):
     args = readArgs(argv)
+    if args.tools:
+        try:
+            settings = loadSettings()
+            return runTools(args, buildManager(settings.dataDir, settings.ollamaUrl))
+        except Exception as error:
+            #the app start must go on whatever happens here
+            print(f"  Tools: could not be installed automatically ({error})")
+            return 0
     if not args.starter and not args.list:
         print("Use --starter to install the starter set, or --list to see it.")
         return 2

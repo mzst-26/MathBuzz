@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+from ..tools.mathset import isMathsTool
 from ..voices.api import kokoroInfo
 from ..voices.installs import installEngines
 from ..voices.service import engineInfo
@@ -39,7 +40,7 @@ def modelRecipes(tag, sizeMb):
 
 
 #the components that come from the tool manifests, only tools that need a program or a package
-def toolComponents():
+def toolComponents(mathsOnly=False):
     out = []
     for path in sorted(toolsDir.glob("*/tool.json")):
         manifest = json.loads(path.read_text("utf-8"))
@@ -49,6 +50,8 @@ def toolComponents():
         if not detect.get("commands") and not detect.get("python"):
             continue
         toolId = manifest["id"]
+        if mathsOnly and not isMathsTool(toolId):
+            continue
         recipes = toolRecipes.get(toolId, {})
         sizeMb = 0
         for item in recipes.get("linux", []) + recipes.get("macos", []):
@@ -142,8 +145,8 @@ def runtimeComponents():
 
 
 #the whole catalogue in display order, a dict by id
-def catalogue():
-    items = runtimeComponents() + voiceComponents() + modelComponents() + toolComponents()
+def catalogue(mathsOnly=False):
+    items = runtimeComponents() + voiceComponents() + modelComponents() + toolComponents(mathsOnly)
     out = {}
     for item in items:
         out[item["id"]] = item

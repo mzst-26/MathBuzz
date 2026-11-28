@@ -16,7 +16,7 @@ log = logging.getLogger("learnanything.tools")
 class ToolService:
 
     def __init__(self, dataDir, ai, holder, toolsDir=None, searchPath=None, activity=None, workRoot=None):
-        self.registry = ToolRegistry(toolsDir, Detector(searchPath))
+        self.registry = ToolRegistry(toolsDir, Detector(searchPath), mathsOnly=toolsDir is None)
         self.problems = self.registry.load()
         self.store = ArtifactStore(Path(dataDir) / "artifacts")
         self.runner = ToolRunner(self.registry, self.store, holder, activity=activity, workRoot=workRoot)

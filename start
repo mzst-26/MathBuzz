@@ -4,7 +4,7 @@
 #   ./start              set up (first run), start Ollama if needed, run the app, open the browser
 #   ./start --demo       run with a built-in stand-in model (no AI runtime needed; for trying the UI)
 #   ./start --no-browser don't open a browser tab
-#   ./start --no-setup   skip installing anything (Python/uv, Node.js, Ollama) and the first run setup
+#   ./start --no-setup   skip installing anything (Python/uv, Node.js, Ollama, maths tools) and the first run setup
 #   ./start --check      print which prerequisites are missing and exit (installs nothing)
 #   ./start --test       run the automated tests
 #   ./start --get-voice [phonon|pocket|kokoro]
@@ -159,6 +159,14 @@ else
   fi
 fi
 PYBIN="$ROOT/.venv/bin/python"
+
+# ---- maths tools: installed automatically, no prompts, a failure never stops the start ---------------
+# Only the maths tool set (see backend/learnanything/tools/mathset.py); installed ones are skipped. On a computer
+# with under 8 GB of memory the heavy ones (Manim, Blender, Whisper) are left out.
+if [ "$DEMO" = 0 ] && [ "$NOSETUP" = 0 ] && [ "$VOICE" = 0 ] && [ "$TEST" = 0 ]; then
+  say "Checking the maths tools (installs what is missing; the first time can take a few minutes)..."
+  "$PYBIN" -m learnanything.install --tools maths --yes </dev/null || note "Some maths tools could not be installed; the app still works. See the lines above."
+fi
 
 # ---- natural voice (only when asked) --------------------------------------------------------------
 if [ "$VOICE" = 1 ]; then

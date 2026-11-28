@@ -118,8 +118,11 @@ class TestToolsApiDefaultService(AppTestCase, unittest.TestCase):
         ids = []
         for item in data["tools"]:
             ids.append(item["id"])
-        for toolId in ("blender", "graphviz", "manim", "octave", "sympy"):
+        for toolId in ("graphviz", "manim", "octave", "sympy"):
             self.assertIn(toolId, ids)
+        #MathBuzz hides the tools that are not maths tools
+        for toolId in ("blender", "lilypond", "rdkit"):
+            self.assertNotIn(toolId, ids)
         self.assertEqual(data["problems"], [])
 
 
