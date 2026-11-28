@@ -137,6 +137,26 @@ class HintTests(unittest.TestCase):
     def question(self):
         return diagnostic.questionsById()["linear-equations-3"]
 
+    def test_weak_prereq_hint(self):
+        q = self.question()
+        pre = diagnostic.skillsById()[q["skill"]]["prereqs"][0]
+        class R:
+            def json(self): return {"message": {"content": "Which operation undoes adding?"}}
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(store, "dataDir", None), mock.patch.object(hint, "pickModel", return_value="m"), \
+                mock.patch.object(hint.httpx, "post", return_value=R()) as post:
+            store.setDataDir(d)
+            try:
+                store.save({"mastery": {pre: 0.2}})
+                out = hint.makeHint(q, "5", "en")
+                store.save({"mastery": {pre: 0.9}})
+                fine = hint.makeHint(q, "5", "en")
+            finally:
+                store.dataDir = None
+        self.assertEqual(out["prereq"]["skill"], pre)
+        self.assertIn("shaky on", post.call_args_list[0].kwargs["json"]["messages"][1]["content"])
+        self.assertNotIn("prereq", fine)
+
     def test_model_hint(self):
         class R:
             def json(self):
@@ -266,6 +286,17 @@ class ApiTests(AppTestCase, unittest.TestCase):
         self.assertFalse((self.settings.dataDir / "mathbuzz.json").exists())
         self.assertEqual(self.client.get("/api/mathbuzz/state").json()["path"], [])
         self.assertEqual(self.client.delete("/api/mathbuzz/state").json(), {"ok": True})
+
+    def test_hint_feedback(self):
+        body = {"questionId": "fractions-1", "hint": "Think parts", "model": "m", "helpful": True}
+        self.assertEqual(self.client.post("/api/mathbuzz/hint/feedback", json=body).json(), {"ok": True})
+        path = self.settings.dataDir / "mathbuzz" / "hint_feedback.jsonl"
+        self.assertEqual(len(path.read_text().splitlines()), 1)
+        self.assertEqual(self.client.post("/api/mathbuzz/hint/feedback", json={**body, "questionId": "zzz"}).status_code, 404)
+        with mock.patch.object(store, "feedbackCap", 3):
+            for _ in range(5):
+                self.client.post("/api/mathbuzz/hint/feedback", json=body)
+        self.assertEqual(len(path.read_text().splitlines()), 3)
 
     def test_check_and_hint(self):
         c = self.client.post("/api/mathbuzz/check", json={"questionId": "fractions-1", "answer": "0.75"}).json()

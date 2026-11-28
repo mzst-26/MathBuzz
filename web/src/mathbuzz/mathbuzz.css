@@ -97,3 +97,9 @@ body.study-mode .mb-main{padding-top:56px}
 .mb-linkbtn { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; font-size: 0.9em; }
 .mb-linkbtn.mb-danger { color: var(--red); }
 .mb-vec{border:1px solid var(--line2);border-radius:8px;padding:6px 10px;display:grid;gap:4px;margin:0}.mb-vec legend{font-family:var(--f-head);padding:0 4px}
+
+.mb-rate,.mb-thanks{margin:6px 0 0;font-size:.85rem;color:var(--dim,inherit)}.mb-rate button{background:none;border:1px solid var(--line2);border-radius:8px;padding:2px 8px;cursor:pointer}
+.mb-nudge{margin:16px 0;padding:16px 20px;border-radius:14px;background:var(--bg2);border:1px solid var(--line2);border-left:5px solid var(--accent);animation:mb-nudge-in .25s ease-out}
+.mb-nudge p{margin:0 0 10px}
+@keyframes mb-nudge-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mb-nudge{animation:none}}

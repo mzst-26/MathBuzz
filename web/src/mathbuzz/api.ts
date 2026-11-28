@@ -20,7 +20,7 @@ export interface DiagStart { sessionId: string; question: Question; progress: Pr
 export interface DiagAnswer { correct: boolean; done: boolean; question?: Question; progress: Progress; path?: PathItem[]; mastery?: Record<string, number> }
 export interface State { path: PathItem[]; mastery: Record<string, number>; goal: string | null }
 export interface CheckResult { correct: boolean; steps?: string[]; mastery: Record<string, number>; path: PathItem[] }
-export interface HintResult { hint: string; model: string; ms: number; source: "model" | "canned" }
+export interface HintResult { hint: string; model: string; ms: number; source: "model" | "canned"; prereq?: { skill: string; title: string } }
 
 const useMock = () => { try { return localStorage.getItem("mathbuzz:mock") === "1"; } catch { return false; } };
 const B = "/mathbuzz";
@@ -41,5 +41,7 @@ export const mb = {
   quiz: (skillId: string, lang: Lang) => useMock() ? mock.quiz(skillId) : req<{ questions: Question[] }>("GET", `${B}/quiz/${encodeURIComponent(skillId)}?lang=${lang}`),
   check: (questionId: string, answer: string, lang: Lang) => useMock() ? mock.check(questionId, answer) : req<CheckResult>("POST", `${B}/check`, { questionId, answer, lang }),
   hint: (questionId: string, answer: string, lang: Lang) => useMock() ? mock.hint() : req<HintResult>("POST", `${B}/hint`, { questionId, answer, lang }),
+  hintFeedback: (questionId: string, hint: string, model: string, helpful: boolean) =>
+    useMock() ? Promise.resolve({ ok: true }) : req<{ ok: boolean }>("POST", `${B}/hint/feedback`, { questionId, hint, model, helpful }),
   reveal: (questionId: string, lang: Lang) => useMock() ? mock.reveal(questionId) : req<{ answer: string; steps?: string[] }>("GET", `${B}/answer/${encodeURIComponent(questionId)}?lang=${lang}`),
 };

@@ -26,6 +26,8 @@ export const en = {
   saved: "Session saved", studied: "Studied", quizzes: "Answers", focus: "Focus", good: "Good", fair: "Fair", low: "Low", short: "Too short",
   goalsTitle: "Targets — reach them by moving the sliders", target: "Target", reached: "reached", fmtHint: "Type 3/4, 0.75 or 2x+1 — any equivalent form works", howTo: "How to get there",
   doneBtn: "Done", dndFail: "Notifications could not be silenced.", model: "model", lang: "Language",
+  shakyOn: "Built on", helpfulQ: "Was this hint helpful?", helpfulYes: "Helpful", helpfulNo: "Not helpful", thanks: "Thanks",
+  toughOne: "Tough one. Want a quick refresher?", reviewIdea: "Review the idea", workedExample: "Show a worked example", keepTrying: "Keep trying",
 } as const;
 export type Key = keyof typeof en;
 export const es: Record<Key, string> = {
@@ -52,6 +54,8 @@ export const es: Record<Key, string> = {
   saved: "Sesión guardada", studied: "Estudiado", quizzes: "Respuestas", focus: "Enfoque", good: "Bueno", fair: "Regular", low: "Bajo", short: "Muy corta",
   goalsTitle: "Objetivos — alcánzalos moviendo los controles", target: "Objetivo", reached: "alcanzados", fmtHint: "Escribe 3/4, 0.75 o 2x+1 — vale cualquier forma equivalente", howTo: "Cómo llegar",
   doneBtn: "Listo", dndFail: "No se pudieron silenciar las notificaciones.", model: "modelo", lang: "Idioma",
+  shakyOn: "Basado en", helpfulQ: "¿Te ayudó esta pista?", helpfulYes: "Útil", helpfulNo: "No útil", thanks: "Gracias",
+  toughOne: "Difícil, ¿verdad? ¿Quieres un repaso rápido?", reviewIdea: "Repasar la idea", workedExample: "Ver un ejemplo resuelto", keepTrying: "Seguir intentando",
 };
 
 const KEY = "mathbuzz:lang";

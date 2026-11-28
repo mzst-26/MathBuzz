@@ -1,19 +1,27 @@
 // The 3-question test after the widget: check, hint (with model caption), show answer after 2 wrong tries.
 import { useState } from "react";
 import { mb, type PathItem, type Question } from "./api";
-import { useLang } from "./i18n";
+import { useLang, type Key } from "./i18n";
 import { M } from "./Math";
 
-interface Hint { hint: string; model: string; ms: number }
+interface Hint { hint: string; model: string; ms: number; source?: string; prereq?: { skill: string; title: string } }
+/** Wrong answers in a row across questions; a correct answer resets it. */
+export const NUDGE_AT = 3;
+export const nextStreak = (streak: number, correct: boolean) => (correct ? 0 : streak + 1);
+export const shouldNudge = (streak: number) => streak >= NUDGE_AT;
 interface Fb { ok: boolean | null; hint?: Hint; answer?: string; steps?: string[] }
 
-function FeedbackCard({ fb, t }: { fb: Fb; t: (k: "right" | "wrong" | "hint" | "answerWas" | "howTo") => string }) {
+function FeedbackCard({ fb, t, rate }: { fb: Fb; t: (k: Key) => string; rate?: (helpful: boolean) => void }) {
+  const [rated, setRated] = useState(false);
   const kind = fb.answer !== undefined ? "ans" : fb.ok ? "ok" : fb.ok === false ? "no" : "hint";
   return (
     <div className="mb-fbcard" data-kind={kind} aria-live="polite">
       {fb.ok !== null && fb.answer === undefined && <p className="mb-verdict">{fb.ok ? `✓ ${t("right")}` : `✗ ${t("wrong")}`}</p>}
       {fb.answer !== undefined && <p className="mb-verdict">{t("answerWas")}: <M tex={`$${fb.answer}$`} /></p>}
-      {fb.hint && <div className="mb-fbsec"><b>{t("hint")}</b><p><M tex={fb.hint.hint} /></p><small>{fb.hint.model} · {fb.hint.ms} ms</small></div>}
+      {fb.hint && <div className="mb-fbsec"><b>{t("hint")}</b><p><M tex={fb.hint.hint} /></p><small>{fb.hint.model} · {fb.hint.ms} ms</small>
+        {fb.hint.prereq && <small className="mb-prereq"> · {t("shakyOn")}: {fb.hint.prereq.title}</small>}
+        {fb.hint.source === "model" && rate && (rated ? <p className="mb-thanks">{t("thanks")}</p>
+          : <p className="mb-rate"><span>{t("helpfulQ")}</span> <button type="button" aria-label={t("helpfulYes")} onClick={() => { setRated(true); rate(true); }}>👍</button> <button type="button" aria-label={t("helpfulNo")} onClick={() => { setRated(true); rate(false); }}>👎</button></p>)}</div>}
       {!!fb.steps?.length && <div className="mb-fbsec"><b>{t("howTo")}</b><ol>{fb.steps.map((x, i) => <li key={i}><M tex={x} /></li>)}</ol></div>}
     </div>
   );
@@ -33,6 +41,8 @@ export function Quiz({ skillId, onDone }: { skillId: string; onDone: (mastery: n
   const [score, setScore] = useState(0);
   const [fin, setFin] = useState<{ m: number | null; next: PathItem | null } | null>(null);
   const [last, setLast] = useState<{ mastery: Record<string, number>; path: PathItem[] } | null>(null);
+  const [streak, setStreak] = useState(0);
+  const [refresher, setRefresher] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(false);
 
@@ -61,14 +71,21 @@ export function Quiz({ skillId, onDone }: { skillId: string; onDone: (mastery: n
     window.dispatchEvent(new Event(ANSWER_EVT));
     setOk(r.correct); setLast(r); setSteps(r.steps);
     if (r.correct) setScore((s) => s + 1); else setWrong((w) => w + 1);
+    setStreak((n) => nextStreak(n, r.correct));
   };
   const next = () => {
-    if (i + 1 < qs.length) { setI(i + 1); setVal(""); setWrong(0); setOk(null); setHint(null); setShown(null); setSteps(undefined); return; }
+    if (i + 1 < qs.length) { setI(i + 1); setVal(""); setWrong(0); setOk(null); setHint(null); setShown(null); setSteps(undefined); setRefresher(null); return; }
     const m = last ? last.mastery[skillId] ?? null : null;
     setFin({ m, next: last?.path.find((p) => p.status === "next") ?? null });
   };
   const askHint = async () => { const h = await mb.hint(q.id, val, lang).catch(() => null); if (h) setHint(h); };
   const reveal = async () => { const a = await mb.reveal(q.id, lang).catch(() => null); if (a) setShown(a); };
+  const review = async () => {
+    const r = await mb.skills(lang).catch(() => null);
+    const idea = r?.skills.find((s) => s.id === skillId)?.idea;
+    if (idea) setRefresher(idea);
+  };
+  const example = async () => { setStreak(0); await reveal(); };
 
   return (
     <div className="mb-quiz">
@@ -84,7 +101,18 @@ export function Quiz({ skillId, onDone }: { skillId: string; onDone: (mastery: n
         {ok !== true && wrong >= 2 && !shown && <button type="button" onClick={reveal}>{t("showAnswer")}</button>}
         {shown && <button type="button" onClick={next}>{t("next")}</button>}
       </div>
-      {(ok !== null || hint || shown) && <FeedbackCard t={t} fb={{ ok, hint: hint ?? undefined, answer: shown?.answer, steps: shown ? shown.steps : ok ? steps : undefined }} />}
+      {shouldNudge(streak) && ok !== true && (
+        <div className="mb-nudge" role="status">
+          <p>{t("toughOne")}</p>
+          <div className="mb-quizacts">
+            <button type="button" onClick={review}>{t("reviewIdea")}</button>
+            {!shown && <button type="button" onClick={example}>{t("workedExample")}</button>}
+            <button type="button" onClick={() => setStreak(0)}>{t("keepTrying")}</button>
+          </div>
+        </div>
+      )}
+      {refresher && <div className="mb-nudge"><b>{t("idea")}</b><p><M tex={refresher} /></p></div>}
+      {(ok !== null || hint || shown) && <FeedbackCard t={t} rate={hint ? (helpful) => { void mb.hintFeedback(q.id, hint.hint, hint.model, helpful).catch(() => null); } : undefined} fb={{ ok, hint: hint ?? undefined, answer: shown?.answer, steps: shown ? shown.steps : ok ? steps : undefined }} />}
     </div>
   );
 }

@@ -2,6 +2,7 @@
 import asyncio
 
 import json
+import time
 
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route
@@ -20,6 +21,9 @@ checkSchema = {"type": "object", "properties": {"questionId": {"type": "string"}
                "required": ["questionId", "answer"]}
 hintSchema = {"type": "object", "properties": {"questionId": {"type": "string"}, "answer": {"type": "string"},
                                                 "lang": langs}, "required": ["questionId", "answer"]}
+feedbackSchema = {"type": "object", "properties": {"questionId": {"type": "string"}, "hint": {"type": "string"},
+                                                   "model": {"type": ["string", "null"]}, "helpful": {"type": "boolean"}},
+                  "required": ["questionId", "hint", "helpful"]}
 
 
 #point the store at the app data folder
@@ -172,6 +176,18 @@ async def postHint(request):
     return JSONResponse(result)
 
 
+async def postHintFeedback(request):
+    prep(request)
+    body, problem = await readJson(request, feedbackSchema)
+    if problem is not None:
+        return problem
+    if body["questionId"] not in diagnostic.questionsById():
+        return httpError(404, "Unknown question")
+    store.addFeedback({"questionId": body["questionId"], "hint": body["hint"][:500], "model": body.get("model"),
+                       "helpful": body["helpful"], "at": int(time.time())})
+    return JSONResponse({"ok": True})
+
+
 async def getAnswer(request):
     q = diagnostic.questionsById().get(request.path_params["questionId"])
     if q is None:
@@ -195,5 +211,6 @@ routes = [
     Route("/api/mathbuzz/quiz/{skillId}", getQuiz, methods=["GET"]),
     Route("/api/mathbuzz/check", checkAnswer, methods=["POST"]),
     Route("/api/mathbuzz/hint", postHint, methods=["POST"]),
+    Route("/api/mathbuzz/hint/feedback", postHintFeedback, methods=["POST"]),
     Route("/api/mathbuzz/answer/{questionId}", getAnswer, methods=["GET"]),
 ]

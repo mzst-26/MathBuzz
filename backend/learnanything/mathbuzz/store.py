@@ -48,3 +48,23 @@ def remove():
             filePath().unlink()
         except FileNotFoundError:
             pass
+
+
+feedbackCap = 5000
+
+
+#append one hint rating to a local jsonl file, keeping only the newest feedbackCap lines
+def addFeedback(entry):
+    with lock:
+        folder = dataDir
+        if folder is None:
+            from ..config import projectRoot
+            folder = projectRoot / "data"
+        target = Path(folder) / "mathbuzz" / "hint_feedback.jsonl"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            lines = target.read_text(encoding="utf-8").splitlines()
+        except FileNotFoundError:
+            lines = []
+        lines.append(json.dumps(entry))
+        target.write_text("\n".join(lines[-feedbackCap:]) + "\n", encoding="utf-8")
