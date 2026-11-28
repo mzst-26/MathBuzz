@@ -1,6 +1,7 @@
 #the fixed maths fundamentals course as a built-in module: one unit per skill in prerequisite order, four ready
 #sections each, so no generation job ever runs for it. progress comes from the MathBuzz BKT mastery
 import json
+import os
 
 from ..core.ids import now
 from . import diagnostic, store
@@ -148,8 +149,53 @@ def ensureConcepts(db, skills, order, t):
                        "status, created_at) VALUES (?,?,?,?,?,?,?,?, 'builtin', 'active', ?)",
                        (cid, moduleId, row[0], sid, row[1], row[2], row[3], row[4], t))
     db.execute("DELETE FROM concept_edges WHERE space_id=?", (moduleId,))
+    detail = loadDetail()
+    if detail:
+        ensureSubConcepts(db, skills, order, detail, t)
+        return
     for sid in order:
         for p in skills[sid].get("prereqs", []):
             if p in skills:
                 db.execute("INSERT OR IGNORE INTO concept_edges(space_id, src, dst, kind, weight) VALUES (?,?,?, 'prereq', 1)",
                            (moduleId, "fund-" + p, "fund-" + sid))
+
+
+#the finer concept map (concept_detail.json): sub-concepts of every skill and the links between them
+def loadDetail():
+    path = os.path.join(os.path.dirname(__file__), "concept_detail.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+#sub-concepts replace the skill-level concepts on the map; each stays linked to its skill's unit
+def ensureSubConcepts(db, skills, order, detail, t):
+    db.execute("DELETE FROM concepts WHERE space_id=? AND id LIKE 'fund-%' AND id NOT LIKE 'fund-%.%'", (moduleId,))
+    keys = set()
+    position = 0
+    for sid in order:
+        subs = detail.get(sid, [])
+        for j, sub in enumerate(subs):
+            position += 1
+            cid = "fund-" + sub["key"]
+            keys.add(cid)
+            row = (sub["name"][:80], sub.get("summary", "")[:400], round((j + 1) / max(len(subs), 1), 2), position,
+                   unitId(sid))
+            if db.one("SELECT id FROM concepts WHERE id=?", (cid,)):
+                db.execute("UPDATE concepts SET name=?, summary=?, difficulty=?, position=?, unit_id=?, status='active' "
+                           "WHERE id=?", row + (cid,))
+            else:
+                db.execute("INSERT INTO concepts(id, space_id, name, key, summary, difficulty, position, unit_id, "
+                           "origin, status, created_at) VALUES (?,?,?,?,?,?,?,?, 'builtin', 'active', ?)",
+                           (cid, moduleId, row[0], sub["key"], row[1], row[2], row[3], row[4], t))
+    for sid in order:
+        for sub in detail.get(sid, []):
+            for before in sub.get("after", []):
+                if "fund-" + before in keys:
+                    db.execute("INSERT OR IGNORE INTO concept_edges(space_id, src, dst, kind, weight) "
+                               "VALUES (?,?,?, 'prereq', 1)", (moduleId, "fund-" + before, "fund-" + sub["key"]))
+    stale = [r["id"] for r in db.all("SELECT id FROM concepts WHERE space_id=?", (moduleId,)) if r["id"] not in keys]
+    for cid in stale:
+        db.execute("DELETE FROM concepts WHERE id=?", (cid,))
