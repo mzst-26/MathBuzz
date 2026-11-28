@@ -95,7 +95,7 @@ async def getState(request):
     if not state.get("mastery"):
         return JSONResponse({"path": [], "mastery": {}, "goal": state.get("goal")})
     mastery = fullMastery(state)
-    return JSONResponse({"path": diagnostic.path(mastery, state.get("goal"), lang(request)),
+    return JSONResponse({"path": diagnostic.path(mastery, state.get("goal"), lang(request), state.get("direct")),
                          "mastery": mastery, "goal": state.get("goal")})
 
 
@@ -129,7 +129,7 @@ async def checkAnswer(request):
     bkt.observe(diagnostic.skillsById(), mastery, q["skill"], correct, q["kind"], direct)
     state["mastery"] = mastery
     store.save(state)
-    out = {"correct": correct, "mastery": mastery, "path": diagnostic.path(mastery, state.get("goal"))}
+    out = {"correct": correct, "mastery": mastery, "path": diagnostic.path(mastery, state.get("goal"), direct=direct)}
     if correct:
         out["steps"] = q["steps"][body.get("lang", "en")]
     return JSONResponse(out)

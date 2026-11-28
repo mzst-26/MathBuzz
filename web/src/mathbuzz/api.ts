@@ -12,7 +12,7 @@ export type Widget =
 export interface Task { text: string; target: { param?: string; value?: number; passesThrough?: [number, number]; vertex?: [number, number]; num?: number; den?: number; result?: number; [k: string]: unknown } }
 export interface Skill { id: string; title: string; idea: string; prereqs: string[]; widget: Widget; tasks: Task[] }
 export interface Question { id: string; skill: string; prompt: string; kind: string }
-export interface PathItem { skill: string; title: string; p: number; status: "known" | "next" | "later" }
+export interface PathItem { skill: string; title: string; p: number; status: "known" | "next" | "later"; correct?: number; asked?: number }
 export interface Progress { asked: number; max: number }
 export interface DiagStart { sessionId: string; question: Question; progress: Progress }
 export interface DiagAnswer { correct: boolean; done: boolean; question?: Question; progress: Progress; path?: PathItem[]; mastery?: Record<string, number> }

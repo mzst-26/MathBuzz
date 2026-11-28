@@ -4,6 +4,8 @@ import type { PathItem, Skill } from "./api";
 import { useLang } from "./i18n";
 
 const pct = (p: number) => Math.round(Math.max(0, Math.min(1, p)) * 100);
+// the bar is the model's estimate, but never above zero when every answer on the skill was wrong
+const shown = (s: PathItem) => ((s.asked ?? 0) > 0 && !s.correct ? 0 : s.p);
 
 function Route({ path, onStart }: { path: PathItem[]; onStart: (id: string) => void }) {
   const { t } = useLang();
@@ -23,9 +25,10 @@ function Route({ path, onStart }: { path: PathItem[]; onStart: (id: string) => v
           <span className="mb-num">{i + 1}</span>
           <div className="mb-stepbody">
             <b>{s.title}</b>
-            <div className="mb-mastery" role="meter" aria-label={t("mastery")} aria-valuenow={pct(s.p)} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${pct(s.p)}%` }} /></div>
+            <div className="mb-mastery" role="meter" aria-label={t("mastery")} aria-valuenow={pct(shown(s))} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${pct(shown(s))}%` }} /></div>
+            <small className="mb-score">{s.asked ? `${s.correct}/${s.asked} ${t("correctOf")}` : t("notTested")}{s.status !== "known" && pct(shown(s)) < 50 ? ` · ${t("notYet")}` : ""}</small>
           </div>
-          {s.status === "next" ? <button type="button" className="la-btn pri" onClick={() => onStart(s.skill)}>{t("start")}</button> : <span className="mb-later">{pct(s.p)}%</span>}
+          {s.status === "next" ? <button type="button" className="la-btn pri" onClick={() => onStart(s.skill)}>{t("start")}</button> : null}
         </li>
       ))}
       {rest.length === 0 && <li className="mb-dim">{t("allKnown")}</li>}

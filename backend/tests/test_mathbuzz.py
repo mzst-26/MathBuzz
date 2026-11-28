@@ -271,3 +271,18 @@ def test_truncated_decimal_is_accepted():
     assert isCorrect("0.66", "2/3", "number")
     assert isCorrect("0.67", "2/3", "number")
     assert not isCorrect("0.6", "2/3", "number")
+
+
+#an all-wrong learner must see 0 correct on every skill they were asked about, not the BKT prior
+def test_all_wrong_path_reports_zero_correct():
+    from learnanything.mathbuzz.diagnostic import Diagnostic
+    d = Diagnostic(goal=None, lang="en", seed=1)
+    d.nextQuestion()
+    for _ in range(16):
+        if d.current is None or d.isDone():
+            break
+        d.answer(d.current["id"], False)
+    items = d.result()
+    asked = [i for i in items if i["asked"]]
+    assert asked, "the diagnostic asked nothing"
+    assert all(i["correct"] == 0 for i in asked)
