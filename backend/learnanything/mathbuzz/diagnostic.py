@@ -56,7 +56,10 @@ def relevantSkills(goal):
 
 
 #the ordered path with known, next and later marks
-def path(mastery, goal=None, lang="en"):
+#each item carries the learner's real answer counts next to the BKT estimate, so the page never shows an
+#estimate (which starts at the prior) as if it were a score: all-wrong means 0 correct, whatever p says
+def path(mastery, goal=None, lang="en", direct=None):
+    direct = direct or {}
     skills = skillsById()
     relevant = relevantSkills(goal)
     out, nextFound = [], False
@@ -68,7 +71,9 @@ def path(mastery, goal=None, lang="en"):
             status, nextFound = "next", True
         else:
             status = "later"
-        out.append({"skill": s, "title": skills[s]["title"][lang], "p": round(p, 3), "status": status})
+        right, wrong = direct.get(s, (0, 0))
+        out.append({"skill": s, "title": skills[s]["title"][lang], "p": round(p, 3), "status": status,
+                    "correct": right, "asked": right + wrong})
     return out
 
 
@@ -141,4 +146,4 @@ class Diagnostic:
         return {"asked": len(self.asked), "max": maxQuestions}
 
     def result(self):
-        return path(self.mastery, self.goal, self.lang)
+        return path(self.mastery, self.goal, self.lang, self.direct)

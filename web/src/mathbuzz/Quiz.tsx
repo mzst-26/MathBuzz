@@ -40,11 +40,13 @@ export function Quiz({ skillId, onDone }: { skillId: string; onDone: (mastery: n
   if (!qs && !err && !busy) { setBusy(true); load(); }
   if (err) return <p className="mb-err">{t("error")} <button type="button" onClick={() => { setBusy(false); load(); }}>{t("retry")}</button></p>;
   if (!qs) return <p className="mb-dim">{t("loading")}</p>;
+  // an estimate is not a score: with no right answers the bar stays empty
+  const shownM = fin && fin.m !== null ? (score === 0 ? 0 : fin.m) : null;
   if (fin) return (
     <div className="mb-finish">
       <h3>{t("done")}</h3>
-      <p>{t("score")}: <b>{score}/{qs.length}</b>{fin.m !== null && <> · {t("newMastery")}: <b>{Math.round(fin.m * 100)}%</b></>}</p>
-      {fin.m !== null && <div className="mb-mastery big"><i style={{ width: `${Math.round(fin.m * 100)}%` }} /></div>}
+      <p>{t("score")}: <b>{score}/{qs.length}</b>{shownM !== null && <> · {t("newMastery")}: <b>{Math.round(shownM * 100)}%</b></>}</p>
+      {shownM !== null && <div className="mb-mastery big"><i style={{ width: `${Math.round(shownM * 100)}%` }} /></div>}
       <p>{fin.next ? <button type="button" className="la-btn pri" onClick={() => onDone(fin.m, fin.next)}>{t("nextOnPath")}: {fin.next.title}</button>
         : <button type="button" className="la-btn pri" onClick={() => onDone(fin.m, null)}>{t("backToPath")}</button>}</p>
     </div>
