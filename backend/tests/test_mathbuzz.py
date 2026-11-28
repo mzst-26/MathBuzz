@@ -98,6 +98,16 @@ class DiagnosticTests(unittest.TestCase):
         d, n = simulate(lambda q: True)
         self.assertEqual(len(d.asked), len(set(d.asked)))
 
+    def test_direct_evidence_beats_propagation(self):
+        d = Diagnostic()
+        by = diagnostic.questionsById()
+        for qid, ok in [("straight-lines-3", True), ("straight-lines-5", True), ("linear-equations-3", False),
+                        ("expressions-3", False), ("negatives-3", False), ("linear-equations-4", False),
+                        ("expressions-4", False), ("fractions-3", False)]:
+            d.current = by[qid]
+            d.answer(qid, ok)
+        self.assertGreaterEqual(d.mastery["straight-lines"], 0.5)
+
     def test_bkt_direction(self):
         self.assertGreater(bkt.update(0.35, True), 0.35)
         self.assertLess(bkt.update(0.35, False), 0.35)
