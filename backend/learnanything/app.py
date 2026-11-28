@@ -39,6 +39,7 @@ webDist = projectRoot / "web" / "dist"
 #the modules that may hold api routes, in route order, a module that does not exist yet is skipped
 apiAreas = (
     "learnanything.api.system",
+    "learnanything.api.mathbuzz",
     "learnanything.api.spaces",
     "learnanything.api.documents",
     "learnanything.api.tutor",
