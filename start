@@ -106,15 +106,24 @@ if [ "$TEST" = 1 ]; then
 fi
 
 # ---- first run setup ----------------------------------------------------------------------------
-# No data/setup-done.json yet: detect the system, show what will be installed and its size, install the starter
-# set (Ollama, one natural voice, a small and a medium model for this memory size, light tools), preload the small
-# model. Everything is skipped with --no-setup and never repeated once the marker file exists.
+# No data/setup-done.json yet: install Ollama (the local AI runtime) if it is missing, then mark setup done.
+# Skipped with --demo and --no-setup. No Learn Anything starter set is downloaded.
 if [ "$DEMO" = 0 ] && [ "$NOSETUP" = 0 ] && [ ! -f data/setup-done.json ]; then
   say "First run: setting up this computer…"
-  SETUP_ARGS=(--starter)
-  if [ "$PULL" = 1 ]; then SETUP_ARGS+=(--yes); fi
-  "$PYBIN" -m learnanything.install "${SETUP_ARGS[@]}" \
-    || note "The setup did not finish. Install the rest later from Installs in the app, or run ./start again."
+  if ! command -v ollama >/dev/null 2>&1 && [ ! -x data/runtimes/ollama/bin/ollama ]; then
+    if [ "$(uname -s)" = "Darwin" ]; then
+      if command -v brew >/dev/null 2>&1; then
+        say "Installing Ollama (brew install ollama)…"
+        brew install ollama || die "Ollama could not be installed with Homebrew. Install it from https://ollama.com/download, then run ./start again."
+      else
+        die "Ollama is not installed. Install it from https://ollama.com/download, then run ./start again."
+      fi
+    else
+      say "Installing Ollama…"
+      curl -fsSL https://ollama.com/install.sh | sh || die "Ollama could not be installed. Install it from https://ollama.com/download, then run ./start again."
+    fi
+  fi
+  mkdir -p data && touch data/setup-done.json
 fi
 
 # ---- 3. Local AI runtime (Ollama) ---------------------------------------------------------------
@@ -150,17 +159,10 @@ if [ "$DEMO" = 0 ]; then
   MISSING="$(printf '%s' "$STATE" | field pull)"
   OPTIONAL="$(printf '%s' "$STATE" | field optional_pull)"
   if [ -n "$MISSING" ]; then
-    say "Learn Anything needs these models: $MISSING"
-    answer="n"
-    if [ "$PULL" = 1 ]; then answer="y"
-    elif [ -t 0 ]; then read -r -p "  Download them now with Ollama? [Y/n] " answer || true; answer="${answer:-y}"; fi
-    case "$answer" in
-      y|Y|yes) for m in $MISSING; do say "ollama pull $m"; ollama pull "$m"; done ;;
-      *) note "Skipped. The app will start, but the tutor needs a model: run 'ollama pull ${MISSING%% *}' when ready." ;;
-    esac
+    note "Extra models not installed (MathBuzz does not need them, so none are downloaded): $MISSING"
   fi
   if [ -n "$OPTIONAL" ]; then
-    note "Optional: 'ollama pull $OPTIONAL' lets Learn Anything read images, scans and picture-only slides."
+    note "Optional: 'ollama pull $OPTIONAL' lets MathBuzz read images, scans and picture-only slides."
   fi
   ROLES="$("$PYBIN" -m learnanything.preflight | "$PYBIN" -c "import json,sys; r=json.load(sys.stdin)['roles']; print(', '.join(f'{k}: {v or \"none\"}' for k,v in r.items()))")"
   note "Models: $ROLES"
@@ -178,5 +180,5 @@ if [ "$DEMO" = 0 ] && command -v ollama >/dev/null 2>&1; then
 fi
 
 # ---- 4. Run -----------------------------------------------------------------------------------
-say "Starting Learn Anything…"
+say "Starting MathBuzz…"
 "$ROOT/.venv/bin/learn-anything" "${APP_ARGS[@]+"${APP_ARGS[@]}"}"
