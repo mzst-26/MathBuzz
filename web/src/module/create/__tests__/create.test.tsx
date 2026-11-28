@@ -95,7 +95,7 @@ describe("CreateForm", () => {
     expect(create).not.toHaveBeenCalled();   // the learning style comes before creating
     expect(el.textContent).toContain("How do you want to learn?");
     await act(async () => { el.querySelector<HTMLButtonElement>("button.pri")!.click(); });
-    expect(create).toHaveBeenCalledWith("Linear algebra", [], { code_language: "auto" });
+    expect(create).toHaveBeenCalledWith("Linear algebra", [], { code_language: "none" });
     expect(done).toHaveBeenCalledWith("m1");
   });
 
@@ -116,6 +116,6 @@ describe("CreateForm", () => {
     expect(el.textContent).toContain("How do you want to learn?");
     await act(async () => { el.querySelector<HTMLInputElement>('input[value="short"]')!.click(); });
     await act(async () => { el.querySelector<HTMLButtonElement>("button.pri")!.click(); });
-    expect(create).toHaveBeenCalledWith("Bayes", [], { code_language: "auto", length: "short" });
+    expect(create).toHaveBeenCalledWith("Bayes", [], { code_language: "none", length: "short" });
   });
 });

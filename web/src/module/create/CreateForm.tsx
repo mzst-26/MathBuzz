@@ -9,11 +9,10 @@ import type { LearningChoices, PrefsApi } from "./prefsApi";
 import { InstallSuggest } from "../../install/InstallSuggest";
 
 const LEVELS = [["", "Not sure"], ["beginner", "Beginner"], ["intermediate", "Intermediate"], ["advanced", "Advanced"]] as const;
-const LANGS = [["auto", "Choose for me"], ["python", "Python"], ["matlab", "MATLAB"], ["javascript", "JavaScript"], ["r", "R"], ["java", "Java"], ["cpp", "C++"], ["julia", "Julia"], ["none", "No code"]] as const;
 const EXAMPLES = [
-  "Reinforcement learning from my lecture slides, up to Q-learning",
-  "Bayesian statistics for my machine learning module, with MATLAB examples",
-  "Linear algebra for PCA, from scratch",
+  "Eigenvalues and eigenvectors, from scratch",
+  "Differentiation rules for my first-year calculus module",
+  "Probability and hypothesis testing from my lecture slides",
 ];
 
 /** The preferences sent to the server: the old three, plus the learning choices when the learner made some. */
@@ -39,7 +38,8 @@ export function CreateForm({ sys, prefsApi, onCreated = (id) => navigate(paths.d
   const [text, setText] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [level, setLevel] = useState("");
-  const [lang, setLang] = useState("auto");
+  // MathBuzz teaches maths, not programming: no code language is asked for or used
+  const [lang] = useState("none");
   const [deadline, setDeadline] = useState("");
   const [learning, setLearning] = useState<LearningChoices | null>(null);
   const [drag, setDrag] = useState(false);
@@ -87,7 +87,7 @@ export function CreateForm({ sys, prefsApi, onCreated = (id) => navigate(paths.d
           <label htmlFor="la-q" className="la-q-label">What do you want to learn?</label>
           <div className="la-qbox">
             <textarea id="la-q" value={text} onChange={(e) => setText(e.target.value)} rows={3}
-              placeholder="e.g. Reinforcement learning from my lecture slides, up to Q-learning"
+              placeholder="e.g. Eigenvalues and eigenvectors, from scratch"
               onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) next(); }} />
             {files.length > 0 && (
               <ul className="la-pills" aria-label="Attached files">
@@ -111,7 +111,7 @@ export function CreateForm({ sys, prefsApi, onCreated = (id) => navigate(paths.d
           </div>
           <div className="la-opts">
             <label>Level<select value={level} onChange={(e) => setLevel(e.target.value)}>{LEVELS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
-            <label>Code<select value={lang} onChange={(e) => setLang(e.target.value)}>{LANGS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
+
             <label>Deadline<input type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} /></label>
           </div>
           <InstallSuggest query={text} />
