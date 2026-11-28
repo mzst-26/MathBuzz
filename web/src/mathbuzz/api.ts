@@ -9,7 +9,7 @@ export type Widget =
   | { kind: "function"; expr: string; params: Param[]; xmin: number; xmax: number; ymin: number; ymax: number; points?: string[] }
   | { kind: "fraction"; num: number; den: number; maxDen: number }
   | { kind: "numberline"; min: number; max: number; a: number; b: number; op: string };
-export interface Task { text: string; target: { param?: string; value?: number; passesThrough?: [number, number]; equivalentTo?: [number, number]; result?: number; [k: string]: unknown } }
+export interface Task { text: string; target: { param?: string; value?: number; passesThrough?: [number, number]; vertex?: [number, number]; num?: number; den?: number; result?: number; [k: string]: unknown } }
 export interface Skill { id: string; title: string; idea: string; prereqs: string[]; widget: Widget; tasks: Task[] }
 export interface Question { id: string; skill: string; prompt: string; kind: string }
 export interface PathItem { skill: string; title: string; p: number; status: "known" | "next" | "later" }

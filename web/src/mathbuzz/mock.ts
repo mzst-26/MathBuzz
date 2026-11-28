@@ -4,7 +4,7 @@ import type { Lang } from "./i18n";
 
 const skills = (l: Lang): Skill[] => [
   { id: "fractions", title: l === "es" ? "Fracciones" : "Fractions", idea: l === "es" ? "Una fracción es una parte de un todo." : "A fraction is a part of a whole.", prereqs: [],
-    widget: { kind: "fraction", num: 3, den: 4, maxDen: 12 }, tasks: [{ text: "Make 1/2 using 6 parts", target: { equivalentTo: [1, 2] } }] },
+    widget: { kind: "fraction", num: 3, den: 4, maxDen: 12 }, tasks: [{ text: "Make 1/2 using 6 parts", target: { num: 3, den: 6 } }] },
   { id: "straight-lines", title: l === "es" ? "Rectas" : "Straight lines", idea: "y = mx + c: m is the steepness, c where it crosses the y-axis.", prereqs: ["fractions"],
     widget: { kind: "function", expr: "m*x+c", params: [{ name: "m", min: -5, max: 5, value: 1, step: 0.5 }, { name: "c", min: -5, max: 5, value: 0, step: 1 }], xmin: -6, xmax: 6, ymin: -8, ymax: 8, points: ["intercept", "roots"] },
     tasks: [{ text: "Make the gradient 2", target: { param: "m", value: 2 } }, { text: "Make it pass through (2, 5)", target: { passesThrough: [2, 5] } }] },

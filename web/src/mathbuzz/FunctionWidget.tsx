@@ -39,6 +39,7 @@ export function keyPoints(f: F, spec: Fn): { kind: string; x: number; y: number 
 export function taskDone(t: Task, vals: Record<string, number>, f: F): boolean {
   const g = t.target;
   if (g.param && typeof g.value === "number") return Math.abs((vals[g.param] ?? NaN) - g.value) < 1e-6;
+  if (g.vertex) return Math.abs((vals.h ?? NaN) - g.vertex[0]) < 1e-6 && Math.abs((vals.k ?? NaN) - g.vertex[1]) < 1e-6;
   if (g.passesThrough) return Math.abs(f(g.passesThrough[0]) - g.passesThrough[1]) < 0.05;
   return false;
 }
@@ -49,7 +50,7 @@ export function FunctionWidget({ spec, tasks }: { spec: Fn; tasks: Task[] }) {
   const id = useRef("mb-board-" + Math.random().toString(36).slice(2, 8));
   const [vals, setVals] = useState<Record<string, number>>(() => Object.fromEntries(spec.params.map((p) => [p.name, p.value])));
   const valsRef = useRef(vals); valsRef.current = vals;
-  const fn = useMemo(() => { try { return compile(spec.expr); } catch { return null; } }, [spec.expr]);
+  const fn = useMemo(() => { try { return compile(spec.expr.replace(/\*\*/g, "^"))  /* backend writes powers in SymPy form */; } catch { return null; } }, [spec.expr]);
   const f: F = (x) => { try { return fn ? fn({ ...vals, x }) : NaN; } catch { return NaN; } };
   const pts = fn ? keyPoints(f, spec) : [];
   const ptsRef = useRef(pts); ptsRef.current = pts;

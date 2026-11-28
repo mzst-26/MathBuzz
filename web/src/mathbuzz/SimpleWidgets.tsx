@@ -10,8 +10,8 @@ export function FractionWidget({ spec, tasks }: { spec: Extract<Widget, { kind: 
   const [num, setNum] = useState(Math.min(spec.num, spec.den));
   const n = Math.min(num, den);
   const done = (i: number) => {
-    const g = tasks[i].target.equivalentTo;
-    return !!g && n * g[1] === g[0] * den && !(n === spec.num && den === spec.den);
+    const g = tasks[i].target;
+    return typeof g.num === "number" && n === g.num && den === g.den;
   };
   const cells = Array.from({ length: den }, (_, i) => i);
   const cols = Math.ceil(Math.sqrt(den));
