@@ -1,1675 +1,1675 @@
 {
- "skills": [
-  {
-   "id": "arithmetic",
-   "title": {
-    "en": "Arithmetic and order of operations",
-    "es": "Aritmética y orden de operaciones"
-   },
-   "idea": {
-    "en": "Brackets and powers first, then multiply and divide, then add and subtract.",
-    "es": "Primero paréntesis y potencias, luego multiplicar y dividir, y al final sumar y restar."
-   },
-   "prereqs": [],
-   "widget": {
-    "kind": "numberline",
-    "min": 0,
-    "max": 20,
-    "a": 6,
-    "b": 7,
-    "op": "+"
-   },
-   "tasks": [
+  "skills": [
     {
-     "text": {
-      "en": "Make the jumps land on 13.",
-      "es": "Haz que los saltos lleguen a 13."
-     },
-     "target": {
-      "result": 13
-     }
-    },
-    {
-     "text": {
-      "en": "Land on 5 using subtraction.",
-      "es": "Llega a 5 usando una resta."
-     },
-     "target": {
-      "result": 5
-     }
-    }
-   ],
-   "questions": [
-    {
-     "id": "arithmetic-1",
-     "skill": "arithmetic",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Calculate $7 \\times 8 - 6$.",
-      "es": "Calcula $7 \\times 8 - 6$."
-     },
-     "answer": "50",
-     "kind": "number",
-     "hint": {
-      "en": "Which operation do you do first? Remember brackets and powers come before multiplying.",
-      "es": "¿Qué operación va primero? Recuerda que paréntesis y potencias van antes de multiplicar."
-     }
-    },
-    {
-     "id": "arithmetic-2",
-     "skill": "arithmetic",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Calculate $48 \\div 4 + 9$.",
-      "es": "Calcula $48 \\div 4 + 9$."
-     },
-     "answer": "21",
-     "kind": "number",
-     "hint": {
-      "en": "Which operation do you do first? Remember brackets and powers come before multiplying.",
-      "es": "¿Qué operación va primero? Recuerda que paréntesis y potencias van antes de multiplicar."
-     }
-    },
-    {
-     "id": "arithmetic-3",
-     "skill": "arithmetic",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Calculate $3 + 4 \\times 2^2$.",
-      "es": "Calcula $3 + 4 \\times 2^2$."
-     },
-     "answer": "19",
-     "kind": "number",
-     "hint": {
-      "en": "Which operation do you do first? Remember brackets and powers come before multiplying.",
-      "es": "¿Qué operación va primero? Recuerda que paréntesis y potencias van antes de multiplicar."
-     }
-    },
-    {
-     "id": "arithmetic-4",
-     "skill": "arithmetic",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Calculate $(12 - 4) \\times 3 - 5$.",
-      "es": "Calcula $(12 - 4) \\times 3 - 5$."
-     },
-     "answer": "19",
-     "kind": "number",
-     "hint": {
-      "en": "Which operation do you do first? Remember brackets and powers come before multiplying.",
-      "es": "¿Qué operación va primero? Recuerda que paréntesis y potencias van antes de multiplicar."
-     }
-    },
-    {
-     "id": "arithmetic-5",
-     "skill": "arithmetic",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Calculate $100 - 6 \\times (2 + 3)^2 \\div 5$.",
-      "es": "Calcula $100 - 6 \\times (2 + 3)^2 \\div 5$."
-     },
-     "answer": "70",
-     "kind": "number",
-     "hint": {
-      "en": "Which operation do you do first? Remember brackets and powers come before multiplying.",
-      "es": "¿Qué operación va primero? Recuerda que paréntesis y potencias van antes de multiplicar."
-     }
-    }
-   ]
-  },
-  {
-   "id": "fractions",
-   "title": {
-    "en": "Fractions",
-    "es": "Fracciones"
-   },
-   "idea": {
-    "en": "A fraction splits a whole into equal parts; add using a common denominator.",
-    "es": "Una fracción divide un entero en partes iguales; para sumar usa un denominador común."
-   },
-   "prereqs": [
-    "arithmetic"
-   ],
-   "widget": {
-    "kind": "fraction",
-    "num": 3,
-    "den": 4,
-    "maxDen": 12
-   },
-   "tasks": [
-    {
-     "text": {
-      "en": "Show three quarters.",
-      "es": "Muestra tres cuartos."
-     },
-     "target": {
-      "num": 3,
-      "den": 4
-     }
-    },
-    {
-     "text": {
-      "en": "Show a fraction equal to one half with denominator 8.",
-      "es": "Muestra una fracción igual a un medio con denominador 8."
-     },
-     "target": {
-      "num": 4,
-      "den": 8
-     }
-    }
-   ],
-   "questions": [
-    {
-     "id": "fractions-1",
-     "skill": "fractions",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Calculate $\\frac{1}{2} + \\frac{1}{4}$.",
-      "es": "Calcula $\\frac{1}{2} + \\frac{1}{4}$."
-     },
-     "answer": "3/4",
-     "kind": "number",
-     "hint": {
-      "en": "Rewrite both fractions with the same denominator before adding or subtracting.",
-      "es": "Reescribe ambas fracciones con el mismo denominador antes de sumar o restar."
-     }
-    },
-    {
-     "id": "fractions-2",
-     "skill": "fractions",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Calculate $\\frac{3}{4} \\times \\frac{2}{3}$.",
-      "es": "Calcula $\\frac{3}{4} \\times \\frac{2}{3}$."
-     },
-     "answer": "1/2",
-     "kind": "number",
-     "hint": {
-      "en": "Rewrite both fractions with the same denominator before adding or subtracting.",
-      "es": "Reescribe ambas fracciones con el mismo denominador antes de sumar o restar."
-     }
-    },
-    {
-     "id": "fractions-3",
-     "skill": "fractions",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Calculate $\\frac{2}{3} + \\frac{1}{5}$.",
-      "es": "Calcula $\\frac{2}{3} + \\frac{1}{5}$."
-     },
-     "answer": "13/15",
-     "kind": "number",
-     "hint": {
-      "en": "Rewrite both fractions with the same denominator before adding or subtracting.",
-      "es": "Reescribe ambas fracciones con el mismo denominador antes de sumar o restar."
-     }
-    },
-    {
-     "id": "fractions-4",
-     "skill": "fractions",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Calculate $\\frac{5}{6} \\div \\frac{5}{12}$.",
-      "es": "Calcula $\\frac{5}{6} \\div \\frac{5}{12}$."
-     },
-     "answer": "2",
-     "kind": "number",
-     "hint": {
-      "en": "Rewrite both fractions with the same denominator before adding or subtracting.",
-      "es": "Reescribe ambas fracciones con el mismo denominador antes de sumar o restar."
-     }
-    },
-    {
-     "id": "fractions-5",
-     "skill": "fractions",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Calculate $\\frac{3}{4} - \\frac{2}{5} + \\frac{1}{2}$.",
-      "es": "Calcula $\\frac{3}{4} - \\frac{2}{5} + \\frac{1}{2}$."
-     },
-     "answer": "17/20",
-     "kind": "number",
-     "hint": {
-      "en": "Rewrite both fractions with the same denominator before adding or subtracting.",
-      "es": "Reescribe ambas fracciones con el mismo denominador antes de sumar o restar."
-     }
-    }
-   ]
-  },
-  {
-   "id": "negatives",
-   "title": {
-    "en": "Negative numbers",
-    "es": "Números negativos"
-   },
-   "idea": {
-    "en": "Subtracting a negative moves you right; multiplying two negatives gives a positive.",
-    "es": "Restar un negativo te mueve a la derecha; multiplicar dos negativos da un positivo."
-   },
-   "prereqs": [
-    "fractions"
-   ],
-   "widget": {
-    "kind": "numberline",
-    "min": -10,
-    "max": 10,
-    "a": 3,
-    "b": -5,
-    "op": "+"
-   },
-   "tasks": [
-    {
-     "text": {
-      "en": "Start at 3 and jump to -2.",
-      "es": "Empieza en 3 y salta hasta -2."
-     },
-     "target": {
-      "result": -2
-     }
-    },
-    {
-     "text": {
-      "en": "Make -4 minus -6 land on the right place.",
-      "es": "Haz que -4 menos -6 llegue al lugar correcto."
-     },
-     "target": {
-      "result": 2
-     }
-    }
-   ],
-   "questions": [
-    {
-     "id": "negatives-1",
-     "skill": "negatives",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Calculate $-3 + 8$.",
-      "es": "Calcula $-3 + 8$."
-     },
-     "answer": "5",
-     "kind": "number",
-     "hint": {
-      "en": "Think of the number line: which direction does this operation move you?",
-      "es": "Piensa en la recta numérica: ¿en qué dirección te mueve esta operación?"
-     }
-    },
-    {
-     "id": "negatives-2",
-     "skill": "negatives",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Calculate $4 - 9$.",
-      "es": "Calcula $4 - 9$."
-     },
-     "answer": "-5",
-     "kind": "number",
-     "hint": {
-      "en": "Think of the number line: which direction does this operation move you?",
-      "es": "Piensa en la recta numérica: ¿en qué dirección te mueve esta operación?"
-     }
-    },
-    {
-     "id": "negatives-3",
-     "skill": "negatives",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Calculate $(-6) \\times (-7)$.",
-      "es": "Calcula $(-6) \\times (-7)$."
-     },
-     "answer": "42",
-     "kind": "number",
-     "hint": {
-      "en": "Think of the number line: which direction does this operation move you?",
-      "es": "Piensa en la recta numérica: ¿en qué dirección te mueve esta operación?"
-     }
-    },
-    {
-     "id": "negatives-4",
-     "skill": "negatives",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Calculate $-5 - (-12)$.",
-      "es": "Calcula $-5 - (-12)$."
-     },
-     "answer": "7",
-     "kind": "number",
-     "hint": {
-      "en": "Think of the number line: which direction does this operation move you?",
-      "es": "Piensa en la recta numérica: ¿en qué dirección te mueve esta operación?"
-     }
-    },
-    {
-     "id": "negatives-5",
-     "skill": "negatives",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Calculate $(-24) \\div 4 + (-3) \\times (-2)$.",
-      "es": "Calcula $(-24) \\div 4 + (-3) \\times (-2)$."
-     },
-     "answer": "0",
-     "kind": "number",
-     "hint": {
-      "en": "Think of the number line: which direction does this operation move you?",
-      "es": "Piensa en la recta numérica: ¿en qué dirección te mueve esta operación?"
-     }
-    }
-   ]
-  },
-  {
-   "id": "expressions",
-   "title": {
-    "en": "Algebraic expressions",
-    "es": "Expresiones algebraicas"
-   },
-   "idea": {
-    "en": "Collect like terms and expand brackets by multiplying every term inside.",
-    "es": "Agrupa términos semejantes y expande paréntesis multiplicando cada término interior."
-   },
-   "prereqs": [
-    "negatives"
-   ],
-   "widget": {
-    "kind": "function",
-    "expr": "a*x + b",
-    "params": [
-     {
-      "name": "a",
-      "min": -5,
-      "max": 5,
-      "value": 2,
-      "step": 1
-     },
-     {
-      "name": "b",
-      "min": -10,
-      "max": 10,
-      "value": 3,
-      "step": 1
-     }
-    ],
-    "xmin": -5,
-    "xmax": 5,
-    "ymin": -10,
-    "ymax": 10
-   },
-   "tasks": [
-    {
-     "text": {
-      "en": "Make the expression equal 7 when x = 2.",
-      "es": "Haz que la expresión valga 7 cuando x = 2."
-     },
-     "target": {
-      "passesThrough": [
-       2,
-       7
+      "id": "arithmetic",
+      "title": {
+        "en": "Arithmetic and order of operations",
+        "es": "Aritmética y orden de operaciones"
+      },
+      "idea": {
+        "en": "Brackets and powers first, then multiply and divide, then add and subtract.",
+        "es": "Primero paréntesis y potencias, luego multiplicar y dividir, y al final sumar y restar."
+      },
+      "prereqs": [],
+      "widget": {
+        "kind": "numberline",
+        "min": 0,
+        "max": 20,
+        "a": 6,
+        "b": 7,
+        "op": "+"
+      },
+      "tasks": [
+        {
+          "text": {
+            "en": "Make the jumps land on 13.",
+            "es": "Haz que los saltos lleguen a 13."
+          },
+          "target": {
+            "result": 13
+          }
+        },
+        {
+          "text": {
+            "en": "Make the jumps land on 5.",
+            "es": "Haz que los saltos caigan en 5."
+          },
+          "target": {
+            "result": 5
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "arithmetic-1",
+          "skill": "arithmetic",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Calculate $7 \\times 8 - 6$.",
+            "es": "Calcula $7 \\times 8 - 6$."
+          },
+          "answer": "50",
+          "kind": "number",
+          "hint": {
+            "en": "Which operation do you do first? Remember brackets and powers come before multiplying.",
+            "es": "¿Qué operación va primero? Recuerda que paréntesis y potencias van antes de multiplicar."
+          }
+        },
+        {
+          "id": "arithmetic-2",
+          "skill": "arithmetic",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Calculate $48 \\div 4 + 9$.",
+            "es": "Calcula $48 \\div 4 + 9$."
+          },
+          "answer": "21",
+          "kind": "number",
+          "hint": {
+            "en": "Which operation do you do first? Remember brackets and powers come before multiplying.",
+            "es": "¿Qué operación va primero? Recuerda que paréntesis y potencias van antes de multiplicar."
+          }
+        },
+        {
+          "id": "arithmetic-3",
+          "skill": "arithmetic",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Calculate $3 + 4 \\times 2^2$.",
+            "es": "Calcula $3 + 4 \\times 2^2$."
+          },
+          "answer": "19",
+          "kind": "number",
+          "hint": {
+            "en": "Which operation do you do first? Remember brackets and powers come before multiplying.",
+            "es": "¿Qué operación va primero? Recuerda que paréntesis y potencias van antes de multiplicar."
+          }
+        },
+        {
+          "id": "arithmetic-4",
+          "skill": "arithmetic",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Calculate $(12 - 4) \\times 3 - 5$.",
+            "es": "Calcula $(12 - 4) \\times 3 - 5$."
+          },
+          "answer": "19",
+          "kind": "number",
+          "hint": {
+            "en": "Which operation do you do first? Remember brackets and powers come before multiplying.",
+            "es": "¿Qué operación va primero? Recuerda que paréntesis y potencias van antes de multiplicar."
+          }
+        },
+        {
+          "id": "arithmetic-5",
+          "skill": "arithmetic",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Calculate $100 - 6 \\times (2 + 3)^2 \\div 5$.",
+            "es": "Calcula $100 - 6 \\times (2 + 3)^2 \\div 5$."
+          },
+          "answer": "70",
+          "kind": "number",
+          "hint": {
+            "en": "Which operation do you do first? Remember brackets and powers come before multiplying.",
+            "es": "¿Qué operación va primero? Recuerda que paréntesis y potencias van antes de multiplicar."
+          }
+        }
       ]
-     }
     },
     {
-     "text": {
-      "en": "Make the expression equal 0 when x = 1.",
-      "es": "Haz que la expresión valga 0 cuando x = 1."
-     },
-     "target": {
-      "passesThrough": [
-       1,
-       0
+      "id": "fractions",
+      "title": {
+        "en": "Fractions",
+        "es": "Fracciones"
+      },
+      "idea": {
+        "en": "A fraction splits a whole into equal parts; add using a common denominator.",
+        "es": "Una fracción divide un entero en partes iguales; para sumar usa un denominador común."
+      },
+      "prereqs": [
+        "arithmetic"
+      ],
+      "widget": {
+        "kind": "fraction",
+        "num": 3,
+        "den": 4,
+        "maxDen": 12
+      },
+      "tasks": [
+        {
+          "text": {
+            "en": "Show three quarters.",
+            "es": "Muestra tres cuartos."
+          },
+          "target": {
+            "num": 3,
+            "den": 4
+          }
+        },
+        {
+          "text": {
+            "en": "Show a fraction equal to one half with denominator 8.",
+            "es": "Muestra una fracción igual a un medio con denominador 8."
+          },
+          "target": {
+            "num": 4,
+            "den": 8
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "fractions-1",
+          "skill": "fractions",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Calculate $\\frac{1}{2} + \\frac{1}{4}$.",
+            "es": "Calcula $\\frac{1}{2} + \\frac{1}{4}$."
+          },
+          "answer": "3/4",
+          "kind": "number",
+          "hint": {
+            "en": "Rewrite both fractions with the same denominator before adding or subtracting.",
+            "es": "Reescribe ambas fracciones con el mismo denominador antes de sumar o restar."
+          }
+        },
+        {
+          "id": "fractions-2",
+          "skill": "fractions",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Calculate $\\frac{3}{4} \\times \\frac{2}{3}$.",
+            "es": "Calcula $\\frac{3}{4} \\times \\frac{2}{3}$."
+          },
+          "answer": "1/2",
+          "kind": "number",
+          "hint": {
+            "en": "Rewrite both fractions with the same denominator before adding or subtracting.",
+            "es": "Reescribe ambas fracciones con el mismo denominador antes de sumar o restar."
+          }
+        },
+        {
+          "id": "fractions-3",
+          "skill": "fractions",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Calculate $\\frac{2}{3} + \\frac{1}{5}$.",
+            "es": "Calcula $\\frac{2}{3} + \\frac{1}{5}$."
+          },
+          "answer": "13/15",
+          "kind": "number",
+          "hint": {
+            "en": "Rewrite both fractions with the same denominator before adding or subtracting.",
+            "es": "Reescribe ambas fracciones con el mismo denominador antes de sumar o restar."
+          }
+        },
+        {
+          "id": "fractions-4",
+          "skill": "fractions",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Calculate $\\frac{5}{6} \\div \\frac{5}{12}$.",
+            "es": "Calcula $\\frac{5}{6} \\div \\frac{5}{12}$."
+          },
+          "answer": "2",
+          "kind": "number",
+          "hint": {
+            "en": "Rewrite both fractions with the same denominator before adding or subtracting.",
+            "es": "Reescribe ambas fracciones con el mismo denominador antes de sumar o restar."
+          }
+        },
+        {
+          "id": "fractions-5",
+          "skill": "fractions",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Calculate $\\frac{3}{4} - \\frac{2}{5} + \\frac{1}{2}$.",
+            "es": "Calcula $\\frac{3}{4} - \\frac{2}{5} + \\frac{1}{2}$."
+          },
+          "answer": "17/20",
+          "kind": "number",
+          "hint": {
+            "en": "Rewrite both fractions with the same denominator before adding or subtracting.",
+            "es": "Reescribe ambas fracciones con el mismo denominador antes de sumar o restar."
+          }
+        }
       ]
-     }
-    }
-   ],
-   "questions": [
-    {
-     "id": "expressions-1",
-     "skill": "expressions",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Simplify $3x + 5x - 2x$.",
-      "es": "Simplifica $3x + 5x - 2x$."
-     },
-     "answer": "6*x",
-     "kind": "expr",
-     "hint": {
-      "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
-      "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
-     }
     },
     {
-     "id": "expressions-2",
-     "skill": "expressions",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Expand $2(x + 3)$.",
-      "es": "Expande $2(x + 3)$."
-     },
-     "answer": "2*x + 6",
-     "kind": "expr",
-     "hint": {
-      "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
-      "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
-     }
-    },
-    {
-     "id": "expressions-3",
-     "skill": "expressions",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Expand and simplify $3(x - 2) + 2(x + 4)$.",
-      "es": "Expande y simplifica $3(x - 2) + 2(x + 4)$."
-     },
-     "answer": "5*x + 2",
-     "kind": "expr",
-     "hint": {
-      "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
-      "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
-     }
-    },
-    {
-     "id": "expressions-4",
-     "skill": "expressions",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Expand $(x + 2)(x + 5)$.",
-      "es": "Expande $(x + 2)(x + 5)$."
-     },
-     "answer": "x**2 + 7*x + 10",
-     "kind": "expr",
-     "hint": {
-      "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
-      "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
-     }
-    },
-    {
-     "id": "expressions-5",
-     "skill": "expressions",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Factorise $6x + 9$.",
-      "es": "Factoriza $6x + 9$."
-     },
-     "answer": "3*(2*x + 3)",
-     "kind": "expr",
-     "hint": {
-      "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
-      "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
-     }
-    }
-   ]
-  },
-  {
-   "id": "linear-equations",
-   "title": {
-    "en": "Linear equations",
-    "es": "Ecuaciones lineales"
-   },
-   "idea": {
-    "en": "Do the same operation to both sides until x is alone.",
-    "es": "Haz la misma operación en ambos lados hasta dejar x sola."
-   },
-   "prereqs": [
-    "expressions"
-   ],
-   "widget": {
-    "kind": "function",
-    "expr": "a*x + b",
-    "params": [
-     {
-      "name": "a",
-      "min": -5,
-      "max": 5,
-      "value": 2,
-      "step": 1
-     },
-     {
-      "name": "b",
-      "min": -10,
-      "max": 10,
-      "value": -4,
-      "step": 1
-     }
-    ],
-    "xmin": -6,
-    "xmax": 6,
-    "ymin": -12,
-    "ymax": 12,
-    "points": [
-     "roots"
-    ]
-   },
-   "tasks": [
-    {
-     "text": {
-      "en": "Make the root (where the line crosses zero) at x = 3.",
-      "es": "Haz que la raíz (donde cruza el cero) esté en x = 3."
-     },
-     "target": {
-      "passesThrough": [
-       3,
-       0
+      "id": "negatives",
+      "title": {
+        "en": "Negative numbers",
+        "es": "Números negativos"
+      },
+      "idea": {
+        "en": "Subtracting a negative moves you right; multiplying two negatives gives a positive.",
+        "es": "Restar un negativo te mueve a la derecha; multiplicar dos negativos da un positivo."
+      },
+      "prereqs": [
+        "fractions"
+      ],
+      "widget": {
+        "kind": "numberline",
+        "min": -10,
+        "max": 10,
+        "a": 3,
+        "b": -5,
+        "op": "+"
+      },
+      "tasks": [
+        {
+          "text": {
+            "en": "Start at 3 and jump to -2.",
+            "es": "Empieza en 3 y salta hasta -2."
+          },
+          "target": {
+            "result": -2
+          }
+        },
+        {
+          "text": {
+            "en": "Use a negative jump to land on 2.",
+            "es": "Usa un salto negativo para caer en 2."
+          },
+          "target": {
+            "result": 2
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "negatives-1",
+          "skill": "negatives",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Calculate $-3 + 8$.",
+            "es": "Calcula $-3 + 8$."
+          },
+          "answer": "5",
+          "kind": "number",
+          "hint": {
+            "en": "Think of the number line: which direction does this operation move you?",
+            "es": "Piensa en la recta numérica: ¿en qué dirección te mueve esta operación?"
+          }
+        },
+        {
+          "id": "negatives-2",
+          "skill": "negatives",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Calculate $4 - 9$.",
+            "es": "Calcula $4 - 9$."
+          },
+          "answer": "-5",
+          "kind": "number",
+          "hint": {
+            "en": "Think of the number line: which direction does this operation move you?",
+            "es": "Piensa en la recta numérica: ¿en qué dirección te mueve esta operación?"
+          }
+        },
+        {
+          "id": "negatives-3",
+          "skill": "negatives",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Calculate $(-6) \\times (-7)$.",
+            "es": "Calcula $(-6) \\times (-7)$."
+          },
+          "answer": "42",
+          "kind": "number",
+          "hint": {
+            "en": "Think of the number line: which direction does this operation move you?",
+            "es": "Piensa en la recta numérica: ¿en qué dirección te mueve esta operación?"
+          }
+        },
+        {
+          "id": "negatives-4",
+          "skill": "negatives",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Calculate $-5 - (-12)$.",
+            "es": "Calcula $-5 - (-12)$."
+          },
+          "answer": "7",
+          "kind": "number",
+          "hint": {
+            "en": "Think of the number line: which direction does this operation move you?",
+            "es": "Piensa en la recta numérica: ¿en qué dirección te mueve esta operación?"
+          }
+        },
+        {
+          "id": "negatives-5",
+          "skill": "negatives",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Calculate $(-24) \\div 4 + (-3) \\times (-2)$.",
+            "es": "Calcula $(-24) \\div 4 + (-3) \\times (-2)$."
+          },
+          "answer": "0",
+          "kind": "number",
+          "hint": {
+            "en": "Think of the number line: which direction does this operation move you?",
+            "es": "Piensa en la recta numérica: ¿en qué dirección te mueve esta operación?"
+          }
+        }
       ]
-     }
     },
     {
-     "text": {
-      "en": "Solve 2x + 1 = 7 by making the line reach y = 7 at x = 3.",
-      "es": "Resuelve 2x + 1 = 7: la recta llega a y = 7 en x = 3."
-     },
-     "target": {
-      "passesThrough": [
-       3,
-       7
+      "id": "expressions",
+      "title": {
+        "en": "Algebraic expressions",
+        "es": "Expresiones algebraicas"
+      },
+      "idea": {
+        "en": "Collect like terms and expand brackets by multiplying every term inside.",
+        "es": "Agrupa términos semejantes y expande paréntesis multiplicando cada término interior."
+      },
+      "prereqs": [
+        "negatives"
+      ],
+      "widget": {
+        "kind": "function",
+        "expr": "a*x + b",
+        "params": [
+          {
+            "name": "a",
+            "min": -5,
+            "max": 5,
+            "value": 2,
+            "step": 1
+          },
+          {
+            "name": "b",
+            "min": -10,
+            "max": 10,
+            "value": 3,
+            "step": 1
+          }
+        ],
+        "xmin": -5,
+        "xmax": 5,
+        "ymin": -10,
+        "ymax": 10
+      },
+      "tasks": [
+        {
+          "text": {
+            "en": "Make the expression equal 7 when x = 2.",
+            "es": "Haz que la expresión valga 7 cuando x = 2."
+          },
+          "target": {
+            "passesThrough": [
+              2,
+              7
+            ]
+          }
+        },
+        {
+          "text": {
+            "en": "Make the expression equal 0 when x = 1.",
+            "es": "Haz que la expresión valga 0 cuando x = 1."
+          },
+          "target": {
+            "passesThrough": [
+              1,
+              0
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "expressions-1",
+          "skill": "expressions",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Simplify $3x + 5x - 2x$.",
+            "es": "Simplifica $3x + 5x - 2x$."
+          },
+          "answer": "6*x",
+          "kind": "expr",
+          "hint": {
+            "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
+            "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
+          }
+        },
+        {
+          "id": "expressions-2",
+          "skill": "expressions",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Expand $2(x + 3)$.",
+            "es": "Expande $2(x + 3)$."
+          },
+          "answer": "2*x + 6",
+          "kind": "expr",
+          "hint": {
+            "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
+            "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
+          }
+        },
+        {
+          "id": "expressions-3",
+          "skill": "expressions",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Expand and simplify $3(x - 2) + 2(x + 4)$.",
+            "es": "Expande y simplifica $3(x - 2) + 2(x + 4)$."
+          },
+          "answer": "5*x + 2",
+          "kind": "expr",
+          "hint": {
+            "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
+            "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
+          }
+        },
+        {
+          "id": "expressions-4",
+          "skill": "expressions",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Expand $(x + 2)(x + 5)$.",
+            "es": "Expande $(x + 2)(x + 5)$."
+          },
+          "answer": "x**2 + 7*x + 10",
+          "kind": "expr",
+          "hint": {
+            "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
+            "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
+          }
+        },
+        {
+          "id": "expressions-5",
+          "skill": "expressions",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Factorise $6x + 9$.",
+            "es": "Factoriza $6x + 9$."
+          },
+          "answer": "3*(2*x + 3)",
+          "kind": "expr",
+          "hint": {
+            "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
+            "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
+          }
+        }
       ]
-     }
-    }
-   ],
-   "questions": [
-    {
-     "id": "linear-equations-1",
-     "skill": "linear-equations",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Solve $x + 7 = 12$.",
-      "es": "Resuelve $x + 7 = 12$."
-     },
-     "answer": "5",
-     "kind": "equation",
-     "hint": {
-      "en": "Undo the operations in reverse order, and do the same to both sides.",
-      "es": "Deshaz las operaciones en orden inverso y haz lo mismo en ambos lados."
-     }
     },
     {
-     "id": "linear-equations-2",
-     "skill": "linear-equations",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Solve $3x = 18$.",
-      "es": "Resuelve $3x = 18$."
-     },
-     "answer": "6",
-     "kind": "equation",
-     "hint": {
-      "en": "Undo the operations in reverse order, and do the same to both sides.",
-      "es": "Deshaz las operaciones en orden inverso y haz lo mismo en ambos lados."
-     }
-    },
-    {
-     "id": "linear-equations-3",
-     "skill": "linear-equations",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Solve $2x + 5 = 17$.",
-      "es": "Resuelve $2x + 5 = 17$."
-     },
-     "answer": "6",
-     "kind": "equation",
-     "hint": {
-      "en": "Undo the operations in reverse order, and do the same to both sides.",
-      "es": "Deshaz las operaciones en orden inverso y haz lo mismo en ambos lados."
-     }
-    },
-    {
-     "id": "linear-equations-4",
-     "skill": "linear-equations",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Solve $5x - 4 = 2x + 11$.",
-      "es": "Resuelve $5x - 4 = 2x + 11$."
-     },
-     "answer": "5",
-     "kind": "equation",
-     "hint": {
-      "en": "Undo the operations in reverse order, and do the same to both sides.",
-      "es": "Deshaz las operaciones en orden inverso y haz lo mismo en ambos lados."
-     }
-    },
-    {
-     "id": "linear-equations-5",
-     "skill": "linear-equations",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Solve $\\frac{x}{3} + 2 = 7$.",
-      "es": "Resuelve $\\frac{x}{3} + 2 = 7$."
-     },
-     "answer": "15",
-     "kind": "equation",
-     "hint": {
-      "en": "Undo the operations in reverse order, and do the same to both sides.",
-      "es": "Deshaz las operaciones en orden inverso y haz lo mismo en ambos lados."
-     }
-    }
-   ]
-  },
-  {
-   "id": "straight-lines",
-   "title": {
-    "en": "Straight lines",
-    "es": "Rectas"
-   },
-   "idea": {
-    "en": "A line y = mx + c has gradient m and crosses the y-axis at c.",
-    "es": "Una recta y = mx + c tiene pendiente m y corta el eje y en c."
-   },
-   "prereqs": [
-    "linear-equations"
-   ],
-   "widget": {
-    "kind": "function",
-    "expr": "m*x + c",
-    "params": [
-     {
-      "name": "m",
-      "min": -5,
-      "max": 5,
-      "value": 1,
-      "step": 0.5
-     },
-     {
-      "name": "c",
-      "min": -8,
-      "max": 8,
-      "value": 0,
-      "step": 1
-     }
-    ],
-    "xmin": -8,
-    "xmax": 8,
-    "ymin": -10,
-    "ymax": 10,
-    "points": [
-     "intercept"
-    ]
-   },
-   "tasks": [
-    {
-     "text": {
-      "en": "Make the line pass through (2, 5) with gradient 2.",
-      "es": "Haz que la recta pase por (2, 5) con pendiente 2."
-     },
-     "target": {
-      "param": "m",
-      "value": 2
-     }
-    },
-    {
-     "text": {
-      "en": "Make the line pass through (2, 5).",
-      "es": "Haz que la recta pase por (2, 5)."
-     },
-     "target": {
-      "passesThrough": [
-       2,
-       5
+      "id": "linear-equations",
+      "title": {
+        "en": "Linear equations",
+        "es": "Ecuaciones lineales"
+      },
+      "idea": {
+        "en": "Do the same operation to both sides until x is alone.",
+        "es": "Haz la misma operación en ambos lados hasta dejar x sola."
+      },
+      "prereqs": [
+        "expressions"
+      ],
+      "widget": {
+        "kind": "function",
+        "expr": "a*x + b",
+        "params": [
+          {
+            "name": "a",
+            "min": -5,
+            "max": 5,
+            "value": 2,
+            "step": 1
+          },
+          {
+            "name": "b",
+            "min": -10,
+            "max": 10,
+            "value": -4,
+            "step": 1
+          }
+        ],
+        "xmin": -6,
+        "xmax": 6,
+        "ymin": -12,
+        "ymax": 12,
+        "points": [
+          "roots"
+        ]
+      },
+      "tasks": [
+        {
+          "text": {
+            "en": "Make the root (where the line crosses zero) at x = 3.",
+            "es": "Haz que la raíz (donde cruza el cero) esté en x = 3."
+          },
+          "target": {
+            "passesThrough": [
+              3,
+              0
+            ]
+          }
+        },
+        {
+          "text": {
+            "en": "Solve 2x + 1 = 7 by making the line reach y = 7 at x = 3.",
+            "es": "Resuelve 2x + 1 = 7: la recta llega a y = 7 en x = 3."
+          },
+          "target": {
+            "passesThrough": [
+              3,
+              7
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "linear-equations-1",
+          "skill": "linear-equations",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Solve $x + 7 = 12$.",
+            "es": "Resuelve $x + 7 = 12$."
+          },
+          "answer": "5",
+          "kind": "equation",
+          "hint": {
+            "en": "Undo the operations in reverse order, and do the same to both sides.",
+            "es": "Deshaz las operaciones en orden inverso y haz lo mismo en ambos lados."
+          }
+        },
+        {
+          "id": "linear-equations-2",
+          "skill": "linear-equations",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Solve $3x = 18$.",
+            "es": "Resuelve $3x = 18$."
+          },
+          "answer": "6",
+          "kind": "equation",
+          "hint": {
+            "en": "Undo the operations in reverse order, and do the same to both sides.",
+            "es": "Deshaz las operaciones en orden inverso y haz lo mismo en ambos lados."
+          }
+        },
+        {
+          "id": "linear-equations-3",
+          "skill": "linear-equations",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Solve $2x + 5 = 17$.",
+            "es": "Resuelve $2x + 5 = 17$."
+          },
+          "answer": "6",
+          "kind": "equation",
+          "hint": {
+            "en": "Undo the operations in reverse order, and do the same to both sides.",
+            "es": "Deshaz las operaciones en orden inverso y haz lo mismo en ambos lados."
+          }
+        },
+        {
+          "id": "linear-equations-4",
+          "skill": "linear-equations",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Solve $5x - 4 = 2x + 11$.",
+            "es": "Resuelve $5x - 4 = 2x + 11$."
+          },
+          "answer": "5",
+          "kind": "equation",
+          "hint": {
+            "en": "Undo the operations in reverse order, and do the same to both sides.",
+            "es": "Deshaz las operaciones en orden inverso y haz lo mismo en ambos lados."
+          }
+        },
+        {
+          "id": "linear-equations-5",
+          "skill": "linear-equations",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Solve $\\frac{x}{3} + 2 = 7$.",
+            "es": "Resuelve $\\frac{x}{3} + 2 = 7$."
+          },
+          "answer": "15",
+          "kind": "equation",
+          "hint": {
+            "en": "Undo the operations in reverse order, and do the same to both sides.",
+            "es": "Deshaz las operaciones en orden inverso y haz lo mismo en ambos lados."
+          }
+        }
       ]
-     }
-    }
-   ],
-   "questions": [
-    {
-     "id": "straight-lines-1",
-     "skill": "straight-lines",
-     "difficulty": 1,
-     "prompt": {
-      "en": "What is the gradient of $y = 3x + 2$?",
-      "es": "¿Cuál es la pendiente de $y = 3x + 2$?"
-     },
-     "answer": "3",
-     "kind": "number",
-     "hint": {
-      "en": "Gradient is rise divided by run; the y-intercept is where x = 0.",
-      "es": "La pendiente es subida entre avance; la ordenada al origen es donde x = 0."
-     }
     },
     {
-     "id": "straight-lines-2",
-     "skill": "straight-lines",
-     "difficulty": 1,
-     "prompt": {
-      "en": "What is the y-intercept of $y = 2x - 5$?",
-      "es": "¿Cuál es la ordenada al origen de $y = 2x - 5$?"
-     },
-     "answer": "-5",
-     "kind": "number",
-     "hint": {
-      "en": "Gradient is rise divided by run; the y-intercept is where x = 0.",
-      "es": "La pendiente es subida entre avance; la ordenada al origen es donde x = 0."
-     }
-    },
-    {
-     "id": "straight-lines-3",
-     "skill": "straight-lines",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Find the gradient of the line through $(1, 2)$ and $(3, 8)$.",
-      "es": "Halla la pendiente de la recta que pasa por $(1, 2)$ y $(3, 8)$."
-     },
-     "answer": "3",
-     "kind": "number",
-     "hint": {
-      "en": "Gradient is rise divided by run; the y-intercept is where x = 0.",
-      "es": "La pendiente es subida entre avance; la ordenada al origen es donde x = 0."
-     }
-    },
-    {
-     "id": "straight-lines-4",
-     "skill": "straight-lines",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Write the line with gradient 2 through $(0, -1)$ as $y = \\ldots$",
-      "es": "Escribe la recta de pendiente 2 que pasa por $(0, -1)$ como $y = \\ldots$"
-     },
-     "answer": "2*x - 1",
-     "kind": "expr",
-     "hint": {
-      "en": "Gradient is rise divided by run; the y-intercept is where x = 0.",
-      "es": "La pendiente es subida entre avance; la ordenada al origen es donde x = 0."
-     }
-    },
-    {
-     "id": "straight-lines-5",
-     "skill": "straight-lines",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Write the line through $(1, 3)$ and $(3, 7)$ as $y = \\ldots$",
-      "es": "Escribe la recta que pasa por $(1, 3)$ y $(3, 7)$ como $y = \\ldots$"
-     },
-     "answer": "2*x + 1",
-     "kind": "expr",
-     "hint": {
-      "en": "Gradient is rise divided by run; the y-intercept is where x = 0.",
-      "es": "La pendiente es subida entre avance; la ordenada al origen es donde x = 0."
-     }
-    }
-   ]
-  },
-  {
-   "id": "functions",
-   "title": {
-    "en": "Functions",
-    "es": "Funciones"
-   },
-   "idea": {
-    "en": "A function takes an input x and gives exactly one output f(x).",
-    "es": "Una función toma una entrada x y da exactamente una salida f(x)."
-   },
-   "prereqs": [
-    "straight-lines"
-   ],
-   "widget": {
-    "kind": "function",
-    "expr": "a*x + b",
-    "params": [
-     {
-      "name": "a",
-      "min": -4,
-      "max": 4,
-      "value": 2,
-      "step": 1
-     },
-     {
-      "name": "b",
-      "min": -6,
-      "max": 6,
-      "value": 3,
-      "step": 1
-     }
-    ],
-    "xmin": -6,
-    "xmax": 6,
-    "ymin": -12,
-    "ymax": 12
-   },
-   "tasks": [
-    {
-     "text": {
-      "en": "Make f(4) = 11.",
-      "es": "Haz que f(4) = 11."
-     },
-     "target": {
-      "passesThrough": [
-       4,
-       11
+      "id": "straight-lines",
+      "title": {
+        "en": "Straight lines",
+        "es": "Rectas"
+      },
+      "idea": {
+        "en": "A line y = mx + c has gradient m and crosses the y-axis at c.",
+        "es": "Una recta y = mx + c tiene pendiente m y corta el eje y en c."
+      },
+      "prereqs": [
+        "linear-equations"
+      ],
+      "widget": {
+        "kind": "function",
+        "expr": "m*x + c",
+        "params": [
+          {
+            "name": "m",
+            "min": -5,
+            "max": 5,
+            "value": 1,
+            "step": 0.5
+          },
+          {
+            "name": "c",
+            "min": -8,
+            "max": 8,
+            "value": 0,
+            "step": 1
+          }
+        ],
+        "xmin": -8,
+        "xmax": 8,
+        "ymin": -10,
+        "ymax": 10,
+        "points": [
+          "intercept"
+        ]
+      },
+      "tasks": [
+        {
+          "text": {
+            "en": "Make the gradient 2.",
+            "es": "Haz que la pendiente sea 2."
+          },
+          "target": {
+            "param": "m",
+            "value": 2
+          }
+        },
+        {
+          "text": {
+            "en": "Make the line pass through (2, 5).",
+            "es": "Haz que la recta pase por (2, 5)."
+          },
+          "target": {
+            "passesThrough": [
+              2,
+              5
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "straight-lines-1",
+          "skill": "straight-lines",
+          "difficulty": 1,
+          "prompt": {
+            "en": "What is the gradient of $y = 3x + 2$?",
+            "es": "¿Cuál es la pendiente de $y = 3x + 2$?"
+          },
+          "answer": "3",
+          "kind": "number",
+          "hint": {
+            "en": "Gradient is rise divided by run; the y-intercept is where x = 0.",
+            "es": "La pendiente es subida entre avance; la ordenada al origen es donde x = 0."
+          }
+        },
+        {
+          "id": "straight-lines-2",
+          "skill": "straight-lines",
+          "difficulty": 1,
+          "prompt": {
+            "en": "What is the y-intercept of $y = 2x - 5$?",
+            "es": "¿Cuál es la ordenada al origen de $y = 2x - 5$?"
+          },
+          "answer": "-5",
+          "kind": "number",
+          "hint": {
+            "en": "Gradient is rise divided by run; the y-intercept is where x = 0.",
+            "es": "La pendiente es subida entre avance; la ordenada al origen es donde x = 0."
+          }
+        },
+        {
+          "id": "straight-lines-3",
+          "skill": "straight-lines",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Find the gradient of the line through $(1, 2)$ and $(3, 8)$.",
+            "es": "Halla la pendiente de la recta que pasa por $(1, 2)$ y $(3, 8)$."
+          },
+          "answer": "3",
+          "kind": "number",
+          "hint": {
+            "en": "Gradient is rise divided by run; the y-intercept is where x = 0.",
+            "es": "La pendiente es subida entre avance; la ordenada al origen es donde x = 0."
+          }
+        },
+        {
+          "id": "straight-lines-4",
+          "skill": "straight-lines",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Write the line with gradient 2 through $(0, -1)$ as $y = \\ldots$",
+            "es": "Escribe la recta de pendiente 2 que pasa por $(0, -1)$ como $y = \\ldots$"
+          },
+          "answer": "2*x - 1",
+          "kind": "expr",
+          "hint": {
+            "en": "Gradient is rise divided by run; the y-intercept is where x = 0.",
+            "es": "La pendiente es subida entre avance; la ordenada al origen es donde x = 0."
+          }
+        },
+        {
+          "id": "straight-lines-5",
+          "skill": "straight-lines",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Write the line through $(1, 3)$ and $(3, 7)$ as $y = \\ldots$",
+            "es": "Escribe la recta que pasa por $(1, 3)$ y $(3, 7)$ como $y = \\ldots$"
+          },
+          "answer": "2*x + 1",
+          "kind": "expr",
+          "hint": {
+            "en": "Gradient is rise divided by run; the y-intercept is where x = 0.",
+            "es": "La pendiente es subida entre avance; la ordenada al origen es donde x = 0."
+          }
+        }
       ]
-     }
     },
     {
-     "text": {
-      "en": "Make f(0) = -2.",
-      "es": "Haz que f(0) = -2."
-     },
-     "target": {
-      "passesThrough": [
-       0,
-       -2
+      "id": "functions",
+      "title": {
+        "en": "Functions",
+        "es": "Funciones"
+      },
+      "idea": {
+        "en": "A function takes an input x and gives exactly one output f(x).",
+        "es": "Una función toma una entrada x y da exactamente una salida f(x)."
+      },
+      "prereqs": [
+        "straight-lines"
+      ],
+      "widget": {
+        "kind": "function",
+        "expr": "a*x + b",
+        "params": [
+          {
+            "name": "a",
+            "min": -4,
+            "max": 4,
+            "value": 2,
+            "step": 1
+          },
+          {
+            "name": "b",
+            "min": -6,
+            "max": 6,
+            "value": 3,
+            "step": 1
+          }
+        ],
+        "xmin": -6,
+        "xmax": 6,
+        "ymin": -12,
+        "ymax": 12
+      },
+      "tasks": [
+        {
+          "text": {
+            "en": "Make f(4) = 11.",
+            "es": "Haz que f(4) = 11."
+          },
+          "target": {
+            "passesThrough": [
+              4,
+              11
+            ]
+          }
+        },
+        {
+          "text": {
+            "en": "Make f(0) = -2.",
+            "es": "Haz que f(0) = -2."
+          },
+          "target": {
+            "passesThrough": [
+              0,
+              -2
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "functions-1",
+          "skill": "functions",
+          "difficulty": 1,
+          "prompt": {
+            "en": "If $f(x) = 2x + 3$, find $f(4)$.",
+            "es": "Si $f(x) = 2x + 3$, halla $f(4)$."
+          },
+          "answer": "11",
+          "kind": "number",
+          "hint": {
+            "en": "Substitute the input value for x and work out the result step by step.",
+            "es": "Sustituye el valor de entrada por x y calcula el resultado paso a paso."
+          }
+        },
+        {
+          "id": "functions-2",
+          "skill": "functions",
+          "difficulty": 1,
+          "prompt": {
+            "en": "If $f(x) = x^2 - 1$, find $f(3)$.",
+            "es": "Si $f(x) = x^2 - 1$, halla $f(3)$."
+          },
+          "answer": "8",
+          "kind": "number",
+          "hint": {
+            "en": "Substitute the input value for x and work out the result step by step.",
+            "es": "Sustituye el valor de entrada por x y calcula el resultado paso a paso."
+          }
+        },
+        {
+          "id": "functions-3",
+          "skill": "functions",
+          "difficulty": 2,
+          "prompt": {
+            "en": "If $f(x) = 3x - 2$, find $f(-2)$.",
+            "es": "Si $f(x) = 3x - 2$, halla $f(-2)$."
+          },
+          "answer": "-8",
+          "kind": "number",
+          "hint": {
+            "en": "Substitute the input value for x and work out the result step by step.",
+            "es": "Sustituye el valor de entrada por x y calcula el resultado paso a paso."
+          }
+        },
+        {
+          "id": "functions-4",
+          "skill": "functions",
+          "difficulty": 2,
+          "prompt": {
+            "en": "If $f(x) = 2x + 1$, find $x$ when $f(x) = 9$.",
+            "es": "Si $f(x) = 2x + 1$, halla $x$ cuando $f(x) = 9$."
+          },
+          "answer": "4",
+          "kind": "number",
+          "hint": {
+            "en": "Substitute the input value for x and work out the result step by step.",
+            "es": "Sustituye el valor de entrada por x y calcula el resultado paso a paso."
+          }
+        },
+        {
+          "id": "functions-5",
+          "skill": "functions",
+          "difficulty": 3,
+          "prompt": {
+            "en": "If $f(x) = x + 1$ and $g(x) = 2x$, find $f(g(3))$.",
+            "es": "Si $f(x) = x + 1$ y $g(x) = 2x$, halla $f(g(3))$."
+          },
+          "answer": "7",
+          "kind": "number",
+          "hint": {
+            "en": "Substitute the input value for x and work out the result step by step.",
+            "es": "Sustituye el valor de entrada por x y calcula el resultado paso a paso."
+          }
+        }
       ]
-     }
-    }
-   ],
-   "questions": [
-    {
-     "id": "functions-1",
-     "skill": "functions",
-     "difficulty": 1,
-     "prompt": {
-      "en": "If $f(x) = 2x + 3$, find $f(4)$.",
-      "es": "Si $f(x) = 2x + 3$, halla $f(4)$."
-     },
-     "answer": "11",
-     "kind": "number",
-     "hint": {
-      "en": "Substitute the input value for x and work out the result step by step.",
-      "es": "Sustituye el valor de entrada por x y calcula el resultado paso a paso."
-     }
     },
     {
-     "id": "functions-2",
-     "skill": "functions",
-     "difficulty": 1,
-     "prompt": {
-      "en": "If $f(x) = x^2 - 1$, find $f(3)$.",
-      "es": "Si $f(x) = x^2 - 1$, halla $f(3)$."
-     },
-     "answer": "8",
-     "kind": "number",
-     "hint": {
-      "en": "Substitute the input value for x and work out the result step by step.",
-      "es": "Sustituye el valor de entrada por x y calcula el resultado paso a paso."
-     }
-    },
-    {
-     "id": "functions-3",
-     "skill": "functions",
-     "difficulty": 2,
-     "prompt": {
-      "en": "If $f(x) = 3x - 2$, find $f(-2)$.",
-      "es": "Si $f(x) = 3x - 2$, halla $f(-2)$."
-     },
-     "answer": "-8",
-     "kind": "number",
-     "hint": {
-      "en": "Substitute the input value for x and work out the result step by step.",
-      "es": "Sustituye el valor de entrada por x y calcula el resultado paso a paso."
-     }
-    },
-    {
-     "id": "functions-4",
-     "skill": "functions",
-     "difficulty": 2,
-     "prompt": {
-      "en": "If $f(x) = 2x + 1$, find $x$ when $f(x) = 9$.",
-      "es": "Si $f(x) = 2x + 1$, halla $x$ cuando $f(x) = 9$."
-     },
-     "answer": "4",
-     "kind": "number",
-     "hint": {
-      "en": "Substitute the input value for x and work out the result step by step.",
-      "es": "Sustituye el valor de entrada por x y calcula el resultado paso a paso."
-     }
-    },
-    {
-     "id": "functions-5",
-     "skill": "functions",
-     "difficulty": 3,
-     "prompt": {
-      "en": "If $f(x) = x + 1$ and $g(x) = 2x$, find $f(g(3))$.",
-      "es": "Si $f(x) = x + 1$ y $g(x) = 2x$, halla $f(g(3))$."
-     },
-     "answer": "7",
-     "kind": "number",
-     "hint": {
-      "en": "Substitute the input value for x and work out the result step by step.",
-      "es": "Sustituye el valor de entrada por x y calcula el resultado paso a paso."
-     }
-    }
-   ]
-  },
-  {
-   "id": "quadratics",
-   "title": {
-    "en": "Quadratics",
-    "es": "Cuadráticas"
-   },
-   "idea": {
-    "en": "A quadratic makes a parabola; its roots come from factorising.",
-    "es": "Una cuadrática dibuja una parábola; sus raíces salen al factorizar."
-   },
-   "prereqs": [
-    "functions"
-   ],
-   "widget": {
-    "kind": "function",
-    "expr": "a*(x - h)**2 + k",
-    "params": [
-     {
-      "name": "a",
-      "min": -3,
-      "max": 3,
-      "value": 1,
-      "step": 0.5
-     },
-     {
-      "name": "h",
-      "min": -5,
-      "max": 5,
-      "value": 1,
-      "step": 1
-     },
-     {
-      "name": "k",
-      "min": -8,
-      "max": 8,
-      "value": -4,
-      "step": 1
-     }
-    ],
-    "xmin": -8,
-    "xmax": 8,
-    "ymin": -10,
-    "ymax": 10,
-    "points": [
-     "vertex",
-     "roots"
-    ]
-   },
-   "tasks": [
-    {
-     "text": {
-      "en": "Put the vertex at (2, -1).",
-      "es": "Pon el vértice en (2, -1)."
-     },
-     "target": {
-      "vertex": [
-       2,
-       -1
+      "id": "quadratics",
+      "title": {
+        "en": "Quadratics",
+        "es": "Cuadráticas"
+      },
+      "idea": {
+        "en": "A quadratic makes a parabola; its roots come from factorising.",
+        "es": "Una cuadrática dibuja una parábola; sus raíces salen al factorizar."
+      },
+      "prereqs": [
+        "functions"
+      ],
+      "widget": {
+        "kind": "function",
+        "expr": "a*(x - h)**2 + k",
+        "params": [
+          {
+            "name": "a",
+            "min": -3,
+            "max": 3,
+            "value": 1,
+            "step": 0.5
+          },
+          {
+            "name": "h",
+            "min": -5,
+            "max": 5,
+            "value": 1,
+            "step": 1
+          },
+          {
+            "name": "k",
+            "min": -8,
+            "max": 8,
+            "value": -4,
+            "step": 1
+          }
+        ],
+        "xmin": -8,
+        "xmax": 8,
+        "ymin": -10,
+        "ymax": 10,
+        "points": [
+          "vertex",
+          "roots"
+        ]
+      },
+      "tasks": [
+        {
+          "text": {
+            "en": "Put the vertex at (2, -1).",
+            "es": "Pon el vértice en (2, -1)."
+          },
+          "target": {
+            "vertex": [
+              2,
+              -1
+            ]
+          }
+        },
+        {
+          "text": {
+            "en": "Make the parabola pass through (4, 0).",
+            "es": "Haz que la parábola pase por (4, 0)."
+          },
+          "target": {
+            "passesThrough": [
+              4,
+              0
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "quadratics-1",
+          "skill": "quadratics",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Evaluate $x^2 - 4x + 3$ when $x = 5$.",
+            "es": "Evalúa $x^2 - 4x + 3$ cuando $x = 5$."
+          },
+          "answer": "8",
+          "kind": "number",
+          "hint": {
+            "en": "Look for two numbers that multiply to the constant and add to the middle coefficient.",
+            "es": "Busca dos números que multipliquen al término constante y sumen el coeficiente central."
+          }
+        },
+        {
+          "id": "quadratics-2",
+          "skill": "quadratics",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Factorise $x^2 + 5x + 6$.",
+            "es": "Factoriza $x^2 + 5x + 6$."
+          },
+          "answer": "(x + 2)*(x + 3)",
+          "kind": "expr",
+          "hint": {
+            "en": "Look for two numbers that multiply to the constant and add to the middle coefficient.",
+            "es": "Busca dos números que multipliquen al término constante y sumen el coeficiente central."
+          }
+        },
+        {
+          "id": "quadratics-3",
+          "skill": "quadratics",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Find the smaller root of $x^2 - 5x + 6 = 0$.",
+            "es": "Halla la raíz menor de $x^2 - 5x + 6 = 0$."
+          },
+          "answer": "2",
+          "kind": "number",
+          "hint": {
+            "en": "Look for two numbers that multiply to the constant and add to the middle coefficient.",
+            "es": "Busca dos números que multipliquen al término constante y sumen el coeficiente central."
+          }
+        },
+        {
+          "id": "quadratics-4",
+          "skill": "quadratics",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Find the x-coordinate of the vertex of $y = x^2 - 6x + 5$.",
+            "es": "Halla la coordenada x del vértice de $y = x^2 - 6x + 5$."
+          },
+          "answer": "3",
+          "kind": "number",
+          "hint": {
+            "en": "Look for two numbers that multiply to the constant and add to the middle coefficient.",
+            "es": "Busca dos números que multipliquen al término constante y sumen el coeficiente central."
+          }
+        },
+        {
+          "id": "quadratics-5",
+          "skill": "quadratics",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Find the larger root of $x^2 - 2x - 15 = 0$.",
+            "es": "Halla la raíz mayor de $x^2 - 2x - 15 = 0$."
+          },
+          "answer": "5",
+          "kind": "number",
+          "hint": {
+            "en": "Look for two numbers that multiply to the constant and add to the middle coefficient.",
+            "es": "Busca dos números que multipliquen al término constante y sumen el coeficiente central."
+          }
+        }
       ]
-     }
     },
     {
-     "text": {
-      "en": "Make the parabola pass through (0, 0) and (4, 0).",
-      "es": "Haz que la parábola pase por (0, 0) y (4, 0)."
-     },
-     "target": {
-      "passesThrough": [
-       4,
-       0
+      "id": "transformations",
+      "title": {
+        "en": "Graph transformations",
+        "es": "Transformaciones de gráficas"
+      },
+      "idea": {
+        "en": "Adding outside shifts a graph up; replacing x by x - h shifts it right.",
+        "es": "Sumar fuera desplaza la gráfica hacia arriba; cambiar x por x - h la desplaza a la derecha."
+      },
+      "prereqs": [
+        "quadratics"
+      ],
+      "widget": {
+        "kind": "function",
+        "expr": "(x - h)**2 + k",
+        "params": [
+          {
+            "name": "h",
+            "min": -5,
+            "max": 5,
+            "value": 0,
+            "step": 1
+          },
+          {
+            "name": "k",
+            "min": -6,
+            "max": 6,
+            "value": 0,
+            "step": 1
+          }
+        ],
+        "xmin": -8,
+        "xmax": 8,
+        "ymin": -8,
+        "ymax": 12,
+        "points": [
+          "vertex"
+        ]
+      },
+      "tasks": [
+        {
+          "text": {
+            "en": "Shift y = x^2 so the vertex is at (3, 2).",
+            "es": "Desplaza y = x^2 para que el vértice esté en (3, 2)."
+          },
+          "target": {
+            "vertex": [
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "text": {
+            "en": "Shift y = x^2 left by 2.",
+            "es": "Desplaza y = x^2 a la izquierda 2."
+          },
+          "target": {
+            "param": "h",
+            "value": -2
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "transformations-1",
+          "skill": "transformations",
+          "difficulty": 1,
+          "prompt": {
+            "en": "By how many units is $y = x^2 + 3$ shifted up from $y = x^2$?",
+            "es": "¿Cuántas unidades sube $y = x^2 + 3$ respecto a $y = x^2$?"
+          },
+          "answer": "3",
+          "kind": "number",
+          "hint": {
+            "en": "Changes inside the bracket act on x and move the graph the opposite way you might expect.",
+            "es": "Los cambios dentro del paréntesis actúan sobre x y mueven la gráfica al revés de lo esperado."
+          }
+        },
+        {
+          "id": "transformations-2",
+          "skill": "transformations",
+          "difficulty": 1,
+          "prompt": {
+            "en": "By how many units is $y = (x - 2)^2$ shifted right from $y = x^2$?",
+            "es": "¿Cuántas unidades se desplaza a la derecha $y = (x - 2)^2$ respecto a $y = x^2$?"
+          },
+          "answer": "2",
+          "kind": "number",
+          "hint": {
+            "en": "Changes inside the bracket act on x and move the graph the opposite way you might expect.",
+            "es": "Los cambios dentro del paréntesis actúan sobre x y mueven la gráfica al revés de lo esperado."
+          }
+        },
+        {
+          "id": "transformations-3",
+          "skill": "transformations",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Find the y-coordinate of the vertex of $y = (x + 3)^2 - 5$.",
+            "es": "Halla la coordenada y del vértice de $y = (x + 3)^2 - 5$."
+          },
+          "answer": "-5",
+          "kind": "number",
+          "hint": {
+            "en": "Changes inside the bracket act on x and move the graph the opposite way you might expect.",
+            "es": "Los cambios dentro del paréntesis actúan sobre x y mueven la gráfica al revés de lo esperado."
+          }
+        },
+        {
+          "id": "transformations-4",
+          "skill": "transformations",
+          "difficulty": 2,
+          "prompt": {
+            "en": "How far right is $y = (x + 3)^2$ shifted from $y = x^2$? (Left is negative.)",
+            "es": "¿Cuánto se desplaza a la derecha $y = (x + 3)^2$ respecto a $y = x^2$? (Izquierda es negativo.)"
+          },
+          "answer": "-3",
+          "kind": "number",
+          "hint": {
+            "en": "Changes inside the bracket act on x and move the graph the opposite way you might expect.",
+            "es": "Los cambios dentro del paréntesis actúan sobre x y mueven la gráfica al revés de lo esperado."
+          }
+        },
+        {
+          "id": "transformations-5",
+          "skill": "transformations",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Reflect $y = x^2 + 2x$ in the x-axis. Write $y = \\ldots$",
+            "es": "Refleja $y = x^2 + 2x$ en el eje x. Escribe $y = \\ldots$"
+          },
+          "answer": "-(x**2 + 2*x)",
+          "kind": "expr",
+          "hint": {
+            "en": "Changes inside the bracket act on x and move the graph the opposite way you might expect.",
+            "es": "Los cambios dentro del paréntesis actúan sobre x y mueven la gráfica al revés de lo esperado."
+          }
+        }
       ]
-     }
-    }
-   ],
-   "questions": [
-    {
-     "id": "quadratics-1",
-     "skill": "quadratics",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Evaluate $x^2 - 4x + 3$ when $x = 5$.",
-      "es": "Evalúa $x^2 - 4x + 3$ cuando $x = 5$."
-     },
-     "answer": "8",
-     "kind": "number",
-     "hint": {
-      "en": "Look for two numbers that multiply to the constant and add to the middle coefficient.",
-      "es": "Busca dos números que multipliquen al término constante y sumen el coeficiente central."
-     }
     },
     {
-     "id": "quadratics-2",
-     "skill": "quadratics",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Factorise $x^2 + 5x + 6$.",
-      "es": "Factoriza $x^2 + 5x + 6$."
-     },
-     "answer": "(x + 2)*(x + 3)",
-     "kind": "expr",
-     "hint": {
-      "en": "Look for two numbers that multiply to the constant and add to the middle coefficient.",
-      "es": "Busca dos números que multipliquen al término constante y sumen el coeficiente central."
-     }
-    },
-    {
-     "id": "quadratics-3",
-     "skill": "quadratics",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Find the smaller root of $x^2 - 5x + 6 = 0$.",
-      "es": "Halla la raíz menor de $x^2 - 5x + 6 = 0$."
-     },
-     "answer": "2",
-     "kind": "number",
-     "hint": {
-      "en": "Look for two numbers that multiply to the constant and add to the middle coefficient.",
-      "es": "Busca dos números que multipliquen al término constante y sumen el coeficiente central."
-     }
-    },
-    {
-     "id": "quadratics-4",
-     "skill": "quadratics",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Find the x-coordinate of the vertex of $y = x^2 - 6x + 5$.",
-      "es": "Halla la coordenada x del vértice de $y = x^2 - 6x + 5$."
-     },
-     "answer": "3",
-     "kind": "number",
-     "hint": {
-      "en": "Look for two numbers that multiply to the constant and add to the middle coefficient.",
-      "es": "Busca dos números que multipliquen al término constante y sumen el coeficiente central."
-     }
-    },
-    {
-     "id": "quadratics-5",
-     "skill": "quadratics",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Find the larger root of $x^2 - 2x - 15 = 0$.",
-      "es": "Halla la raíz mayor de $x^2 - 2x - 15 = 0$."
-     },
-     "answer": "5",
-     "kind": "number",
-     "hint": {
-      "en": "Look for two numbers that multiply to the constant and add to the middle coefficient.",
-      "es": "Busca dos números que multipliquen al término constante y sumen el coeficiente central."
-     }
-    }
-   ]
-  },
-  {
-   "id": "transformations",
-   "title": {
-    "en": "Graph transformations",
-    "es": "Transformaciones de gráficas"
-   },
-   "idea": {
-    "en": "Adding outside shifts a graph up; replacing x by x - h shifts it right.",
-    "es": "Sumar fuera desplaza la gráfica hacia arriba; cambiar x por x - h la desplaza a la derecha."
-   },
-   "prereqs": [
-    "quadratics"
-   ],
-   "widget": {
-    "kind": "function",
-    "expr": "(x - h)**2 + k",
-    "params": [
-     {
-      "name": "h",
-      "min": -5,
-      "max": 5,
-      "value": 0,
-      "step": 1
-     },
-     {
-      "name": "k",
-      "min": -6,
-      "max": 6,
-      "value": 0,
-      "step": 1
-     }
-    ],
-    "xmin": -8,
-    "xmax": 8,
-    "ymin": -8,
-    "ymax": 12,
-    "points": [
-     "vertex"
-    ]
-   },
-   "tasks": [
-    {
-     "text": {
-      "en": "Shift y = x^2 so the vertex is at (3, 2).",
-      "es": "Desplaza y = x^2 para que el vértice esté en (3, 2)."
-     },
-     "target": {
-      "vertex": [
-       3,
-       2
+      "id": "indices",
+      "title": {
+        "en": "Indices and powers",
+        "es": "Índices y potencias"
+      },
+      "idea": {
+        "en": "Multiplying powers of the same base adds the indices; dividing subtracts them.",
+        "es": "Al multiplicar potencias de la misma base se suman los exponentes; al dividir se restan."
+      },
+      "prereqs": [
+        "expressions"
+      ],
+      "widget": {
+        "kind": "function",
+        "expr": "b**n",
+        "params": [
+          {
+            "name": "b",
+            "min": 1,
+            "max": 5,
+            "value": 2,
+            "step": 1
+          },
+          {
+            "name": "n",
+            "min": -3,
+            "max": 5,
+            "value": 3,
+            "step": 1
+          }
+        ],
+        "xmin": -1,
+        "xmax": 6,
+        "ymin": -1,
+        "ymax": 30
+      },
+      "tasks": [
+        {
+          "text": {
+            "en": "Make the power equal 32.",
+            "es": "Haz que la potencia valga 32."
+          },
+          "target": {
+            "passesThrough": [
+              0,
+              32
+            ]
+          }
+        },
+        {
+          "text": {
+            "en": "Make b^n equal 1 with n = 0.",
+            "es": "Haz que b^n valga 1 con n = 0."
+          },
+          "target": {
+            "param": "n",
+            "value": 0
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "indices-1",
+          "skill": "indices",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Calculate $2^3 \\times 2^2$.",
+            "es": "Calcula $2^3 \\times 2^2$."
+          },
+          "answer": "32",
+          "kind": "number",
+          "hint": {
+            "en": "Check the base is the same, then add or subtract the indices.",
+            "es": "Comprueba que la base sea la misma y suma o resta los exponentes."
+          }
+        },
+        {
+          "id": "indices-2",
+          "skill": "indices",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Calculate $5^0$.",
+            "es": "Calcula $5^0$."
+          },
+          "answer": "1",
+          "kind": "number",
+          "hint": {
+            "en": "Check the base is the same, then add or subtract the indices.",
+            "es": "Comprueba que la base sea la misma y suma o resta los exponentes."
+          }
+        },
+        {
+          "id": "indices-3",
+          "skill": "indices",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Calculate $\\frac{3^5}{3^2}$.",
+            "es": "Calcula $\\frac{3^5}{3^2}$."
+          },
+          "answer": "27",
+          "kind": "number",
+          "hint": {
+            "en": "Check the base is the same, then add or subtract the indices.",
+            "es": "Comprueba que la base sea la misma y suma o resta los exponentes."
+          }
+        },
+        {
+          "id": "indices-4",
+          "skill": "indices",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Calculate $(2^3)^2$.",
+            "es": "Calcula $(2^3)^2$."
+          },
+          "answer": "64",
+          "kind": "number",
+          "hint": {
+            "en": "Check the base is the same, then add or subtract the indices.",
+            "es": "Comprueba que la base sea la misma y suma o resta los exponentes."
+          }
+        },
+        {
+          "id": "indices-5",
+          "skill": "indices",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Simplify $x^3 \\times x^4$.",
+            "es": "Simplifica $x^3 \\times x^4$."
+          },
+          "answer": "x**7",
+          "kind": "expr",
+          "hint": {
+            "en": "Check the base is the same, then add or subtract the indices.",
+            "es": "Comprueba que la base sea la misma y suma o resta los exponentes."
+          }
+        },
+        {
+          "id": "indices-6",
+          "skill": "indices",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Calculate $2^{-3}$.",
+            "es": "Calcula $2^{-3}$."
+          },
+          "answer": "1/8",
+          "kind": "number",
+          "hint": {
+            "en": "Check the base is the same, then add or subtract the indices.",
+            "es": "Comprueba que la base sea la misma y suma o resta los exponentes."
+          }
+        }
       ]
-     }
     },
     {
-     "text": {
-      "en": "Shift y = x^2 left by 2.",
-      "es": "Desplaza y = x^2 a la izquierda 2."
-     },
-     "target": {
-      "param": "h",
-      "value": -2
-     }
-    }
-   ],
-   "questions": [
-    {
-     "id": "transformations-1",
-     "skill": "transformations",
-     "difficulty": 1,
-     "prompt": {
-      "en": "By how many units is $y = x^2 + 3$ shifted up from $y = x^2$?",
-      "es": "¿Cuántas unidades sube $y = x^2 + 3$ respecto a $y = x^2$?"
-     },
-     "answer": "3",
-     "kind": "number",
-     "hint": {
-      "en": "Changes inside the bracket act on x and move the graph the opposite way you might expect.",
-      "es": "Los cambios dentro del paréntesis actúan sobre x y mueven la gráfica al revés de lo esperado."
-     }
-    },
-    {
-     "id": "transformations-2",
-     "skill": "transformations",
-     "difficulty": 1,
-     "prompt": {
-      "en": "By how many units is $y = (x - 2)^2$ shifted right from $y = x^2$?",
-      "es": "¿Cuántas unidades se desplaza a la derecha $y = (x - 2)^2$ respecto a $y = x^2$?"
-     },
-     "answer": "2",
-     "kind": "number",
-     "hint": {
-      "en": "Changes inside the bracket act on x and move the graph the opposite way you might expect.",
-      "es": "Los cambios dentro del paréntesis actúan sobre x y mueven la gráfica al revés de lo esperado."
-     }
-    },
-    {
-     "id": "transformations-3",
-     "skill": "transformations",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Find the y-coordinate of the vertex of $y = (x + 3)^2 - 5$.",
-      "es": "Halla la coordenada y del vértice de $y = (x + 3)^2 - 5$."
-     },
-     "answer": "-5",
-     "kind": "number",
-     "hint": {
-      "en": "Changes inside the bracket act on x and move the graph the opposite way you might expect.",
-      "es": "Los cambios dentro del paréntesis actúan sobre x y mueven la gráfica al revés de lo esperado."
-     }
-    },
-    {
-     "id": "transformations-4",
-     "skill": "transformations",
-     "difficulty": 2,
-     "prompt": {
-      "en": "How far right is $y = (x + 3)^2$ shifted from $y = x^2$? (Left is negative.)",
-      "es": "¿Cuánto se desplaza a la derecha $y = (x + 3)^2$ respecto a $y = x^2$? (Izquierda es negativo.)"
-     },
-     "answer": "-3",
-     "kind": "number",
-     "hint": {
-      "en": "Changes inside the bracket act on x and move the graph the opposite way you might expect.",
-      "es": "Los cambios dentro del paréntesis actúan sobre x y mueven la gráfica al revés de lo esperado."
-     }
-    },
-    {
-     "id": "transformations-5",
-     "skill": "transformations",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Reflect $y = x^2 + 2x$ in the x-axis. Write $y = \\ldots$",
-      "es": "Refleja $y = x^2 + 2x$ en el eje x. Escribe $y = \\ldots$"
-     },
-     "answer": "-(x**2 + 2*x)",
-     "kind": "expr",
-     "hint": {
-      "en": "Changes inside the bracket act on x and move the graph the opposite way you might expect.",
-      "es": "Los cambios dentro del paréntesis actúan sobre x y mueven la gráfica al revés de lo esperado."
-     }
-    }
-   ]
-  },
-  {
-   "id": "indices",
-   "title": {
-    "en": "Indices and powers",
-    "es": "Índices y potencias"
-   },
-   "idea": {
-    "en": "Multiplying powers of the same base adds the indices; dividing subtracts them.",
-    "es": "Al multiplicar potencias de la misma base se suman los exponentes; al dividir se restan."
-   },
-   "prereqs": [
-    "expressions"
-   ],
-   "widget": {
-    "kind": "function",
-    "expr": "b**n",
-    "params": [
-     {
-      "name": "b",
-      "min": 1,
-      "max": 5,
-      "value": 2,
-      "step": 1
-     },
-     {
-      "name": "n",
-      "min": -3,
-      "max": 5,
-      "value": 3,
-      "step": 1
-     }
-    ],
-    "xmin": -1,
-    "xmax": 6,
-    "ymin": -1,
-    "ymax": 30
-   },
-   "tasks": [
-    {
-     "text": {
-      "en": "Make the power equal 32.",
-      "es": "Haz que la potencia valga 32."
-     },
-     "target": {
-      "passesThrough": [
-       0,
-       32
+      "id": "exponentials",
+      "title": {
+        "en": "Exponential functions",
+        "es": "Funciones exponenciales"
+      },
+      "idea": {
+        "en": "Exponential growth multiplies by the same factor each step.",
+        "es": "El crecimiento exponencial multiplica por el mismo factor en cada paso."
+      },
+      "prereqs": [
+        "indices"
+      ],
+      "widget": {
+        "kind": "function",
+        "expr": "a*b**x",
+        "params": [
+          {
+            "name": "a",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1
+          },
+          {
+            "name": "b",
+            "min": 0.5,
+            "max": 3,
+            "value": 2,
+            "step": 0.5
+          }
+        ],
+        "xmin": -4,
+        "xmax": 5,
+        "ymin": -2,
+        "ymax": 40,
+        "points": [
+          "intercept"
+        ]
+      },
+      "tasks": [
+        {
+          "text": {
+            "en": "Make the curve pass through (3, 8).",
+            "es": "Haz que la curva pase por (3, 8)."
+          },
+          "target": {
+            "passesThrough": [
+              3,
+              8
+            ]
+          }
+        },
+        {
+          "text": {
+            "en": "Make the curve start at y = 3 when x = 0.",
+            "es": "Haz que la curva empiece en y = 3 cuando x = 0."
+          },
+          "target": {
+            "passesThrough": [
+              0,
+              3
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "exponentials-1",
+          "skill": "exponentials",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Calculate $2^x$ when $x = 5$.",
+            "es": "Calcula $2^x$ cuando $x = 5$."
+          },
+          "answer": "32",
+          "kind": "number",
+          "hint": {
+            "en": "Write both sides with the same base, then compare the exponents.",
+            "es": "Escribe ambos lados con la misma base y compara los exponentes."
+          }
+        },
+        {
+          "id": "exponentials-2",
+          "skill": "exponentials",
+          "difficulty": 1,
+          "prompt": {
+            "en": "If $f(x) = 3^x$, find $f(2)$.",
+            "es": "Si $f(x) = 3^x$, halla $f(2)$."
+          },
+          "answer": "9",
+          "kind": "number",
+          "hint": {
+            "en": "Write both sides with the same base, then compare the exponents.",
+            "es": "Escribe ambos lados con la misma base y compara los exponentes."
+          }
+        },
+        {
+          "id": "exponentials-3",
+          "skill": "exponentials",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Solve $2^x = 64$.",
+            "es": "Resuelve $2^x = 64$."
+          },
+          "answer": "6",
+          "kind": "equation",
+          "hint": {
+            "en": "Write both sides with the same base, then compare the exponents.",
+            "es": "Escribe ambos lados con la misma base y compara los exponentes."
+          }
+        },
+        {
+          "id": "exponentials-4",
+          "skill": "exponentials",
+          "difficulty": 2,
+          "prompt": {
+            "en": "A population of 100 doubles every hour. How many after 3 hours?",
+            "es": "Una población de 100 se duplica cada hora. ¿Cuántos hay después de 3 horas?"
+          },
+          "answer": "800",
+          "kind": "number",
+          "hint": {
+            "en": "Write both sides with the same base, then compare the exponents.",
+            "es": "Escribe ambos lados con la misma base y compara los exponentes."
+          }
+        },
+        {
+          "id": "exponentials-5",
+          "skill": "exponentials",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Solve $3^x = \\frac{1}{9}$.",
+            "es": "Resuelve $3^x = \\frac{1}{9}$."
+          },
+          "answer": "-2",
+          "kind": "equation",
+          "hint": {
+            "en": "Write both sides with the same base, then compare the exponents.",
+            "es": "Escribe ambos lados con la misma base y compara los exponentes."
+          }
+        },
+        {
+          "id": "exponentials-6",
+          "skill": "exponentials",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Calculate $1000 \\times 1.1^2$.",
+            "es": "Calcula $1000 \\times 1.1^2$."
+          },
+          "answer": "1210",
+          "kind": "number",
+          "hint": {
+            "en": "Write both sides with the same base, then compare the exponents.",
+            "es": "Escribe ambos lados con la misma base y compara los exponentes."
+          }
+        }
       ]
-     }
     },
     {
-     "text": {
-      "en": "Make b^n equal 1 with n = 0.",
-      "es": "Haz que b^n valga 1 con n = 0."
-     },
-     "target": {
-      "param": "n",
-      "value": 0
-     }
-    }
-   ],
-   "questions": [
-    {
-     "id": "indices-1",
-     "skill": "indices",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Calculate $2^3 \\times 2^2$.",
-      "es": "Calcula $2^3 \\times 2^2$."
-     },
-     "answer": "32",
-     "kind": "number",
-     "hint": {
-      "en": "Check the base is the same, then add or subtract the indices.",
-      "es": "Comprueba que la base sea la misma y suma o resta los exponentes."
-     }
-    },
-    {
-     "id": "indices-2",
-     "skill": "indices",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Calculate $5^0$.",
-      "es": "Calcula $5^0$."
-     },
-     "answer": "1",
-     "kind": "number",
-     "hint": {
-      "en": "Check the base is the same, then add or subtract the indices.",
-      "es": "Comprueba que la base sea la misma y suma o resta los exponentes."
-     }
-    },
-    {
-     "id": "indices-3",
-     "skill": "indices",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Calculate $\\frac{3^5}{3^2}$.",
-      "es": "Calcula $\\frac{3^5}{3^2}$."
-     },
-     "answer": "27",
-     "kind": "number",
-     "hint": {
-      "en": "Check the base is the same, then add or subtract the indices.",
-      "es": "Comprueba que la base sea la misma y suma o resta los exponentes."
-     }
-    },
-    {
-     "id": "indices-4",
-     "skill": "indices",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Calculate $(2^3)^2$.",
-      "es": "Calcula $(2^3)^2$."
-     },
-     "answer": "64",
-     "kind": "number",
-     "hint": {
-      "en": "Check the base is the same, then add or subtract the indices.",
-      "es": "Comprueba que la base sea la misma y suma o resta los exponentes."
-     }
-    },
-    {
-     "id": "indices-5",
-     "skill": "indices",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Simplify $x^3 \\times x^4$.",
-      "es": "Simplifica $x^3 \\times x^4$."
-     },
-     "answer": "x**7",
-     "kind": "expr",
-     "hint": {
-      "en": "Check the base is the same, then add or subtract the indices.",
-      "es": "Comprueba que la base sea la misma y suma o resta los exponentes."
-     }
-    },
-    {
-     "id": "indices-6",
-     "skill": "indices",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Calculate $2^{-3}$.",
-      "es": "Calcula $2^{-3}$."
-     },
-     "answer": "1/8",
-     "kind": "number",
-     "hint": {
-      "en": "Check the base is the same, then add or subtract the indices.",
-      "es": "Comprueba que la base sea la misma y suma o resta los exponentes."
-     }
-    }
-   ]
-  },
-  {
-   "id": "exponentials",
-   "title": {
-    "en": "Exponential functions",
-    "es": "Funciones exponenciales"
-   },
-   "idea": {
-    "en": "Exponential growth multiplies by the same factor each step.",
-    "es": "El crecimiento exponencial multiplica por el mismo factor en cada paso."
-   },
-   "prereqs": [
-    "indices"
-   ],
-   "widget": {
-    "kind": "function",
-    "expr": "a*b**x",
-    "params": [
-     {
-      "name": "a",
-      "min": 1,
-      "max": 5,
-      "value": 1,
-      "step": 1
-     },
-     {
-      "name": "b",
-      "min": 0.5,
-      "max": 3,
-      "value": 2,
-      "step": 0.5
-     }
-    ],
-    "xmin": -4,
-    "xmax": 5,
-    "ymin": -2,
-    "ymax": 40,
-    "points": [
-     "intercept"
-    ]
-   },
-   "tasks": [
-    {
-     "text": {
-      "en": "Make the curve pass through (3, 8).",
-      "es": "Haz que la curva pase por (3, 8)."
-     },
-     "target": {
-      "passesThrough": [
-       3,
-       8
+      "id": "simultaneous-equations",
+      "title": {
+        "en": "Simultaneous equations",
+        "es": "Sistemas de ecuaciones"
+      },
+      "idea": {
+        "en": "Two lines meet at one point; that point solves both equations.",
+        "es": "Dos rectas se cortan en un punto; ese punto resuelve ambas ecuaciones."
+      },
+      "prereqs": [
+        "straight-lines"
+      ],
+      "widget": {
+        "kind": "function",
+        "expr": "m*x + c",
+        "params": [
+          {
+            "name": "m",
+            "min": -4,
+            "max": 4,
+            "value": 1,
+            "step": 1
+          },
+          {
+            "name": "c",
+            "min": -8,
+            "max": 8,
+            "value": 2,
+            "step": 1
+          }
+        ],
+        "xmin": -8,
+        "xmax": 8,
+        "ymin": -10,
+        "ymax": 10
+      },
+      "tasks": [
+        {
+          "text": {
+            "en": "Make the line y = mx + c pass through the meeting point (4, 3).",
+            "es": "Haz que la recta y = mx + c pase por el punto de corte (4, 3)."
+          },
+          "target": {
+            "passesThrough": [
+              4,
+              3
+            ]
+          }
+        },
+        {
+          "text": {
+            "en": "Make the line pass through (2, 1).",
+            "es": "Haz que la recta pase por (2, 1)."
+          },
+          "target": {
+            "passesThrough": [
+              2,
+              1
+            ]
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "simultaneous-equations-1",
+          "skill": "simultaneous-equations",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Solve $x + y = 7$ and $x - y = 1$. Find $x$.",
+            "es": "Resuelve $x + y = 7$ y $x - y = 1$. Halla $x$."
+          },
+          "answer": "4",
+          "kind": "number",
+          "hint": {
+            "en": "Add or subtract the equations to eliminate one letter, or substitute one into the other.",
+            "es": "Suma o resta las ecuaciones para eliminar una letra, o sustituye una en la otra."
+          }
+        },
+        {
+          "id": "simultaneous-equations-2",
+          "skill": "simultaneous-equations",
+          "difficulty": 1,
+          "prompt": {
+            "en": "Solve $x + y = 7$ and $x - y = 1$. Find $y$.",
+            "es": "Resuelve $x + y = 7$ y $x - y = 1$. Halla $y$."
+          },
+          "answer": "3",
+          "kind": "number",
+          "hint": {
+            "en": "Add or subtract the equations to eliminate one letter, or substitute one into the other.",
+            "es": "Suma o resta las ecuaciones para eliminar una letra, o sustituye una en la otra."
+          }
+        },
+        {
+          "id": "simultaneous-equations-3",
+          "skill": "simultaneous-equations",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Solve $2x + y = 11$ and $x - y = 1$. Find $x$.",
+            "es": "Resuelve $2x + y = 11$ y $x - y = 1$. Halla $x$."
+          },
+          "answer": "4",
+          "kind": "number",
+          "hint": {
+            "en": "Add or subtract the equations to eliminate one letter, or substitute one into the other.",
+            "es": "Suma o resta las ecuaciones para eliminar una letra, o sustituye una en la otra."
+          }
+        },
+        {
+          "id": "simultaneous-equations-4",
+          "skill": "simultaneous-equations",
+          "difficulty": 2,
+          "prompt": {
+            "en": "Solve $y = 2x$ and $x + y = 12$. Find $y$.",
+            "es": "Resuelve $y = 2x$ y $x + y = 12$. Halla $y$."
+          },
+          "answer": "8",
+          "kind": "number",
+          "hint": {
+            "en": "Add or subtract the equations to eliminate one letter, or substitute one into the other.",
+            "es": "Suma o resta las ecuaciones para eliminar una letra, o sustituye una en la otra."
+          }
+        },
+        {
+          "id": "simultaneous-equations-5",
+          "skill": "simultaneous-equations",
+          "difficulty": 3,
+          "prompt": {
+            "en": "Solve $3x + 2y = 16$ and $x - y = 2$. Find $x + y$.",
+            "es": "Resuelve $3x + 2y = 16$ y $x - y = 2$. Halla $x + y$."
+          },
+          "answer": "6",
+          "kind": "number",
+          "hint": {
+            "en": "Add or subtract the equations to eliminate one letter, or substitute one into the other.",
+            "es": "Suma o resta las ecuaciones para eliminar una letra, o sustituye una en la otra."
+          }
+        }
       ]
-     }
-    },
-    {
-     "text": {
-      "en": "Make the curve start at y = 3 when x = 0.",
-      "es": "Haz que la curva empiece en y = 3 cuando x = 0."
-     },
-     "target": {
-      "passesThrough": [
-       0,
-       3
-      ]
-     }
     }
-   ],
-   "questions": [
-    {
-     "id": "exponentials-1",
-     "skill": "exponentials",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Calculate $2^x$ when $x = 5$.",
-      "es": "Calcula $2^x$ cuando $x = 5$."
-     },
-     "answer": "32",
-     "kind": "number",
-     "hint": {
-      "en": "Write both sides with the same base, then compare the exponents.",
-      "es": "Escribe ambos lados con la misma base y compara los exponentes."
-     }
-    },
-    {
-     "id": "exponentials-2",
-     "skill": "exponentials",
-     "difficulty": 1,
-     "prompt": {
-      "en": "If $f(x) = 3^x$, find $f(2)$.",
-      "es": "Si $f(x) = 3^x$, halla $f(2)$."
-     },
-     "answer": "9",
-     "kind": "number",
-     "hint": {
-      "en": "Write both sides with the same base, then compare the exponents.",
-      "es": "Escribe ambos lados con la misma base y compara los exponentes."
-     }
-    },
-    {
-     "id": "exponentials-3",
-     "skill": "exponentials",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Solve $2^x = 64$.",
-      "es": "Resuelve $2^x = 64$."
-     },
-     "answer": "6",
-     "kind": "equation",
-     "hint": {
-      "en": "Write both sides with the same base, then compare the exponents.",
-      "es": "Escribe ambos lados con la misma base y compara los exponentes."
-     }
-    },
-    {
-     "id": "exponentials-4",
-     "skill": "exponentials",
-     "difficulty": 2,
-     "prompt": {
-      "en": "A population of 100 doubles every hour. How many after 3 hours?",
-      "es": "Una población de 100 se duplica cada hora. ¿Cuántos hay después de 3 horas?"
-     },
-     "answer": "800",
-     "kind": "number",
-     "hint": {
-      "en": "Write both sides with the same base, then compare the exponents.",
-      "es": "Escribe ambos lados con la misma base y compara los exponentes."
-     }
-    },
-    {
-     "id": "exponentials-5",
-     "skill": "exponentials",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Solve $3^x = \\frac{1}{9}$.",
-      "es": "Resuelve $3^x = \\frac{1}{9}$."
-     },
-     "answer": "-2",
-     "kind": "equation",
-     "hint": {
-      "en": "Write both sides with the same base, then compare the exponents.",
-      "es": "Escribe ambos lados con la misma base y compara los exponentes."
-     }
-    },
-    {
-     "id": "exponentials-6",
-     "skill": "exponentials",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Calculate $1000 \\times 1.1^2$.",
-      "es": "Calcula $1000 \\times 1.1^2$."
-     },
-     "answer": "1210",
-     "kind": "number",
-     "hint": {
-      "en": "Write both sides with the same base, then compare the exponents.",
-      "es": "Escribe ambos lados con la misma base y compara los exponentes."
-     }
-    }
-   ]
-  },
-  {
-   "id": "simultaneous-equations",
-   "title": {
-    "en": "Simultaneous equations",
-    "es": "Sistemas de ecuaciones"
-   },
-   "idea": {
-    "en": "Two lines meet at one point; that point solves both equations.",
-    "es": "Dos rectas se cortan en un punto; ese punto resuelve ambas ecuaciones."
-   },
-   "prereqs": [
-    "straight-lines"
-   ],
-   "widget": {
-    "kind": "function",
-    "expr": "m*x + c",
-    "params": [
-     {
-      "name": "m",
-      "min": -4,
-      "max": 4,
-      "value": 1,
-      "step": 1
-     },
-     {
-      "name": "c",
-      "min": -8,
-      "max": 8,
-      "value": 2,
-      "step": 1
-     }
-    ],
-    "xmin": -8,
-    "xmax": 8,
-    "ymin": -10,
-    "ymax": 10
-   },
-   "tasks": [
-    {
-     "text": {
-      "en": "Make the line y = mx + c pass through the meeting point (4, 3).",
-      "es": "Haz que la recta y = mx + c pase por el punto de corte (4, 3)."
-     },
-     "target": {
-      "passesThrough": [
-       4,
-       3
-      ]
-     }
-    },
-    {
-     "text": {
-      "en": "Make the line pass through (2, 1).",
-      "es": "Haz que la recta pase por (2, 1)."
-     },
-     "target": {
-      "passesThrough": [
-       2,
-       1
-      ]
-     }
-    }
-   ],
-   "questions": [
-    {
-     "id": "simultaneous-equations-1",
-     "skill": "simultaneous-equations",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Solve $x + y = 7$ and $x - y = 1$. Find $x$.",
-      "es": "Resuelve $x + y = 7$ y $x - y = 1$. Halla $x$."
-     },
-     "answer": "4",
-     "kind": "number",
-     "hint": {
-      "en": "Add or subtract the equations to eliminate one letter, or substitute one into the other.",
-      "es": "Suma o resta las ecuaciones para eliminar una letra, o sustituye una en la otra."
-     }
-    },
-    {
-     "id": "simultaneous-equations-2",
-     "skill": "simultaneous-equations",
-     "difficulty": 1,
-     "prompt": {
-      "en": "Solve $x + y = 7$ and $x - y = 1$. Find $y$.",
-      "es": "Resuelve $x + y = 7$ y $x - y = 1$. Halla $y$."
-     },
-     "answer": "3",
-     "kind": "number",
-     "hint": {
-      "en": "Add or subtract the equations to eliminate one letter, or substitute one into the other.",
-      "es": "Suma o resta las ecuaciones para eliminar una letra, o sustituye una en la otra."
-     }
-    },
-    {
-     "id": "simultaneous-equations-3",
-     "skill": "simultaneous-equations",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Solve $2x + y = 11$ and $x - y = 1$. Find $x$.",
-      "es": "Resuelve $2x + y = 11$ y $x - y = 1$. Halla $x$."
-     },
-     "answer": "4",
-     "kind": "number",
-     "hint": {
-      "en": "Add or subtract the equations to eliminate one letter, or substitute one into the other.",
-      "es": "Suma o resta las ecuaciones para eliminar una letra, o sustituye una en la otra."
-     }
-    },
-    {
-     "id": "simultaneous-equations-4",
-     "skill": "simultaneous-equations",
-     "difficulty": 2,
-     "prompt": {
-      "en": "Solve $y = 2x$ and $x + y = 12$. Find $y$.",
-      "es": "Resuelve $y = 2x$ y $x + y = 12$. Halla $y$."
-     },
-     "answer": "8",
-     "kind": "number",
-     "hint": {
-      "en": "Add or subtract the equations to eliminate one letter, or substitute one into the other.",
-      "es": "Suma o resta las ecuaciones para eliminar una letra, o sustituye una en la otra."
-     }
-    },
-    {
-     "id": "simultaneous-equations-5",
-     "skill": "simultaneous-equations",
-     "difficulty": 3,
-     "prompt": {
-      "en": "Solve $3x + 2y = 16$ and $x - y = 2$. Find $x + y$.",
-      "es": "Resuelve $3x + 2y = 16$ y $x - y = 2$. Halla $x + y$."
-     },
-     "answer": "6",
-     "kind": "number",
-     "hint": {
-      "en": "Add or subtract the equations to eliminate one letter, or substitute one into the other.",
-      "es": "Suma o resta las ecuaciones para eliminar una letra, o sustituye una en la otra."
-     }
-    }
-   ]
-  }
- ]
+  ]
 }
