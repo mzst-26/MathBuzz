@@ -36,9 +36,10 @@
 .mb-mastery{height:6px;border-radius:99px;background:var(--panel2);overflow:hidden}.mb-mastery i{display:block;height:100%;background:var(--teal)}.mb-mastery.big{height:10px;max-width:20rem}
 .known-group{display:block;opacity:.8;padding-left:0}.mb-knownbtn{background:var(--panel2);border-color:transparent;color:var(--mute);font-size:.875rem;min-height:36px}
 .known-group ul{list-style:none;margin:6px 0 0;padding:0 0 0 12px;color:var(--mute);font-size:.875rem}.known-group li{display:flex;gap:10px}.known-group em{font-style:normal;color:var(--green)}
-.mb-graph{width:100%;max-width:56rem;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.mb-graphwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:8px}
+.mb-graph{display:block;width:100%;max-width:56rem;height:auto;margin:0 auto}
 .mb-edge{stroke:var(--line2);stroke-width:1.5}.mb-node{cursor:pointer}.mb-ring{fill:var(--bg);stroke:var(--line2);stroke-width:2}.mb-fill{fill:var(--teal)}
-.mb-node[data-status=next] .mb-ring{stroke:var(--blue);stroke-width:3}.mb-node text{font-size:11px;fill:var(--ink);font-family:var(--f-ui)}.mb-node[data-status=known]{opacity:.6}
+.mb-node[data-status=next] .mb-ring{stroke:var(--blue);stroke-width:3}.mb-node text{font-size:12px;fill:var(--ink);font-family:var(--f-ui)}.mb-node[data-status=known]{opacity:.6}
 /* lesson */
 .mb-lessonhead{margin-bottom:8px}.mb-idea{font-size:1.25rem;max-width:44rem;margin:0}
 .mb-widget{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(16rem,1fr);gap:24px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}

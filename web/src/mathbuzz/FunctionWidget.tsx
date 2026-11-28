@@ -53,6 +53,14 @@ export function taskDone(t: Task, vals: Record<string, number>, f: F): boolean {
   return false;
 }
 
+// A round tick step (1, 2 or 5 times a power of ten) so each axis carries roughly 8-10 labels.
+export function tickStep(range: number, target = 9): number {
+  const raw = Math.abs(range) / target;
+  if (!(raw > 0) || !Number.isFinite(raw)) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  return [1, 2, 5, 10].map((m) => m * p).find((s) => s >= raw) ?? 10 * p;
+}
+
 export function FunctionWidget({ spec, tasks }: { spec: Fn; tasks: Task[] }) {
   const { t } = useLang();
   const host = useRef<HTMLDivElement>(null);
@@ -72,8 +80,11 @@ export function FunctionWidget({ spec, tasks }: { spec: Fn; tasks: Task[] }) {
       if (dead || !host.current || !fn) return;
       const el = host.current;
       const line = css(el, "--line2", "#888"), ink = css(el, "--ink", "#222"), acc = css(el, "--blue", "#a3492a"), teal = css(el, "--teal", "#2c6b63");
+      const xStep = tickStep(spec.xmax - spec.xmin), yStep = tickStep(spec.ymax - spec.ymin);
       const b = J.JSXGraph.initBoard(id.current, { boundingbox: [spec.xmin, spec.ymax, spec.xmax, spec.ymin], axis: true, showCopyright: false, showNavigation: false, pan: { enabled: false }, zoom: { enabled: false },
-        defaultAxes: { x: { strokeColor: line, ticks: { label: { strokeColor: ink, fontSize: 11 } } }, y: { strokeColor: line, ticks: { label: { strokeColor: ink, fontSize: 11 } } } }, grid: true });
+        defaultAxes: {
+          x: { strokeColor: line, ticks: { ticksDistance: xStep, minorTicks: 0, label: { strokeColor: ink, fontSize: 11 } } },
+          y: { strokeColor: line, ticks: { ticksDistance: yStep, minorTicks: 0, label: { strokeColor: ink, fontSize: 11 } } } }, grid: true });
       const at = (x: number) => { try { return fn({ ...valsRef.current, x }); } catch { return NaN; } };
       b.create("curve", [(x: number) => x, at, spec.xmin, spec.xmax], { strokeColor: acc, strokeWidth: 3, highlight: false });
       board.current = b; void teal;
