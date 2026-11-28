@@ -2,7 +2,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { compile } from "../experiences/expr";
 import { useLang } from "./i18n";
+import { M } from "./Math";
 import type { Task, Widget } from "./api";
+
+// Backend SymPy-style expression ("a*(x - h)**2 + k") to TeX for KaTeX ("a\,(x - h)^{2} + k").
+export function toTex(expr: string): string {
+  return expr
+    .replace(/\*\*/g, "^")
+    .replace(/\^(\([^()]*\)|[A-Za-z0-9_.]+)/g, "^{$1}")
+    .replace(/\*/g, "\\,");
+}
 
 type Fn = Extract<Widget, { kind: "function" }>;
 type Board = { create(k: string, p: unknown[], a?: Record<string, unknown>): any; update(): void; removeObject?(o: unknown): void };
@@ -88,7 +97,7 @@ export function FunctionWidget({ spec, tasks }: { spec: Fn; tasks: Task[] }) {
     <div className="mb-widget mb-fn">
       <div className="mb-boardwrap"><div ref={host} id={id.current} className="mb-board" role="img" aria-label={`y = ${spec.expr}`} /></div>
       <div className="mb-side">
-        <p className="mb-eq" aria-live="polite">y = {spec.expr.replace(/\*/g, "")}</p>
+        <p className="mb-eq" aria-live="polite"><M tex={`y = ${toTex(spec.expr)}`} /></p>
         {spec.params.map((p) => (
           <label key={p.name} className="mb-slider"><span className="mb-sname">{p.name}</span>
             <input type="range" min={p.min} max={p.max} step={p.step} value={vals[p.name]} onChange={(e) => setVals({ ...vals, [p.name]: Number(e.target.value) })} />
