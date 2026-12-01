@@ -1,6 +1,19 @@
-# MathBuzz
+<div align="center">
+
+# MathBuzz 🐝
 
 **A free, local-first maths tutor that finds the gaps under your current work and teaches the missing foundations first.**
+
+[![License: MIT](https://img.shields.io/github/license/mzst-26/MathBuzz?color=blue)](LICENSE)
+[![Top language](https://img.shields.io/github/languages/top/mzst-26/MathBuzz)](https://github.com/mzst-26/MathBuzz)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![React + TypeScript](https://img.shields.io/badge/React-TypeScript-3178C6?logo=typescript&logoColor=white)](web/)
+[![Runs on Ollama](https://img.shields.io/badge/models-Ollama%2C%20local-000000?logo=ollama&logoColor=white)](https://ollama.com)
+[![Offline](https://img.shields.io/badge/works-offline-2ea44f)](#privacy)
+[![Stars](https://img.shields.io/github/stars/mzst-26/MathBuzz?style=social)](https://github.com/mzst-26/MathBuzz/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/mzst-26/MathBuzz)](https://github.com/mzst-26/MathBuzz/commits/main)
+
+</div>
 
 ![MathBuzz home: "What do you want to learn?"](docs/screenshots/home.png)
 
@@ -9,6 +22,20 @@ maths topic, or start from the built-in fundamentals course, and everything runs
 Nothing you do leaves it.
 
 Built for the Build for Good hackathon, University of Plymouth. It is a fork of [Learn Anything](#credits).
+
+## By the numbers
+
+Every number below is counted from the code, not estimated.
+
+| | Count | What it is | Where it lives |
+|---|---:|---|---|
+| 🧩 Interactive designs | **27** | Widget templates the course generator fills with content (function explorer, shape lab, dice lab, show-work and more). Some were built for other subjects in Learn Anything and are kept. On top of these: 5 hand-built lesson widgets and 15 maths animation recipes for videos. | `experiences/registry.py`, `web/src/mathbuzz/widgetRegistry.ts`, `orchestrator/recipe_fit.py` |
+| 🎓 Course assistants | **7** | A maths tutor that routes each unit, plus 6 specialists: algebra, calculus, linear algebra, statistics, trigonometry, geometry. An exam coach can be switched on over any of them. | `assistants/select.py`, `assistants/profiles/` |
+| 🛠️ Tools | **14** | SymPy, Jupyter, Graphviz, Typst, Pandoc, FFmpeg, Manim, GNU Octave, R, Anki, Tesseract, JSXGraph, Mermaid, Excalidraw | `tools/mathset.py` |
+| 🗣️ Voice models | **5** | Phonon, Pocket TTS, Kokoro, Kitten TTS, Piper, all on your computer (26 voices installed on our test Mac) | `voices/service.py`, `voices/api.py` |
+| 🧠 Local models | **8** | 6 fine-tuned Qwen3-0.6B specialists (about 400 MB each) plus `qwen3:1.7b` and `qwen3:0.6b` for hints. The model picker knows 32 optional models in total. | `ollama list`, `ai/tiers.json` |
+| 💻 Minimum RAM | **4 GB** | The smallest machine that gets a local model. Below that, MathBuzz still runs with built-in hints. 8 GB or more gets the 1.7B model. | `start` |
+| 📚 Fundamentals course | **13 units** | From arithmetic to vectors in 3D, with 56 concepts and 95 prerequisite links | `backend/learnanything/mathbuzz/` |
 
 ## Features
 
@@ -68,7 +95,18 @@ A timed, distraction-free session with a timer pill, an idle check and a summary
 Ask about the page you are on. The tutor shows a live stage line (which model, on GPU or CPU, and how long it has
 been working) before the answer streams in.
 
-![Tutor panel with its live stage line](docs/screenshots/tutor.png)
+![Tutor panel while it works: model, GPU and elapsed time](docs/screenshots/tutor-live.png)
+
+When it finishes, the answer is laid out step by step, checks itself and ends with a practice question.
+
+![Tutor panel with a finished answer](docs/screenshots/tutor.png)
+
+### Engagement: what MathBuzz knows about how you learn
+
+Each module has an Engagement page: what to do now, minutes studied this week, your streak, what to revise and what
+keeps going wrong. Everything it has inferred is shown and can be corrected or deleted.
+
+![Engagement page with study time and what to do next](docs/screenshots/engagement.png)
 
 ### Also
 
@@ -203,6 +241,62 @@ Lesson clips are Manim scenes in `tools/manim/clips.py`; re-render them with `to
 ```
 
 This runs the backend tests with pytest and the interface tests with Vitest.
+
+## What's weak, honestly
+
+MathBuzz was built in a hackathon on tiny local models. These are the problems we know about, measured where we could.
+
+### Speed
+
+- **The tutor is slow on a laptop.** For the README screenshot, a short question ("Why does x+2=0 give x=-2?") took
+  about **86 seconds** to finish on our M-series Mac, even on the GPU. The live stage line helps, but students will
+  feel the wait.
+- **Generating a module takes a long time.** Sections are written one by one; the module in the screenshots still
+  showed "6 of 34 sections" after its first session. Opening a unit writes it next, so you can start early, but a
+  full course is not instant.
+- **Small benches only.** Our latency numbers come from 6 test prompts each (`bench/visual_bench.py`,
+  `bench/tool_bench.py`); treat them as direction, not precision.
+
+### Quality
+
+- **The specialists are under-trained.** Each was fine-tuned on only 10 to 25 examples, and gives valid output on 33
+  to 100% of 2 to 5 held-out prompts ([results](docs/MATHBUZZ_TINY_MODELS.md)). That is why outlines and sections
+  still use the default model, and the specialists only handle tutor and summary roles.
+- **Tiny models still produce broken sections.** In one generated module the linear-algebra specialist failed 4
+  sections on schema checks (a missing visual kind, an unterminated string, wrong check feedback), and the pipeline
+  fell back to another model. On the visual bench, 5 of 6 steps were valid for the 0.6B specialist and 4 of 6 for
+  `qwen3:1.7b`.
+- **Videos fall back too often.** The video plan call often returns something that is not JSON on `qwen3:1.7b` and
+  `qwen3.5:4b`, so the video becomes a one-scene page plan. Only 3 lessons have pre-rendered Manim clips.
+- **The Specialists panel is noisy.** It repeats the same step several times and shows "0.0 s" as the time of every
+  step, which makes it harder to read and less informative than it should be.
+- **Small interface rough edges.** For example, a lesson step can show the "Helpful?" row twice.
+
+### Efficiency
+
+- **Heavy downloads for a "tiny" app.** The six specialists are about 2.4 GB together, and the voice models add up
+  (Kitten alone is about 950 MB on disk). The start script skips heavy tools under 8 GB of RAM, but disk use is still
+  large for a student laptop.
+- **Inherited code we do not use.** As a Learn Anything fork, MathBuzz keeps code for music, chemistry, maps and
+  other tools and widgets. They are hidden and never installed, but they make the codebase bigger and slower to
+  understand.
+- **One request at a time.** The laptop guards (one model, one request, half the CPU threads, 1024-token context)
+  keep the machine usable, but they also make answers slower.
+
+### Other
+
+- **Tests:** as of 28 Nov 2026 the backend suite had 1183 passing, 10 failing and 41 skipped. The 10 failures
+  (portable Ollama install, Obsidian export, voice engines) fail the same way in upstream Learn Anything.
+- **Desktop only**, English and Spanish only.
+
+### What would improve it most
+
+1. More teacher data for the specialists, then let them write sections, not only tutor replies.
+2. Break the course blueprint into smaller model calls, each with one worked example, so tiny models fail less.
+3. A real fallback chain from the 0.6B specialist to `qwen3:1.7b` (today `qwen3:1.7b` sits in the same tier).
+4. School-maths visual recipes: number line, fraction bar, bar model, coordinate grid, angles, charts.
+5. Stream the tutor's first sentence sooner, and cache answers to common questions.
+6. Trim the inherited non-maths code.
 
 ## Roadmap
 
