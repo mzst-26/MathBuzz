@@ -148,6 +148,14 @@ def withSampling(temperature, maxTokens, numCtx, think, sampling):
     return opts
 
 
+#copy the provider counts and the model load time into an ai_call event, missing keys are skipped
+def addCallStats(event, stats):
+    for key in ("promptCount", "evalCount", "loadMs"):
+        if key in stats:
+            event[key] = stats[key]
+    return event
+
+
 #fill the stats of a finished stream, the provider counts may be missing so the text length is the fallback
 def finishStats(stats, model, started, firstAt, count, opts):
     stats["model"] = model
@@ -310,6 +318,7 @@ class Router:
                         heat = min(temperature, smallRepairHeat)
                 opts = GenOptions(temperature=heat, maxTokens=maxTokens, numCtx=self.numCtx, schema=jsonSchema,
                                   think=think)
+                opts.stats = {}
                 try:
                     async with self.slot():
                         raw = await self.provider.chat(model, convo, opts)
@@ -326,8 +335,9 @@ class Router:
                 self.markUp()
                 value, problem = self.readReply(raw, convert, check)
                 if not problem:
-                    self.emit({"kind": "ai_call", "task": task, "model": model, "ok": True, "attempt": attempt,
-                               "ms": elapsedMs(started)})
+                    event = {"kind": "ai_call", "task": task, "model": model, "ok": True, "attempt": attempt,
+                             "ms": elapsedMs(started)}
+                    self.emit(addCallStats(event, opts.stats))
                     return value
                 lastError = problem
                 self.emit({"kind": "ai_call", "task": task, "model": model, "ok": False, "attempt": attempt,
@@ -364,6 +374,7 @@ class Router:
         for model in route:
             started = time.perf_counter()
             opts = withSampling(temperature, maxTokens, self.numCtx, think, sampling)
+            opts.stats = {}
             try:
                 async with self.slot():
                     out = await self.provider.chat(model, messages, opts)
@@ -371,7 +382,8 @@ class Router:
                 last = str(error)
                 self.emit({"kind": "ai_call", "task": task, "model": model, "ok": False, "error": last[:300]})
                 continue
-            self.emit({"kind": "ai_call", "task": task, "model": model, "ok": True, "ms": elapsedMs(started)})
+            event = {"kind": "ai_call", "task": task, "model": model, "ok": True, "ms": elapsedMs(started)}
+            self.emit(addCallStats(event, opts.stats))
             return stripThink(out)
         raise AIUnavailable(last or "model unavailable")
 
@@ -417,8 +429,9 @@ class Router:
                 await work.__aexit__(None, None, None)
         if stats is not None:
             finishStats(stats, model, started, firstAt, count, opts)
-        self.emit({"kind": "ai_call", "task": task, "model": model, "ok": True, "chars": count,
-                   "ms": elapsedMs(started)})
+        event = {"kind": "ai_call", "task": task, "model": model, "ok": True, "chars": count,
+                 "ms": elapsedMs(started)}
+        self.emit(addCallStats(event, opts.stats))
 
     #embeddings for texts, sent in batches
     async def embed(self, texts, batch=32):

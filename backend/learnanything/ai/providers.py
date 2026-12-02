@@ -86,6 +86,13 @@ def readStats(chunk, stats):
     promptCount = chunk.get("prompt_eval_count")
     if isinstance(promptCount, int):
         stats["promptCount"] = promptCount
+    #the time the model took to load into memory, a slow reload shows here
+    loadDuration = chunk.get("load_duration")
+    if isinstance(loadDuration, int):
+        stats["loadMs"] = loadDuration // 1000000
+    totalDuration = chunk.get("total_duration")
+    if isinstance(totalDuration, int):
+        stats["totalMs"] = totalDuration // 1000000
     return stats
 
 
@@ -222,6 +229,8 @@ class OllamaProvider:
         data = await self.request("POST", "/api/chat", self.payload(model, messages, opts, False))
         if not isinstance(data, dict):
             raise AIError("Ollama returned an unexpected chat reply")
+        #the token counts and the model load time go to the stats dict of the options when it has one
+        readStats(data, getattr(opts, "stats", None))
         message = data.get("message") or {}
         return message.get("content", "") or ""
 

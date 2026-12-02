@@ -145,6 +145,49 @@ class TestOpenAI(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await provider.embed("e", ["x", "y"]), [[1.0], [2.0]])
 
 
+#a fake Ollama reply that carries the token counts and the timings in nanoseconds
+def timedReply(request):
+    body = json.loads(request.content)
+    if body["stream"]:
+        last = {"message": {"content": ""}, "done": True, "prompt_eval_count": 40, "eval_count": 5,
+                "load_duration": 1500000000, "total_duration": 2000000000}
+        return httpx.Response(200, content=(json.dumps(last) + "\n").encode())
+    reply = {"message": {"content": "ok"}, "prompt_eval_count": 120, "eval_count": 7,
+             "load_duration": 2500000000, "total_duration": 3000000000}
+    return httpx.Response(200, json=reply)
+
+
+class TestCallStats(unittest.IsolatedAsyncioTestCase):
+
+    #chat fills the stats dict of the options with the prompt and output counts and the load time in milliseconds
+    @unittest.mock.patch("learnanything.ai.providers.computeOptions", return_value={})
+    async def testChatFillsStatsFromReply(self, _hw):
+        client = httpx.AsyncClient(base_url="http://ollama", transport=httpx.MockTransport(timedReply))
+        provider = OllamaProvider("http://ollama", client=client)
+        opts = GenOptions(stats={})
+        out = await provider.chat("qwen2.5:7b", [ChatMessage("user", "hi")], opts)
+        self.assertEqual(out, "ok")
+        self.assertEqual(opts.stats, {"promptCount": 120, "evalCount": 7, "loadMs": 2500, "totalMs": 3000})
+
+    #a chat without a stats dict still works, the counts are simply not kept
+    @unittest.mock.patch("learnanything.ai.providers.computeOptions", return_value={})
+    async def testChatWithoutStatsStillReturnsText(self, _hw):
+        client = httpx.AsyncClient(base_url="http://ollama", transport=httpx.MockTransport(timedReply))
+        provider = OllamaProvider("http://ollama", client=client)
+        out = await provider.chat("qwen2.5:7b", [ChatMessage("user", "hi")], GenOptions())
+        self.assertEqual(out, "ok")
+
+    #the stream reads the load time from its final chunk too
+    @unittest.mock.patch("learnanything.ai.providers.computeOptions", return_value={})
+    async def testStreamStoresLoadTimeFromFinalChunk(self, _hw):
+        client = httpx.AsyncClient(base_url="http://ollama", transport=httpx.MockTransport(timedReply))
+        provider = OllamaProvider("http://ollama", client=client)
+        opts = GenOptions(stats={})
+        await collect(provider.stream("qwen2.5:7b", [ChatMessage("user", "hi")], opts))
+        self.assertEqual(opts.stats["loadMs"], 1500)
+        self.assertEqual(opts.stats["promptCount"], 40)
+
+
 class TestGarbage(unittest.TestCase):
 
     #a model list that is not json is an AIError
