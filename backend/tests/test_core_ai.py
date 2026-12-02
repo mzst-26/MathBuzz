@@ -213,16 +213,16 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(choices["tutor"].model, "qwen2.5:14b")
         self.assertEqual(choices["tutor"].reason, "configured")
 
-    #under 24 GB the fast role reuses the tutor model, above it the smaller model is kept
-    def testFastEqualsTutorWhenLowMemory(self):
+    #under 24 GB the tutor role reuses the smaller fast model, above it each role keeps its own
+    def testTutorUsesTheFastModelWhenLowMemory(self):
         installed = [ModelInfo("qwen2.5:14b", {"completion"}, sizeBytes=9000000000, parameterSize="14.8B"),
                      ModelInfo("qwen2.5:7b", {"completion"}, sizeBytes=4700000000, parameterSize="7.6B")]
         auto = {"tutor": "auto", "fast": "auto", "vision": "auto", "embed": "auto"}
         with mock.patch("learnanything.mathbuzz.guard.lowMemory", return_value=True):
             choices = resolveRoles(auto, installed, 20000000000)
-        self.assertEqual(choices["tutor"].model, "qwen2.5:14b")
-        self.assertEqual(choices["fast"].model, "qwen2.5:14b")
-        self.assertEqual(choices["fast"].reason, "one model on a low-memory computer")
+        self.assertEqual(choices["tutor"].model, "qwen2.5:7b")
+        self.assertEqual(choices["fast"].model, "qwen2.5:7b")
+        self.assertEqual(choices["tutor"].reason, "one model on a low-memory computer")
         with mock.patch("learnanything.mathbuzz.guard.lowMemory", return_value=False):
             choices = resolveRoles(auto, installed, 20000000000)
         self.assertEqual(choices["fast"].model, "qwen2.5:7b")

@@ -217,7 +217,7 @@ To choose a different model, set `MATHBUZZ_HINT_MODEL` before you start.
 - Before each hint, MathBuzz skips the model if free memory is under 1.5 GB or the 1-minute load is above 1.5 per CPU core, and uses the built-in hint instead.
 - Ollama runs one model at a time, one request at a time, and unloads the model after 2 idle minutes.
 - Every model call uses the same 8,192-token context, so Ollama never reloads a model just because the context changed.
-- Under 24 GB of RAM, MathBuzz runs in low-memory mode: one model does every job, and the background improver, scout
+- Under 24 GB of RAM, MathBuzz runs in low-memory mode: the smaller fast model does every job, and the background improver, scout
   model calls, next-section prefetching and subject specialists are off. Set `MATHBUZZ_LOW_MEMORY=0` or `1` to force it.
 - Role models are picked to fit in memory: a model bigger than about 45% of your RAM is never chosen automatically.
 - If the Ollama app was already running, `./start` warns that its memory limits are not applied and how to fix it.

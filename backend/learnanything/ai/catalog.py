@@ -173,8 +173,8 @@ def resolveRoles(configured, installed, budget=None):
         choices["fast"] = RoleChoice("fast", choices["tutor"].model, "using the tutor model")
     if choices["tutor"].model is None and choices["fast"].model:
         choices["tutor"] = RoleChoice("tutor", choices["fast"].model, "using the fast model")
-    #below 24 GB one model does both jobs, two resident models would not fit
+    #below 24 GB the smaller fast model does both jobs, two resident models would not fit
     from ..mathbuzz.guard import lowMemory
-    if lowMemory() and "tutor" in autoRoles and "fast" in autoRoles and choices["tutor"].model:
-        choices["fast"] = RoleChoice("fast", choices["tutor"].model, "one model on a low-memory computer")
+    if lowMemory() and "tutor" in autoRoles and "fast" in autoRoles and choices["fast"].model:
+        choices["tutor"] = RoleChoice("tutor", choices["fast"].model, "one model on a low-memory computer")
     return choices
