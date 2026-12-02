@@ -66,6 +66,10 @@ class OptionsTests(unittest.TestCase):
         with mock.patch.object(hardware, "detect", return_value={"gpu": "cuda", "cpuCores": 1}):
             self.assertEqual(guard.modelOptions()["num_thread"], 1)
 
+    def test_num_ctx_is_the_shared_context(self):
+        with mock.patch.object(hardware, "detect", return_value={"gpu": "none", "cpuCores": 4}):
+            self.assertEqual(guard.modelOptions()["num_ctx"], guard.sharedCtx())
+
 
 #the tutor and every other Ollama call carry the GPU offload options when a GPU is found
 def test_provider_options_offload_to_gpu():

@@ -17,8 +17,8 @@ ollama_url = "http://127.0.0.1:11434"
 openai_base_url = "http://127.0.0.1:1234/v1"
 openai_api_key = ""
 
-# Context window requested per call. Larger windows use more memory (KV cache).
-num_ctx = 16384
+# Every call uses this one context size so the model is never reloaded. Long uploads may need more (uses more memory).
+num_ctx = 4096
 # Reasoning models: keep "thinking" off for grading/extraction (faster, more reliable JSON).
 think_for_structured = false
 # Module building writes the course structure first, then one section at a time; 2 writes two at once (big machines).

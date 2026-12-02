@@ -22,11 +22,27 @@ def canRunModel():
     return True, "ok"
 
 
+#the one context size every Ollama call uses (from config), cached so modelOptions stays cheap
+sharedCtxValue = None
+
+
+#read num_ctx from the settings once; 4096 if the settings cannot be loaded
+def sharedCtx():
+    global sharedCtxValue
+    if sharedCtxValue is None:
+        try:
+            from ..config import loadSettings
+            sharedCtxValue = loadSettings().numCtx
+        except Exception:
+            sharedCtxValue = 4096
+    return sharedCtxValue
+
+
 #Ollama options that keep the model light. With a GPU: every layer on it and one CPU core spared for the OS;
-#without: half the cores. 999 means "all layers" (Ollama clamps it to the model's layer count)
+#without: half the cores. 999 means "all layers" (Ollama clamps it to the layer count of the model)
 def modelOptions():
     from . import hardware
     hw = hardware.detect()
     if hw["gpu"] != "none":
-        return {"num_gpu": 999, "num_thread": max(1, hw["cpuCores"] - 1), "num_ctx": 1024}
-    return {"num_thread": max(1, (os.cpu_count() or 1) // 2), "num_ctx": 1024}
+        return {"num_gpu": 999, "num_thread": max(1, hw["cpuCores"] - 1), "num_ctx": sharedCtx()}
+    return {"num_thread": max(1, (os.cpu_count() or 1) // 2), "num_ctx": sharedCtx()}
