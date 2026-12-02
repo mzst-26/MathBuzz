@@ -11,21 +11,21 @@ from test_audit4_refine import patchOf
 from test_audit4_refine import revisionRows
 from test_refine import firstTarget
 
-from learnanything.ai.fake import refine as fakeRefine
-from learnanything.ai.refine_schema import PatchChecker
-from learnanything.ai.refine_schema import StepView
-from learnanything.ai.refine_schema import maxSteps
-from learnanything.ai.refine_schema import refineJudgeSchema
-from learnanything.ai.refine_view import diffView
-from learnanything.ai.refine_view import sectionView
-from learnanything.core.schema import validate
-from learnanything.refine.judge import decide
-from learnanything.refine.revisions import prune
-from learnanything.refine.revisions import record
-from learnanything.refine.settings import hardCap
-from learnanything.refine.settings import keepRejected
-from learnanything.refine.settings import softCap
-from learnanything.refine.targets import Target
+from mathbuzz.ai.fake import refine as fakeRefine
+from mathbuzz.ai.refine_schema import PatchChecker
+from mathbuzz.ai.refine_schema import StepView
+from mathbuzz.ai.refine_schema import maxSteps
+from mathbuzz.ai.refine_schema import refineJudgeSchema
+from mathbuzz.ai.refine_view import diffView
+from mathbuzz.ai.refine_view import sectionView
+from mathbuzz.core.schema import validate
+from mathbuzz.refine.judge import decide
+from mathbuzz.refine.revisions import prune
+from mathbuzz.refine.revisions import record
+from mathbuzz.refine.settings import hardCap
+from mathbuzz.refine.settings import keepRejected
+from mathbuzz.refine.settings import softCap
+from mathbuzz.refine.targets import Target
 
 
 #the first step of a section with a check, its number, the step and the answer of the check

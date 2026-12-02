@@ -1,7 +1,7 @@
 #tests for the json schema validator in core/schema.py
 import unittest
 
-from learnanything.core import schema
+from mathbuzz.core import schema
 
 #a schema that uses every form the guide describes
 noteSchema = {

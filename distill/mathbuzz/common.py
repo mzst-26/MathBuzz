@@ -4,7 +4,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root / "backend"))
-from learnanything.mathbuzz.hint import systemPrompt, leaks  # same prompt and leak check as production
+from mathbuzz.mathbuzz.hint import systemPrompt, leaks  # same prompt and leak check as production
 
 skillIds = ["functions", "straight-lines", "linear-equations", "quadratics"]
 #simple keyword list per skill for the "mentions the concept" metric
@@ -17,7 +17,7 @@ concepts = {
 
 
 def loadQuestions():
-    data = json.load(open(root / "backend/learnanything/mathbuzz/skills.json"))["skills"]
+    data = json.load(open(root / "backend/mathbuzz/mathbuzz/skills.json"))["skills"]
     return [q for s in data if s["id"] in skillIds for q in s["questions"]]
 
 

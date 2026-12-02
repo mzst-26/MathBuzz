@@ -14,12 +14,12 @@ from testing import makeClient
 from testing import makeSettings
 from testing import tempFolder
 
-from learnanything import app as appModule
-from learnanything.ai.fake import FakeProvider
-from learnanything.ai.fake.research import researchCheck
-from learnanything.core.text import loadJson
-from learnanything.modules import outline as outlineModule
-from learnanything.modules.service import ModuleService
+from mathbuzz import app as appModule
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.ai.fake.research import researchCheck
+from mathbuzz.core.text import loadJson
+from mathbuzz.modules import outline as outlineModule
+from mathbuzz.modules.service import ModuleService
 
 modelWords = ("qwen", "gemma", "llama", "fake-", "ollama", "phi", "mistral", ":8b", ":3b")
 
@@ -34,7 +34,7 @@ def profileOf(client, mid):
 class PlannerCase(AppTestCase):
 
     def startPlanner(self, provider=None):
-        areas = appModule.apiAreas + ("learnanything.api.preferences",)
+        areas = appModule.apiAreas + ("mathbuzz.api.preferences",)
         patcher = mock.patch.object(appModule, "apiAreas", areas)
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -188,7 +188,7 @@ class TestPlannedBuild(PlannerCase, unittest.TestCase):
         self.assertTrue(len(m["units"]) >= 3)
 
     def testAMissingResearchAreaNeverBlocksTheBuild(self):
-        with mock.patch.dict("sys.modules", {"learnanything.research": None}):
+        with mock.patch.dict("sys.modules", {"mathbuzz.research": None}):
             mid = createModule(self.client, text="Teach me the obscure rules of probability", files=[])
             m = waitReady(self.client, mid)
         self.assertEqual(len(m["units"]), 5)
@@ -197,7 +197,7 @@ class TestPlannedBuild(PlannerCase, unittest.TestCase):
         async def broken(*args, **kwargs):
             raise RuntimeError("no network")
 
-        with mock.patch("learnanything.research.gather", broken):
+        with mock.patch("mathbuzz.research.gather", broken):
             mid = createModule(self.client, files=[])
             m = waitReady(self.client, mid)
         self.assertEqual(len(m["units"]), 5)

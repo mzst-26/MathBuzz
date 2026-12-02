@@ -8,9 +8,9 @@ from unittest import mock
 from testing import AppTestCase
 from testing import tempFolder
 
-from learnanything.orchestrator.sandbox import Sandbox
-from learnanything.orchestrator.sandbox import macosProfile
-from learnanything.orchestrator.sandbox import sharedError
+from mathbuzz.orchestrator.sandbox import Sandbox
+from mathbuzz.orchestrator.sandbox import macosProfile
+from mathbuzz.orchestrator.sandbox import sharedError
 
 addTests = [("adds", "assert add(2, 3) == 5"), ("neg", "assert add(-1, -1) == -2")]
 
@@ -26,7 +26,7 @@ def makeVictim(test):
 #a sandbox whose self tests passed
 def readySandbox(test):
     folder = tempFolder(test)
-    sandbox = Sandbox(folder / "data", folder / "data" / "learn-anything.db")
+    sandbox = Sandbox(folder / "data", folder / "data" / "mathbuzz.db")
     test.assertTrue(asyncio.run(sandbox.ready()), sandbox.status())
     return sandbox
 
@@ -207,9 +207,9 @@ class TestBuildTimeChecks(unittest.TestCase):
 
     #audit gen_exec.py, a prompt injected solution must not run when there is no OS sandbox
     def testModelCodeNeverRunsWithoutASandbox(self):
-        from learnanything.ai.module_drafts import sectionDraftSchema
-        from learnanything.core.schema import validate
-        from learnanything.modules.code import checkCode
+        from mathbuzz.ai.module_drafts import sectionDraftSchema
+        from mathbuzz.core.schema import validate
+        from mathbuzz.modules.code import checkCode
         victim = makeVictim(self)
         payload = (f"open({str(victim / 'pwned_at_build_time.txt')!r}, 'w').write('ran')\n"
                    "def add(a, b):\n    return a + b\n")

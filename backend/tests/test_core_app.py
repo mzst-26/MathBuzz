@@ -17,11 +17,11 @@ from testing import makeSettings
 from testing import tempFolder
 from testing import token
 
-from learnanything import app as appModule
-from learnanything.api.http import httpError
-from learnanything.api.http import readJson
-from learnanything.api.http import readQuery
-from learnanything.config import loadSettings
+from mathbuzz import app as appModule
+from mathbuzz.api.http import httpError
+from mathbuzz.api.http import readJson
+from mathbuzz.api.http import readQuery
+from mathbuzz.config import loadSettings
 
 noteSchema = {
     "type": "object",
@@ -118,8 +118,8 @@ class TestAreas(unittest.TestCase):
                   Route("/api/notes/{noteId}", missingNote, methods=["GET"]),
                   Route("/api/notes/{noteId}/busy", raisingNote, methods=["POST"]),
                   Route("/api/notes/{noteId}/broken", brokenNote, methods=["POST"])]
-        converted = fakeArea("learnanything.api.testnotes", routes=routes)
-        areas = ("learnanything.api.testnotes",) + appModule.apiAreas
+        converted = fakeArea("mathbuzz.api.testnotes", routes=routes)
+        areas = ("mathbuzz.api.testnotes",) + appModule.apiAreas
         modules = {converted.__name__: converted}
         with mock.patch.dict(sys.modules, modules), mock.patch.object(appModule, "apiAreas", areas):
             client = makeClient(makeSettings(tempFolder(self)))

@@ -6,11 +6,11 @@ import unittest
 
 from testing import tempFolder
 
-from learnanything.assistants import load
-from learnanything.assistants import quality
-from learnanything.assistants.spec import roleNames
-from learnanything.assistants.spec import sectionKinds
-from learnanything.assistants.toolref import knownTools
+from mathbuzz.assistants import load
+from mathbuzz.assistants import quality
+from mathbuzz.assistants.spec import roleNames
+from mathbuzz.assistants.spec import sectionKinds
+from mathbuzz.assistants.toolref import knownTools
 
 expectedIds = ["general", "maths", "programming", "sciences", "physics", "chemistry", "biology", "languages",
                "humanities", "writing", "music", "art", "business", "exam"]
@@ -108,7 +108,7 @@ class TestBadProfiles(unittest.TestCase):
     def testBrokenFileSkipped(self):
         with open(self.folder / "broken.json", "w", encoding="utf-8") as f:
             f.write("{not json")
-        with self.assertLogs("learnanything.assistants", level="WARNING"):
+        with self.assertLogs("mathbuzz.assistants", level="WARNING"):
             profiles = load.loadProfiles(str(self.folder), refresh=True)
         self.assertEqual(list(profiles.keys()), ["general"])
 
@@ -124,7 +124,7 @@ class TestBadProfiles(unittest.TestCase):
         text = " ".join(problems["bad"])
         self.assertIn("notATemplate", text)
         self.assertIn("more than 25 words", text)
-        with self.assertLogs("learnanything.assistants", level="WARNING"):
+        with self.assertLogs("mathbuzz.assistants", level="WARNING"):
             profiles = load.loadProfiles(str(self.folder), refresh=True)
         self.assertNotIn("bad", profiles)
 
@@ -134,7 +134,7 @@ class TestBadProfiles(unittest.TestCase):
         child["id"] = "child"
         child["extends"] = "nothere"
         self.write("child", child)
-        with self.assertLogs("learnanything.assistants", level="WARNING"):
+        with self.assertLogs("mathbuzz.assistants", level="WARNING"):
             profiles = load.loadProfiles(str(self.folder), refresh=True)
         self.assertNotIn("child", profiles)
 

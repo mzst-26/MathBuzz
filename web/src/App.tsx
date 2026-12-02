@@ -1,4 +1,4 @@
-// Learn Anything: the teaching-environment creator. Routes (docs/MODULE_SYSTEM.md §1):
+// MathBuzz: the teaching-environment creator. Routes (docs/MODULE_SYSTEM.md §1):
 // /  (home)  ·  /m/:id  ·  /m/:id/u/:unitId  ·  /m/:id/map  ·  /m/:id/learning  ·  /m/:id/g/:goalId  ·  /m/:id/materials  ·  /m/:id/tools  ·  /m/:id/engagement  ·  /import  (old /s/:id → /m/:id)
 import { useEffect, useRef } from "react";
 import { MapRoute } from "./module/ConceptMap";

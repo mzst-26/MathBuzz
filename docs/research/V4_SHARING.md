@@ -21,24 +21,24 @@ document chunks and embeddings, goal due dates and status, plus the v4 knowledge
 
 | Option | Strengths | Weaknesses for this app | Verdict |
 |---|---|---|---|
-| Custom zip package with manifest (`.lacourse`) | One file; works over USB, email, AirDrop, chat apps, LocalSend; we control the schema, so visual specs, concept map and exercises round-trip exactly; hashes and versions are ours; no extra dependency (zipfile) | We must write the validator and the safety limits ourselves (zip slip, zip bomb) | Chosen, primary |
+| Custom zip package with manifest (`.mbcourse`) | One file; works over USB, email, AirDrop, chat apps, LocalSend; we control the schema, so visual specs, concept map and exercises round-trip exactly; hashes and versions are ours; no extra dependency (zipfile) | We must write the validator and the safety limits ourselves (zip slip, zip bomb) | Chosen, primary |
 | SCORM 1.2 / 2004 | Many LMSs import it | Built for tracking a learner inside an LMS (the opposite of our exclusion rule); content is HTML pages plus a JS API; no place for visual specs, concept map or exercise tests; heavy manifest (`imsmanifest.xml`, sequencing); the recipient would need an LMS | Rejected |
 | IMS Common Cartridge 1.3 | Standard for moving content between LMSs, includes quizzes (QTI) | Same mismatch: content is web pages and LMS resources, no machine-readable page model; QTI covers only some of our question kinds; a lossy export would break "the recipient sees the course as intended" | Rejected as the format; an exporter to it is a possible later add-on |
 | EPUB 3 | Open, readable on any device, a zip too | Reading only: loses interactive visuals, exercises with tests, concept map, structure the app needs; import back would have to guess | Rejected as the format; a read-only EPUB export could come later |
 | Plain JSON file | Simplest | Cannot carry images and artifact files; no per-file integrity; large single blob | Rejected (our zip holds JSON plus assets) |
 | Git repository or sync tool (Syncthing) | Versioned, incremental | Needs software and setup on both machines; shares whole folders, so the exclusion rule is hard to enforce | Rejected |
-| Direct LAN: LocalSend | Open source, serverless, encrypted (HTTPS with self-signed certificate, fingerprint), multicast discovery, apps for every OS | Needs the other person to install it; re-implementing discovery and TLS here is a lot of surface | Recommended as a transport for the `.lacourse` file; not re-implemented |
+| Direct LAN: LocalSend | Open source, serverless, encrypted (HTTPS with self-signed certificate, fingerprint), multicast discovery, apps for every OS | Needs the other person to install it; re-implementing discovery and TLS here is a lot of surface | Recommended as a transport for the `.mbcourse` file; not re-implemented |
 | Direct LAN: temporary link served by the app | Nothing to install on the receiver (any browser downloads the file); easy to explain; QR code to open on a phone | Plain HTTP on the local network (no TLS), so the token and the package could be seen by someone on the same network; must be strictly limited | Included as an optional feature, off by default, with the limits in section 4 |
 | AirDrop, USB stick, email, Bluetooth, shared folder | Zero work for us | Not under our control, but they carry the file as it is | Supported by being a plain file |
 
 Decision: the portable file package is the primary and complete solution. The LAN link is a convenience on top of
 the same package, and LocalSend (or anything else) can move that file with no support code from us.
 
-## 3. Package format `.lacourse` (package version 1, schema version 1)
+## 3. Package format `.mbcourse` (package version 1, schema version 1)
 
 A zip with exactly these entries and no folders other than `assets/`:
 
-- `manifest.json`: `format: "learn-anything.course"`, `packageVersion`, `schemaVersion`, `courseId` (uuid, stable per
+- `manifest.json`: `format: "mathbuzz.course"`, `packageVersion`, `schemaVersion`, `courseId` (uuid, stable per
   course), `title`, `createdAt`, `createdWith` (app name and version), `counts`, `warnings`, and `files`: one record
   per other entry `{path, sha256, size, kind}` (`kind` is `course` or `asset`), `fingerprint` (sha256 over the sorted
   file records, shown to the person to compare out of band).

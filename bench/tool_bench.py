@@ -10,17 +10,17 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(root / "backend"))
 
-from learnanything.ai.errors import AIUnavailable
-from learnanything.ai.errors import StructuredOutputError
-from learnanything.ai.providers import ChatMessage
-from learnanything.ai.providers import OllamaProvider
-from learnanything.ai.router import Router
-from learnanything.core.schema import errorText
-from learnanything.core.schema import validate
-from learnanything.tools.manim import run as manimRun
-from learnanything.tools.router import ToolRouter
+from mathbuzz.ai.errors import AIUnavailable
+from mathbuzz.ai.errors import StructuredOutputError
+from mathbuzz.ai.providers import ChatMessage
+from mathbuzz.ai.providers import OllamaProvider
+from mathbuzz.ai.router import Router
+from mathbuzz.core.schema import errorText
+from mathbuzz.core.schema import validate
+from mathbuzz.tools.manim import run as manimRun
+from mathbuzz.tools.router import ToolRouter
 
-folder = root / "backend" / "learnanything" / "tools" / "manim" / "templates"
+folder = root / "backend" / "mathbuzz" / "tools" / "manim" / "templates"
 requests = [
     ("Show how y = 2x + 1 is the line y = x stretched by 2 and moved up 1.", ["functionTransform", "derivativeTangent",
                                                                              "riemannSum"]),

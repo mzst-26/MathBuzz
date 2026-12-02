@@ -1,5 +1,5 @@
 // @ts-nocheck
-/* Ported from the Study Hub (tools/forge/recipes.mjs) into Learn Anything's kit. Environment-neutral: no node:
+/* Ported from the Study Hub (tools/forge/recipes.mjs) into MathBuzz's kit. Environment-neutral: no node:
    imports. Changes from the original: imports (diagram kit, art name lookup from ./art.js, speech from ./speak.js);
    fillRecipe accepts o.findArt to override the picture lookup. The recipes themselves are verbatim. */
 /* Scene recipes (docs/VIDEO_SWARM.md "v3: recipes"). A recipe is a designed, tested scene: the layout, the pictures'

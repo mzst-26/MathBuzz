@@ -2,9 +2,9 @@
 import subprocess
 import unittest
 
-from learnanything.install.precheck import megabits
-from learnanything.install.precheck import parseBattery
-from learnanything.install.precheck import readBattery
+from mathbuzz.install.precheck import megabits
+from mathbuzz.install.precheck import parseBattery
+from mathbuzz.install.precheck import readBattery
 
 
 #a pretend pmset that answers with fixed text

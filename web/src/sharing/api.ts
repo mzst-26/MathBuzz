@@ -1,4 +1,4 @@
-// The typed client for backend/learnanything/api/sharing.py (course packages and the optional local network link).
+// The typed client for backend/mathbuzz/api/sharing.py (course packages and the optional local network link).
 import { ApiError, apiToken, req } from "../lib/api";
 
 export interface PreviewUnit { title: string; sections: number }
@@ -35,7 +35,7 @@ const enc = encodeURIComponent;
 export function filenameOf(header: string | null): string {
   const found = /filename="?([^";]+)"?/i.exec(header ?? "");
   const name = found ? found[1].replace(/[^A-Za-z0-9._-]/g, "-") : "";
-  return name.endsWith(".lacourse") ? name : "course.lacourse";
+  return name.endsWith(".mbcourse") ? name : "course.mbcourse";
 }
 
 export const sharingApi: SharingApi = {

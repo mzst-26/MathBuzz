@@ -1,6 +1,6 @@
-# Defect sweep: Learn Anything demo app (21 Nov 2026)
+# Defect sweep: MathBuzz demo app (21 Nov 2026)
 
-Scope: the demo app run from a copy (`/tmp/sweep/learn-anything`, port 8789, `./start --demo`), the Vite preview pages and mock routes (port 5179), and a repro page in the copy. Screenshots are in `docs/research/shots/`. Nothing in the repo was edited; the only additions are this file, `STYLE_BASELINE.md`, `tools/stylecheck.py`, `tools/test_stylecheck.py` and the shots folder.
+Scope: the demo app run from a copy (`/tmp/sweep/mathbuzz`, port 8789, `./start --demo`), the Vite preview pages and mock routes (port 5179), and a repro page in the copy. Screenshots are in `docs/research/shots/`. Nothing in the repo was edited; the only additions are this file, `STYLE_BASELINE.md`, `tools/stylecheck.py`, `tools/test_stylecheck.py` and the shots folder.
 
 Method: each page at 1280 and 400 px. A DOM pass measured every SVG `text`, every absolutely placed `.vlab` label, and every SVG node shape (`rect`, `circle`, `ellipse`, `polygon`) inside `.vis`, `.vfig`, `.vscene`, `.kmap` and bare SVGs. It reported text-text overlap, labels touching (gap under 4 px), labels crossing node shapes, labels sitting on connector lines (sampled path points), text outside its figure, overflowing and clipped elements, code line widths measured with a Range, broken images, page overflow and console errors. Scenes were stepped frame by frame with their Next button. Visual checks were done on the screenshots.
 
@@ -48,7 +48,7 @@ Pages with no defect measured: home, dashboard, concept map, learning and materi
 ### DEF-03 Code shown as one long line when newlines are escaped (high, user report)
 - Repro: MATLAB snippet whose newlines are the two characters backslash and n (not line breaks). Rendered by `CodeLines` (`web/src/unit/code.tsx`), which splits on real line breaks through `web/src/lib/highlight.ts:63`.
 - Measured at 400 px: one `.cl` line of 89 characters, 819 px wide in a 382 px panel, cut at the panel edge. At 1280 px the scroll width equals the panel width (1262 px), so no overflow. The same snippet with real newlines renders as six lines and does not overflow.
-- Root cause (backend): `backend/learnanything/orchestrator/module_verify.py` lines 465-477 count lines with `len(code.splitlines())` and store `code[:6000]` as given. Escaped newlines therefore stay on one line, and the stage line mapping sees one line.
+- Root cause (backend): `backend/mathbuzz/orchestrator/module_verify.py` lines 465-477 count lines with `len(code.splitlines())` and store `code[:6000]` as given. Escaped newlines therefore stay on one line, and the stage line mapping sees one line.
 - Screenshots: `docs/research/shots/repro-matlab-escaped-newlines-400.png`, `repro-matlab-escaped-newlines-1280.png`; comparison `repro-matlab-real-newlines-400.png`.
 
 ### DEF-04 Exercise editor clips long code lines (high)
@@ -119,7 +119,7 @@ Pages with no defect measured: home, dashboard, concept map, learning and materi
 
 ### DEF-16 Demo content repeats (demo only)
 - The five demo units share the same figures (identical figure titles, checked by hash). "The whole mechanism in one picture" appears twice in one unit.
-- Source: `backend/learnanything/ai/fake_module.py` (demo generator). So per-unit coverage in the demo is one content set, not five.
+- Source: `backend/mathbuzz/ai/fake_module.py` (demo generator). So per-unit coverage in the demo is one content set, not five.
 
 ### DEF-17 Mock UI: videos endpoint not mocked (dev only)
 - `?mock=1` pages call `/api/units/{id}/videos`, which `web/src/module/mock.ts` does not cover, so the Vite proxy returns 502 (no backend on 8765).
@@ -139,10 +139,10 @@ Frontend (`web/src`), searched for TODO, FIXME, XXX, "not implemented", "not sup
 - `web/src/kit/SceneView.tsx:255`: placeholder while the picture library loads. By design.
 - `web/src/kit/diagram.js` and `web/src/kit/art.js`: neutral placeholder for refused formulas and missing pictures. By design.
 
-Backend (`backend/learnanything`):
-- `backend/learnanything/voices/base.py:70-89`: six abstract methods that raise NotImplementedError. Base class, by design.
-- `backend/learnanything/ai/fake_module.py:293, 310` and `backend/learnanything/ai/fake_refine.py:128`: TODO starters in the demo content. Demo only.
-- `backend/learnanything/orchestrator/exercises.py:104`: "still the starter code" reply. By design.
+Backend (`backend/mathbuzz`):
+- `backend/mathbuzz/voices/base.py:70-89`: six abstract methods that raise NotImplementedError. Base class, by design.
+- `backend/mathbuzz/ai/fake_module.py:293, 310` and `backend/mathbuzz/ai/fake_refine.py:128`: TODO starters in the demo content. Demo only.
+- `backend/mathbuzz/orchestrator/exercises.py:104`: "still the starter code" reply. By design.
 - The word "stub" in `orchestrator/modules.py:615, 745` is a feature name (stub attempt rule), not unfinished work.
 
 ## Limits of this sweep
@@ -150,6 +150,6 @@ Backend (`backend/learnanything`):
 - Labels sitting on a line are detected by sampling path points every 3 px, so very short lines can be missed.
 - Scene frames are stepped with the Next button. Autoplaying scenes may show other frames; the Play control was not used.
 - The demo units all share one content set, so the demo results describe one set of figures.
-- The repro page exists only in the sweep copy (`/tmp/sweep/learn-anything/web/src/unit/repro-main.tsx`). Its visuals are hand-written to match the reported cases.
+- The repro page exists only in the sweep copy (`/tmp/sweep/mathbuzz/web/src/unit/repro-main.tsx`). Its visuals are hand-written to match the reported cases.
 - Kit gallery and mock results are for dev pages (`kit-gallery.html`, `?mock=1`), which are not the production UI. The gallery recipes are the same ones that scenes use.
 - Measurements are from one headless Chromium run per page and width.

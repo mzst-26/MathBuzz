@@ -1,5 +1,5 @@
 // @ts-nocheck
-/* Ported from the Study Hub (site/assets/js/video/diagram.js) into Learn Anything's kit. Same layout code, now a
+/* Ported from the Study Hub (site/assets/js/video/diagram.js) into MathBuzz's kit. Same layout code, now a
    browser ES module (no UMD, no require): pure functions, no DOM, no network, no eval / new Function.
    Changes from the original: ES module wrapper; icons imported from ./icons.js; lines marked "LA:" (label spacing
    fixes from docs/research/DEFECTS.md). Everything else is verbatim so the two projects lay scenes out alike. */

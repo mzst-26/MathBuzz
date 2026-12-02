@@ -7,17 +7,17 @@ from starlette.testclient import TestClient
 from testing import AppTestCase
 from testing import tempFolder
 
-from learnanything.core.coord import sectionHash
-from learnanything.db import Database
-from learnanything.db import newId
-from learnanything.db import now
-from learnanything.knowledge import addSource
-from learnanything.knowledge import contextFor
-from learnanything.knowledge import findIssues
-from learnanything.knowledge import modelIssues
-from learnanything.knowledge import syncModule
-from learnanything.knowledge.context import sizeOf
-from learnanything.ai.errors import AIUnavailable
+from mathbuzz.core.coord import sectionHash
+from mathbuzz.db import Database
+from mathbuzz.db import newId
+from mathbuzz.db import now
+from mathbuzz.knowledge import addSource
+from mathbuzz.knowledge import contextFor
+from mathbuzz.knowledge import findIssues
+from mathbuzz.knowledge import modelIssues
+from mathbuzz.knowledge import syncModule
+from mathbuzz.knowledge.context import sizeOf
+from mathbuzz.ai.errors import AIUnavailable
 
 
 #a ready teaching section with one step and an optional list of defined terms

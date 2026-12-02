@@ -2,12 +2,12 @@
 import json
 import unittest
 
-from learnanything.ai.module_checks import checkSection
-from learnanything.ai.module_drafts import sectionDraftSchema
-from learnanything.ai.module_drafts import sectionSchemaFor
-from learnanything.core.schema import compact
-from learnanything.core.schema import schemaGuide
-from learnanything.core.schema import validate
+from mathbuzz.ai.module_checks import checkSection
+from mathbuzz.ai.module_drafts import sectionDraftSchema
+from mathbuzz.ai.module_drafts import sectionSchemaFor
+from mathbuzz.core.schema import compact
+from mathbuzz.core.schema import schemaGuide
+from mathbuzz.core.schema import validate
 
 
 #a teaching section with two steps and one mcq check

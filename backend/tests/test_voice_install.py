@@ -12,12 +12,12 @@ from voicefakes import FakeHub
 from voicefakes import FakePackages
 from voicefakes import addPhononRepos
 
-from learnanything import voice_install
-from learnanything.voices import hub
-from learnanything.voices import install
-from learnanything.voices import standalone
-from learnanything.voices.phonon import PhononEngine
-from learnanything.voices.process import runtimePython
+from mathbuzz import voice_install
+from mathbuzz.voices import hub
+from mathbuzz.voices import install
+from mathbuzz.voices import standalone
+from mathbuzz.voices.phonon import PhononEngine
+from mathbuzz.voices.process import runtimePython
 
 
 #a test with the fake hub and fake package installs in place

@@ -1,4 +1,4 @@
-/* The scene kit: the Study Hub's "design templates" (diagram kit + scene recipes) for Learn Anything.
+/* The scene kit: the Study Hub's "design templates" (diagram kit + scene recipes) for MathBuzz.
    Ported from the Study Hub (site/assets/js/video/diagram.js, icons.js, player.js; tools/forge/recipes.mjs,
    speak.mjs, assets.mjs). Runs entirely in the browser: nothing is loaded from the Study Hub folder.
    - diagram.js: 15 kinds of animated diagrams laid out by code (compile / svg / frame), pure, no eval.

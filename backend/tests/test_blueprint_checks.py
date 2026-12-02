@@ -1,11 +1,11 @@
 #the blueprint check, goals, dates and weights nobody stated are removed and split concepts are merged back
 import unittest
 
-from learnanything.ai.blueprint_checks import checkBlueprint
-from learnanything.ai.blueprint_checks import dateStated
-from learnanything.ai.blueprint_checks import isFillerMisconception
-from learnanything.ai.module_drafts import moduleBlueprintSchema
-from learnanything.core.schema import validate
+from mathbuzz.ai.blueprint_checks import checkBlueprint
+from mathbuzz.ai.blueprint_checks import dateStated
+from mathbuzz.ai.blueprint_checks import isFillerMisconception
+from mathbuzz.ai.module_drafts import moduleBlueprintSchema
+from mathbuzz.core.schema import validate
 
 #three goals with dates and weights a real run of qwen2.5 14b invented
 invented = [{"title": "Reinforcement Learning Project", "kind": "project", "due": "2027-02-15", "weight": 50},

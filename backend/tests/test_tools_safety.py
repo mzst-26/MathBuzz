@@ -1,9 +1,9 @@
 #tests for the shared safety checks of template params
 import unittest
 
-from learnanything.tools.safety import dotQuote
-from learnanything.tools.safety import latexProblems
-from learnanything.tools.safety import uniqueIds
+from mathbuzz.tools.safety import dotQuote
+from mathbuzz.tools.safety import latexProblems
+from mathbuzz.tools.safety import uniqueIds
 
 
 class TestLatex(unittest.TestCase):

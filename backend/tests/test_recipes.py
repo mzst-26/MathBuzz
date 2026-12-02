@@ -5,19 +5,19 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from learnanything.ai.providers import GenOptions
-from learnanything.ai.router import Router
-from learnanything.orchestrator import recipes as R
-from learnanything.modules.visuals import cleanScene
-from learnanything.modules.visuals import sceneIssues
-from learnanything.orchestrator.scenes import makeScene
-from learnanything.orchestrator.speak import speakIssues
-from learnanything.orchestrator.speak import speakable
-from learnanything.orchestrator.recipe_validate import tidyExpr
+from mathbuzz.ai.providers import GenOptions
+from mathbuzz.ai.router import Router
+from mathbuzz.orchestrator import recipes as R
+from mathbuzz.modules.visuals import cleanScene
+from mathbuzz.modules.visuals import sceneIssues
+from mathbuzz.orchestrator.scenes import makeScene
+from mathbuzz.orchestrator.speak import speakIssues
+from mathbuzz.orchestrator.speak import speakable
+from mathbuzz.orchestrator.recipe_validate import tidyExpr
 
 root = Path(__file__).resolve().parents[2]
 cases = json.loads((root / "web" / "src" / "kit" / "speak-cases.json").read_text("utf-8"))["cases"]
-bank = json.loads((root / "backend" / "learnanything" / "data" / "recipe_examples.json").read_text("utf-8"))
+bank = json.loads((root / "backend" / "mathbuzz" / "data" / "recipe_examples.json").read_text("utf-8"))
 
 
 #a known good fill of a recipe, a copy of the first example

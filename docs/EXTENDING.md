@@ -1,11 +1,11 @@
-# Extending Learn Anything
+# Extending MathBuzz
 
 The code is organised so that each kind of extension touches one place. Run `./start --test` after
 any change. The tests use the deterministic fake model (`ai/fake.py`), so they need no runtime.
 
 ## Add a model provider
 
-Implement the `LLMProvider` protocol in `backend/learnanything/ai/providers.py`. It has these
+Implement the `LLMProvider` protocol in `backend/mathbuzz/ai/providers.py`. It has these
 methods:
 
 - `list_models`
@@ -112,7 +112,7 @@ Shipped: mermaid, abcjs, mol3d (3Dmol.js), leaflet (Natural Earth), jsxgraph, ex
 `web/tools-gallery.html`, serves it with the app CSP and saves 1280/400 px screenshots to /tmp/la-tool-shots).
 
 ## Wiring a tool into the tutor, the writer and the improver (v3)
-- A new tool only needs its folder under `backend/learnanything/tools/<id>/`; `assistants/toolref.py` reads every
+- A new tool only needs its folder under `backend/mathbuzz/tools/<id>/`; `assistants/toolref.py` reads every
   `tool.json`, so assistant profiles (`assistants/profiles/*.json`, field `tools`: `{tool, actions, templates, roles}`)
   may name it at once. `roles` empty means every role; export tools use `["creator"]`.
 - The tutor buttons (`web/src/tutor/ToolActions.tsx`) send a request and an `output` hint to `/api/tools/suggest`

@@ -3,7 +3,7 @@
    Pictures: Microsoft Fluent Emoji (MIT, assets/LICENSE-fluent-emoji.txt), node trees in assets/art-flat.json and
    assets/art-3d.json. Those files are large (5 MB together), so they are imported lazily, only when a scene with a
    picture is shown; looking a name up needs only assets/art-names.json (25 kB).
-   Formulas: the Study Hub typeset TeX with MathJax in Node. Learn Anything renders TeX with KaTeX in the browser
+   Formulas: the Study Hub typeset TeX with MathJax in Node. MathBuzz renders TeX with KaTeX in the browser
    instead (trust: false, maxSize), inside the SVG through a <foreignObject> placeholder that SceneView fills; here we
    only estimate the formula's size so the layout code can reserve a box for it. */
 import NAMES from './assets/art-names.json' with { type: 'json' };

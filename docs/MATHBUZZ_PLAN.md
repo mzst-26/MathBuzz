@@ -5,7 +5,7 @@ Goal: one working journey: diagnostic (1–15 questions, goal or no goal) → or
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Fork Learn Anything (styles, themes, study mode) | orchestrator | done |
+| 1 | Fork MathBuzz (styles, themes, study mode) | orchestrator | done |
 | 2 | Contract + plan | orchestrator | done |
 | 3 | `./start` pulls hint model picked by RAM (mac/linux) | orchestrator | done |
 | 4 | `start.ps1` same step for Windows | haiku | |

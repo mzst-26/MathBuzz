@@ -2,9 +2,9 @@
 import json
 import unittest
 
-from learnanything.tools.detect import Detector
-from learnanything.tools.registry import ToolRegistry
-from learnanything.tools.registry import defaultToolsDir
+from mathbuzz.tools.detect import Detector
+from mathbuzz.tools.registry import ToolRegistry
+from mathbuzz.tools.registry import defaultToolsDir
 
 batchTwo = ["anki", "obsidian", "pandoc", "typst", "jupyter", "tesseract", "whisper", "kiwix", "languagetool",
             "lilypond", "rdkit", "rlang", "ffmpeg", "libreoffice"]

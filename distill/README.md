@@ -1,7 +1,7 @@
-# distill: task specific tiny models for Learn Anything
+# distill: task specific tiny models for MathBuzz
 
 Turns the owner's larger local model (the teacher) into five small specialists (the students), one per role, as
-Ollama models `learnanything-tiny-outline`, `-section`, `-explain`, `-tutor` and `-summary`. Background, choices and
+Ollama models `mathbuzz-tiny-outline`, `-section`, `-explain`, `-tutor` and `-summary`. Background, choices and
 risks: `docs/research/V5_DISTILL.md`. Nothing here downloads a model by itself; the real run happens on the owner's
 machine.
 
@@ -36,7 +36,7 @@ app's Python (`.venv/bin/python`) so the backend imports work. Only the standard
 4. **export** `python3 distill/export.py [--create]`
    Fuses the adapter in 16 bit, converts to GGUF with llama.cpp (`export.llamaCppDir`), quantises (Q4_K_M and Q8_0),
    writes `work/<role>/Modelfile` (ChatML template, stop tokens) and prints `ollama create`. With `--create` it
-   also runs `ollama create learnanything-tiny-<role>`.
+   also runs `ollama create mathbuzz-tiny-<role>`.
 5. **evaluate** `python3 distill/evaluate.py [--heldOut 20] [--skipBench]`
    For each role compares the student, the base model (`base.ollama`) and the teacher on the held out examples (the
    same checks as `filter`) and on the `bench/` tasks. Writes `reports/<date>/report.md`.

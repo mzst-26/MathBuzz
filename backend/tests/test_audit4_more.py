@@ -12,15 +12,15 @@ from test_refine import firstTarget
 from testing import AppTestCase
 from testing import tempFolder
 
-from learnanything.ai.fake import refine as fakeRefine
-from learnanything.core.coord import activity
-from learnanything.modules.service import ModuleService
-from learnanything.refine import resources
-from learnanything.refine.revisions import record
-from learnanything.refine.targets import studentKept
-from learnanything.voices import hub
-from learnanything.voices import install
-from learnanything.voices import store
+from mathbuzz.ai.fake import refine as fakeRefine
+from mathbuzz.core.coord import activity
+from mathbuzz.modules.service import ModuleService
+from mathbuzz.refine import resources
+from mathbuzz.refine.revisions import record
+from mathbuzz.refine.targets import studentKept
+from mathbuzz.voices import hub
+from mathbuzz.voices import install
+from mathbuzz.voices import store
 
 #a check that replaces the one the student answers during the judge
 newCheck = {"type": "check", "check_type": "mcq", "prompt": "Which statement about this step is right?",

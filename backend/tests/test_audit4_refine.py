@@ -12,11 +12,11 @@ from test_refine import sectionOf
 from test_refine import tickOf
 from testing import tempFolder
 
-from learnanything import db as dbPackage
-from learnanything.ai.refine_schema import sectionPatchSchema
-from learnanything.core.coord import sectionHash
-from learnanything.core.schema import validate
-from learnanything.refine.targets import Target
+from mathbuzz import db as dbPackage
+from mathbuzz.ai.refine_schema import sectionPatchSchema
+from mathbuzz.core.coord import sectionHash
+from mathbuzz.core.schema import validate
+from mathbuzz.refine.targets import Target
 
 
 #every step id of a page

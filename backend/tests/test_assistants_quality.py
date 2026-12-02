@@ -1,8 +1,8 @@
 #tests for the lint checks that judge sections against the profile rules
 import unittest
 
-from learnanything.assistants import quality
-from learnanything.assistants.load import loadProfiles
+from mathbuzz.assistants import quality
+from mathbuzz.assistants.load import loadProfiles
 
 
 #a section draft dict with one step per list of blocks

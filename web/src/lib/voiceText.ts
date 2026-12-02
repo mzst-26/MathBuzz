@@ -1,4 +1,4 @@
-// Sentence splitting for the voices, the same rules as backend/learnanything/voices/text.py (both test suites check
+// Sentence splitting for the voices, the same rules as backend/mathbuzz/voices/text.py (both test suites check
 // the same examples). Ported from the Study Hub's kokoro.mjs `sentences`.
 
 const ABBREV = /\b(?:e\.g|i\.e|vs|etc|Dr|Mr|Mrs|Ms|Fig|Eq|Eqs|cf|No|approx)\.$/i;

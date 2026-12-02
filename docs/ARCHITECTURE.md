@@ -1,4 +1,4 @@
-# Learn Anything — architecture and implementation plan
+# MathBuzz — architecture and implementation plan
 
 > **Update, 22 Nov 2026 (v3 integration and cleanup).** Every area is Starlette (`routes` tables, no FastAPI) and
 > JSON Schema dicts (no pydantic); `api/legacy.py`, the pydantic roles and every compat alias module are gone. New
@@ -14,7 +14,7 @@
 > dashboard.
 
 > **Update, 21 Nov 2026 (v3 refactor, foundation).** The web layer moves from FastAPI to **Starlette**
-> (`backend/learnanything/app.py`, plain `async def handler(request)` functions in `routes` tables) and pydantic
+> (`backend/mathbuzz/app.py`, plain `async def handler(request)` functions in `routes` tables) and pydantic
 > models become **JSON Schema dicts** checked by `core/schema.py` (built on `jsonschema`). The shared core
 > (`core/`, `config.py`, `context.py`, `db/`, `ai/` gateway, `api/security.py`) is converted; the other areas are
 > converted package by package (docs/CONVERSION_GUIDE.md, progress in docs/STYLE_PROGRESS.md). Until then their
@@ -58,7 +58,7 @@ seven parts of how I've built it.
 | "Intelligent assessments" by an LLM | LLM graders are lenient. Agreement drops sharply with finer scales: about 76% at 2 levels versus 57% at 5. | Grade **deterministically** where possible: multiple choice, numeric answers with tolerance, keyword checks. Free text uses a 3-level analytic rubric with a reference answer, and **multiple samples**. Disagreement means the grade is marked *uncertain* and a follow-up question is asked. |
 | Local only | Local models are good enough to teach, but weaker at long reasoning and at grading. | Local by default (Ollama). Any **OpenAI-compatible** server can be used instead with one config change: LM Studio/MLX, llama.cpp, or a hosted API the student chooses to use. |
 
-One licensing problem: the most popular PDF library, PyMuPDF, is **AGPL-3.0**. Learn Anything is
+One licensing problem: the most popular PDF library, PyMuPDF, is **AGPL-3.0**. MathBuzz is
 MIT, so the default extractor is **pypdfium2** (Apache/BSD). PyMuPDF and Docling are optional extras.
 
 ## 2. System overview
@@ -67,7 +67,7 @@ MIT, so the default extractor is **pypdfium2** (Apache/BSD). PyMuPDF and Docling
 Browser (React + Vite + TypeScript, served by the backend on 127.0.0.1)
   │  REST + Server-Sent Events, per-launch token, Host/Origin checks, strict CSP
   ▼
-Starlette app (backend/learnanything/app.py)
+Starlette app (backend/mathbuzz/app.py)
   ├─ api/            HTTP routes: spaces, chat (SSE), documents, map, practice, progress, system, modules, units,
   │                  videos, refine, tools, assistants, tutor (models, memory)
   ├─ modules/        module building: blueprint, outline, sections, page builder, tool visuals, creator chat
@@ -261,7 +261,7 @@ Ingestion runs as a background job with live progress shown to the student.
     No `blob:` workers.
   - Files: the runtime is served from `/vendor/ort` (onnxruntime-web 1.31.1, MIT) and `/vendor/phonemizer`
     (web/public → dist, never in the main bundle); the model from `<data>/models/kokoro` at
-    `/models/kokoro/` (`backend/learnanything/voice.py`: fixed file names only, Range requests, ETag with
+    `/models/kokoro/` (`backend/mathbuzz/voice.py`: fixed file names only, Range requests, ETag with
     `Cache-Control: no-cache`, explicit content types; no token needed, as for the page's own assets).
 - **Cross-origin isolation.** Every response now also carries `Cross-Origin-Embedder-Policy: require-corp`
   (with the existing `Cross-Origin-Opener-Policy: same-origin`). That makes `SharedArrayBuffer` available, so

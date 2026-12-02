@@ -6,10 +6,10 @@ import unittest
 from testing import AppTestCase
 from testing import sseEvents
 
-from learnanything.core.ids import now
-from learnanything.tutor.selection import cleanSelection
-from learnanything.tutor.selection import contextText
-from learnanything.tutor.selection import selectionExtra
+from mathbuzz.core.ids import now
+from mathbuzz.tutor.selection import cleanSelection
+from mathbuzz.tutor.selection import contextText
+from mathbuzz.tutor.selection import selectionExtra
 
 page = {"sections": [{"id": "sec1", "heading": "Centroids", "lead": "Where the middle of a cluster is.",
                       "steps": [{"id": "s1", "title": "Step 1: the mean", "blocks": [

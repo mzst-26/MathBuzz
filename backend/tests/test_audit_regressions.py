@@ -14,22 +14,22 @@ from testing import sseEvents
 from testing import tempFolder
 from testing import waitJobs
 
-from learnanything.ai.fake import FakeProvider
-from learnanything.ai.providers import AIError
-from learnanything.ai.router import Router
-from learnanything.config import Settings
-from learnanything.context import AppContext
-from learnanything.core.ids import newId
-from learnanything.core.ids import now
-from learnanything.core.jobs import JobRunner
-from learnanything.db import Database
-from learnanything.ingest.extract import extract
-from learnanything.learning import scheduling
-from learnanything.orchestrator.curriculum import cleanField
-from learnanything.orchestrator.learner import Learner
-from learnanything.orchestrator.practice import AlreadyAnswered
-from learnanything.orchestrator.practice import Practice
-from learnanything.retrieval.search import Retriever
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.ai.providers import AIError
+from mathbuzz.ai.router import Router
+from mathbuzz.config import Settings
+from mathbuzz.context import AppContext
+from mathbuzz.core.ids import newId
+from mathbuzz.core.ids import now
+from mathbuzz.core.jobs import JobRunner
+from mathbuzz.db import Database
+from mathbuzz.ingest.extract import extract
+from mathbuzz.learning import scheduling
+from mathbuzz.orchestrator.curriculum import cleanField
+from mathbuzz.orchestrator.learner import Learner
+from mathbuzz.orchestrator.practice import AlreadyAnswered
+from mathbuzz.orchestrator.practice import Practice
+from mathbuzz.retrieval.search import Retriever
 
 
 #a space with one concept and its mastery row

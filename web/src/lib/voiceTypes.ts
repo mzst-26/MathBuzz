@@ -1,6 +1,6 @@
 // The types of the local voices (lib/voice.ts and its parts). No browser speech: every engine runs on this computer.
 
-// Engines that run in the backend (backend/learnanything/voices), streamed over POST /api/tts
+// Engines that run in the backend (backend/mathbuzz/voices), streamed over POST /api/tts
 export type ServerEngineId = "phonon" | "pocket" | "kitten" | "piper";
 // "none" when no local voice is installed: voice features show the "Install a voice" card instead of speaking
 export type VoiceEngine = ServerEngineId | "kokoro" | "none";

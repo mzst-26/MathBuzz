@@ -7,8 +7,8 @@ them at the right moment ("This builds on straight lines and simultaneous equati
 
 ## Today's state (facts)
 - Fundamentals: `/`, `/diagnostic`, `/path`, `/learn/<skill>` (React in `web/src/mathbuzz/`, data in
-  `backend/learnanything/mathbuzz/skills.json`, progress in `data/mathbuzz.json`).
-- Generated modules: Learn Anything pipeline at `/m/<id>` (spaces, units, sections in the database), maths only,
+  `backend/mathbuzz/mathbuzz/skills.json`, progress in `data/mathbuzz.json`).
+- Generated modules: MathBuzz pipeline at `/m/<id>` (spaces, units, sections in the database), maths only,
   built by subject specialists.
 - Two progress models, two home pages.
 
@@ -18,7 +18,7 @@ them at the right moment ("This builds on straight lines and simultaneous equati
    Try it (the interactive widget as a new `mathbuzz-widget` block), Worked example (steps), Check yourself
    (`mathbuzz-quiz` block, SymPy graded). It is read-only (never regenerated), so it opens instantly and offline.
 2. **One progress model.** BKT mastery from the placement check and quizzes drives the fundamentals module's unit
-   status (known units shown done). Generated modules keep Learn Anything's mastery; both show on one dashboard.
+   status (known units shown done). Generated modules keep MathBuzz's mastery; both show on one dashboard.
 3. **AI recommendation.** `GET /api/mathbuzz/recommend?moduleId=`: maps the module's request, unit titles and concept
    names to fundamentals skills (keyword map + the subject specialist profile), then keeps skills whose mastery is
    below 0.6 or never tested, in prerequisite order. The dashboard shows a gentle popup once per module: the skills,

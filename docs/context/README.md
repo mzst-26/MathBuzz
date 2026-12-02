@@ -5,18 +5,16 @@ point and `docs/PLAN_V3.md` the plan.
 
 | File | What |
 |---|---|
-| `ORIGINAL_BRIEF.md` | The original "PROJECT: LEARN ANYTHING" brief (20 Nov 2026), verbatim |
-| `owner-uploads/1120-*.png` | Screenshots the owner sent on 20 Nov (earlier Study Hub and Learn Anything requests) |
-| `owner-uploads/1121-1331-*.png` | The 8 "Fix Lessons" / Study Hub screenshots sent with the v3 request (21 Nov); they show the features Learn Anything must match. Named copies used in the research: `docs/research/shots/user-*.png` |
+| `owner-uploads/1120-*.png` | Screenshots the owner sent on 20 Nov (earlier Study Hub and MathBuzz requests) |
+| `owner-uploads/1121-1331-*.png` | The 8 "Fix Lessons" / Study Hub screenshots sent with the v3 request (21 Nov); they show the features MathBuzz must match. Named copies used in the research: `docs/research/shots/user-*.png` |
 | `owner-uploads/CODE_STYLE.original.md` | The owner's style file as uploaded (same as `docs/CODE_STYLE.md`) |
 | `docs/research/shots/` | Study Hub reference shots (`studyhub-*`), before and after shots of the layout fixes, tutor port shots |
 
 ## Owner requests in order (verbatim)
 
-1. (20 Nov) The original brief: `ORIGINAL_BRIEF.md`. Learn Anything is built in its own folder, the Study Hub is
-   never modified.
-2. (21 Nov) "The directory of the original project has changed. There is now design templates and other things like
-   code sandbox. Add the options that are new to learn anything."
+1. (20 Nov) The original brief. MathBuzz is built in its own folder, the Study Hub is never modified.
+2. (21 Nov) "There is now design templates and other things like
+   code sandbox. Add the options that are new."
 3. (21 Nov, after the voice worked) "working now. the voice model is not realistic. research on best ultralight super
    natural voice models. Add them"
 4. (21 Nov) "Building a course should not be all at once, it should be section by section after the sections have
@@ -24,7 +22,7 @@ point and `docs/PLAN_V3.md` the plan.
    available memory to go thorhough what is being generated in the background and see if they can make it better,
    better designs made of more complex elements, better code related to subject, better explanation, maybe more
    clear and linear explanation. Build this into it"
-5. (21 Nov) The v3 request "Learn Anything — Research, Refactor, and Feature Expansion" with CODE_STYLE.md and 8
+5. (21 Nov) The v3 request "MathBuzz — Research, Refactor, and Feature Expansion" with CODE_STYLE.md and 8
    screenshots: full text in `docs/PLAN_V3.md` section 0; the answers to the clarifying questions are in
    `HANDOFF.md` (project root) section 3.
 6. (22 Nov) "be aware of credit ussage, we don't have much left. Make sure you complete everything you were planning

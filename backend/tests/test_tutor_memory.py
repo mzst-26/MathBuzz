@@ -2,16 +2,16 @@
 import json
 import unittest
 
-from learnanything.core.ids import newId
-from learnanything.core.ids import now
-from learnanything.db import Database
-from learnanything.tutor.memory import detectMemoryCommand
-from learnanything.tutor.memory import memAdd
-from learnanything.tutor.memory import memBlock
-from learnanything.tutor.memory import memEvict
-from learnanything.tutor.memory import memRetrieve
-from learnanything.tutor.memory import memSanitize
-from learnanything.tutor.memstore import MemoryStore
+from mathbuzz.core.ids import newId
+from mathbuzz.core.ids import now
+from mathbuzz.db import Database
+from mathbuzz.tutor.memory import detectMemoryCommand
+from mathbuzz.tutor.memory import memAdd
+from mathbuzz.tutor.memory import memBlock
+from mathbuzz.tutor.memory import memEvict
+from mathbuzz.tutor.memory import memRetrieve
+from mathbuzz.tutor.memory import memSanitize
+from mathbuzz.tutor.memstore import MemoryStore
 from testing import tempFolder
 
 #message and the core.js result

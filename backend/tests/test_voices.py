@@ -20,21 +20,21 @@ from voicefakes import kinds
 from voicefakes import makePhonon
 from voicefakes import writeLock
 
-from learnanything.voices.base import Engine
-from learnanything.voices.base import EngineError
-from learnanything.voices.base import Runner
-from learnanything.voices.base import Status
-from learnanything.voices.base import VoiceMeta
-from learnanything.voices.phonon import PhononEngine
-from learnanything.voices.service import Busy
-from learnanything.voices.service import TTSService
-from learnanything.voices.service import maxPerGroup
-from learnanything.voices.stretch import timeStretch
-from learnanything.voices.text import chunksForSpeech
-from learnanything.voices.text import cleanText
-from learnanything.voices.text import firstShort
-from learnanything.voices.text import maxChars
-from learnanything.voices.text import splitSentences
+from mathbuzz.voices.base import Engine
+from mathbuzz.voices.base import EngineError
+from mathbuzz.voices.base import Runner
+from mathbuzz.voices.base import Status
+from mathbuzz.voices.base import VoiceMeta
+from mathbuzz.voices.phonon import PhononEngine
+from mathbuzz.voices.service import Busy
+from mathbuzz.voices.service import TTSService
+from mathbuzz.voices.service import maxPerGroup
+from mathbuzz.voices.stretch import timeStretch
+from mathbuzz.voices.text import chunksForSpeech
+from mathbuzz.voices.text import cleanText
+from mathbuzz.voices.text import firstShort
+from mathbuzz.voices.text import maxChars
+from mathbuzz.voices.text import splitSentences
 
 
 class TestText(unittest.TestCase):
@@ -448,7 +448,7 @@ class TestRealPtts(unittest.TestCase):
 
     #the real wheel without weights, the calls the engine makes exist and our pins are the package pins
     def testRealPttsApiSurface(self):
-        from learnanything.voices import install
+        from mathbuzz.voices import install
         saved = sys.modules.pop("ptts", None)
         if saved is not None:
             self.addCleanup(sys.modules.__setitem__, "ptts", saved)

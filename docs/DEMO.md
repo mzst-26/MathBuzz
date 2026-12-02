@@ -31,7 +31,7 @@ Say this, in your own words:
 | 1:55 | Type a wrong answer, then click **Hint** | "This hint comes from a small local model, Qwen3 1.7B. It takes about a third of a second and never gives the answer." |
 | 2:05 | Click **Show answer** to see the worked steps | "The answer is only shown after the student gives up, with the steps." |
 | 2:12 | Toggle **ES** (Spanish) | "The interface is in English and Spanish." |
-| 2:17 | Open the **Display** menu and change the theme | "Themes come from Learn Anything, the project this was forked from." |
+| 2:17 | Open the **Display** menu and change the theme | "You can pick the theme that suits you." |
 
 If anything fails at a step, skip to the next row. Do not debug on stage.
 

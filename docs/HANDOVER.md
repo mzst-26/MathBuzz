@@ -9,12 +9,12 @@ start.cmd          # Windows (start.ps1 untested: no PowerShell on the build mac
 ```
 
 ## What works (verified in a browser on a 64 GB M-series Mac)
-- Start: "I have a goal" or "I don't know where to start"; EN/ES toggle; Learn Anything themes and Display menu.
+- Start: "I have a goal" or "I don't know where to start"; EN/ES toggle; MathBuzz themes and Display menu.
 - Placement diagnostic: 1–15 adaptive questions over a 12-skill prerequisite graph with BKT; with a goal it only tests
   the goal and its ancestors. Direct answers outweigh propagated evidence.
 - Ordered learning path (1st, 2nd, …) with mastery bars, plus a skill-map view.
 - Lessons: one-sentence idea + interactive JSXGraph/fraction/number-line widgets with live goals.
-- Study mode: same "Ready to study?" card, timer pill, idle check and summary as Learn Anything.
+- Study mode: same "Ready to study?" card, timer pill, idle check and summary as MathBuzz.
 - Test: 3 questions per skill graded exactly by SymPy; hints from qwen3:1.7b (local), "show answer" after 2 tries.
 - Laptop guards: no model under 4 GB RAM, AI skipped when free RAM < 1.5 GB or load is high, half the CPU threads,
   one model at a time, model unloads after 2 idle minutes. Everything else works without AI.
@@ -24,12 +24,12 @@ start.cmd          # Windows (start.ps1 untested: no PowerShell on the build mac
 - Path shows real answer counts ("0/2 correct · not yet"); a skill answered all wrong never shows a percentage.
 - Pre-rendered Manim clips in the straight lines, quadratics and fractions lessons.
 - Demo script: docs/DEMO.md.
-- Learn Anything's own module app still exists at `/modules`.
+- MathBuzz's module app still exists at `/modules`.
 
 ## Tests actually run
 - `backend/tests/test_mathbuzz.py`: 25 passed (incl. lenient formats, worked steps, all-wrong shows 0 correct).
 - Full backend suite: 1183 passed, 10 failed, 41 skipped. The failures (install/portable Ollama, Obsidian export,
-  voice engines) fail the same way in the upstream Learn Anything checkout; none touch MathBuzz.
+  voice engines) are known issues that do not touch the maths layer.
 - Interface (vitest): 427/427 passed. `tsc --noEmit` and `vite build` clean.
 - Playwright e2e (`tools/e2e_mathbuzz.py`): all 6 steps pass.
 - Maths check: all 62 question answers verified with SymPy.
@@ -48,7 +48,7 @@ start.cmd          # Windows (start.ps1 untested: no PowerShell on the build mac
 - The leak check flags numbers that appear inside formulas echoed from the question (false positives).
 
 ## Update 16:15 — one platform with maths specialists
-- `/` is one home: "What do you want to learn?" (Learn Anything module pipeline, maths only; non-maths topics are
+- `/` is one home: "What do you want to learn?" (MathBuzz module pipeline, maths only; non-maths topics are
   refused) and a module grid with **Maths fundamentals** first (13 built-in units: idea, interactive 2D/3D widget,
   worked example, SymPy-graded check; progress from BKT). The placement check is optional.
 - Generated modules: AI popup recommends missing fundamentals; an expandable **Specialists** panel shows which maths

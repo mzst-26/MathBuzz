@@ -3,23 +3,23 @@ import unittest
 from unittest import mock
 
 
-from learnanything.ai import roles
-from learnanything.ai.catalog import choose
-from learnanything.ai.catalog import resolveRoles
-from learnanything.ai.errors import AIUnavailable
-from learnanything.ai.errors import RuntimeUnavailable
-from learnanything.ai.errors import StructuredOutputError
-from learnanything.ai.fake import FakeProvider
-from learnanything.ai.fence import fence
-from learnanything.ai.providers import AIError
-from learnanything.ai.providers import ChatMessage
-from learnanything.ai.providers import GenOptions
-from learnanything.ai.providers import ModelInfo
-from learnanything.ai.replies import ThinkFilter
-from learnanything.ai.router import Router
-from learnanything.core import schema
-from learnanything.core.text import parseJson
-from learnanything.core.text import parseNumber
+from mathbuzz.ai import roles
+from mathbuzz.ai.catalog import choose
+from mathbuzz.ai.catalog import resolveRoles
+from mathbuzz.ai.errors import AIUnavailable
+from mathbuzz.ai.errors import RuntimeUnavailable
+from mathbuzz.ai.errors import StructuredOutputError
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.ai.fence import fence
+from mathbuzz.ai.providers import AIError
+from mathbuzz.ai.providers import ChatMessage
+from mathbuzz.ai.providers import GenOptions
+from mathbuzz.ai.providers import ModelInfo
+from mathbuzz.ai.replies import ThinkFilter
+from mathbuzz.ai.router import Router
+from mathbuzz.core import schema
+from mathbuzz.core.text import parseJson
+from mathbuzz.core.text import parseNumber
 
 pairSchema = {
     "title": "Pair",
@@ -173,7 +173,7 @@ class TestCatalog(unittest.TestCase):
                      ModelInfo("deepseek-r1:70b", {"completion", "thinking"}, parameterSize="70.6B"),
                      ModelInfo("nomic-embed-text:latest", {"embedding"}, parameterSize="137M")]
         #the test machine may be under 24 GB, this test is about the size order only
-        with mock.patch("learnanything.mathbuzz.guard.lowMemory", return_value=False):
+        with mock.patch("mathbuzz.mathbuzz.guard.lowMemory", return_value=False):
             choices = resolveRoles({"tutor": "auto", "fast": "auto", "vision": "auto", "embed": "auto"}, installed)
         self.assertEqual(choices["tutor"].model, "qwen2.5:14b")
         self.assertEqual(choices["fast"].model, "qwen2.5:7b")
@@ -208,7 +208,7 @@ class TestCatalog(unittest.TestCase):
     def testConfiguredNeverFiltered(self):
         installed = [ModelInfo("qwen2.5:14b", {"completion"}, sizeBytes=9000000000, parameterSize="14.8B"),
                      ModelInfo("qwen2.5:7b", {"completion"}, sizeBytes=4700000000, parameterSize="7.6B")]
-        with mock.patch("learnanything.mathbuzz.guard.lowMemory", return_value=False):
+        with mock.patch("mathbuzz.mathbuzz.guard.lowMemory", return_value=False):
             choices = resolveRoles({"tutor": "qwen2.5:14b", "fast": "auto"}, installed, 1000)
         self.assertEqual(choices["tutor"].model, "qwen2.5:14b")
         self.assertEqual(choices["tutor"].reason, "configured")
@@ -218,12 +218,12 @@ class TestCatalog(unittest.TestCase):
         installed = [ModelInfo("qwen2.5:14b", {"completion"}, sizeBytes=9000000000, parameterSize="14.8B"),
                      ModelInfo("qwen2.5:7b", {"completion"}, sizeBytes=4700000000, parameterSize="7.6B")]
         auto = {"tutor": "auto", "fast": "auto", "vision": "auto", "embed": "auto"}
-        with mock.patch("learnanything.mathbuzz.guard.lowMemory", return_value=True):
+        with mock.patch("mathbuzz.mathbuzz.guard.lowMemory", return_value=True):
             choices = resolveRoles(auto, installed, 20000000000)
         self.assertEqual(choices["tutor"].model, "qwen2.5:7b")
         self.assertEqual(choices["fast"].model, "qwen2.5:7b")
         self.assertEqual(choices["tutor"].reason, "one model on a low-memory computer")
-        with mock.patch("learnanything.mathbuzz.guard.lowMemory", return_value=False):
+        with mock.patch("mathbuzz.mathbuzz.guard.lowMemory", return_value=False):
             choices = resolveRoles(auto, installed, 20000000000)
         self.assertEqual(choices["fast"].model, "qwen2.5:7b")
 

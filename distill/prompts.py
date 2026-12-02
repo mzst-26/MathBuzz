@@ -4,23 +4,23 @@ import random
 
 #rule 0: importing common puts the backend and bench folders on the import path
 import common
-from learnanything.ai.fence import fence
-from learnanything.ai.module_drafts import sectionDraftSchema
-from learnanything.ai.module_drafts import unitOutlineSchema
-from learnanything.ai.module_prompts import outlineMessages
-from learnanything.ai.module_prompts import sectionMessages
-from learnanything.ai.providers import ChatMessage
-from learnanything.ai.roles import docSummarySchema
-from learnanything.ai.roles import summaryMessages
-from learnanything.ai.router import withHint
-from learnanything.ai.tinyformat import hintStart
-from learnanything.ai.tinyformat import studentMessages
-from learnanything.core.schema import compact
-from learnanything.modules.drafting import fencedPassages
-from learnanything.orchestrator.explain_check import checkMessages
-from learnanything.orchestrator.explain_check import modelCheckSchema
-from learnanything.retrieval.search import Hit
-from learnanything.tutor.prompts import systemPrompt
+from mathbuzz.ai.fence import fence
+from mathbuzz.ai.module_drafts import sectionDraftSchema
+from mathbuzz.ai.module_drafts import unitOutlineSchema
+from mathbuzz.ai.module_prompts import outlineMessages
+from mathbuzz.ai.module_prompts import sectionMessages
+from mathbuzz.ai.providers import ChatMessage
+from mathbuzz.ai.roles import docSummarySchema
+from mathbuzz.ai.roles import summaryMessages
+from mathbuzz.ai.router import withHint
+from mathbuzz.ai.tinyformat import hintStart
+from mathbuzz.ai.tinyformat import studentMessages
+from mathbuzz.core.schema import compact
+from mathbuzz.modules.drafting import fencedPassages
+from mathbuzz.orchestrator.explain_check import checkMessages
+from mathbuzz.orchestrator.explain_check import modelCheckSchema
+from mathbuzz.retrieval.search import Hit
+from mathbuzz.tutor.prompts import systemPrompt
 
 #the roles whose calls are json and the schema of each
 jsonRoles = ["outline", "section", "explain", "summary"]

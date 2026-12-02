@@ -2,10 +2,10 @@
 import math
 import unittest
 
-from learnanything.tutor.drawit import parseSpec
-from learnanything.tutor.drawit import validateSpec
-from learnanything.tutor.formula import evaluate
-from learnanything.tutor.formula import parseExpr
+from mathbuzz.tutor.drawit import parseSpec
+from mathbuzz.tutor.drawit import validateSpec
+from mathbuzz.tutor.formula import evaluate
+from mathbuzz.tutor.formula import parseExpr
 
 #formula, value at 2 and at -0.5 or the error, from core.js parseExpr
 formulaVectors = [

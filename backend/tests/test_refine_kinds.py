@@ -5,8 +5,8 @@ import unittest
 from test_refine import RefineCase
 from test_refine import sectionOf
 
-from learnanything.refine.targets import Target
-from learnanything.refine.targets import applicableKinds
+from mathbuzz.refine.targets import Target
+from mathbuzz.refine.targets import applicableKinds
 
 
 class TestEveryKind(RefineCase):

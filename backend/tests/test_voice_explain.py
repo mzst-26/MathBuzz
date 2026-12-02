@@ -14,16 +14,16 @@ from testing import AppTestCase
 from testing import sseEvents
 from testing import tempFolder
 
-from learnanything import voice_install
-from learnanything.ai.module_schema import learningViewSchema
-from learnanything.ai.module_schema import stepEventResultSchema
-from learnanything.ai.module_schema import unitDetailSchema
-from learnanything.api.security import contentPolicy
-from learnanything.core.schema import validate
-from learnanything.orchestrator import explain_check as xc
-from learnanything.voice import voiceBytes
-from learnanything.voice import voiceStatus
-from learnanything.voice_install import InstallError
+from mathbuzz import voice_install
+from mathbuzz.ai.module_schema import learningViewSchema
+from mathbuzz.ai.module_schema import stepEventResultSchema
+from mathbuzz.ai.module_schema import unitDetailSchema
+from mathbuzz.api.security import contentPolicy
+from mathbuzz.core.schema import validate
+from mathbuzz.orchestrator import explain_check as xc
+from mathbuzz.voice import voiceBytes
+from mathbuzz.voice import voiceStatus
+from mathbuzz.voice_install import InstallError
 
 notes = b"""# Reinforcement learning
 
@@ -100,12 +100,12 @@ class TestKokoroServing(AppTestCase, unittest.TestCase):
         self.assertEqual(voice.status_code, 200)
         self.assertEqual(len(voice.content), voiceBytes)
         #a SPA page at worst, never a file
-        bads = ("/models/kokoro/voices/BF_EMMA.bin", "/models/kokoro/voices/x.bin", "/models/kokoro/learn-anything.db")
+        bads = ("/models/kokoro/voices/BF_EMMA.bin", "/models/kokoro/voices/x.bin", "/models/kokoro/mathbuzz.db")
         for bad in bads:
             with self.subTest(bad=bad):
                 answer = self.client.get(bad)
                 self.assertTrue(answer.status_code == 404 or "text/html" in answer.headers["content-type"])
-        escape = self.client.get("/models/kokoro/voices/..%2F..%2F..%2Flearn-anything.db")
+        escape = self.client.get("/models/kokoro/voices/..%2F..%2F..%2Fmathbuzz.db")
         self.assertTrue(escape.headers["content-type"].startswith("text/html"))
         #the Host check still applies to the model files
         self.assertEqual(self.client.get("/models/kokoro/model.onnx", headers={"host": "evil.example"}).status_code,

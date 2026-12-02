@@ -2,7 +2,7 @@
 
 | # | Time | Goal | Delivered | Status |
 |---|------|------|-----------|--------|
-| 0 | 13:08–13:25 | Foundation | Forked Learn Anything (styles, themes, study mode), API contract, plan, README, `./start` pulls a hint model picked by RAM | Done |
+| 0 | 13:08–13:25 | Foundation | Forked MathBuzz (styles, themes, study mode), API contract, plan, README, `./start` pulls a hint model picked by RAM | Done |
 | 1 | 13:25–13:35 | Working slice | Backend: 12-skill graph, 62 questions EN+ES, SymPy grading, BKT diagnostic (1–15 questions, goal or no goal), ordered path, local hints. Frontend: start, diagnostic, path + map, JSXGraph slider lessons, test, study mode | Done |
 | 2 | 13:35–13:45 | Quality and proof | Fresh-clone build fix, maths check of all answers, visual QA of 12 lessons, direct evidence beats propagation, KaTeX formulas, Playwright e2e test, lean prompt-free install | Done |
 | 3 | 13:45–14:10 | Measure and protect | Hint bench (median 264 ms, 0 leaks), LoRA trained and measured (not shipped), laptop guards (no model under 4 GB, load/memory checks, idle unload), full regression run | Done |

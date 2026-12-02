@@ -7,17 +7,17 @@ from testing import makePdf
 from testing import tempFolder
 from testing import waitJobs
 
-from learnanything.ingest.chunking import chunkMax
-from learnanything.ingest.chunking import chunkUnits
-from learnanything.ingest.chunking import countTokens
-from learnanything.ingest.extract import extract
-from learnanything.ingest.isolate import guardVisionText
-from learnanything.ingest.units import Unit
-from learnanything.ingest.units import UnsupportedFile
-from learnanything.ingest.units import sniff
-from learnanything.ingest.web import readHtml
-from learnanything.tutor.sources import cleanCitations
-from learnanything.tutor.sources import citedNumbers
+from mathbuzz.ingest.chunking import chunkMax
+from mathbuzz.ingest.chunking import chunkUnits
+from mathbuzz.ingest.chunking import countTokens
+from mathbuzz.ingest.extract import extract
+from mathbuzz.ingest.isolate import guardVisionText
+from mathbuzz.ingest.units import Unit
+from mathbuzz.ingest.units import UnsupportedFile
+from mathbuzz.ingest.units import sniff
+from mathbuzz.ingest.web import readHtml
+from mathbuzz.tutor.sources import cleanCitations
+from mathbuzz.tutor.sources import citedNumbers
 
 
 class TestCitations(unittest.TestCase):

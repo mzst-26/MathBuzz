@@ -5,7 +5,7 @@ import unittest
 
 from testing import AppTestCase
 
-from learnanything.ai.fake import FakeProvider
+from mathbuzz.ai.fake import FakeProvider
 
 notes = b"""# Reinforcement learning
 

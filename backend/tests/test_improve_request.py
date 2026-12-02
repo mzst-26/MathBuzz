@@ -2,7 +2,7 @@
 import unittest
 
 from test_refine import RefineCase
-from learnanything.ai.module_drafts import teachingKinds
+from mathbuzz.ai.module_drafts import teachingKinds
 from test_refine import pageOf
 
 

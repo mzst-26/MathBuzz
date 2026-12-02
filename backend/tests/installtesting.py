@@ -5,11 +5,11 @@ import threading
 from http.server import BaseHTTPRequestHandler
 from http.server import ThreadingHTTPServer
 
-from learnanything.install.ollama import OllamaClient
-from learnanything.install.osinfo import Env
-from learnanything.install.runner import Cancelled
-from learnanything.install.runner import Runner
-from learnanything.install.service import buildManager
+from mathbuzz.install.ollama import OllamaClient
+from mathbuzz.install.osinfo import Env
+from mathbuzz.install.runner import Cancelled
+from mathbuzz.install.runner import Runner
+from mathbuzz.install.service import buildManager
 
 #the command each package manager runs and the tool ids it makes appear
 packageTools = {"graphviz": "graphviz", "Graphviz.Graphviz": "graphviz", "sympy": "sympy", "ffmpeg": "ffmpeg",
@@ -68,7 +68,7 @@ class FakeRunner(Runner):
         for word in argv:
             if word in packageTools:
                 self.world.tools.add(packageTools[word])
-        if "learnanything.voice_install" in argv:
+        if "mathbuzz.voice_install" in argv:
             self.world.voices.add(argv[-1])
         if argv[0] == "tar":
             target = argv[argv.index("-C") + 1]

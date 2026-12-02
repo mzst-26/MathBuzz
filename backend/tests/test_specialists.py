@@ -9,11 +9,11 @@ from test_assistants_api import addModule
 from testing import AppTestCase
 from testing import lowMemoryOff
 
-from learnanything import app as appModule
-from learnanything.ai.errors import StructuredOutputError
-from learnanything.assistants import specialists
-from learnanything.assistants.load import loadProfiles
-from learnanything.mathbuzz import guard
+from mathbuzz import app as appModule
+from mathbuzz.ai.errors import StructuredOutputError
+from mathbuzz.assistants import specialists
+from mathbuzz.assistants.load import loadProfiles
+from mathbuzz.mathbuzz import guard
 
 
 #the real profiles with specialist models on three subjects
@@ -37,8 +37,8 @@ class TestSpecialists(AppTestCase, unittest.TestCase):
         self.profiles = specialistProfiles()
         self.enterContext(mock.patch.object(specialists, "loadProfiles", lambda: self.profiles))
         self.enterContext(mock.patch.object(appModule, "apiAreas",
-                                            appModule.apiAreas + ("learnanything.api.assistants",)
-                                            if "learnanything.api.assistants" not in appModule.apiAreas
+                                            appModule.apiAreas + ("mathbuzz.api.assistants",)
+                                            if "mathbuzz.api.assistants" not in appModule.apiAreas
                                             else appModule.apiAreas))
         self.enterContext(mock.patch.object(guard, "canRunModel", lambda: (True, "ok")))
         self.startApp()
@@ -109,7 +109,7 @@ class TestSpecialists(AppTestCase, unittest.TestCase):
         return profiles
 
     def testMlRequestTeamHasCalculusAndLinearAlgebra(self):
-        from learnanything.assistants.select import pickProfile
+        from mathbuzz.assistants.select import pickProfile
         profiles = self.realProfiles()
         request = "Calculus and linear algebra for machine learning: derivatives, gradients, matrices and eigenvectors"
         pick = pickProfile(request, "", ["Introduction to Derivatives", "Matrices"], [], profiles=profiles,
@@ -180,7 +180,7 @@ class TestSpecialists(AppTestCase, unittest.TestCase):
         self.assertGreaterEqual(event["ms"], 15)
 
     def testCollapseConsecutiveRepeats(self):
-        from learnanything.api.assistants import collapseEvents
+        from mathbuzz.api.assistants import collapseEvents
         target = {"id": "u1/s1", "title": "Spread"}
         other = {"id": "u1/s2", "title": "Mean"}
         events = [
@@ -202,7 +202,7 @@ class TestSpecialists(AppTestCase, unittest.TestCase):
 
     def testEndpointShape(self):
         self.client.app.state.ctx.router.installed = ["mathbuzz-tiny-maths"]
-        with mock.patch("learnanything.api.assistants.specialists.loadProfiles", lambda: self.profiles):
+        with mock.patch("mathbuzz.api.assistants.specialists.loadProfiles", lambda: self.profiles):
             specialists.addEvent(self.db, "m1", {"at": 1.0, "specialist": "maths", "model": "mathbuzz-tiny-maths",
                                                  "role": "outline", "target": {"id": "u1", "title": "A"}, "ms": 5,
                                                  "outcome": "ok", "note": ""})
@@ -212,7 +212,7 @@ class TestSpecialists(AppTestCase, unittest.TestCase):
         self.assertEqual(set(body), {"specialists", "events"})
         #only this module's team comes back, with its part
         with self.pick(fakePick("maths", "statistics", {"maths": 20, "statistics": 12})):
-            with mock.patch("learnanything.api.assistants.specialists.loadProfiles", lambda: self.profiles):
+            with mock.patch("mathbuzz.api.assistants.specialists.loadProfiles", lambda: self.profiles):
                 body = self.client.get("/api/spaces/m1/specialists").json()
         self.assertEqual([(i["id"], i["role"], i["installed"]) for i in body["specialists"]],
                          [("maths", "primary", True), ("statistics", "secondary", False)])

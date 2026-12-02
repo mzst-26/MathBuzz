@@ -1,7 +1,7 @@
 #tests for the tiny tier, the explainCheck role and the tiny quality level
 import unittest
 
-from learnanything.ai import tiers
+from mathbuzz.ai import tiers
 
 gb = 1024 ** 3
 

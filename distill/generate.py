@@ -10,7 +10,7 @@ import replyChecks
 import prompts
 import teacher
 import topics
-from learnanything.modules.common import stepText
+from mathbuzz.modules.common import stepText
 
 qualities = ["good", "partly", "not yet"]
 

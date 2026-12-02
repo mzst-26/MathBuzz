@@ -1,4 +1,4 @@
-/* Explainer videos in Learn Anything. The panel, progress and player use the Study Hub's own classes from hub.css
+/* Explainer videos in MathBuzz. The panel, progress and player use the Study Hub's own classes from hub.css
    (.vid-*, .vj-*, .vp-*, .vt-*); this file only adds what the React port needs: the kit's SceneView fitted into
    the 16:9 stage, a screen-reader-only helper, and the small-screen layout. */
 .la-vid .sr-only,.la-vp .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

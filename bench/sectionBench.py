@@ -13,19 +13,19 @@ if str(backendDir) not in sys.path:
     sys.path.insert(0, str(backendDir))
 
 import ollamaApi
-from learnanything.ai.fence import fence
-from learnanything.ai.module_checks import checkSection
-from learnanything.ai.module_checks import copiesExample
-from learnanything.ai.module_drafts import sectionDraftSchema
-from learnanything.ai.module_prompts import sectionMessages
-from learnanything.ai.router import Router
-from learnanything.ai.smallmode import MicroRunner
-from learnanything.ai.smallmode import SmallStats
-from learnanything.ai.smallmode import draftSection
-from learnanything.ai.smallmode.checks import strayNumbers
-from learnanything.core.schema import validate
-from learnanything.modules.expr import safeEval
-from learnanything.modules.numbers import sameNumber
+from mathbuzz.ai.fence import fence
+from mathbuzz.ai.module_checks import checkSection
+from mathbuzz.ai.module_checks import copiesExample
+from mathbuzz.ai.module_drafts import sectionDraftSchema
+from mathbuzz.ai.module_prompts import sectionMessages
+from mathbuzz.ai.router import Router
+from mathbuzz.ai.smallmode import MicroRunner
+from mathbuzz.ai.smallmode import SmallStats
+from mathbuzz.ai.smallmode import draftSection
+from mathbuzz.ai.smallmode.checks import strayNumbers
+from mathbuzz.core.schema import validate
+from mathbuzz.modules.expr import safeEval
+from mathbuzz.modules.numbers import sameNumber
 
 folder = here / "sectiontasks"
 
@@ -177,7 +177,7 @@ def quality(results):
 
 #one run of one mode on one task, returns the row dict
 async def runTask(url, mode, model, fallback, task, numCtx=8192):
-    from learnanything.ai.providers import OllamaProvider
+    from mathbuzz.ai.providers import OllamaProvider
     provider = TimedProvider(OllamaProvider(url))
     router = Router(provider, {}, numCtx=numCtx)
     stats = SmallStats()

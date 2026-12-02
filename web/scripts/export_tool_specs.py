@@ -8,10 +8,10 @@ import tempfile
 webDir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(webDir), "backend"))
 
-from learnanything.tools.artifacts import ArtifactStore
-from learnanything.tools.detect import Detector
-from learnanything.tools.registry import ToolRegistry
-from learnanything.tools.runner import ToolRunner
+from mathbuzz.tools.artifacts import ArtifactStore
+from mathbuzz.tools.detect import Detector
+from mathbuzz.tools.registry import ToolRegistry
+from mathbuzz.tools.runner import ToolRunner
 
 outPath = os.path.join(webDir, "src", "tools", "__fixtures__", "browserSpecs.json")
 

@@ -43,12 +43,12 @@ export function ImportPage({ api, onOpen }: { api: SharingApi; onOpen?: (spaceId
     <section className="sh-page">
       <h2>Import a course</h2>
       <p className="sh-note">
-        A .lacourse file someone sent you. It is checked first; nothing is added until you choose.
+        A .mbcourse file someone sent you. It is checked first; nothing is added until you choose.
       </p>
       <label className="sh-file">
         <span className="sh-drop-ic" aria-hidden="true">⬆</span>
-        <span><b>Choose a course file</b><small>.lacourse</small></span>
-        <input ref={input} type="file" accept=".lacourse,application/zip" disabled={checking || busy}
+        <span><b>Choose a course file</b><small>.mbcourse</small></span>
+        <input ref={input} type="file" accept=".mbcourse,application/zip" disabled={checking || busy}
           onChange={(e) => void choose(e.target.files?.[0])} />
       </label>
       {checking && <p role="status">Checking {fileName}…</p>}

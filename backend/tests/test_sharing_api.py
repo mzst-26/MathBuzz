@@ -14,8 +14,8 @@ from sharingtesting import readZipBytes
 from sharingtesting import seedCourse
 from testing import AppTestCase
 
-from learnanything import app as appModule
-from learnanything.sharing.lan import LanShare
+from mathbuzz import app as appModule
+from mathbuzz.sharing.lan import LanShare
 
 
 #the address text of loopback, tests never need a real network
@@ -41,7 +41,7 @@ def fetch(url, method="GET"):
 class ApiCase(AppTestCase, unittest.TestCase):
 
     def setUp(self):
-        areas = appModule.apiAreas + ("learnanything.api.sharing",)
+        areas = appModule.apiAreas + ("mathbuzz.api.sharing",)
         patcher = mock.patch.object(appModule, "apiAreas", areas)
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -63,7 +63,7 @@ class ApiCase(AppTestCase, unittest.TestCase):
         return self.db.one("SELECT COUNT(*) n FROM spaces")["n"]
 
     #upload bytes to inspect
-    def inspect(self, data, name="c.lacourse"):
+    def inspect(self, data, name="c.mbcourse"):
         return self.client.post("/api/sharing/inspect", files={"file": (name, io.BytesIO(data), "application/zip")})
 
 
@@ -73,13 +73,13 @@ class TestSharingApi(ApiCase):
         r = self.client.post(f"/api/sharing/{self.sid}/export")
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.headers["content-type"], "application/zip")
-        self.assertIn(".lacourse", r.headers["content-disposition"])
-        path = self.folder / "p.lacourse"
+        self.assertIn(".mbcourse", r.headers["content-disposition"])
+        path = self.folder / "p.mbcourse"
         path.write_bytes(r.content)
         for name, data in readZip(path).items():
             self.assertNotIn(marker.encode(), data)
         #the temporary export is removed after sending
-        self.assertEqual(list((self.settings.dataDir / "exports").glob("*.lacourse")), [])
+        self.assertEqual(list((self.settings.dataDir / "exports").glob("*.mbcourse")), [])
 
     def testExportOfUnknownCourseIs404AndUnfinishedIs409(self):
         self.assertEqual(self.client.post("/api/sharing/nope/export").status_code, 404)
@@ -180,7 +180,7 @@ class TestLanLink(ApiCase):
         self.assertNotIn(marker.encode(), b"".join(files.values()))
         base = info["url"].rsplit("/", 2)[0]
         self.assertEqual(fetch(base + "/")[0], 404)
-        self.assertEqual(fetch(base + "/wrong-token/x.lacourse")[0], 404)
+        self.assertEqual(fetch(base + "/wrong-token/x.mbcourse")[0], 404)
         self.assertEqual(fetch(info["url"] + "x")[0], 404)
         self.assertEqual(fetch(info["url"], "POST")[0], 405)
         self.assertEqual(fetch(base + "/../../etc/passwd")[0], 404)

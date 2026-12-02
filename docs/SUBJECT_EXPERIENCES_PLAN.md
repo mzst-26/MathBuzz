@@ -7,7 +7,7 @@ for any course type and give the course creator and the tutor the right tools to
 possible."
 
 Status: plan only. Nothing here is built yet. Read with docs/DESIGN_SYSTEM.md (tokens, components) and the tools
-framework (backend/learnanything/tools/, web/src/tools/renderers/).
+framework (backend/mathbuzz/tools/, web/src/tools/renderers/).
 
 ---
 
@@ -36,7 +36,7 @@ framework (backend/learnanything/tools/, web/src/tools/renderers/).
 A unit step can hold `{ "type": "experience", "kind": "<widget>", "spec": {...}, "ask": {...}, "media": [...] }`.
 
 - `kind`: one widget from the registry (section 4).
-- `spec`: the widget's own JSON, checked by its JSON Schema (backend/learnanything/experiences/schemas/<kind>.json).
+- `spec`: the widget's own JSON, checked by its JSON Schema (backend/mathbuzz/experiences/schemas/<kind>.json).
 - `ask` (optional): the prediction or task before the reveal: `{ "prompt", "answer", "explain" }` (answers are
   checked like quick checks and feed mastery).
 - `media`: asset references (section 2.3), never raw URLs in the spec.
@@ -46,7 +46,7 @@ A unit step can hold `{ "type": "experience", "kind": "<widget>", "spec": {...},
 Each widget is a folder, like the tools framework:
 
 ```
-backend/learnanything/experiences/<kind>/
+backend/mathbuzz/experiences/<kind>/
   widget.json      name, subjects, what it teaches, cost (light / medium / heavy), needs (assets, tools)
   schema.json      the spec
   guide.md         how a model writes a good spec, with 3 to 6 worked templates
@@ -61,7 +61,7 @@ templates go into the prompt only for the chosen kinds (keeps small models fast)
 
 ### 2.3 Media library (pictures, sounds, 3D, maps)
 
-`backend/learnanything/media/` with one store and four ways to fill it, tried in this order:
+`backend/mathbuzz/media/` with one store and four ways to fill it, tried in this order:
 
 | Order | Source | Examples | When |
 |---|---|---|---|
@@ -197,8 +197,8 @@ Every widget: works with keyboard, has a text alternative, respects Display pres
 | Id | Task | Files | Done when |
 |---|---|---|---|
 | X1 | `experience` block type end to end: schema, unit page renderer host, fallbacks, events | backend modules schema, web/src/experiences/host | a hand-written spec renders, is accessible and logs events |
-| X2 | Widget registry and `pickExperience` (like tools: widget.json, guide.md, templates) | backend/learnanything/experiences/ | small model picks sensible kinds for 20 sample concepts (test set) |
-| X3 | Media library: store, licence allow-list, search API, attribution UI | backend/learnanything/media/, web/src/media/ | heart image found from Wikimedia with attribution; offline cache works |
+| X2 | Widget registry and `pickExperience` (like tools: widget.json, guide.md, templates) | backend/mathbuzz/experiences/ | small model picks sensible kinds for 20 sample concepts (test set) |
+| X3 | Media library: store, licence allow-list, search API, attribution UI | backend/mathbuzz/media/, web/src/media/ | heart image found from Wikimedia with attribution; offline cache works |
 | X4 | Audio engine + instrument + chord-explorer + ear-trainer + metronome | web/src/experiences/audio, instrument, chord-explorer | guitar and piano chords play with correct notes (music theory tests) |
 | X5 | labelled-image + process-stepper + predict-reveal + sort/order/match | web/src/experiences/... | biology and history sample units use them |
 | X6 | function-explorer + geometry-board + step-checker (SymPy) | web/src/experiences/..., tools/sympy | maths sample unit with three interactive tasks |
@@ -227,8 +227,8 @@ labels), fallback text, event reporting. Owner code style for Python (docs/CODE_
 
 Built and tested (backend unittest test_experiences + test_media, vitest 406 pass, tsc, vite build, stylecheck 0):
 - **Block**: `{type:"experience", experience:{kind, spec, ask}}` in ai/page_schema.py, ai/module_drafts.py (draft field `experience`), modules/page.py (cleaned by `cleanExperience`, unusable specs dropped and logged in vlog), modules/common.py stepText ("Try it: ask"), web lib/module.ts, unit/blocks.tsx (BlockView + blocksText so the tutor sees it). Refine does NOT write experiences yet (refine_schema unchanged).
-- **Registry**: backend/learnanything/experiences/registry.py: `kinds` (subjects + use), `cleaners` per kind (strict spec cleaning, safe maths expressions), `pickExperience(subject, concept, level, budget)`, `specShapes`, `experienceRule()`. ai/module_prompts.py sectionMessages adds the rule to teach/toolkit sections (labelled-image is held back until the creator can find a picture).
-- **Media library**: backend/learnanything/media/library.py (data/media/index.json, open-licence allow-list: CC0, PD, CC BY, CC BY-SA; NC/ND refused), media/commons.py (Wikimedia Commons search + download, only commons/upload.wikimedia.org fetched), api/media.py `GET /api/media/search?q=&kind=` (Commons only when Web lookups are on; results saved locally) and `GET /api/media/file/{id}` (sandbox CSP, nosniff). CSP img-src is 'self', so pictures are always served locally; labelled-image src must be `/api/media/file/m_...` with a credit.
+- **Registry**: backend/mathbuzz/experiences/registry.py: `kinds` (subjects + use), `cleaners` per kind (strict spec cleaning, safe maths expressions), `pickExperience(subject, concept, level, budget)`, `specShapes`, `experienceRule()`. ai/module_prompts.py sectionMessages adds the rule to teach/toolkit sections (labelled-image is held back until the creator can find a picture).
+- **Media library**: backend/mathbuzz/media/library.py (data/media/index.json, open-licence allow-list: CC0, PD, CC BY, CC BY-SA; NC/ND refused), media/commons.py (Wikimedia Commons search + download, only commons/upload.wikimedia.org fetched), api/media.py `GET /api/media/search?q=&kind=` (Commons only when Web lookups are on; results saved locally) and `GET /api/media/file/{id}` (sandbox CSP, nosniff). CSP img-src is 'self', so pictures are always served locally; labelled-image src must be `/api/media/file/m_...` with a credit.
 - **Web**: web/src/experiences/: Experience.tsx (host, lazy widgets, posts engagement event kind `experience` {kind, action, correct?, score?, timeMs}), audio.ts (Web Audio piano voice + click, no downloads), music.ts, expr.ts (safe parser, no eval), MusicWidgets.tsx (Keyboard, Instrument, ChordExplorer, EarTrainer, Metronome), PracticeWidgets.tsx (PredictReveal, SortItems, OrderItems, MatchPairs, ProcessStepper, LabelledImage), FunctionExplorer.tsx (fixed y range over slider extremes), experiences.css, gallery at web/experiences-gallery.html.
 
 Next (in order): X7 media packs in Installs; X8 creator: search the media library for labelled-image and offer it in experienceRule; X9 tutor buttons (Let me hear it -> chord/instrument, Show me -> media search, Let me try -> predict/sort from the step); geometry-board (jsxgraph renderer exists); refine writing experiences; Engagement Centre summary of experience events; real-model run with a music and a biology course.

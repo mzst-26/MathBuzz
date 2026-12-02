@@ -13,8 +13,8 @@ from moduletesting import waitUntil
 from testing import AppTestCase
 from testing import sseEvents
 
-from learnanything.ai.fake.module import editPlanText
-from learnanything.modules.service import ModuleService
+from mathbuzz.ai.fake.module import editPlanText
+from mathbuzz.modules.service import ModuleService
 
 
 #an edit plan that removes unit 1 whatever the student wrote

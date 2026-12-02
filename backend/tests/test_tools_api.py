@@ -7,8 +7,8 @@ from testing import tempFolder
 from toolfixtures import makeBinFolder
 from toolfixtures import makeToolsFolder
 
-from learnanything.tools.fakes import responders
-from learnanything.tools.service import ToolService
+from mathbuzz.tools.fakes import responders
+from mathbuzz.tools.service import ToolService
 
 
 class TestToolsApi(AppTestCase, unittest.TestCase):

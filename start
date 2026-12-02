@@ -139,7 +139,7 @@ fi
 
 # ---- 1. Python environment --------------------------------------------------------------------
 if command -v uv >/dev/null 2>&1; then
-  if [ ! -x .venv/bin/learn-anything ] || [ pyproject.toml -nt .venv/.la-stamp ] || { [ -f uv.lock ] && [ uv.lock -nt .venv/.la-stamp ]; }; then
+  if [ ! -x .venv/bin/mathbuzz ] || [ pyproject.toml -nt .venv/.la-stamp ] || { [ -f uv.lock ] && [ uv.lock -nt .venv/.la-stamp ]; }; then
     say "Setting up Python packages (uv)…"
     # --inexact keeps the voice runtimes that ./start --get-voice adds (ptts, pocket-tts) when packages re-sync
     uv sync --inexact --extra dev --quiet
@@ -150,7 +150,7 @@ else
   [ -n "$PY" ] || die "Python 3.11+ is required. Install it (e.g. 'brew install python@3.12' or 'brew install uv') and run ./start again."
   "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' \
     || die "Python 3.11 or newer is required (found $("$PY" --version)). Tip: 'brew install uv' and run ./start again."
-  if [ ! -x .venv/bin/learn-anything ] || [ pyproject.toml -nt .venv/.la-stamp ]; then
+  if [ ! -x .venv/bin/mathbuzz ] || [ pyproject.toml -nt .venv/.la-stamp ]; then
     say "Setting up Python packages (pip)…"
     "$PY" -m venv .venv
     .venv/bin/python -m pip install --quiet --upgrade pip
@@ -161,17 +161,17 @@ fi
 PYBIN="$ROOT/.venv/bin/python"
 
 # ---- maths tools: installed automatically, no prompts, a failure never stops the start ---------------
-# Only the maths tool set (see backend/learnanything/tools/mathset.py); installed ones are skipped. On a computer
+# Only the maths tool set (see backend/mathbuzz/tools/mathset.py); installed ones are skipped. On a computer
 # with under 8 GB of memory the heavy ones (Manim, Blender, Whisper) are left out.
 if [ "$DEMO" = 0 ] && [ "$NOSETUP" = 0 ] && [ "$VOICE" = 0 ] && [ "$TEST" = 0 ]; then
   say "Checking the maths tools (installs what is missing; the first time can take a few minutes)..."
-  "$PYBIN" -m learnanything.install --tools maths --yes </dev/null || note "Some maths tools could not be installed; the app still works. See the lines above."
+  "$PYBIN" -m mathbuzz.install --tools maths --yes </dev/null || note "Some maths tools could not be installed; the app still works. See the lines above."
 fi
 
 # ---- natural voice (only when asked) --------------------------------------------------------------
 if [ "$VOICE" = 1 ]; then
   say "Installing a natural voice…"
-  "$PYBIN" -m learnanything.voice_install "${VOICE_ARGS[@]+"${VOICE_ARGS[@]}"}"
+  "$PYBIN" -m mathbuzz.voice_install "${VOICE_ARGS[@]+"${VOICE_ARGS[@]}"}"
   exit $?
 fi
 
@@ -223,7 +223,7 @@ trap cleanup EXIT INT TERM
 if [ -x data/runtimes/ollama/bin/ollama ]; then export PATH="$ROOT/data/runtimes/ollama/bin:$PATH"; fi
 
 if [ "$DEMO" = 0 ]; then
-  pf() { "$PYBIN" -m learnanything.preflight; }
+  pf() { "$PYBIN" -m mathbuzz.preflight; }
   field() { "$PYBIN" -c "import json,sys; d=json.load(sys.stdin); v=d.get('$1'); print(' '.join(v) if isinstance(v,list) else ('' if v is None else v))"; }
   STATE="$(pf)"
   # 1 when Ollama was already running before this script, so the limits below are not applied to it
@@ -261,7 +261,7 @@ if [ "$DEMO" = 0 ]; then
   if [ -n "$OPTIONAL" ]; then
     note "Optional: 'ollama pull $OPTIONAL' lets MathBuzz read images, scans and picture-only slides."
   fi
-  ROLES="$("$PYBIN" -m learnanything.preflight | "$PYBIN" -c "import json,sys; r=json.load(sys.stdin)['roles']; print(', '.join(f'{k}: {v or \"none\"}' for k,v in r.items()))")"
+  ROLES="$("$PYBIN" -m mathbuzz.preflight | "$PYBIN" -c "import json,sys; r=json.load(sys.stdin)['roles']; print(', '.join(f'{k}: {v or \"none\"}' for k,v in r.items()))")"
   note "Models: $ROLES"
 fi
 
@@ -284,4 +284,4 @@ fi
 
 # ---- 4. Run -----------------------------------------------------------------------------------
 say "Starting MathBuzz…"
-"$ROOT/.venv/bin/learn-anything" "${APP_ARGS[@]+"${APP_ARGS[@]}"}"
+"$ROOT/.venv/bin/mathbuzz" "${APP_ARGS[@]+"${APP_ARGS[@]}"}"

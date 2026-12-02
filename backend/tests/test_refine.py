@@ -12,16 +12,16 @@ from testing import AppTestCase
 from testing import lowMemoryOff
 from testing import tempFolder
 
-from learnanything import db as dbPackage
-from learnanything.ai.fake import FakeProvider
-from learnanything.core.coord import activity
-from learnanything.core.coord import sectionHash
-from learnanything.refine import resources
-from learnanything.refine.loop import Improver
-from learnanything.refine.revisions import record
-from learnanything.refine.settings import loadSettings
-from learnanything.refine.targets import Target
-from learnanything.refine.targets import applicableKinds
+from mathbuzz import db as dbPackage
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.core.coord import activity
+from mathbuzz.core.coord import sectionHash
+from mathbuzz.refine import resources
+from mathbuzz.refine.loop import Improver
+from mathbuzz.refine.revisions import record
+from mathbuzz.refine.settings import loadSettings
+from mathbuzz.refine.targets import Target
+from mathbuzz.refine.targets import applicableKinds
 
 notes = b"""# Reinforcement learning
 

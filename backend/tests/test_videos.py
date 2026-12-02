@@ -18,19 +18,19 @@ from videohelp import teach
 from videohelp import vdb
 from videohelp import waitVideo
 
-from learnanything.ai.fake import FakeProvider
-from learnanything.db import migrations
-from learnanything.db.store import Database
-from learnanything.orchestrator.video_facts import contentUnits
-from learnanything.orchestrator.video_numbers import Allowed
-from learnanything.orchestrator.video_numbers import badNumbers
-from learnanything.orchestrator.video_numbers import echoesNote
-from learnanything.orchestrator.video_numbers import numberAllowed
-from learnanything.orchestrator.videos import Facts
-from learnanything.orchestrator.videos import Recipes
-from learnanything.orchestrator.videos import autoPlan
-from learnanything.orchestrator.videos import fallbackCandidates
-from learnanything.orchestrator.videos import sceneIssues
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.db import migrations
+from mathbuzz.db.store import Database
+from mathbuzz.orchestrator.video_facts import contentUnits
+from mathbuzz.orchestrator.video_numbers import Allowed
+from mathbuzz.orchestrator.video_numbers import badNumbers
+from mathbuzz.orchestrator.video_numbers import echoesNote
+from mathbuzz.orchestrator.video_numbers import numberAllowed
+from mathbuzz.orchestrator.videos import Facts
+from mathbuzz.orchestrator.videos import Recipes
+from mathbuzz.orchestrator.videos import autoPlan
+from mathbuzz.orchestrator.videos import fallbackCandidates
+from mathbuzz.orchestrator.videos import sceneIssues
 
 class TestPipeline(VideoCase):
 

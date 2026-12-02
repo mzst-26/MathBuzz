@@ -8,7 +8,7 @@ tutor. Every feature, route, button and id the tests and the Study Hub port rely
 1. One accent action per view. The terracotta fill (`--blue`) is kept for the next learning step and for submit
    buttons; read-aloud, video, share and similar tools are quiet neutral pills or ghost buttons.
 2. Chrome recedes, reading stands out: top bar buttons are borderless with icons and show state with a fill.
-3. Group by purpose, then by frequency: the sidebar is Learn → Units → Goals → This module → Learn Anything.
+3. Group by purpose, then by frequency: the sidebar is Learn → Units → Goals → This module → MathBuzz.
 4. Say it once: pages built around one panel (Tools, Engagement, Installs, Import) no longer repeat their heading and
    description inside the panel (the inner heading stays for screen readers).
 5. Progressive disclosure: tutor suggestions fold away once a conversation starts; privacy settings on Home sit in a
@@ -20,7 +20,7 @@ tutor. Every feature, route, button and id the tests and the Study Hub port rely
 |---|---|---|---|
 | Top bar (modules) | Search + four equal bordered buttons | Search pill; "Page tools" group (Read aloud, Display) and "Panels" group (Tutor, Creator) split by a hairline; line icons; pressed/expanded state filled | `module/ModuleShell.tsx`, `styles/app.css` |
 | Top bar (app pages) | Wordmark and Display only; each page built its own bar | Shared `AppTop`: wordmark, crumb, Modules / Import / Installs links with current state, Display | `module/AppTop.tsx`, `App.tsx`, `module/Home.tsx` |
-| Sidebar | "Start here" mixed learning pages, settings-like pages and the app-wide Installs | Learn (Dashboard, My learning, Concept map, Materials) · Units · Goals · This module (Tools, Engagement) · Learn Anything (All modules, other modules, Installs). A page's "On this page" sub-list shows only when it has two or more sections | `module/ModuleShell.tsx` |
+| Sidebar | "Start here" mixed learning pages, settings-like pages and the app-wide Installs | Learn (Dashboard, My learning, Concept map, Materials) · Units · Goals · This module (Tools, Engagement) · MathBuzz (All modules, other modules, Installs). A page's "On this page" sub-list shows only when it has two or more sections | `module/ModuleShell.tsx` |
 | Home | Create form first, modules second, a bare "Privacy and research" section | Returning learners see "Continue learning" first, a first visit sees the form first; privacy in a disclosure row; Listen is a small pill | `module/Home.tsx` |
 | Read aloud (all pages) | Large terracotta "Listen to …" buttons competing with real actions | Neutral pill, pressed state filled | `styles/app.css` |
 | Unit steps | Level tag then three bordered accent buttons (Listen, Ask, Video) above every step title | One row: level tag left, Listen · Ask · Video as quiet ghost buttons right, slightly muted until the step is hovered or focused (always full on touch) | `unit/UnitPage.tsx`, `styles/app.css` |

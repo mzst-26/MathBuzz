@@ -2,13 +2,13 @@
 import unittest
 from unittest import mock
 
-from learnanything.ai import planner
-from learnanything.ai.planner import applyOutlineBudget
-from learnanything.ai.planner import outlineBudgetText
-from learnanything.ai.planner import planBuild
-from learnanything.ai.planner import trimUnits
-from learnanything.refine.resources import LocalModel
-from learnanything.refine.resources import gb
+from mathbuzz.ai import planner
+from mathbuzz.ai.planner import applyOutlineBudget
+from mathbuzz.ai.planner import outlineBudgetText
+from mathbuzz.ai.planner import planBuild
+from mathbuzz.ai.planner import trimUnits
+from mathbuzz.refine.resources import LocalModel
+from mathbuzz.refine.resources import gb
 
 roleNames = ("blueprint", "outline", "section", "checks", "tutor", "refineExplain", "refineDesign", "refineCode",
              "judge", "summary", "research", "embed")
@@ -162,7 +162,7 @@ class TestPlanModels(unittest.TestCase):
             raise RuntimeError("bad table")
 
         with mock.patch.object(planner, "pickModel", broken):
-            with self.assertLogs("learnanything.planner", level="WARNING"):
+            with self.assertLogs("mathbuzz.planner", level="WARNING"):
                 plan = planBuild({}, laptop())
         self.assertIn("section", plan["models"])
 

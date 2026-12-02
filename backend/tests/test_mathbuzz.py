@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from learnanything.mathbuzz import bkt, diagnostic, grade, guard, hint, store
-from learnanything.mathbuzz.diagnostic import Diagnostic, maxQuestions
+from mathbuzz.mathbuzz import bkt, diagnostic, grade, guard, hint, store
+from mathbuzz.mathbuzz.diagnostic import Diagnostic, maxQuestions
 
 from testing import AppTestCase, makeClient, makeSettings, tempFolder
 
@@ -338,7 +338,7 @@ if __name__ == "__main__":
 
 #students cut decimals off as often as they round them
 def test_truncated_decimal_is_accepted():
-    from learnanything.mathbuzz.grade import isCorrect
+    from mathbuzz.mathbuzz.grade import isCorrect
     assert isCorrect("0.66", "2/3", "number")
     assert isCorrect("0.67", "2/3", "number")
     assert not isCorrect("0.6", "2/3", "number")
@@ -346,7 +346,7 @@ def test_truncated_decimal_is_accepted():
 
 #an all-wrong learner must see 0 correct on every skill they were asked about, not the BKT prior
 def test_all_wrong_path_reports_zero_correct():
-    from learnanything.mathbuzz.diagnostic import Diagnostic
+    from mathbuzz.mathbuzz.diagnostic import Diagnostic
     d = Diagnostic(goal=None, lang="en", seed=1)
     d.nextQuestion()
     for _ in range(16):
@@ -410,7 +410,7 @@ class FundamentalsModuleTests(AppTestCase, unittest.TestCase):
     def test_concept_map(self):
         m = self.client.get("/api/spaces/fundamentals/map").json()
         import json, os
-        from learnanything.mathbuzz import fundamentals_module
+        from mathbuzz.mathbuzz import fundamentals_module
         detail = fundamentals_module.loadDetail()
         subs = [x for v in detail.values() for x in v]
         self.assertEqual(len(m["concepts"]), len(subs))
@@ -433,7 +433,7 @@ class FundamentalsModuleTests(AppTestCase, unittest.TestCase):
         self.assertEqual(blocks[3], {"type": "mathbuzz-quiz", "skill": "fractions"})
 
     def test_idempotent_across_restart(self):
-        from learnanything.mathbuzz import fundamentals_module as fm
+        from mathbuzz.mathbuzz import fundamentals_module as fm
         ctx = self.client.app.state.ctx
         ctx.db.execute("UPDATE units SET studied=1 WHERE id=?", ("fundamentals-arithmetic",))
         fm.ensure(ctx.db)

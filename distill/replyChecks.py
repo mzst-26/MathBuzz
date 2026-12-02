@@ -5,21 +5,21 @@ import re
 
 #rule 0: importing common puts the backend and bench folders on the import path
 import common
-from learnanything.ai.module_checks import checkSection
-from learnanything.ai.module_checks import fixOutline
-from learnanything.ai.module_drafts import sectionDraftSchema
-from learnanything.ai.module_drafts import unitOutlineSchema
-from learnanything.ai.roles import docSummarySchema
-from learnanything.core.schema import errorText
-from learnanything.core.schema import validate
-from learnanything.core.text import parseJson
-from learnanything.core.text import stripThink
-from learnanything.orchestrator.explain_check import checkReply
-from learnanything.orchestrator.explain_check import deriveIdeas
-from learnanything.orchestrator.explain_check import keyVerdict
-from learnanything.orchestrator.explain_check import modelCheckSchema
-from learnanything.orchestrator.explain_check import reconcile
-from learnanything.orchestrator.explain_check import scoreIdeas
+from mathbuzz.ai.module_checks import checkSection
+from mathbuzz.ai.module_checks import fixOutline
+from mathbuzz.ai.module_drafts import sectionDraftSchema
+from mathbuzz.ai.module_drafts import unitOutlineSchema
+from mathbuzz.ai.roles import docSummarySchema
+from mathbuzz.core.schema import errorText
+from mathbuzz.core.schema import validate
+from mathbuzz.core.text import parseJson
+from mathbuzz.core.text import stripThink
+from mathbuzz.orchestrator.explain_check import checkReply
+from mathbuzz.orchestrator.explain_check import deriveIdeas
+from mathbuzz.orchestrator.explain_check import keyVerdict
+from mathbuzz.orchestrator.explain_check import modelCheckSchema
+from mathbuzz.orchestrator.explain_check import reconcile
+from mathbuzz.orchestrator.explain_check import scoreIdeas
 
 fenceMarks = ("<<<", ">>>")
 badPhrases = ("as an ai", "language model", "i cannot help", "i can't help", "<think>")

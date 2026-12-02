@@ -1,4 +1,4 @@
-// CONTRACT between backend and the module UI. Mirrors backend/learnanything/ai/module_schema.py.
+// CONTRACT between backend and the module UI. Mirrors backend/mathbuzz/ai/module_schema.py.
 // Change both sides together. Fixtures in web/src/fixtures/ conform to these types.
 
 // ---------------------------------------------------------------- visuals (right-hand "instrument" panel or inline)

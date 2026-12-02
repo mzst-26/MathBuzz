@@ -8,15 +8,15 @@ from browserfixtures import makeWebFolder
 from testing import tempFolder
 from toolfixtures import Holder
 
-from learnanything.core.coord import Activity
-from learnanything.tools import execute
-from learnanything.tools.artifacts import ArtifactStore
-from learnanything.tools.browser import fillSkeleton
-from learnanything.tools.browser import skeletonParams
-from learnanything.tools.browser import skeletonProblems
-from learnanything.tools.detect import Detector
-from learnanything.tools.registry import ToolRegistry
-from learnanything.tools.runner import ToolRunner
+from mathbuzz.core.coord import Activity
+from mathbuzz.tools import execute
+from mathbuzz.tools.artifacts import ArtifactStore
+from mathbuzz.tools.browser import fillSkeleton
+from mathbuzz.tools.browser import skeletonParams
+from mathbuzz.tools.browser import skeletonProblems
+from mathbuzz.tools.detect import Detector
+from mathbuzz.tools.registry import ToolRegistry
+from mathbuzz.tools.runner import ToolRunner
 
 
 class TestSkeletons(unittest.TestCase):

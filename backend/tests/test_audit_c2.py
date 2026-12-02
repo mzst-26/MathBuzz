@@ -1,9 +1,9 @@
 #regression tests of the c2 audit findings
 import unittest
 
-from learnanything.ai.refine_roles import critiqueMessages
-from learnanything.research.marks import catalogText
-from learnanything.tutor import selection
+from mathbuzz.ai.refine_roles import critiqueMessages
+from mathbuzz.research.marks import catalogText
+from mathbuzz.tutor import selection
 
 
 #a tiny database stand in that knows which units belong to which space

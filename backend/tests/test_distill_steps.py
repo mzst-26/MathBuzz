@@ -19,7 +19,7 @@ import peftTrain
 import replyChecks
 import teacher
 import train
-from learnanything.ai.providers import ChatMessage
+from mathbuzz.ai.providers import ChatMessage
 
 
 #the engine picked in a test
@@ -126,10 +126,10 @@ class TestExport(unittest.TestCase):
     def testOllamaCreateOnlyWhenAsked(self):
         calls = []
         export.main(["--config", self.path, "--roles", "tutor", "--create"], recorder=calls)
-        self.assertEqual(calls[-1][:3], ["ollama", "create", "learnanything-tiny-tutor"])
+        self.assertEqual(calls[-1][:3], ["ollama", "create", "mathbuzz-tiny-tutor"])
         modelfile = Path(self.config["paths"]["work"]) / "tutor" / "Modelfile"
         text = modelfile.read_text()
-        self.assertIn("FROM ./gguf/learnanything-tiny-tutor-Q4_K_M.gguf", text)
+        self.assertIn("FROM ./gguf/mathbuzz-tiny-tutor-Q4_K_M.gguf", text)
         self.assertIn("<|im_start|>", text)
         self.assertIn('PARAMETER stop "<|im_end|>"', text)
 
@@ -253,7 +253,7 @@ class TestHttpPipeline(unittest.TestCase):
             return {"text": "not json", "error": "", "tps": 12.0}
 
         def fakeList(url):
-            return ["learnanything-tiny-tutor", "qwen2.5:0.5b", "qwen2.5:14b"]
+            return ["mathbuzz-tiny-tutor", "qwen2.5:0.5b", "qwen2.5:14b"]
 
         code = evaluate.main(["--config", self.path, "--roles", "tutor,section", "--heldOut", "2"], chat=fakeChat,
                              lister=fakeList, bench=fakeBench)
@@ -262,7 +262,7 @@ class TestHttpPipeline(unittest.TestCase):
         self.assertEqual(len(reports), 1)
         text = reports[0].read_text()
         self.assertIn("Held out pass rate", text)
-        self.assertIn("learnanything-tiny-tutor", text)
+        self.assertIn("mathbuzz-tiny-tutor", text)
         self.assertEqual(len(benchCalls), 2)
         self.assertIn("--noThink", benchCalls[0])
 

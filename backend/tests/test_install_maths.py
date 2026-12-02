@@ -2,17 +2,17 @@
 import unittest
 from pathlib import Path
 
-from learnanything.install.catalogue import toolComponents
-from learnanything.install.osinfo import Env
-from learnanything.install.recipes import planFor
-from learnanything.install.__main__ import readArgs
-from learnanything.tools.mathset import droppedTools
-from learnanything.tools.mathset import installSet
-from learnanything.tools.mathset import isMathsTool
-from learnanything.tools.mathset import mathsTools
-from learnanything.tools.mathset import onDemandTools
-from learnanything.tools.registry import ToolRegistry
-from learnanything.tools.detect import Detector
+from mathbuzz.install.catalogue import toolComponents
+from mathbuzz.install.osinfo import Env
+from mathbuzz.install.recipes import planFor
+from mathbuzz.install.__main__ import readArgs
+from mathbuzz.tools.mathset import droppedTools
+from mathbuzz.tools.mathset import installSet
+from mathbuzz.tools.mathset import isMathsTool
+from mathbuzz.tools.mathset import mathsTools
+from mathbuzz.tools.mathset import onDemandTools
+from mathbuzz.tools.registry import ToolRegistry
+from mathbuzz.tools.detect import Detector
 
 
 def env(osName, managers, memoryGb=16, root=False):

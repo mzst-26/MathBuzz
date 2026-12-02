@@ -6,11 +6,11 @@ from toolfixtures import Holder
 from toolfixtures import makeBinFolder
 from toolfixtures import makeToolsFolder
 
-from learnanything.ai.fake import FakeProvider
-from learnanything.ai.router import Router
-from learnanything.tools.fakes import responders
-from learnanything.tools.service import ToolService
-from learnanything.tools.service import toolService
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.ai.router import Router
+from mathbuzz.tools.fakes import responders
+from mathbuzz.tools.service import ToolService
+from mathbuzz.tools.service import toolService
 
 
 class AppLike:

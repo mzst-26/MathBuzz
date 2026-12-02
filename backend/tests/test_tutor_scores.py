@@ -1,14 +1,14 @@
 #the tutor scoreboard, numbers from the Study Hub core.js run on the same rows
 import unittest
 
-from learnanything.tutor.models import autoLine
-from learnanything.tutor.models import displayName
-from learnanything.tutor.models import pickAuto
-from learnanything.tutor.scores import bradleyTerry
-from learnanything.tutor.scores import helpfulRate
-from learnanything.tutor.scores import latestRatings
-from learnanything.tutor.scores import median
-from learnanything.tutor.scores import scoreboard
+from mathbuzz.tutor.models import autoLine
+from mathbuzz.tutor.models import displayName
+from mathbuzz.tutor.models import pickAuto
+from mathbuzz.tutor.scores import bradleyTerry
+from mathbuzz.tutor.scores import helpfulRate
+from mathbuzz.tutor.scores import latestRatings
+from mathbuzz.tutor.scores import median
+from mathbuzz.tutor.scores import scoreboard
 
 #the same rows the Study Hub vectors were made from
 feedbackRows = [

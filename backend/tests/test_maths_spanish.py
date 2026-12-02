@@ -1,7 +1,7 @@
 #tests that Spanish maths requests are accepted and that other Spanish requests are still refused
 import unittest
 
-from learnanything.assistants import select
+from mathbuzz.assistants import select
 
 acceptedRequests = ["ecuaciones de segundo grado", "derivadas e integrales", "matrices y vectores",
                     "probabilidad y estadistica", "fracciones", "logaritmos"]

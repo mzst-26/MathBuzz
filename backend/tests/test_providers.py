@@ -6,11 +6,11 @@ import unittest.mock
 
 import httpx
 
-from learnanything.ai.providers import AIError
-from learnanything.ai.providers import ChatMessage
-from learnanything.ai.providers import GenOptions
-from learnanything.ai.providers import OllamaProvider
-from learnanything.ai.providers import OpenAICompatProvider
+from mathbuzz.ai.providers import AIError
+from mathbuzz.ai.providers import ChatMessage
+from mathbuzz.ai.providers import GenOptions
+from mathbuzz.ai.providers import OllamaProvider
+from mathbuzz.ai.providers import OpenAICompatProvider
 
 
 #a fake Ollama server that records each json body it gets
@@ -92,7 +92,7 @@ class TestOllama(unittest.IsolatedAsyncioTestCase):
 
     #the schema, context size and think flag are sent, think only to models that can think
     #hardware options (GPU offload, threads) depend on this machine, so they are switched off here
-    @unittest.mock.patch("learnanything.ai.providers.computeOptions", return_value={})
+    @unittest.mock.patch("mathbuzz.ai.providers.computeOptions", return_value={})
     async def testSendsSchemaContextAndThinkOnlyWhenSupported(self, _hw):
         server = OllamaServer()
         client = httpx.AsyncClient(base_url="http://ollama", transport=httpx.MockTransport(server.handle))
@@ -160,7 +160,7 @@ def timedReply(request):
 class TestCallStats(unittest.IsolatedAsyncioTestCase):
 
     #chat fills the stats dict of the options with the prompt and output counts and the load time in milliseconds
-    @unittest.mock.patch("learnanything.ai.providers.computeOptions", return_value={})
+    @unittest.mock.patch("mathbuzz.ai.providers.computeOptions", return_value={})
     async def testChatFillsStatsFromReply(self, _hw):
         client = httpx.AsyncClient(base_url="http://ollama", transport=httpx.MockTransport(timedReply))
         provider = OllamaProvider("http://ollama", client=client)
@@ -170,7 +170,7 @@ class TestCallStats(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(opts.stats, {"promptCount": 120, "evalCount": 7, "loadMs": 2500, "totalMs": 3000})
 
     #a chat without a stats dict still works, the counts are simply not kept
-    @unittest.mock.patch("learnanything.ai.providers.computeOptions", return_value={})
+    @unittest.mock.patch("mathbuzz.ai.providers.computeOptions", return_value={})
     async def testChatWithoutStatsStillReturnsText(self, _hw):
         client = httpx.AsyncClient(base_url="http://ollama", transport=httpx.MockTransport(timedReply))
         provider = OllamaProvider("http://ollama", client=client)
@@ -178,7 +178,7 @@ class TestCallStats(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(out, "ok")
 
     #the stream reads the load time from its final chunk too
-    @unittest.mock.patch("learnanything.ai.providers.computeOptions", return_value={})
+    @unittest.mock.patch("mathbuzz.ai.providers.computeOptions", return_value={})
     async def testStreamStoresLoadTimeFromFinalChunk(self, _hw):
         client = httpx.AsyncClient(base_url="http://ollama", transport=httpx.MockTransport(timedReply))
         provider = OllamaProvider("http://ollama", client=client)

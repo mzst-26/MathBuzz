@@ -1,4 +1,4 @@
-// The backend voices over HTTP: the framed /api/tts audio stream (backend/learnanything/voices/service.py) and the
+// The backend voices over HTTP: the framed /api/tts audio stream (backend/mathbuzz/voices/service.py) and the
 // list of installed engines from /api/system.
 import { api, apiToken } from "./api";
 import type { Installed, ServerEngineId, ServerEngineInfo, ServerTTS, VoiceOption } from "./voiceTypes";

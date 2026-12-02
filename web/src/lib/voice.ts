@@ -1,4 +1,4 @@
-// The voice of Learn Anything: one engine for read-aloud (lib/speech.ts), "Test voice" and the explainer videos.
+// The voice of MathBuzz: one engine for read-aloud (lib/speech.ts), "Test voice" and the explainer videos.
 //
 // Only local engines, never the browser's own speech. Tried in this order when the student picks "auto":
 //  * Phonon 31m, Pocket TTS, Kitten TTS and Piper run in the backend on this computer: POST /api/tts streams 16-bit

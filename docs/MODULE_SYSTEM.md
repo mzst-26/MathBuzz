@@ -1,4 +1,4 @@
-# Module system: Learn Anything builds Study Hub-style modules for any subject
+# Module system: MathBuzz builds Study Hub-style modules for any subject
 
 The user asked (20 Nov 2026) for the chat to stop acting as the tutor. It should act as the
 **teaching-environment creator**: given a request and any materials, it builds a whole
@@ -343,7 +343,7 @@ Code isn't left until the end. Teaching sections show it bit by bit:
 
 The Study Hub gained "design templates" for its explainer videos: a diagram kit that lays out 15 kinds of animated
 diagram by code, and 38 **recipes** (designed, tested scenes in 6 families: story, process, numbers, graphs,
-structure, check) that a model only fills with short slots. Learn Anything now has both, ported into
+structure, check) that a model only fills with short slots. MathBuzz now has both, ported into
 `web/src/kit/` (each file says "Ported from the Study Hub (…)"; nothing is loaded from the Study Hub at run time).
 
 - **Kit** (`web/src/kit/`): `diagram.js` (canvas, plot, heatmap, network, space3d, flow, table, compare, grid,
@@ -375,7 +375,7 @@ structure, check) that a model only fills with short slots. Learn Anything now h
   recipe's own slot keys. Kit lookups by name (`RECIPE`, icons, tones, curves, formula/picture maps) use
   null-prototype maps, so `__proto__`/`constructor` are simply unknown. Scenes fit their column at desktop widths
   (the 560 px minimum with sideways scrolling applies only when the viewport is ≤ 520 px, never when enlarged).
-- **Data for Python:** `node web/scripts/export-recipes.mjs` writes `backend/learnanything/data/recipes.json`
+- **Data for Python:** `node web/scripts/export-recipes.mjs` writes `backend/mathbuzz/data/recipes.json`
   (catalogue, slots, schemas, cards, placeholders, picture names) and `recipe_examples.json` (452 examples + 70
   lesson plans from `web/src/kit/examples/`). A vitest fails when they are stale. Speech checks are shared:
   `web/src/kit/speak-cases.json` (from `web/scripts/make-speak-cases.mjs`) is asserted by both test suites.
@@ -391,7 +391,7 @@ live; scene 1 plays while later scenes are still being made. The principle is th
 (`docs/VIDEO_SWARM.md` §1 and v3): **the page supplies the facts, the model does the teacher's job, code does the
 designer's job.** Runtime is Ollama through the router only (no llama-server, no Node at run time).
 
-**Pipeline** (`backend/learnanything/orchestrator/videos.py`, prompts in `ai/video_roles.py`, facts in
+**Pipeline** (`backend/mathbuzz/orchestrator/videos.py`, prompts in `ai/video_roles.py`, facts in
 `orchestrator/video_facts.py`), one job per request:
 
 1. **Facts.** The stored section (or one step plus the section lead) becomes "units": step text, equations with
@@ -657,7 +657,7 @@ position bias, not every misjudgement, which is why every version is kept and on
 
 The tutor panel (`web/src/tutor/`, `module/TutorDock.tsx` re-exports `Dock`) has three views, **Chat**, **Models** and
 **Memory**, a model picker and a **Compare** checkbox. Full inventory of the Study Hub original:
-docs/research/TUTOR_PORT.md. Backend: `backend/learnanything/tutor/`, routes in `api/tutor.py` (which also collects
+docs/research/TUTOR_PORT.md. Backend: `backend/mathbuzz/tutor/`, routes in `api/tutor.py` (which also collects
 `api/tutor_models.py` and `api/tutor_memory.py`), tables of migration 7.
 
 **Model picker.** `GET /api/tutor/models` lists the installed Ollama models that can chat (capability `completion`,

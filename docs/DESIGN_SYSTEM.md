@@ -1,4 +1,4 @@
-# Design system: Learn Anything (complete contents, 22 Nov 2026)
+# Design system: MathBuzz (complete contents, 22 Nov 2026)
 
 Published as a claude.ai Design System artifact (private to the owner); this file is the full local copy. Values come from web/src/styles/hub.css, module.css, app.css and module/dashboard.css.
 
@@ -100,9 +100,9 @@ Families: serif: "Newsreader", "STIX Two Text", Georgia, serif; sans: "Inter", s
 
 ## Brand book (README of the artifact, verbatim)
 
-# Learn Anything
+# MathBuzz
 
-The design system of Learn Anything, the local-first learning platform that turns any request or set of course materials into a Study Hub style module: a dashboard, units built from sections and steps, checks, a concept map, a tutor and read-aloud. Built from the app's real stylesheets (`web/src/styles/hub.css`, `module.css`, `module/dashboard.css`); every value here is the one the app ships.
+The design system of MathBuzz, the local-first learning platform that turns any request or set of course materials into a Study Hub style module: a dashboard, units built from sections and steps, checks, a concept map, a tutor and read-aloud. Built from the app's real stylesheets (`web/src/styles/hub.css`, `module.css`, `module/dashboard.css`); every value here is the one the app ships.
 
 ## Content fundamentals
 
@@ -139,7 +139,7 @@ Use the lightest pattern that fits: inline disclosure, then a side drawer (tutor
 
 ## Iconography
 
-There is no icon set. The interface uses text labels and a few drawn primitives: status dots (filled `green` done, spinning `accent` ring writing, filled `red` failed, `edge` ring planned), a chevron for disclosures, a play triangle on Listen. No logo: the wordmark is "Learn Anything" set in Newsreader.
+There is no icon set. The interface uses text labels and a few drawn primitives: status dots (filled `green` done, spinning `accent` ring writing, filled `red` failed, `edge` ring planned), a chevron for disclosures, a play triangle on Listen. No logo: the wordmark is "MathBuzz" set in Newsreader.
 
 ## Accessibility
 
@@ -148,12 +148,12 @@ WCAG 2.2 AA in both themes. Focus is a 2.5px `accent` ring (4–5px in high-cont
 
 ## Cover
 
-960 x 288: name "Learn Anything" in Newsreader 88px two lines bottom left, tagline "Calm, local-first study pages: read first, act on one thing." in Inter 14px mute; right of x=480 colour blocks with radius-xl corners: blue 216x200 (bleeds off top), accent 96x152, ink 140x116, green 120x64, cwbg tint 216x64, hl pill 120x28; four line2 hairlines across the blocks at y 76, 140, 228, 264.
+960 x 288: name "MathBuzz" in Newsreader 88px two lines bottom left, tagline "Calm, local-first study pages: read first, act on one thing." in Inter 14px mute; right of x=480 colour blocks with radius-xl corners: blue 216x200 (bleeds off top), accent 96x152, ink 140x116, green 120x64, cwbg tint 216x64, hl pill 120x28; four line2 hairlines across the blocks at y 76, 140, 228, 264.
 
 ## Components and patterns in the app (from the redesigns, docs/UI_REDESIGN.md and docs/DASHBOARD_UX.md)
 
 - Top bar: borderless ghost buttons with 16px line icons, grouped (Page tools: Read aloud, Display | Panels: Tutor, Creator); pressed state fills panel2 with blue text; search is a pill on bg2.
-- Sidebar groups: Learn, Units, Goals (collapsible, count chip), This module, Learn Anything (All modules, Other modules collapsible, Installs). Menu hides the sidebar on wide screens.
+- Sidebar groups: Learn, Units, Goals (collapsible, count chip), This module, MathBuzz (All modules, Other modules collapsible, Installs). Menu hides the sidebar on wide screens.
 - One accent action per view (blue fill); Listen, Video, Share are neutral pills (radius-pill, line2 border).
 - Disclosure rows (native details) inside a bg card with line dividers and a rotating chevron; inline variant in blue text.
 - Today card: cwbg next-step half with the only primary button, 2x2 stats grid; build status as one line + bar.

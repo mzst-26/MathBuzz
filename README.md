@@ -25,7 +25,7 @@ MathBuzz is for foundation-year and first-year students who "don't know what the
 maths topic, or start from the built-in fundamentals course, and everything runs on your own computer.
 Nothing you do leaves it.
 
-Built for the Build for Good hackathon, University of Plymouth. It is a fork of [Learn Anything](#credits).
+Built for the Build for Good hackathon, University of Plymouth.
 
 ## By the numbers
 
@@ -33,13 +33,13 @@ Every number below is counted from the code, not estimated.
 
 | | Count | What it is | Where it lives |
 |---|---:|---|---|
-| 🧩 Interactive designs | **27** | Widget templates the course generator fills with content (function explorer, shape lab, dice lab, show-work and more). Some were built for other subjects in Learn Anything and are kept. On top of these: 5 hand-built lesson widgets and 15 maths animation recipes for videos. | `experiences/registry.py`, `web/src/mathbuzz/widgetRegistry.ts`, `orchestrator/recipe_fit.py` |
+| 🧩 Interactive designs | **27** | Widget templates the course generator fills with content (function explorer, shape lab, dice lab, show-work and more). Some were built for other subjects and are kept. On top of these: 5 hand-built lesson widgets and 15 maths animation recipes for videos. | `experiences/registry.py`, `web/src/mathbuzz/widgetRegistry.ts`, `orchestrator/recipe_fit.py` |
 | 🎓 Course assistants | **7** | A maths tutor that routes each unit, plus 6 specialists: algebra, calculus, linear algebra, statistics, trigonometry, geometry. An exam coach can be switched on over any of them. | `assistants/select.py`, `assistants/profiles/` |
 | 🛠️ Tools | **14** | SymPy, Jupyter, Graphviz, Typst, Pandoc, FFmpeg, Manim, GNU Octave, R, Anki, Tesseract, JSXGraph, Mermaid, Excalidraw | `tools/mathset.py` |
 | 🗣️ Voice models | **5** | Phonon, Pocket TTS, Kokoro, Kitten TTS, Piper, all on your computer (26 voices installed on our test Mac) | `voices/service.py`, `voices/api.py` |
 | 🧠 Local models | **8** | 6 fine-tuned Qwen3-0.6B specialists (about 400 MB each) plus `qwen3:1.7b` and `qwen3:0.6b` for hints. The model picker knows 32 optional models in total. | `ollama list`, `ai/tiers.json` |
 | 💻 Minimum RAM | **4 GB** | The smallest machine that gets a local model. Below that, MathBuzz still runs with built-in hints. 8 GB or more gets the 1.7B model. | `start` |
-| 📚 Fundamentals course | **13 units** | From arithmetic to vectors in 3D, with 56 concepts and 95 prerequisite links | `backend/learnanything/mathbuzz/` |
+| 📚 Fundamentals course | **13 units** | From arithmetic to vectors in 3D, with 56 concepts and 95 prerequisite links | `backend/mathbuzz/mathbuzz/` |
 
 ## Features
 
@@ -90,7 +90,7 @@ well you know it.
 
 ### Study mode
 
-A timed, distraction-free session with a timer pill, an idle check and a summary, inherited from Learn Anything.
+A timed, distraction-free session with a timer pill, an idle check and a summary.
 
 ![Study mode with the timer pill](docs/screenshots/study.png)
 
@@ -133,7 +133,7 @@ keeps going wrong. Everything it has inferred is shown and can be corrected or d
 4. **Tests.** Answers are graded exactly by SymPy.
 5. **Hints.** A small local model gives hints when you are stuck. It never gives the answer. The
    answer is shown only after you choose to give up.
-6. **Study mode.** A timer, a focus check and a session summary, inherited from Learn Anything.
+6. **Study mode.** A timer, a focus check and a session summary.
 
 The interface is available in English and Spanish.
 
@@ -194,7 +194,7 @@ On Windows, `start.cmd` and `start.ps1` accept the same options.
 
 ## Tools installed automatically
 
-`./start` (and `start.cmd`) installs the maths tools for you, with no prompts, and skips what is already there. A tool that fails to install never stops the app; the manual command is printed. `--no-setup` and `--demo` skip this. On a computer with under 8 GB of memory the heavy ones (Manim) are left out. The list lives in `backend/learnanything/tools/mathset.py`.
+`./start` (and `start.cmd`) installs the maths tools for you, with no prompts, and skips what is already there. A tool that fails to install never stops the app; the manual command is printed. `--no-setup` and `--demo` skip this. On a computer with under 8 GB of memory the heavy ones (Manim) are left out. The list lives in `backend/mathbuzz/tools/mathset.py`.
 
 - SymPy, Graphviz, Typst, Pandoc, FFmpeg, Manim, Anki export, Tesseract (handwritten maths photos)
 - On request from the Tools page, not automatic: Jupyter, GNU Octave, R. They are large, so the start script leaves them out until you ask for them.
@@ -232,9 +232,9 @@ only network use is downloading the software and models on the first run.
 
 ## Architecture
 
-- **Backend:** Python with Starlette. The maths logic is in `backend/learnanything/mathbuzz/`: the
+- **Backend:** Python with Starlette. The maths logic is in `backend/mathbuzz/mathbuzz/`: the
   skill graph (`skills.json`), grading, the diagnostic, the path and hints. The HTTP routes are in
-  `backend/learnanything/api/mathbuzz.py`.
+  `backend/mathbuzz/api/mathbuzz.py`.
 - **Frontend:** React and TypeScript, with JSXGraph for the interactive graphs and KaTeX for
   maths. The MathBuzz screens and widgets are in `web/src/mathbuzz/`.
 - **Local model:** Ollama serves the hint model on your computer.
@@ -287,7 +287,7 @@ MathBuzz was built in a hackathon on tiny local models. These are the problems w
 - **Heavy downloads for a "tiny" app.** The six specialists are about 2.4 GB together, and the voice models add up
   (Kitten alone is about 950 MB on disk). The start script skips heavy tools under 8 GB of RAM, but disk use is still
   large for a student laptop.
-- **Inherited code we do not use.** As a Learn Anything fork, MathBuzz keeps code for music, chemistry, maps and
+- **Code we do not use.** MathBuzz still has code for music, chemistry, maps and
   other tools and widgets. They are hidden and never installed, but they make the codebase bigger and slower to
   understand.
 - **One request at a time.** The laptop guards (one model, one request, half the CPU threads, 1024-token context)
@@ -296,7 +296,7 @@ MathBuzz was built in a hackathon on tiny local models. These are the problems w
 ### Other
 
 - **Tests:** as of 28 Nov 2026 the backend suite had 1183 passing, 10 failing and 41 skipped. The 10 failures
-  (portable Ollama install, Obsidian export, voice engines) fail the same way in upstream Learn Anything.
+  (portable Ollama install, Obsidian export, voice engines) were known issues at that date.
 - **Desktop only**, English and Spanish only.
 
 ### What would improve it most
@@ -306,7 +306,7 @@ MathBuzz was built in a hackathon on tiny local models. These are the problems w
 3. A real fallback chain from the 0.6B specialist to `qwen3:1.7b` (today `qwen3:1.7b` sits in the same tier).
 4. School-maths visual recipes: number line, fraction bar, bar model, coordinate grid, angles, charts.
 5. Stream the tutor's first sentence sooner, and cache answers to common questions.
-6. Trim the inherited non-maths code.
+6. Trim the unused non-maths code.
 
 ## Roadmap
 
@@ -314,17 +314,13 @@ Six maths subject specialists are trained and run as `mathbuzz-tiny-*` Ollama mo
 each): algebra, calculus, linear algebra, statistics, trigonometry and geometry. None meets the quality bar yet
 (10 to 25 training examples each; 33 to 100% valid output on 2 to 5 held-out prompts; 1.0 to 1.7 times faster than
 `qwen3:1.7b`), so more teacher data is the next step. Results are in
-[docs/MATHBUZZ_TINY_MODELS.md](docs/MATHBUZZ_TINY_MODELS.md). "Learn any maths topic" uses the Learn Anything module
+[docs/MATHBUZZ_TINY_MODELS.md](docs/MATHBUZZ_TINY_MODELS.md). "Learn any maths topic" uses the module
 pipeline, with an expandable Specialists panel that shows who did each step.
 
 Not built yet:
 
 - pre-rendered Manim clips for most lessons (3 exist);
 - more languages and more skills.
-
-## Credits
-
-MathBuzz is based on Learn Anything and its contributors.
 
 ## Licence
 

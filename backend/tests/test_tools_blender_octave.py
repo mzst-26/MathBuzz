@@ -6,12 +6,12 @@ from toolfixtures import FakeSandbox
 from toolfixtures import Holder
 from toolfixtures import writeFakeTools
 
-from learnanything.core.coord import Activity
-from learnanything.tools.artifacts import ArtifactStore
-from learnanything.tools.detect import Detector
-from learnanything.tools.registry import ToolRegistry
-from learnanything.tools.registry import defaultToolsDir
-from learnanything.tools.runner import ToolRunner
+from mathbuzz.core.coord import Activity
+from mathbuzz.tools.artifacts import ArtifactStore
+from mathbuzz.tools.detect import Detector
+from mathbuzz.tools.registry import ToolRegistry
+from mathbuzz.tools.registry import defaultToolsDir
+from mathbuzz.tools.runner import ToolRunner
 
 
 class FakeToolsCase(unittest.IsolatedAsyncioTestCase):

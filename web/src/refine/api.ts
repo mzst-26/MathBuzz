@@ -1,4 +1,4 @@
-// Background improvement (docs/MODULE_SYSTEM.md §9): the typed client for backend/learnanything/api/refine.py.
+// Background improvement (docs/MODULE_SYSTEM.md §9): the typed client for backend/mathbuzz/api/refine.py.
 import { req } from "../lib/api";
 import type { Section } from "../lib/module";
 

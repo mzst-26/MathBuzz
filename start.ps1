@@ -113,7 +113,7 @@ if ((-not $NoSetup) -and ($MissingItems.Count -gt 0)) {
 $Venv = Join-Path $Root ".venv"
 $PyBin = Join-Path $Venv "Scripts\python.exe"
 $Stamp = Join-Path $Venv ".la-stamp"
-$needsEnv = (-not (Test-Path (Join-Path $Venv "Scripts\learn-anything.exe"))) -or
+$needsEnv = (-not (Test-Path (Join-Path $Venv "Scripts\mathbuzz.exe"))) -or
   ((Test-Path $Stamp) -and (((Get-Item "pyproject.toml").LastWriteTime -gt (Get-Item $Stamp).LastWriteTime) -or
     ((Test-Path "uv.lock") -and ((Get-Item "uv.lock").LastWriteTime -gt (Get-Item $Stamp).LastWriteTime))))
 if ($needsEnv) {
@@ -139,12 +139,12 @@ if ($needsEnv) {
 }
 
 # ---- maths tools: installed automatically, no prompts, a failure never stops the start ----------
-# Only the maths tool set (backend/learnanything/tools/mathset.py); installed ones are skipped. Under 8 GB of
+# Only the maths tool set (backend/mathbuzz/tools/mathset.py); installed ones are skipped. Under 8 GB of
 # memory the heavy ones (Manim, Blender, Whisper) are left out.
 if ((-not $Demo) -and (-not $NoSetup) -and (-not $Voice) -and (-not $Test)) {
   Say "Checking the maths tools (installs what is missing; the first time can take a few minutes)..."
   try {
-    & $PyBin -m learnanything.install --tools maths --yes
+    & $PyBin -m mathbuzz.install --tools maths --yes
   } catch {
     Note "Some maths tools could not be installed; the app still works."
   }
@@ -154,7 +154,7 @@ if ((-not $Demo) -and (-not $NoSetup) -and (-not $Voice) -and (-not $Test)) {
 # ---- natural voice (only when asked) ---------------------------------------------------------
 if ($Voice) {
   Say "Installing a natural voice..."
-  & $PyBin -m learnanything.voice_install @VoiceArgs
+  & $PyBin -m mathbuzz.voice_install @VoiceArgs
   exit $LASTEXITCODE
 }
 
@@ -194,7 +194,7 @@ $Started = $null
 $localOllamaDir = Join-Path $Root "data\runtimes\ollama"
 if (Test-Path (Join-Path $localOllamaDir "ollama.exe")) { $env:Path = "$localOllamaDir;$env:Path" }
 if (-not $Demo) {
-  $stateText = & $PyBin -m learnanything.preflight
+  $stateText = & $PyBin -m mathbuzz.preflight
   $state = $stateText | ConvertFrom-Json
   # true when Ollama was already running before this script, so the limits set below are not applied to it
   $alreadyUp = [bool]($state.reachable -and $state.provider -eq "ollama")
@@ -214,7 +214,7 @@ if (-not $Demo) {
         -RedirectStandardOutput (Join-Path $Root "data\ollama.log") -RedirectStandardError (Join-Path $Root "data\ollama.err.log")
       for ($i = 0; $i -lt 30; $i++) {
         Start-Sleep -Milliseconds 500
-        $state = (& $PyBin -m learnanything.preflight) | ConvertFrom-Json
+        $state = (& $PyBin -m mathbuzz.preflight) | ConvertFrom-Json
         if ($state.reachable) { break }
       }
     }
@@ -259,7 +259,7 @@ if (-not $Demo) {
 # ---- 4. Run ----------------------------------------------------------------------------------
 Say "Starting MathBuzz..."
 try {
-  & (Join-Path $Venv "Scripts\learn-anything.exe") @AppArgs
+  & (Join-Path $Venv "Scripts\mathbuzz.exe") @AppArgs
 } finally {
   if ($Started -and -not $Started.HasExited) { Stop-Process -Id $Started.Id -ErrorAction SilentlyContinue }
 }

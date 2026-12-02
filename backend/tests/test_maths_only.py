@@ -4,7 +4,7 @@ import unittest
 
 from testing import AppTestCase
 
-from learnanything.assistants import select
+from mathbuzz.assistants import select
 
 rejectedText = "MathBuzz only teaches maths. Try a maths topic, for example 'eigenvalues' or 'probability'."
 acceptedRequests = ["probability for beginners", "eigenvectors", "derivatives", "learn the quadratic formula"]

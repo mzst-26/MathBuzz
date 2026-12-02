@@ -4,11 +4,11 @@ import unittest
 
 from testing import tempFolder
 
-from learnanything.tools.artifacts import ArtifactStore
-from learnanything.tools.artifacts import mimeFor
-from learnanything.tools.cache import MemoCache
-from learnanything.tools.cache import cacheKey
-from learnanything.tools.cache import canonicalJson
+from mathbuzz.tools.artifacts import ArtifactStore
+from mathbuzz.tools.artifacts import mimeFor
+from mathbuzz.tools.cache import MemoCache
+from mathbuzz.tools.cache import cacheKey
+from mathbuzz.tools.cache import canonicalJson
 
 
 class TestCacheKey(unittest.TestCase):

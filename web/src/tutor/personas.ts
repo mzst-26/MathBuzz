@@ -38,8 +38,8 @@ export function memNeeded(tag: string, sizeBytes = 0, size = ""): number {
 export function persona(tag: string, sizeBytes = 0, size = ""): Persona {
   const t = tag.toLowerCase();
   const memGb = memNeeded(tag, sizeBytes, size);
-  if (t.startsWith("learnanything-tiny-")) {
-    const [label, use] = SPECIALIST[t.slice("learnanything-tiny-".length).split(":")[0]] ?? ["Specialist tutor", "One narrow job, very light"];
+  if (t.startsWith("mathbuzz-tiny-")) {
+    const [label, use] = SPECIALIST[t.slice("mathbuzz-tiny-".length).split(":")[0]] ?? ["Specialist tutor", "One narrow job, very light"];
     return { label, use, memGb, kind: "specialist" };
   }
   if (/coder|codestral|starcoder|devstral/.test(t)) return { label: "Coding tutor", use: "Code questions and debugging", memGb, kind: "code" };
@@ -52,7 +52,7 @@ export function persona(tag: string, sizeBytes = 0, size = ""): Persona {
 }
 
 /** Specialist (sub-1B and distilled) tutors the learner can add, smallest first. */
-export const SPECIALISTS = ["qwen3.5:0.8b", "gemma3:1b", "qwen3:1.7b"];   // installable; distilled learnanything-tiny-* show once built
+export const SPECIALISTS = ["qwen3.5:0.8b", "gemma3:1b", "qwen3:1.7b"];   // installable; distilled mathbuzz-tiny-* show once built
 
 /** Labels for a list of models; repeated personas get a number ("Fast tutor 2") so each pick stays distinct. */
 export function labels(tags: string[]): Map<string, string> {

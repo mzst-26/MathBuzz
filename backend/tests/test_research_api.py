@@ -4,8 +4,8 @@ from unittest import mock
 
 from testing import AppTestCase
 
-from learnanything import app as appModule
-from learnanything.ai.fake.research import researchCheck
+from mathbuzz import app as appModule
+from mathbuzz.ai.fake.research import researchCheck
 from test_research import FakeWeb
 from test_research import page
 from test_research import searchJson
@@ -14,7 +14,7 @@ from test_research import searchJson
 class TestResearchApi(AppTestCase, unittest.TestCase):
 
     def setUp(self):
-        areas = appModule.apiAreas + ("learnanything.api.research",)
+        areas = appModule.apiAreas + ("mathbuzz.api.research",)
         patcher = mock.patch.object(appModule, "apiAreas", areas)
         patcher.start()
         self.addCleanup(patcher.stop)

@@ -2,20 +2,20 @@
 import asyncio
 import unittest
 
-from learnanything.ai.fake import FakeProvider
-from learnanything.ai.fake.smallmode import responders
-from learnanything.ai.fence import fence
-from learnanything.ai.router import Router
-from learnanything.ai.smallmode import MicroRunner
-from learnanything.ai.smallmode import SmallStats
-from learnanything.ai.smallmode import checks
-from learnanything.ai.smallmode import coverage
-from learnanything.ai.smallmode import ground
-from learnanything.ai.smallmode.examples import pickExample
-from learnanything.ai.smallmode.models import chooseSmall
-from learnanything.ai.smallmode.runner import tally
-from learnanything.ai.smallmode.unit import draftSectionSmall
-from learnanything.ai.smallmode.unit import draftTeaching
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.ai.fake.smallmode import responders
+from mathbuzz.ai.fence import fence
+from mathbuzz.ai.router import Router
+from mathbuzz.ai.smallmode import MicroRunner
+from mathbuzz.ai.smallmode import SmallStats
+from mathbuzz.ai.smallmode import checks
+from mathbuzz.ai.smallmode import coverage
+from mathbuzz.ai.smallmode import ground
+from mathbuzz.ai.smallmode.examples import pickExample
+from mathbuzz.ai.smallmode.models import chooseSmall
+from mathbuzz.ai.smallmode.runner import tally
+from mathbuzz.ai.smallmode.unit import draftSectionSmall
+from mathbuzz.ai.smallmode.unit import draftTeaching
 
 gb = 1024 ** 3
 

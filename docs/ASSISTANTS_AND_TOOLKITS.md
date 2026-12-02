@@ -1,7 +1,7 @@
 # Assistants and visual-first toolkits
 
 ## 45 assistants
-The 14 originals plus 31 specialists. Profiles live in `backend/learnanything/assistants/profiles/*.json` and follow `assistants/spec.py`.
+The 14 originals plus 31 specialists. Profiles live in `backend/mathbuzz/assistants/profiles/*.json` and follow `assistants/spec.py`.
 
 New: guitar, piano, sound-design, anatomy, health, astronomy, geography, earth-science, drawing, painting, geometry, statistics, data-ai, web-dev, algorithms, cyber, databases, electronics, game-dev, economics, finance, law, philosophy, psychology, history, literature, photo-film, cooking, fitness, chess, ux-design.
 

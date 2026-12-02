@@ -6,8 +6,8 @@ import unittest
 from testing import AppTestCase
 from testing import tempFolder
 
-from learnanything.voices.installs import InstallManager
-from learnanything.voices.installs import lastPercent
+from mathbuzz.voices.installs import InstallManager
+from mathbuzz.voices.installs import lastPercent
 
 
 class TestInstallManager(unittest.TestCase):
@@ -55,8 +55,8 @@ class TestInstallManager(unittest.TestCase):
         self.assertIsNone(lastPercent("no number"))
 
     def testTheRealCommandIsThePinnedInstaller(self):
-        from learnanything.voices.installs import installerCommand
-        self.assertEqual(installerCommand("piper")[1:], ["-m", "learnanything.voice_install", "piper"])
+        from mathbuzz.voices.installs import installerCommand
+        self.assertEqual(installerCommand("piper")[1:], ["-m", "mathbuzz.voice_install", "piper"])
 
 
 class TestInstallApi(AppTestCase, unittest.TestCase):

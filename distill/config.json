@@ -51,7 +51,7 @@
     "quantize": "llama-quantize",
     "quants": ["Q4_K_M", "Q8_0"],
     "keep": "Q4_K_M",
-    "namePrefix": "learnanything-tiny-",
+    "namePrefix": "mathbuzz-tiny-",
     "numCtx": 8192,
     "temperature": 0.2
   },

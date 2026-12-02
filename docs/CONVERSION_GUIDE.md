@@ -86,7 +86,7 @@ questionSetSchema = {
 | default pydantic (extra keys ignored) | nothing: `validate` drops undeclared keys from the clean data |
 | `@field_validator` / a `validate_*` function that raises | a `check*` function, see below |
 
-`learnanything/core/schema.py`:
+`mathbuzz/core/schema.py`:
 
 - `clean, errors = schema.validate(someSchema, data)`: on success `errors == []` and `clean` is a **new** dict with
   defaults filled at every level and undeclared keys dropped (kept when `additionalProperties` is `True` or a

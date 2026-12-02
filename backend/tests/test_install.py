@@ -11,15 +11,15 @@ from installtesting import makeEnv
 from installtesting import makeManager
 from testing import tempFolder
 
-from learnanything.install import __main__ as cli
-from learnanything.install.catalogue import catalogue
-from learnanything.install.osinfo import detectEnv
-from learnanything.install.recipes import planFor
-from learnanything.install.recipes import commandText
-from learnanything.install.starter import loadStarter
-from learnanything.install.starter import modelsFor
-from learnanything.install.starter import setupDone
-from learnanything.install.starter import starterIds
+from mathbuzz.install import __main__ as cli
+from mathbuzz.install.catalogue import catalogue
+from mathbuzz.install.osinfo import detectEnv
+from mathbuzz.install.recipes import planFor
+from mathbuzz.install.recipes import commandText
+from mathbuzz.install.starter import loadStarter
+from mathbuzz.install.starter import modelsFor
+from mathbuzz.install.starter import setupDone
+from mathbuzz.install.starter import starterIds
 
 
 class TestCatalogue(unittest.TestCase):
@@ -269,7 +269,7 @@ class TestVoices(JobCase):
             job = self.run3(manager, ["voice:phonon"])
             self.assertEqual(job["state"], "done", osName)
             call = runner.calls[0]
-            self.assertEqual(call[1:], ["-m", "learnanything.voice_install", "phonon"])
+            self.assertEqual(call[1:], ["-m", "mathbuzz.voice_install", "phonon"])
             self.assertEqual(runner.envs[0]["LA_DATA_DIR"], str(self.folder / "data"))
 
 

@@ -18,29 +18,29 @@ from videohelp import vdb
 from videohelp import waitReady
 from videohelp import waitVideo
 
-from learnanything.ai.fake import FakeProvider
-from learnanything.ai.fake.module import outlineText as fakeOutline
-from learnanything.ai.module_checks import outlineOverlaps
-from learnanything.ai.module_drafts import draftBlockSchema
-from learnanything.ai.module_drafts import outlineSectionSchema
-from learnanything.ai.module_drafts import unitOutlineSchema
-from learnanything.ai.module_prompts import outlineMessages
-from learnanything.core.schema import cleanValue
-from learnanything.ai.router import taskRoutes
-from learnanything.orchestrator import recipes as R
-from learnanything.modules.numbers import demoteWorked
-from learnanything.modules.numbers import hasCalculation
-from learnanything.modules.page import PageBuilder
-from learnanything.modules.common import clipWords
-from learnanything.orchestrator.scenes import makeScene
-from learnanything.orchestrator.video_facts import allText
-from learnanything.orchestrator.video_facts import factText
-from learnanything.orchestrator.video_numbers import Allowed
-from learnanything.orchestrator.videos import Facts
-from learnanything.orchestrator.videos import Recipes
-from learnanything.orchestrator.videos import VideoMaker
-from learnanything.orchestrator.videos import planIssues
-from learnanything.orchestrator.videos import sceneIssues
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.ai.fake.module import outlineText as fakeOutline
+from mathbuzz.ai.module_checks import outlineOverlaps
+from mathbuzz.ai.module_drafts import draftBlockSchema
+from mathbuzz.ai.module_drafts import outlineSectionSchema
+from mathbuzz.ai.module_drafts import unitOutlineSchema
+from mathbuzz.ai.module_prompts import outlineMessages
+from mathbuzz.core.schema import cleanValue
+from mathbuzz.ai.router import taskRoutes
+from mathbuzz.orchestrator import recipes as R
+from mathbuzz.modules.numbers import demoteWorked
+from mathbuzz.modules.numbers import hasCalculation
+from mathbuzz.modules.page import PageBuilder
+from mathbuzz.modules.common import clipWords
+from mathbuzz.orchestrator.scenes import makeScene
+from mathbuzz.orchestrator.video_facts import allText
+from mathbuzz.orchestrator.video_facts import factText
+from mathbuzz.orchestrator.video_numbers import Allowed
+from mathbuzz.orchestrator.videos import Facts
+from mathbuzz.orchestrator.videos import Recipes
+from mathbuzz.orchestrator.videos import VideoMaker
+from mathbuzz.orchestrator.videos import planIssues
+from mathbuzz.orchestrator.videos import sceneIssues
 from test_recipes import oneModelRouter
 
 gamma = ("The discount factor gamma decides how much a future reward is worth now. With gamma = 0.9 a reward "

@@ -1,0 +1,206 @@
+{
+ "basic": {
+  "id": 1730110001,
+  "name": "MathBuzz Basic",
+  "fields": [
+   "Front",
+   "Back",
+   "Source"
+  ],
+  "cards": [
+   {
+    "name": "Card 1",
+    "front": "<div class=\"front\">{{Front}}</div>",
+    "back": "{{FrontSide}}<hr id=\"answer\"><div class=\"back\">{{Back}}</div><div class=\"source\">{{Source}}</div>"
+   }
+  ]
+ },
+ "basicReversed": {
+  "id": 1730110002,
+  "name": "MathBuzz Basic and reversed",
+  "fields": [
+   "Term",
+   "Meaning",
+   "Source"
+  ],
+  "cards": [
+   {
+    "name": "Term to meaning",
+    "front": "<div class=\"front\">{{Term}}</div>",
+    "back": "{{FrontSide}}<hr id=\"answer\"><div class=\"back\">{{Meaning}}</div><div class=\"source\">{{Source}}</div>"
+   },
+   {
+    "name": "Meaning to term",
+    "front": "<div class=\"front\">{{Meaning}}</div>",
+    "back": "{{FrontSide}}<hr id=\"answer\"><div class=\"back\">{{Term}}</div><div class=\"source\">{{Source}}</div>"
+   }
+  ]
+ },
+ "cloze": {
+  "id": 1730110003,
+  "name": "MathBuzz Cloze",
+  "fields": [
+   "Text",
+   "Extra"
+  ],
+  "cards": [
+   {
+    "name": "Cloze",
+    "front": "<div class=\"front\">{{cloze:Text}}</div>",
+    "back": "<div class=\"front\">{{cloze:Text}}</div><div class=\"extra\">{{Extra}}</div>"
+   }
+  ],
+  "cloze": true
+ },
+ "formula": {
+  "id": 1730110004,
+  "name": "MathBuzz Formula",
+  "fields": [
+   "Name",
+   "Formula",
+   "Meaning",
+   "Units"
+  ],
+  "cards": [
+   {
+    "name": "Name to formula",
+    "front": "<div class=\"label\">Write the formula</div><div class=\"front\">{{Name}}</div>",
+    "back": "{{FrontSide}}<hr id=\"answer\"><div class=\"back\">{{Formula}}</div><div class=\"extra\">{{Meaning}}</div>"
+   },
+   {
+    "name": "Formula to meaning",
+    "front": "<div class=\"label\">What does this say?</div><div class=\"front\">{{Formula}}</div>",
+    "back": "{{FrontSide}}<hr id=\"answer\"><div class=\"back\">{{Name}}</div><div class=\"extra\">{{Meaning}}<br>{{Units}}</div>"
+   }
+  ]
+ },
+ "imageOcclusion": {
+  "id": 1730110005,
+  "name": "MathBuzz Image occlusion",
+  "fields": [
+   "Title",
+   "Image",
+   "Mask",
+   "Highlight",
+   "Answer",
+   "Hint"
+  ],
+  "cards": [
+   {
+    "name": "Label",
+    "front": "<div class=\"label\">{{Title}}</div><div class=\"occ\">{{Image}}{{Mask}}</div><div class=\"hint\">{{Hint}}</div>",
+    "back": "<div class=\"label\">{{Title}}</div><div class=\"occ\">{{Image}}{{Highlight}}</div><hr id=\"answer\"><div class=\"back\">{{Answer}}</div>"
+   }
+  ]
+ },
+ "audioVocab": {
+  "id": 1730110006,
+  "name": "MathBuzz Audio vocabulary",
+  "fields": [
+   "Word",
+   "Audio",
+   "Ipa",
+   "Meaning",
+   "Example"
+  ],
+  "cards": [
+   {
+    "name": "Listening",
+    "front": "<div class=\"label\">Listen</div>{{Audio}}",
+    "back": "{{FrontSide}}<hr id=\"answer\"><div class=\"front\">{{Word}}</div><div class=\"extra\">{{Ipa}}</div><div class=\"back\">{{Meaning}}</div><div class=\"extra\">{{Example}}</div>"
+   },
+   {
+    "name": "Reading",
+    "front": "<div class=\"front\">{{Word}}</div><div class=\"extra\">{{Ipa}}</div>",
+    "back": "{{FrontSide}}<hr id=\"answer\"><div class=\"back\">{{Meaning}}</div>{{Audio}}<div class=\"extra\">{{Example}}</div>"
+   }
+  ]
+ },
+ "codeOutput": {
+  "id": 1730110007,
+  "name": "MathBuzz Code output",
+  "fields": [
+   "Language",
+   "Code",
+   "Output",
+   "Explanation"
+  ],
+  "cards": [
+   {
+    "name": "Predict",
+    "front": "<div class=\"label\">What does this {{Language}} code print?</div>{{Code}}",
+    "back": "{{FrontSide}}<hr id=\"answer\">{{Output}}<div class=\"extra\">{{Explanation}}</div>"
+   }
+  ]
+ },
+ "dateEvent": {
+  "id": 1730110008,
+  "name": "MathBuzz Date and event",
+  "fields": [
+   "Event",
+   "Date",
+   "Significance"
+  ],
+  "cards": [
+   {
+    "name": "Event to date",
+    "front": "<div class=\"label\">When?</div><div class=\"front\">{{Event}}</div>",
+    "back": "{{FrontSide}}<hr id=\"answer\"><div class=\"back\">{{Date}}</div><div class=\"extra\">{{Significance}}</div>"
+   },
+   {
+    "name": "Date to event",
+    "front": "<div class=\"label\">What happened?</div><div class=\"front\">{{Date}}</div>",
+    "back": "{{FrontSide}}<hr id=\"answer\"><div class=\"back\">{{Event}}</div><div class=\"extra\">{{Significance}}</div>"
+   }
+  ]
+ },
+ "workedStep": {
+  "id": 1730110009,
+  "name": "MathBuzz Worked step",
+  "fields": [
+   "Problem",
+   "Previous",
+   "Next",
+   "Reason"
+  ],
+  "cards": [
+   {
+    "name": "Next step",
+    "front": "<div class=\"label\">{{Problem}}</div><div class=\"front\">{{Previous}}</div><div class=\"label\">What is the next step?</div>",
+    "back": "{{FrontSide}}<hr id=\"answer\"><div class=\"back\">{{Next}}</div><div class=\"extra\">{{Reason}}</div>"
+   }
+  ]
+ },
+ "misconception": {
+  "id": 1730110010,
+  "name": "MathBuzz Misconception",
+  "fields": [
+   "Wrong",
+   "WhyWrong",
+   "Correct"
+  ],
+  "cards": [
+   {
+    "name": "Fix it",
+    "front": "<div class=\"label\">Is this right? If not, fix it</div><div class=\"front\">{{Wrong}}</div>",
+    "back": "{{FrontSide}}<hr id=\"answer\"><div class=\"wrong\">{{WhyWrong}}</div><div class=\"right\">{{Correct}}</div>"
+   }
+  ]
+ },
+ "musicInterval": {
+  "id": 1730110011,
+  "name": "MathBuzz Music interval",
+  "fields": [
+   "Audio",
+   "Notation",
+   "Interval"
+  ],
+  "cards": [
+   {
+    "name": "Name the interval",
+    "front": "<div class=\"label\">Name the interval</div>{{Audio}}{{Notation}}",
+    "back": "{{FrontSide}}<hr id=\"answer\"><div class=\"back\">{{Interval}}</div>"
+   }
+  ]
+ }
+}

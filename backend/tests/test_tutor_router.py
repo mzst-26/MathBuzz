@@ -4,11 +4,11 @@ import unittest
 
 import httpx
 
-from learnanything.ai.fake import FakeProvider
-from learnanything.ai.providers import ChatMessage
-from learnanything.ai.providers import OllamaProvider
-from learnanything.ai.router import Router
-from learnanything.tutor.models import chatModels
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.ai.providers import ChatMessage
+from mathbuzz.ai.providers import OllamaProvider
+from mathbuzz.ai.router import Router
+from mathbuzz.tutor.models import chatModels
 
 
 #a fake Ollama that streams two pieces and ends with the token counts

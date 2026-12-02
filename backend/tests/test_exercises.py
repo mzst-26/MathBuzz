@@ -8,7 +8,7 @@ from moduletesting import dbOf
 from moduletesting import waitReady
 from testing import AppTestCase
 
-from learnanything.orchestrator.sandbox import Sandbox
+from mathbuzz.orchestrator.sandbox import Sandbox
 
 solutionCode = "def discounted_sum(rewards, gamma):\n    return sum(r * gamma ** k for k, r in enumerate(rewards))\n"
 matlabCode = ("function total = discounted_sum(rewards, gamma)\n  total = 0;\n  for k = 1:numel(rewards)\n"

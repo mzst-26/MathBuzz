@@ -1,4 +1,4 @@
-// Explainer videos: the typed client for the backend (backend/learnanything/api/videos.py, docs/MODULE_SYSTEM.md
+// Explainer videos: the typed client for the backend (backend/mathbuzz/api/videos.py, docs/MODULE_SYSTEM.md
 // "Videos"), and a small per-unit index so every section's and step's "Video" button knows whether a video exists.
 import { useSyncExternalStore } from "react";
 import { req } from "../lib/api";

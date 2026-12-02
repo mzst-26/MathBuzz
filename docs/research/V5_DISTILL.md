@@ -25,7 +25,7 @@ The first real run is a smoke test; the numbers in section 5 become real only af
 ## 2. Chosen approach
 
 - **Five specialists**, one LoRA per role: `outline`, `section`, `explain`, `tutor`, `summary`. Each becomes the Ollama
-  model `learnanything-tiny-<role>`. One narrow job per model is the best case for a 0.5B model and each file is
+  model `mathbuzz-tiny-<role>`. One narrow job per model is the best case for a 0.5B model and each file is
   only about 0.4 GB. A single multi task model is possible later by merging the data folders.
 - **Base**: `Qwen/Qwen2.5-0.5B-Instruct` (about 0.5B parameters, Apache 2.0 [recall], plain ChatML template). Config
   alternatives: `Qwen/Qwen3-0.6B` and a 0.8B Qwen3.5 base. Qwen3 chat templates insert thinking tags, so before
@@ -37,7 +37,7 @@ The first real run is a smoke test; the numbers in section 5 become real only af
   schema is about 13,000 characters. A tiny model with an 8k context should not spend that on every call, and the
   weights learn the rules. So the student gets a short system text, the same user message as the app, and no schema
   hint; Ollama's `format` field still constrains the output. The coordinator wires the same format into the router
-  for `learnanything-tiny-*` models (section 7).
+  for `mathbuzz-tiny-*` models (section 7).
 - **Data**: 43 topics over 16 subjects in `distill/topics.txt`, each with concepts and a typical wrong belief.
   Outlines feed sections; sections feed explanation check examples (a teacher written learner explanation in three
   qualities, labelled by intention); tutor questions come from templates including wrong belief questions; summaries
@@ -113,7 +113,7 @@ enough for the best quality. For a real run use `--scale 3` or longer topic list
 
 ## 7. For the coordinator (summary, details in `docs/tasks/U5.md`)
 
-Router: for a model named `learnanything-tiny-<role>` build messages with `distill/prompts.py studentMessages` (or
+Router: for a model named `mathbuzz-tiny-<role>` build messages with `distill/prompts.py studentMessages` (or
 move its short system texts into `ai/`), skip the schema hint and keep the `format` constraint. After the owner's
 report, add the models to `ai/tiers.json` (tier tiny, roles outline, section, refineExplain or explainCheck, tutor,
 summary).

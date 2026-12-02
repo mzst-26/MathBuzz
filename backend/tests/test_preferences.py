@@ -1,13 +1,13 @@
 #the learning preferences, their defaults and how a raw choice is cleaned
 import unittest
 
-from learnanything.core.schema import validate
-from learnanything.learning.preferences import cleanPreferences
-from learnanything.learning.preferences import defaultPreferences
-from learnanything.learning.preferences import preferenceSchema
-from learnanything.learning.preferences import withDefaults
-from learnanything.modules.blueprint import cleanPrefs
-from learnanything.modules.common import ModuleError
+from mathbuzz.core.schema import validate
+from mathbuzz.learning.preferences import cleanPreferences
+from mathbuzz.learning.preferences import defaultPreferences
+from mathbuzz.learning.preferences import preferenceSchema
+from mathbuzz.learning.preferences import withDefaults
+from mathbuzz.modules.blueprint import cleanPrefs
+from mathbuzz.modules.common import ModuleError
 
 
 class TestPreferences(unittest.TestCase):

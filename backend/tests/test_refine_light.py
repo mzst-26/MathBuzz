@@ -20,14 +20,14 @@ from test_refine_units import memory
 from testing import AppTestCase
 from testing import lowMemoryOff
 
-from learnanything.core.coord import activity
-from learnanything.knowledge.context import sizeOf
-from learnanything.refine import bridge
-from learnanything.refine import passes
-from learnanything.refine import resources
-from learnanything.refine import settings
-from learnanything.refine.revisions import record
-from learnanything.refine.settings import Yielded
+from mathbuzz.core.coord import activity
+from mathbuzz.knowledge.context import sizeOf
+from mathbuzz.refine import bridge
+from mathbuzz.refine import passes
+from mathbuzz.refine import resources
+from mathbuzz.refine import settings
+from mathbuzz.refine.revisions import record
+from mathbuzz.refine.settings import Yielded
 
 
 #a fake provider that keeps the size of every prompt of the improver
@@ -186,13 +186,13 @@ class TestSmallestAdequateModel(unittest.TestCase):
 
     def testTheCurrentChoiceStaysWithoutATiersModule(self):
         plain = resources.makePlan(macModels(), memory(48), "balanced", 6, smallest=False)
-        with mock.patch.dict(sys.modules, {"learnanything.ai.tiers": None}):
+        with mock.patch.dict(sys.modules, {"mathbuzz.ai.tiers": None}):
             same = resources.makePlan(macModels(), memory(48), "balanced", 6, smallest=True)
         self.assertEqual(plain.models, same.models)
 
     def testABrokenPickModelKeepsTheCurrentChoice(self):
         plain = resources.makePlan(macModels(), memory(48), "balanced", 6, smallest=False)
-        with mock.patch("learnanything.ai.tiers.pickModel", side_effect=ValueError("broken")):
+        with mock.patch("mathbuzz.ai.tiers.pickModel", side_effect=ValueError("broken")):
             same = resources.makePlan(macModels(), memory(48), "balanced", 6, smallest=True)
         self.assertEqual(plain.models, same.models)
 

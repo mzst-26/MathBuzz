@@ -4,7 +4,7 @@ Scope: PLAN_V3 §0 item 4 and §5. One profile per subject family, read by the b
 tutor, creator, video planner and improver. The runtime is local Ollama models (qwen2.5:7b fast, qwen2.5:14b tutor,
 qwen2.5-coder:32b code), so every rule below is written to be short, concrete and checkable by code where possible.
 Tools are the PLAN §4 list. Visual kinds are today's `VisualKind` (cycle, flow, cards, table, sequence, plot, bars,
-grid, process, code, scene) and the 38 scene recipes in `backend/learnanything/data/recipes.json`. Anything not in
+grid, process, code, scene) and the 38 scene recipes in `backend/mathbuzz/data/recipes.json`. Anything not in
 §4 or the schema is marked **(new)**.
 
 How to read the evidence: effect sizes are quoted only where a source was opened and checked on 21 Nov 2026.

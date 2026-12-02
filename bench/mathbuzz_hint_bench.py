@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
-from learnanything.mathbuzz import diagnostic, hint
+from mathbuzz.mathbuzz import diagnostic, hint
 
 samples = [("fractions-1", "2/6"), ("linear-equations-3", "11"), ("negatives-4", "-17"),
            ("quadratics-2", "x^2+6"), ("indices-3", "9")]

@@ -3,9 +3,9 @@
      node web/scripts/export-recipes.mjs            write the files
      node web/scripts/export-recipes.mjs --check    exit 1 if a written file is stale (also a vitest)
    Writes:
-     backend/learnanything/data/recipes.json          catalogue: id, family, moves, use, order, slots, JSON schema,
+     backend/mathbuzz/data/recipes.json          catalogue: id, family, moves, use, order, slots, JSON schema,
                                                       card text, plus the art names (pictures) and kit limits
-     backend/learnanything/data/recipe_examples.json  the example bank (filled recipes + lesson plans), style references
+     backend/mathbuzz/data/recipe_examples.json  the example bank (filled recipes + lesson plans), style references
    The example bank is the Study Hub's (tools/forge/recipes/examples/*.json, plans/*.json), copied into
    web/src/kit/examples/ so LA never reads the Study Hub folder. */
 import fs from 'node:fs';
@@ -17,7 +17,7 @@ import { TEX_BAD, TEX_SIZED, TEX_MAX_EM, TEX_UNITS } from '../src/kit/art.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const KIT = path.join(HERE, '..', 'src', 'kit');
-const OUT = path.join(HERE, '..', '..', 'backend', 'learnanything', 'data');
+const OUT = path.join(HERE, '..', '..', 'backend', 'mathbuzz', 'data');
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 /* the {names} a recipe's spoken lines may use (numbers its code computes) */

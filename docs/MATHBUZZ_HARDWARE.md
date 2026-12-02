@@ -1,6 +1,6 @@
 # MathBuzz hardware use
 
-`backend/learnanything/mathbuzz/hardware.py` detects once (cached) the GPU (`metal`, `cuda`, `rocm`, `vulkan` or `none`), its name, memory (unified memory on Apple Silicon), CPU cores and RAM. `GET /api/mathbuzz/hardware` returns it plus Ollama's `/api/ps` view (share of each loaded model in GPU memory); the Installs page shows it in a "This computer" card.
+`backend/mathbuzz/mathbuzz/hardware.py` detects once (cached) the GPU (`metal`, `cuda`, `rocm`, `vulkan` or `none`), its name, memory (unified memory on Apple Silicon), CPU cores and RAM. `GET /api/mathbuzz/hardware` returns it plus Ollama's `/api/ps` view (share of each loaded model in GPU memory); the Installs page shows it in a "This computer" card.
 
 `guard.modelOptions()` with a GPU: `num_gpu: 999` (all layers; Ollama clamps to the model's layer count, confirmed by `/api/ps` showing 100% in GPU memory), `num_thread` = physical cores - 1. Without a GPU: half the cores. The RAM floor and load backoff are unchanged. `specialists.py` builds no options of its own, so nothing changed there.
 

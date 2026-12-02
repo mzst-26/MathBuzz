@@ -16,7 +16,7 @@ describe("local QR encoder", () => {
     }
   });
   it("picks one of the valid masks and keeps the finder patterns", () => {
-    const grid = makeQr("http://192.168.1.20:51234/token/x.lacourse");
+    const grid = makeQr("http://192.168.1.20:51234/token/x.mbcourse");
     const n = grid.length;
     for (const [r, c] of [[0, 0], [0, n - 7], [n - 7, 0]]) {
       expect(grid[r][c] && grid[r + 6][c + 6] && grid[r][c + 6] && grid[r + 6][c]).toBe(true);
@@ -28,7 +28,7 @@ describe("local QR encoder", () => {
     expect(() => makeQr("x".repeat(214))).toThrow(/too long/);
   });
   it("draws an svg with the quiet zone and no external references", () => {
-    const svg = qrSvg("http://192.168.1.5:5000/abc/x.lacourse");
+    const svg = qrSvg("http://192.168.1.5:5000/abc/x.mbcourse");
     expect(svg.startsWith("<svg")).toBe(true);
     expect(svg).not.toMatch(/https?:\/\/(?!www\.w3\.org)/);
     expect(svg).not.toContain("<script");

@@ -1,9 +1,9 @@
 #tests for the prompt blocks, the budgets, the quick actions, tool preferences and check kinds
 import unittest
 
-from learnanything.assistants import compile as compiler
-from learnanything.assistants.load import loadProfiles
-from learnanything.assistants.spec import sectionKinds
+from mathbuzz.assistants import compile as compiler
+from mathbuzz.assistants.load import loadProfiles
+from mathbuzz.assistants.spec import sectionKinds
 
 #the budgets the plan sets for each role
 hardBudgets = {"section": 300, "tutor": 180, "improver": 200, "video": 80, "outline": 120, "creator": 100,

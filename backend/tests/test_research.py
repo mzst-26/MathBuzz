@@ -7,15 +7,15 @@ from unittest import mock
 
 from testing import AppTestCase
 
-from learnanything.ai.fake.research import researchCheck
-from learnanything.ingest import web
-from learnanything.research import allow
-from learnanything.research import marks
-from learnanything.research.gather import gather
-from learnanything.research.gather import lastResult
-from learnanything.research.settings import loadResearchSettings
-from learnanything.research.settings import saveResearchSettings
-from learnanything.research.settings import webAllowed
+from mathbuzz.ai.fake.research import researchCheck
+from mathbuzz.ingest import web
+from mathbuzz.research import allow
+from mathbuzz.research import marks
+from mathbuzz.research.gather import gather
+from mathbuzz.research.gather import lastResult
+from mathbuzz.research.settings import loadResearchSettings
+from mathbuzz.research.settings import saveResearchSettings
+from mathbuzz.research.settings import webAllowed
 
 page = ("<html><head><title>Photosynthesis basics</title></head><body><h1>Photosynthesis</h1>"
         "<p>Plants turn light, water and carbon dioxide into sugar and oxygen in the chloroplast.</p>"
@@ -188,7 +188,7 @@ class TestGather(AppTestCase, unittest.TestCase):
         return asyncio.run(gather(self.ctx, self.spaceId, request, prefs))
 
     def addNotes(self, text):
-        from learnanything.research.store import storeText
+        from mathbuzz.research.store import storeText
         details = {"kind": "document", "trust": "established", "label": "Your material"}
         return asyncio.run(storeText(self.ctx, self.spaceId, "Notes", text, details))
 

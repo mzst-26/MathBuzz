@@ -10,10 +10,10 @@ from sharingtesting import seedCourse
 from sharingtesting import tampered
 from sharingtesting import tempDir
 
-from learnanything.sharing import ShareError
-from learnanything.sharing import exportCourse
-from learnanything.sharing import importCourse
-from learnanything.sharing import inspectPackage
+from mathbuzz.sharing import ShareError
+from mathbuzz.sharing import exportCourse
+from mathbuzz.sharing import importCourse
+from mathbuzz.sharing import inspectPackage
 
 
 #the text of every file of a package, names included
@@ -42,7 +42,7 @@ class TestExport(unittest.TestCase):
         for name in names:
             self.assertTrue(name in ("manifest.json", "course.json") or name.startswith("assets/"))
         manifest = json.loads(files["manifest.json"])
-        self.assertEqual(manifest["format"], "learn-anything.course")
+        self.assertEqual(manifest["format"], "mathbuzz.course")
         self.assertEqual(manifest["packageVersion"], 1)
         self.assertEqual(manifest["schemaVersion"], 1)
         self.assertEqual(len(manifest["files"]), len(files) - 1)
@@ -206,20 +206,20 @@ class TestInspect(unittest.TestCase):
         self.assertEqual(found["preview"]["conflicts"], [])
 
     def testGarbageFileGivesAClearError(self):
-        path = tempDir(self) / "x.lacourse"
+        path = tempDir(self) / "x.mbcourse"
         path.write_bytes(b"this is not a zip")
         found = inspectPackage(str(path))
         self.assertFalse(found["ok"])
         self.assertIn("not a course package", found["errors"][0])
 
     def testMissingFileGivesAnError(self):
-        found = inspectPackage("/nonexistent/file.lacourse")
+        found = inspectPackage("/nonexistent/file.mbcourse")
         self.assertFalse(found["ok"])
 
     def testTamperedCourseJsonIsCaught(self):
         files = readZip(self.package)
         edited = files["course.json"].replace(b"Reinforcement", b"Reinforcemxnt")
-        path = str(tempDir(self) / "t.lacourse")
+        path = str(tempDir(self) / "t.mbcourse")
         tampered(self.package, path, "course.json", edited)
         found = inspectPackage(path)
         self.assertFalse(found["ok"])
@@ -232,7 +232,7 @@ class TestInspect(unittest.TestCase):
         for name in files:
             if name.startswith("assets/"):
                 asset = name
-        path = str(tempDir(self) / "t.lacourse")
+        path = str(tempDir(self) / "t.mbcourse")
         tampered(self.package, path, asset, b"other bytes")
         found = inspectPackage(path)
         self.assertFalse(found["ok"])
@@ -242,10 +242,10 @@ class TestInspect(unittest.TestCase):
         files = readZip(self.package)
         manifest = json.loads(files["manifest.json"])
         manifest["packageVersion"] = 9
-        path = str(tempDir(self) / "t.lacourse")
+        path = str(tempDir(self) / "t.mbcourse")
         tampered(self.package, path, "manifest.json", json.dumps(manifest).encode())
         found = inspectPackage(path)
-        self.assertIn("Update Learn Anything", found["errors"][0])
+        self.assertIn("Update MathBuzz", found["errors"][0])
         manifest["packageVersion"] = 1
         manifest["schemaVersion"] = 5
         tampered(self.package, path, "manifest.json", json.dumps(manifest).encode())

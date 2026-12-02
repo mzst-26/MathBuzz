@@ -1,4 +1,4 @@
-// Typed client for the local Learn Anything API. Every request carries the per-launch token the server
+// Typed client for the local MathBuzz API. Every request carries the per-launch token the server
 // injects into the page; the server also checks Host and Origin (see backend api/security.py).
 
 export type Level = "beginner" | "intermediate" | "advanced" | "unknown";

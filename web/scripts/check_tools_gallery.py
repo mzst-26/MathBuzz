@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 webDir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(webDir), "backend"))
-from learnanything.api.security import contentPolicy
+from mathbuzz.api.security import contentPolicy
 
 galleryDir = "/tmp/la-tools-gallery"
 shotsDir = "/tmp/la-tool-shots"

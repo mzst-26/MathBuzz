@@ -11,10 +11,10 @@ from pathlib import Path
 
 import numpy as np
 
-from learnanything.voices import hub
-from learnanything.voices.install import phononCurated
-from learnanything.voices.install import phononModel
-from learnanything.voices.install import phononVoices
+from mathbuzz.voices import hub
+from mathbuzz.voices.install import phononCurated
+from mathbuzz.voices.install import phononModel
+from mathbuzz.voices.install import phononVoices
 
 
 #a ptts stream that yields a few chunks and records when it is closed
@@ -77,7 +77,7 @@ def fakeThreads(n):
 #put a fake ptts module in sys.modules for one test and return its call log
 def fakePtts(test, chunks=3, delay=0.0):
     from unittest import mock
-    from learnanything.voices.phonon import PhononEngine
+    from mathbuzz.voices.phonon import PhononEngine
     FakeTts.log = []
     FakeTts.chunks = chunks
     FakeTts.delay = delay

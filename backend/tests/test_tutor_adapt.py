@@ -1,10 +1,10 @@
 #automatic adjustments of the tutor, counts and rules from the Study Hub core.js vectors
 import unittest
 
-from learnanything.tutor.adapt import adaptFor
-from learnanything.tutor.adapt import feedbackPreferences
-from learnanything.tutor.adapt import modelSettings
-from learnanything.tutor.adapt import ruleTexts
+from mathbuzz.tutor.adapt import adaptFor
+from mathbuzz.tutor.adapt import feedbackPreferences
+from mathbuzz.tutor.adapt import modelSettings
+from mathbuzz.tutor.adapt import ruleTexts
 
 
 #the rows the Study Hub vectors were made from

@@ -1,5 +1,5 @@
 /* SceneView: draws one diagram spec at a beat. Ported from the Study Hub's live player
-   (site/assets/js/video/player.js: T.diagram, space3d, build3), as a React component for Learn Anything.
+   (site/assets/js/video/player.js: T.diagram, space3d, build3), as a React component for MathBuzz.
    - 2-D kinds: diagram.js svg() in live mode (every item tagged data-i), imported through the kit's allow-list
      sanitiser (sanitize.ts), then updated per beat with frame(): items appear, highlight, glide (CSS transitions),
      tokens travel along arrows. Palette 'css' uses var(--ink) etc., so it follows hub.css presets and dark mode.

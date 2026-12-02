@@ -4,10 +4,10 @@ import unittest
 
 from fsrs import Rating
 
-from learnanything.learning import bandit
-from learnanything.learning import graph
-from learnanything.learning import mastery
-from learnanything.learning import scheduling
+from mathbuzz.learning import bandit
+from mathbuzz.learning import graph
+from mathbuzz.learning import mastery
+from mathbuzz.learning import scheduling
 
 
 class TestMastery(unittest.TestCase):

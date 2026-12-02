@@ -1,7 +1,7 @@
 #tests for the model tiers file and the choice of a model for a role
 import unittest
 
-from learnanything.ai import tiers
+from mathbuzz.ai import tiers
 
 gb = 1024 ** 3
 roles = ("blueprint", "outline", "section", "checks", "tutor", "refineExplain", "refineDesign", "refineCode",

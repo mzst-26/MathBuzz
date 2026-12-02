@@ -1,5 +1,5 @@
 {
- "_note": "Shared test cases for web/src/kit/speak.js and backend/learnanything/orchestrator/speak.py. Expected values come from the JS (the reference). Regenerate only when speak.js changes.",
+ "_note": "Shared test cases for web/src/kit/speak.js and backend/mathbuzz/orchestrator/speak.py. Expected values come from the JS (the reference). Regenerate only when speak.js changes.",
  "cases": [
   {
    "in": "The update is Q(a) ← Q(a) + α(r − Q(a)).",

@@ -4,8 +4,8 @@ import unittest
 
 from testing import AppTestCase
 
-from learnanything.media.commons import searchCommons
-from learnanything.media.library import isOpenLicence
+from mathbuzz.media.commons import searchCommons
+from mathbuzz.media.library import isOpenLicence
 
 png = b"\x89PNG\r\n\x1a\nfake"
 

@@ -2,18 +2,18 @@
 import asyncio
 import unittest
 
-from learnanything.ai.errors import AIUnavailable
-from learnanything.ai.errors import StructuredOutputError
-from learnanything.ai.fake import FakeProvider
-from learnanything.ai.fake.smallmode import responders
-from learnanything.ai.module_checks import checkSection
-from learnanything.ai.module_drafts import sectionDraftSchema
-from learnanything.ai.router import Router
-from learnanything.ai.smallmode import MicroRunner
-from learnanything.ai.smallmode import SmallStats
-from learnanything.ai.smallmode import draftSection
-from learnanything.ai.smallmode import supports
-from learnanything.core.schema import validate
+from mathbuzz.ai.errors import AIUnavailable
+from mathbuzz.ai.errors import StructuredOutputError
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.ai.fake.smallmode import responders
+from mathbuzz.ai.module_checks import checkSection
+from mathbuzz.ai.module_drafts import sectionDraftSchema
+from mathbuzz.ai.router import Router
+from mathbuzz.ai.smallmode import MicroRunner
+from mathbuzz.ai.smallmode import SmallStats
+from mathbuzz.ai.smallmode import draftSection
+from mathbuzz.ai.smallmode import supports
+from mathbuzz.core.schema import validate
 
 section = {"id": "mean", "kind": "teach", "heading": "The mean is a balance point",
            "focus": "the mean of a small list of numbers", "steps": ["what the mean is", "adding and dividing",

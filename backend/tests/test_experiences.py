@@ -1,10 +1,10 @@
 #tests for the interactive experience registry and the experience block
 import unittest
 
-from learnanything.experiences.registry import cleanExperience
-from learnanything.experiences.registry import pickExperience
-from learnanything.ai.page_schema import blockSchema
-from learnanything.core.schema import validate
+from mathbuzz.experiences.registry import cleanExperience
+from mathbuzz.experiences.registry import pickExperience
+from mathbuzz.ai.page_schema import blockSchema
+from mathbuzz.core.schema import validate
 
 
 class ExperienceTests(unittest.TestCase):

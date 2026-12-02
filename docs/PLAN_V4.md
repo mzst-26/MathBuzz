@@ -1,4 +1,4 @@
-# Learn Anything v4: adaptive learning, lightweight AI, personalisation and course sharing
+# MathBuzz v4: adaptive learning, lightweight AI, personalisation and course sharing
 
 The owner's request (22 Nov 2026), verbatim: `docs/context/requests/2026-11-22-v4-adaptive-learning.md` (sections 1 to
 10) plus the credit and handoff protocol (section 11) in `AGENTS.md`. This plan is the shared contract for every
@@ -84,7 +84,7 @@ Python (owner's style: camelCase, plain dicts, no type hints):
 - S3 `research/`: `gather(ctx, spaceId, request, prefs)` returns `{"documents": [ids], "sufficient": bool,
   "questions": [...], "sources": [...]}`; local first (existing documents, Kiwix tool), web only when the learner
   allowed it in Settings and only from `research/allowlist.json`; never invents: insufficient means questions.
-- S6 `sharing/`: `exportCourse(db, dataDir, spaceId)` returns a path to `<slug>.lacourse`; `inspectPackage(path)`
+- S6 `sharing/`: `exportCourse(db, dataDir, spaceId)` returns a path to `<slug>.mbcourse`; `inspectPackage(path)`
   returns a preview or a list of clear errors; `importCourse(db, dataDir, path, mode)` with mode "copy" or
   "replace:<spaceId>" (never silent overwrite).
 - Frontend: `web/src/kit/Feedback.tsx` exports `<Feedback target={...} />` (thumbs up, thumbs down, optional note);
@@ -93,7 +93,7 @@ Python (owner's style: camelCase, plain dicts, no type hints):
 
 ## 4. Course package format (S6 detail)
 
-`<slug>.lacourse` is a zip: `manifest.json` (`format: "learn-anything.course"`, `packageVersion: 1`,
+`<slug>.mbcourse` is a zip: `manifest.json` (`format: "mathbuzz.course"`, `packageVersion: 1`,
 `schemaVersion`, `courseId` (uuid), `title`, `createdAt`, `createdWith`, `files: [{path, sha256, size, kind}]`),
 `course.json` (structure and content only), `assets/<sha256>.<ext>`. Built from an allow list of fields (never a
 dump of tables), so chats, memory, progress, engagement, feedback, notes, settings, background history, and

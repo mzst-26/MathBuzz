@@ -1,7 +1,7 @@
 import unittest
 from unittest import mock
 
-from learnanything.mathbuzz import guard, hardware
+from mathbuzz.mathbuzz import guard, hardware
 
 
 class ParseTests(unittest.TestCase):
@@ -74,7 +74,7 @@ class OptionsTests(unittest.TestCase):
 #the tutor and every other Ollama call carry the GPU offload options when a GPU is found
 def test_provider_options_offload_to_gpu():
     from unittest import mock
-    from learnanything.ai import providers
-    with mock.patch("learnanything.mathbuzz.guard.modelOptions", return_value={"num_gpu": 999, "num_thread": 9, "num_ctx": 1024}):
+    from mathbuzz.ai import providers
+    with mock.patch("mathbuzz.mathbuzz.guard.modelOptions", return_value={"num_gpu": 999, "num_thread": 9, "num_ctx": 1024}):
         out = providers.computeOptions()
     assert out == {"num_gpu": 999, "num_thread": 9}

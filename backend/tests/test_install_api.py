@@ -8,7 +8,7 @@ from testing import makeClient
 from testing import makeSettings
 from testing import tempFolder
 
-from learnanything.api.install import routes as installRoutes
+from mathbuzz.api.install import routes as installRoutes
 
 
 class TestInstallApi(unittest.TestCase):

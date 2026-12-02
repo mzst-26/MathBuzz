@@ -2,8 +2,8 @@
 import time
 import unittest
 
-from learnanything.ai.errors import AIUnavailable
-from learnanything.assistants import select
+from mathbuzz.ai.errors import AIUnavailable
+from mathbuzz.assistants import select
 
 day = 86400.0
 mlUnits = ["Bayes classifiers", "K-means clustering", "Gaussian mixture models", "MATLAB lab"]
@@ -251,7 +251,7 @@ class TestPickWithModel(unittest.IsolatedAsyncioTestCase):
     #a failed model call falls back to general
     async def testModelFails(self):
         router = FakeRouter(fail=True)
-        with self.assertLogs("learnanything.assistants", level="WARNING"):
+        with self.assertLogs("mathbuzz.assistants", level="WARNING"):
             pick = await select.pickWithModel(router, "I want to understand functions", "", [], [])
         self.assertEqual(pick["primary"], "general")
         self.assertEqual(pick["method"], "general")

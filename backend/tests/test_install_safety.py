@@ -9,10 +9,10 @@ from unittest import mock
 from installtesting import makeManager
 from testing import tempFolder
 
-from learnanything.install import __main__ as cli
-from learnanything.install.runner import Cancelled
-from learnanything.install.runner import Runner
-from learnanything.install.starter import setupDone
+from mathbuzz.install import __main__ as cli
+from mathbuzz.install.runner import Cancelled
+from mathbuzz.install.runner import Runner
+from mathbuzz.install.starter import setupDone
 
 
 #a standard input that is or is not a terminal

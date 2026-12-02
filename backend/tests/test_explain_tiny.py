@@ -9,11 +9,11 @@ from test_voice_explain import stepWithIdeas
 from test_voice_explain import unitFixture
 from testing import AppTestCase
 
-from learnanything.ai.module_schema import stepEventResultSchema
-from learnanything.ai.providers import ModelInfo
-from learnanything.core.schema import validate
-from learnanything.orchestrator import explain_check as xc
-from learnanything.orchestrator import explain_tiny as tiny
+from mathbuzz.ai.module_schema import stepEventResultSchema
+from mathbuzz.ai.providers import ModelInfo
+from mathbuzz.core.schema import validate
+from mathbuzz.orchestrator import explain_check as xc
+from mathbuzz.orchestrator import explain_tiny as tiny
 
 
 #a router with a list of installed models

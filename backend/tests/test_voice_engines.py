@@ -13,11 +13,11 @@ from voicefakes import kinds
 from voicefakes import writeLock
 from voicefakes import writeScript
 
-from learnanything.voices.kitten import KittenEngine
-from learnanything.voices.kitten import workerScript
-from learnanything.voices.piper import PiperEngine
-from learnanything.voices.process import processEnv
-from learnanything.voices.process import runtimePython
+from mathbuzz.voices.kitten import KittenEngine
+from mathbuzz.voices.kitten import workerScript
+from mathbuzz.voices.piper import PiperEngine
+from mathbuzz.voices.process import processEnv
+from mathbuzz.voices.process import runtimePython
 
 #a stand in for the kittentts package, it records what it was given and returns 2400 samples at speed 1
 fakeKittenModule = '''

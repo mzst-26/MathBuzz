@@ -22,10 +22,10 @@ from videohelp import createModule
 from videohelp import vdb
 from videohelp import waitReady
 
-from learnanything import voice_install as vi
-from learnanything.ai.fake import FakeProvider
-from learnanything.ai.fake.explain import explainCheck
-from learnanything.voice import voiceBytes
+from mathbuzz import voice_install as vi
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.ai.fake.explain import explainCheck
+from mathbuzz.voice import voiceBytes
 
 root = Path(__file__).resolve().parents[2]
 
@@ -341,7 +341,7 @@ class TestStartScript(unittest.TestCase):
     def testStartPassesInstallerOptionsThrough(self):
         venv = root / ".venv"
         stamp = venv / ".la-stamp"
-        fresh = stamp.exists() and (venv / "bin" / "learn-anything").exists()
+        fresh = stamp.exists() and (venv / "bin" / "mathbuzz").exists()
         for f in ("pyproject.toml", "uv.lock"):
             if (root / f).exists() and stamp.exists() and stamp.stat().st_mtime < (root / f).stat().st_mtime:
                 fresh = False

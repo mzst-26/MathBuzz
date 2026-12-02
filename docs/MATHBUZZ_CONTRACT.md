@@ -1,10 +1,10 @@
 # MathBuzz contract (backend ⇄ frontend)
 
-MathBuzz is a fork of Learn Anything. It adds a maths-only layer: an adaptive placement diagnostic over a
+MathBuzz has a maths-only layer: an adaptive placement diagnostic over a
 prerequisite skill graph (BKT), an ordered learning path, pre-built interactive slider lessons, SymPy-graded
 tests and hints from a small local model. Desktop only, local only, English + Spanish.
 
-## Data (backend/learnanything/mathbuzz/)
+## Data (backend/mathbuzz/mathbuzz/)
 
 - `skills.json`: ~12 foundation-year skills. Each:
   `{id, title:{en,es}, idea:{en,es} (one sentence, <= 20 words), prereqs:[ids], widget:{kind, ...}, tasks:[...]}`
@@ -20,7 +20,7 @@ tests and hints from a small local model. Desktop only, local only, English + Sp
 - Questions (inside skills.json or `questions.json`): `{id, skill, difficulty 1-3, prompt:{en,es} (may contain $LaTeX$),
   answer:"sympy string", kind:"expr"|"number"|"equation", hint:{en,es} (canned fallback hint)}`. 4+ per skill.
 
-## HTTP API (all JSON, under /api/mathbuzz, route module `learnanything.api.mathbuzz`)
+## HTTP API (all JSON, under /api/mathbuzz, route module `mathbuzz.api.mathbuzz`)
 
 - `GET  /api/mathbuzz/skills?lang=en` → `{skills:[{id,title,idea,prereqs,widget,tasks}]}` (localised strings)
 - `POST /api/mathbuzz/diagnostic/start` `{goal: skillId|null, lang}` →

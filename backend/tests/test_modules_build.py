@@ -14,11 +14,11 @@ from moduletesting import waitReady
 from moduletesting import waitUntil
 from testing import AppTestCase
 
-from learnanything.ai.fake.module import sectionText
-from learnanything.ai.module_drafts import sectionDraftSchema
-from learnanything.core.schema import validate
-from learnanything.modules.page import PageBuilder
-from learnanything.modules.sections import UnitGenerator
+from mathbuzz.ai.fake.module import sectionText
+from mathbuzz.ai.module_drafts import sectionDraftSchema
+from mathbuzz.core.schema import validate
+from mathbuzz.modules.page import PageBuilder
+from mathbuzz.modules.sections import UnitGenerator
 
 
 #the step ids of a page

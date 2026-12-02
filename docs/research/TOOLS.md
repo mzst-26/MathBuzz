@@ -1,4 +1,4 @@
-# Tools research for Learn Anything v3 (P1, tools workstream)
+# Tools research for MathBuzz v3 (P1, tools workstream)
 
 Date: 21 Nov 2026. Scope: PLAN_V3.md sections 0.5, 1 (D6, D7, D8) and 4. Versions were checked on Homebrew,
 PyPI and npm on this date. Anything marked **(unverified)** comes from prior knowledge and could not be confirmed
@@ -55,7 +55,7 @@ Key: OSS = OSI open-source licence. **NOT OSS** = flagged.
    arm64 wheels. Voices carry their own dataset licences. Lessac-derived voices, including the very common
    `en_US-lessac-medium`, are research-only and must not be used commercially.
    https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md · https://pypi.org/project/piper-tts/
-   Consequence: Learn Anything is free and local, so GPL is acceptable. Still, keep Piper behind a **process
+   Consequence: MathBuzz is free and local, so GPL is acceptable. Still, keep Piper behind a **process
    boundary**: run the CLI or `piper.http_server` as a subprocess and never `import piper` into the backend. That
    keeps the app's own licence unconstrained. Use a vetted voice allow-list (section 6).
 2. **Kitten TTS: pin the 0.8 models, not KittenTTS 2.**

@@ -16,7 +16,7 @@ Small scout agents each read ONE short shelf of the toolkit and pick only what o
 5. After the section is checked, the assets it really used are written to the graph (`usedAssets`), so the next scouts avoid repeats and see what is done.
 
 ## 3. The toolkit (shelves)
-`backend/learnanything/orchestration/shelves.json` (fixed) plus the tool shelf built from the installed tool manifests (`subjects`, `keywords`), nothing written twice.
+`backend/mathbuzz/orchestration/shelves.json` (fixed) plus the tool shelf built from the installed tool manifests (`subjects`, `keywords`), nothing written twice.
 - interactive: 11 widgets (music, maths, any subject), diagram: 10 templates, practice: 6, media: 4 (picture, scene, audio, video), tool: every installed tool.
 - Each item: id, name, domains (several allowed: maths, coding, music, art, science, health, language, humanities, business, general), cues (words that point at it), use, needs (media).
 - `domains.py` finds the domains of a subject (several at once, strongest first).

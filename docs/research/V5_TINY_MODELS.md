@@ -87,7 +87,7 @@ about the checks, and bench reports exactly that.
 - anything with no source and no check: they will state fluent nonsense.
 The design leaves all of these to code, to a larger installed model, or to the normal writer.
 
-## 4. The smallmode design (`backend/learnanything/ai/smallmode/`)
+## 4. The smallmode design (`backend/mathbuzz/ai/smallmode/`)
 
 Same output as `SectionDrafting.draftSection`: a dict valid under `sectionDraftSchema` that passes `checkSection`
 and goes through the unchanged page builder. A section of 3 steps costs about 15 short calls instead of one long one.

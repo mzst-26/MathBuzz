@@ -40,7 +40,7 @@ class TestPrompts(unittest.TestCase):
         self.topic = topics.readTopics(root / "distill" / "topics.txt")[1]
 
     def testHintMatchesRouter(self):
-        source = (root / "backend" / "learnanything" / "ai" / "router.py").read_text()
+        source = (root / "backend" / "mathbuzz" / "ai" / "router.py").read_text()
         self.assertIn(prompts.hintStart, source)
 
     def testStudentFormatIsShorter(self):

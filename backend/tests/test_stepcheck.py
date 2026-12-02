@@ -1,6 +1,6 @@
 import unittest
 
-from learnanything.mathbuzz.stepcheck import stepProblems
+from mathbuzz.mathbuzz.stepcheck import stepProblems
 
 
 class StepCheckTests(unittest.TestCase):

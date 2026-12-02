@@ -22,5 +22,5 @@ for (const f of fs.readdirSync(path.join(WEB, 'src/kit/examples/examples'))) for
 }
 const sample = ex.filter((_, i) => i % 7 === 0);
 const cases = [...curated, ...sample].map((s) => ({ in: s, speakable: speakable(s), part: speakable(s, { part: true }), issues: speakIssues(s, 'line'), issues_part: speakIssues(s, 'line', { part: true }) }));
-fs.writeFileSync(path.join(WEB, 'src/kit/speak-cases.json'), JSON.stringify({ _note: 'Shared test cases for web/src/kit/speak.js and backend/learnanything/orchestrator/speak.py. Expected values come from the JS (the reference). Regenerate only when speak.js changes.', cases }, null, 1) + '\n');
+fs.writeFileSync(path.join(WEB, 'src/kit/speak-cases.json'), JSON.stringify({ _note: 'Shared test cases for web/src/kit/speak.js and backend/mathbuzz/orchestrator/speak.py. Expected values come from the JS (the reference). Regenerate only when speak.js changes.', cases }, null, 1) + '\n');
 console.log(cases.length);

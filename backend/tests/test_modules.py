@@ -15,9 +15,9 @@ from moduletesting import walkVisuals
 from testing import AppTestCase
 from testing import sseEvents
 
-from learnanything.ai import module_schema as ms
-from learnanything.core.schema import errorText
-from learnanything.core.schema import validate
+from mathbuzz.ai import module_schema as ms
+from mathbuzz.core.schema import errorText
+from mathbuzz.core.schema import validate
 
 fixtures = Path(__file__).resolve().parents[2] / "web" / "src" / "fixtures"
 allBlockTypes = {"md", "equation", "worked", "check", "code", "note", "warn", "goal", "table", "visual", "exercise"}
@@ -307,6 +307,6 @@ if __name__ == "__main__":
 class TestMathsScope(unittest.TestCase):
 
     def testScopedOnlyForMaths(self):
-        from learnanything.modules.common import scoped
+        from mathbuzz.modules.common import scoped
         self.assertIn("foundation-year maths", scoped("fractions", {"subject": "maths"}))
         self.assertEqual(scoped("fractions", {}), "fractions")

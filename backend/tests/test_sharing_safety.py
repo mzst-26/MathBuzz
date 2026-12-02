@@ -14,12 +14,12 @@ from sharingtesting import tempDir
 from sharingtesting import tinyCourse
 from sharingtesting import writeZip
 
-from learnanything.sharing import ShareError
-from learnanything.sharing import exportCourse
-from learnanything.sharing import importCourse
-from learnanything.sharing import inspectPackage
-from learnanything.sharing import common
-from learnanything.sharing import upgrade
+from mathbuzz.sharing import ShareError
+from mathbuzz.sharing import exportCourse
+from mathbuzz.sharing import importCourse
+from mathbuzz.sharing import inspectPackage
+from mathbuzz.sharing import common
+from mathbuzz.sharing import upgrade
 
 
 class Base(unittest.TestCase):
@@ -29,7 +29,7 @@ class Base(unittest.TestCase):
         self.folder = tempDir(self)
 
     #a path for a package file
-    def pathFor(self, name="p.lacourse"):
+    def pathFor(self, name="p.mbcourse"):
         return str(self.folder / name)
 
     #the errors of inspecting a package
@@ -287,7 +287,7 @@ class TestModesAndAtomicImport(Base):
 
     def testFailedImportLeavesNothingBehind(self):
         other, otherData = makeDb(self)
-        with mock.patch("learnanything.sharing.rows.writeSources", side_effect=RuntimeError("boom")):
+        with mock.patch("mathbuzz.sharing.rows.writeSources", side_effect=RuntimeError("boom")):
             with self.assertRaises(RuntimeError):
                 importCourse(other, otherData, self.package, "copy")
         self.assertEqual(other.one("SELECT COUNT(*) n FROM spaces")["n"], 0)

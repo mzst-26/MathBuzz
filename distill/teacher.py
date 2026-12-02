@@ -5,8 +5,8 @@ import asyncio
 import common
 import ollamaApi
 import prompts
-from learnanything.ai.providers import GenOptions
-from learnanything.ai.fake.provider import FakeProvider
+from mathbuzz.ai.providers import GenOptions
+from mathbuzz.ai.fake.provider import FakeProvider
 
 
 #a larger model served by the local ollama

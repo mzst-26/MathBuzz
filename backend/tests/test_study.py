@@ -2,15 +2,15 @@
 import subprocess
 import unittest
 
-from learnanything import app as appModule
-from learnanything.core.focus import focusCommand
-from learnanything.core.focus import macOn
-from learnanything.core.focus import setFocus
-from learnanything.engagement import profileSummary
-from learnanything.engagement import record
-from learnanything.engagement import studySessions
-from learnanything.engagement import studySummary
-from learnanything.engagement import timeline
+from mathbuzz import app as appModule
+from mathbuzz.core.focus import focusCommand
+from mathbuzz.core.focus import macOn
+from mathbuzz.core.focus import setFocus
+from mathbuzz.engagement import profileSummary
+from mathbuzz.engagement import record
+from mathbuzz.engagement import studySessions
+from mathbuzz.engagement import studySummary
+from mathbuzz.engagement import timeline
 from test_engagement import seedDb
 from testing import AppTestCase
 
@@ -91,10 +91,10 @@ class TestFocusSwitch(unittest.TestCase):
         self.assertIn(macOn, result["setup"])
 
     def testMacRunsTheShortcut(self):
-        run = FakeRun(listed="Learn Anything Focus On\nLearn Anything Focus Off\n")
+        run = FakeRun(listed="MathBuzz Focus On\nMathBuzz Focus Off\n")
         result = setFocus(True, system="macos", which=findAll, run=run)
         self.assertTrue(result["ok"])
-        self.assertEqual(run.calls[-1], ["shortcuts", "run", "Learn Anything Focus On"])
+        self.assertEqual(run.calls[-1], ["shortcuts", "run", "MathBuzz Focus On"])
 
     def testLinuxUsesGsettingsAndUndoes(self):
         command, setup = focusCommand("linux", False, findAll, FakeRun())
@@ -130,4 +130,4 @@ class TestStudyApi(AppTestCase, unittest.TestCase):
     def testFocusRouteValidates(self):
         bad = self.client.post("/api/system/focus", json={"on": "yes"})
         self.assertEqual(bad.status_code, 422)
-        self.assertIn("learnanything.api.focus", appModule.apiAreas)
+        self.assertIn("mathbuzz.api.focus", appModule.apiAreas)

@@ -6,10 +6,10 @@ from testing import tempFolder
 from toolfixtures import makeBinFolder
 from toolfixtures import makeToolsFolder
 
-from learnanything.tools.detect import Detector
-from learnanything.tools.guide import guideSections
-from learnanything.tools.registry import ToolRegistry
-from learnanything.tools.registry import defaultToolsDir
+from mathbuzz.tools.detect import Detector
+from mathbuzz.tools.guide import guideSections
+from mathbuzz.tools.registry import ToolRegistry
+from mathbuzz.tools.registry import defaultToolsDir
 
 
 class TestGuideSections(unittest.TestCase):

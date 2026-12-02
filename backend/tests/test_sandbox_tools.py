@@ -5,10 +5,10 @@ from unittest import mock
 
 from testing import tempFolder
 
-from learnanything.orchestrator.sandbox import Sandbox
-from learnanything.orchestrator.toolwrap import ToolProbe
-from learnanything.orchestrator.toolwrap import macosToolProfile
-from learnanything.orchestrator.toolwrap import safeRoots
+from mathbuzz.orchestrator.sandbox import Sandbox
+from mathbuzz.orchestrator.toolwrap import ToolProbe
+from mathbuzz.orchestrator.toolwrap import macosToolProfile
+from mathbuzz.orchestrator.toolwrap import safeRoots
 
 
 #a fake wrapped runner, the trivial program works and every escape fails, or everything works when leaky
@@ -40,7 +40,7 @@ class TestToolSandbox(unittest.TestCase):
 
     def setUp(self):
         self.folder = tempFolder(self)
-        self.sandbox = Sandbox(self.folder / "data", self.folder / "data" / "learn-anything.db")
+        self.sandbox = Sandbox(self.folder / "data", self.folder / "data" / "mathbuzz.db")
 
     def probeWith(self, runs, mode):
         self.sandbox.mode = mode

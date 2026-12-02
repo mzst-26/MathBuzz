@@ -31,9 +31,9 @@ watched, and the session (time, how far, how focused) goes to the Engagement Cen
 | Ready, check, summary screens and the floating pill | `web/src/study/StudyLayer.tsx`, `study.css` |
 | Study button in the top bar | `web/src/module/ModuleShell.tsx` |
 | Compact figures with a visible Bigger / Smaller toggle (everywhere, not only in study mode) | `web/src/unit/UnitPage.tsx`, `styles/app.css` |
-| Event kind `study`, sessions list, summary for the tutor, timeline text | `backend/learnanything/engagement/` |
-| `GET /api/spaces/{id}/engagement/study` | `backend/learnanything/api/engagement.py` |
-| Computer Do Not Disturb: `POST /api/system/focus {on}` | `backend/learnanything/core/focus.py`, `api/focus.py` |
+| Event kind `study`, sessions list, summary for the tutor, timeline text | `backend/mathbuzz/engagement/` |
+| `GET /api/spaces/{id}/engagement/study` | `backend/mathbuzz/api/engagement.py` |
+| Computer Do Not Disturb: `POST /api/system/focus {on}` | `backend/mathbuzz/core/focus.py`, `api/focus.py` |
 | Study sessions card | `web/src/engagement/EngagementCentre.tsx` |
 
 ## Do Not Disturb, per system
@@ -42,7 +42,7 @@ A web page cannot silence the computer, so the local server does it with fixed c
 command):
 
 - **macOS**: Focus has no command line; the app runs two Shortcuts the learner makes once, named
-  `Learn Anything Focus On` (action *Set Focus: Do Not Disturb, On*) and `Learn Anything Focus Off` (*Turn Off*),
+  `MathBuzz Focus On` (action *Set Focus: Do Not Disturb, On*) and `MathBuzz Focus Off` (*Turn Off*),
   with `shortcuts run`. Until they exist the ready screen shows a one-line hint.
 - **Linux (GNOME)**: `gsettings set org.gnome.desktop.notifications show-banners false` (true to undo).
 - **Windows**: not supported from the app (Focus assist has no public command); the ready screen says so.

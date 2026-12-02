@@ -16,16 +16,16 @@ from moduletesting import waitReady
 from moduletesting import waitUntil
 from testing import AppTestCase
 
-from learnanything.ai.errors import AIUnavailable
-from learnanything.ai.errors import RuntimeUnavailable
-from learnanything.ai.errors import StructuredOutputError
-from learnanything.ai.errors import runtimeDown
-from learnanything.ai.fake import FakeProvider
-from learnanything.ai.providers import AIError
-from learnanything.core.coord import nextStepId
-from learnanything.modules import common
-from learnanything.modules import queue as queueModule
-from learnanything.modules.sections import UnitGenerator
+from mathbuzz.ai.errors import AIUnavailable
+from mathbuzz.ai.errors import RuntimeUnavailable
+from mathbuzz.ai.errors import StructuredOutputError
+from mathbuzz.ai.errors import runtimeDown
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.ai.providers import AIError
+from mathbuzz.core.coord import nextStepId
+from mathbuzz.modules import common
+from mathbuzz.modules import queue as queueModule
+from mathbuzz.modules.sections import UnitGenerator
 
 outageTitles = ("SectionDraft", "CheatSheetDraft", "QuestionSet", "UnitOutline")
 
@@ -161,7 +161,7 @@ class TestStepIdsAndClaims(AuditCase):
         self.assertEqual(stepSectionIds(storedPage(self.client, uid)), stepSectionIds(before))
 
     def testAConverterErrorReleasesTheClaim(self):
-        from learnanything.modules.page import PageBuilder
+        from mathbuzz.modules.page import PageBuilder
         mid, uid = self.readyModule()
         teach = firstTeach(storedPage(self.client, uid))
         real = PageBuilder.section

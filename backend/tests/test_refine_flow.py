@@ -13,11 +13,11 @@ from test_refine import tickOf
 from testing import AppTestCase
 from testing import lowMemoryOff
 
-from learnanything.ai.fake import refine as fakeRefine
-from learnanything.refine import bridge
-from learnanything.refine import passes
-from learnanything.refine import writer
-from learnanything.refine.revisions import record
+from mathbuzz.ai.fake import refine as fakeRefine
+from mathbuzz.refine import bridge
+from mathbuzz.refine import passes
+from mathbuzz.refine import writer
+from mathbuzz.refine.revisions import record
 
 
 #stands in for the page builder, a new block becomes a stored block
@@ -185,7 +185,7 @@ class TestFlowOnAHandMadePage(AppTestCase, unittest.TestCase):
 
     #a bug after the new section was built leaves the stored page as it was
     def testABugAfterTheBuildLeavesThePage(self):
-        from learnanything.refine.loop import Improver
+        from mathbuzz.refine.loop import Improver
         target = self.pickExplain()
         before = self.page()
         real = Improver.applyPatch

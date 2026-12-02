@@ -1,4 +1,4 @@
-# Learn Anything v3: research, refactor and expansion plan
+# MathBuzz v3: research, refactor and expansion plan
 
 Status: agreed 21 Nov 2026 (user's request, verbatim summary below). Every agent working on v3 reads this file,
 docs/CODE_STYLE.md, docs/ARCHITECTURE.md and docs/MODULE_SYSTEM.md first, and only works inside its own
@@ -8,7 +8,7 @@ workstream's files.
 1. Fix design and implementation defects: long unreadable one-line code (in the app's own source and in generated
    code shown to students), overlapping graphs and charts, layout inconsistencies, broken or partial features.
    Recheck everything for regressions.
-2. Port the features the Study Hub has and Learn Anything lacks (screenshots 21 Nov: tutor model picker, Compare,
+2. Port the features the Study Hub has and MathBuzz lacks (screenshots 21 Nov: tutor model picker, Compare,
    Models scoreboard with automatic adjustments, Memory tab, quick-action chips, read-aloud settings).
 3. Voices: no browser speech at all. Several high-quality local engines only.
 4. Subject-specialised AI teaching assistants, tools and workflows.
@@ -32,7 +32,7 @@ workstream's files.
   own base, already installed): plain `async def handler(request)` functions, `Route(...)` tables, JSON validated by
   one small validator against JSON Schema dicts. Rule 0 exceptions are commented where a library demands a form.
 - **D3 Schemas.** pydantic models become **JSON Schema dicts** (they are what Ollama's `format` needs anyway) plus
-  `validate(schema, data)` from a small local module (`backend/learnanything/core/schema.py`) built on the
+  `validate(schema, data)` from a small local module (`backend/mathbuzz/core/schema.py`) built on the
   `jsonschema` package (MIT). Model output repair messages come from the validator's error list.
 - **D4 TypeScript** keeps its types (the language requires them) and follows the naming and comment rules where they
   apply: camelCase, `//comment` on its own line above the code, no end-of-line comments, short files.
@@ -71,7 +71,7 @@ paths and JSON shapes P3 must not change.
 
 ## 3. Target directory structure (backend)
 ```
-backend/learnanything/
+backend/mathbuzz/
   app.py              Starlette app, lifespan, routes table (replaces main.py)
   config.py  context.py  db/ (migrations.py, store.py)
   core/               schema.py (JSON Schema validate), text.py, ids.py, jobs.py, coord.py

@@ -4,13 +4,13 @@ import unittest
 
 from testing import AppTestCase
 
-from learnanything.orchestration.domains import domainsOf
-from learnanything.orchestration.graph import CourseGraph
-from learnanything.orchestration.needs import suggest
-from learnanything.orchestration.scouts import briefText
-from learnanything.orchestration.scouts import scored
-from learnanything.orchestration.scouts import usedAssets
-from learnanything.orchestration.shelves import shelf
+from mathbuzz.orchestration.domains import domainsOf
+from mathbuzz.orchestration.graph import CourseGraph
+from mathbuzz.orchestration.needs import suggest
+from mathbuzz.orchestration.scouts import briefText
+from mathbuzz.orchestration.scouts import scored
+from mathbuzz.orchestration.scouts import usedAssets
+from mathbuzz.orchestration.shelves import shelf
 
 
 class OrchestrationTests(unittest.TestCase):
@@ -139,6 +139,6 @@ class VisualFirstTests(unittest.TestCase):
 
     #the assistant toolkit list adds its own first choices
     def testToolkitFirst(self):
-        from learnanything.orchestration.priority import adjust
+        from mathbuzz.orchestration.priority import adjust
         self.assertGreater(adjust("paint-canvas", ["general"], {"first": ["paint-canvas"]}), 0)
         self.assertLess(adjust("table", ["art"], None), 0)

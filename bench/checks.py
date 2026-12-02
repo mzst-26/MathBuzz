@@ -9,7 +9,7 @@ backendDir = Path(__file__).resolve().parent.parent / "backend"
 if str(backendDir) not in sys.path:
     sys.path.insert(0, str(backendDir))
 
-from learnanything.core.schema import validate
+from mathbuzz.core.schema import validate
 
 numberPattern = re.compile(r"-?\d+(?:\.\d+)?")
 

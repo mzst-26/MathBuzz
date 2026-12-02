@@ -8,12 +8,12 @@ from testing import AppTestCase
 from testing import tempFolder
 from testing import waitJobs
 
-from learnanything import app as appModule
-from learnanything.assistants import store
-from learnanything.assistants.select import pickProfile
-from learnanything.db.store import Database
+from mathbuzz import app as appModule
+from mathbuzz.assistants import store
+from mathbuzz.assistants.select import pickProfile
+from mathbuzz.db.store import Database
 
-areaName = "learnanything.api.assistants"
+areaName = "mathbuzz.api.assistants"
 
 
 #put a module row straight into the database, with units and an optional exam goal

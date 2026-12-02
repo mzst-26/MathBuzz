@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* Ported from the Study Hub (tools/forge/speak.mjs), verbatim apart from this header. The Python twin is
-   backend/learnanything/orchestrator/speak.py; both are tested against web/src/kit/speak-cases.json. */
+   backend/mathbuzz/orchestrator/speak.py; both are tested against web/src/kit/speak-cases.json. */
 /* Spoken narration (docs/VIDEO_SWARM.md "v3"). The voice (Kokoro) reads letters, not maths: "|A|" came out as
    noise and "1/N" as "one slash N". Two parts:
    - speakIssues(say): what is wrong with a sentence the director wrote (symbols, fragments), sent back for repair;

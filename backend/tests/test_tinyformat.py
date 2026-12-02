@@ -1,18 +1,18 @@
 #the short student prompts of the distilled tiny models and the planner choice of the tiny quality
 import unittest
 
-from learnanything.ai.planner import planBuild
-from learnanything.ai.providers import ChatMessage
-from learnanything.ai.tinyformat import hintStart
-from learnanything.ai.tinyformat import isStudent
-from learnanything.ai.tinyformat import studentChat
-from learnanything.ai.tinyformat import studentSystems
+from mathbuzz.ai.planner import planBuild
+from mathbuzz.ai.providers import ChatMessage
+from mathbuzz.ai.tinyformat import hintStart
+from mathbuzz.ai.tinyformat import isStudent
+from mathbuzz.ai.tinyformat import studentChat
+from mathbuzz.ai.tinyformat import studentSystems
 
 
 class TestTinyFormat(unittest.TestCase):
 
     def testOnlyDistilledModelsAreStudents(self):
-        self.assertTrue(isStudent("learnanything-tiny-section"))
+        self.assertTrue(isStudent("mathbuzz-tiny-section"))
         self.assertFalse(isStudent("qwen2.5:0.5b"))
         self.assertFalse(isStudent(None))
 
@@ -26,7 +26,7 @@ class TestTinyFormat(unittest.TestCase):
         self.assertEqual(out[1].content, "Write it.")
 
     def testTutorChatKeepsEveryTurnAndItsMode(self):
-        from learnanything.tutor.prompts import modeRules
+        from mathbuzz.tutor.prompts import modeRules
         system = "Tutor rules. " + modeRules["quiz"] + "\n\nAbout the student (data):\nlevel beginner"
         messages = [ChatMessage("system", system), ChatMessage("user", "hi"), ChatMessage("assistant", "hello"),
                     ChatMessage("user", "quiz me")]

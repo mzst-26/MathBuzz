@@ -9,22 +9,22 @@ from moduletesting import waitReady
 from testing import AppTestCase
 from testing import tempFolder
 
-from learnanything.ai.fake.provider import loadRegistry
-from learnanything.ai.providers import ChatMessage
-from learnanything.assistants.prompting import assistantRules
-from learnanything.assistants.prompting import moduleProfile
-from learnanything.assistants.prompting import toolProfile
-from learnanything.assistants.prompting import withRules
-from learnanything.assistants.toolref import knownTools
-from learnanything.db import Database
-from learnanything.modules.actions import StudentActions
-from learnanything.modules.service import ModuleService
-from learnanything.modules.toolvisuals import resolveArtifacts
-from learnanything.modules.visuals import cleanVisual
-from learnanything.tools.artifacts import mimeFor
-from learnanything.tools.runner import ToolRunner
-from learnanything.tools.service import ToolService
-from learnanything.tutor.memstore import MemoryStore
+from mathbuzz.ai.fake.provider import loadRegistry
+from mathbuzz.ai.providers import ChatMessage
+from mathbuzz.assistants.prompting import assistantRules
+from mathbuzz.assistants.prompting import moduleProfile
+from mathbuzz.assistants.prompting import toolProfile
+from mathbuzz.assistants.prompting import withRules
+from mathbuzz.assistants.toolref import knownTools
+from mathbuzz.db import Database
+from mathbuzz.modules.actions import StudentActions
+from mathbuzz.modules.service import ModuleService
+from mathbuzz.modules.toolvisuals import resolveArtifacts
+from mathbuzz.modules.visuals import cleanVisual
+from mathbuzz.tools.artifacts import mimeFor
+from mathbuzz.tools.runner import ToolRunner
+from mathbuzz.tools.service import ToolService
+from mathbuzz.tutor.memstore import MemoryStore
 
 
 #a database with one module space

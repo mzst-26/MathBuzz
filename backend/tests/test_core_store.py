@@ -7,12 +7,12 @@ from unittest import mock
 
 from testing import tempFolder
 
-from learnanything.core import coord
-from learnanything.core.ids import newId
-from learnanything.core.ids import now
-from learnanything.core.jobs import JobRunner
-from learnanything.db import Database
-from learnanything.db import migrations
+from mathbuzz.core import coord
+from mathbuzz.core.ids import newId
+from mathbuzz.core.ids import now
+from mathbuzz.core.jobs import JobRunner
+from mathbuzz.db import Database
+from mathbuzz.db import migrations
 
 
 class TestMigrations(unittest.TestCase):

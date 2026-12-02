@@ -15,11 +15,11 @@ sys.path.insert(0, str(root / "bench"))
 import sectionBench
 import smallrun
 
-from learnanything.ai.fake.provider import loadRegistry
-from learnanything.ai.fake.smallmode import responders
-from learnanything.ai.providers import OllamaProvider
-from learnanything.ai.router import Router
-from learnanything.ai.smallmode import SmallStats
+from mathbuzz.ai.fake.provider import loadRegistry
+from mathbuzz.ai.fake.smallmode import responders
+from mathbuzz.ai.providers import OllamaProvider
+from mathbuzz.ai.router import Router
+from mathbuzz.ai.smallmode import SmallStats
 
 calls = []
 

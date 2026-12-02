@@ -68,7 +68,7 @@ describe("recipes_check (ported)", () => {
   });
 });
 
-describe("speech (shared cases with backend/learnanything/orchestrator/speak.py)", () => {
+describe("speech (shared cases with backend/mathbuzz/orchestrator/speak.py)", () => {
   it("matches every stored case", () => {
     for (const c of (cases as { cases: { in: string; speakable: string; issues: string[] }[] }).cases) {
       expect(speakable(c.in), c.in).toBe(c.speakable);
@@ -78,7 +78,7 @@ describe("speech (shared cases with backend/learnanything/orchestrator/speak.py)
 });
 
 describe("export for the backend", () => {
-  it("backend/learnanything/data/*.json is up to date (run: node web/scripts/export-recipes.mjs)", () => {
+  it("backend/mathbuzz/data/*.json is up to date (run: node web/scripts/export-recipes.mjs)", () => {
     expect(stale()).toEqual([]);
   });
 });

@@ -5,29 +5,29 @@ import unittest
 
 from moduletesting import anyHas
 
-from learnanything.ai.module_checks import checkSection
-from learnanything.ai.module_checks import copiesExample
-from learnanything.ai.module_checks import fixOutline
-from learnanything.ai.module_drafts import draftBlockSchema
-from learnanything.ai.module_drafts import draftVisualSchema
-from learnanything.ai.module_drafts import outlineSectionSchema
-from learnanything.ai.module_drafts import sectionDraftSchema
-from learnanything.ai.module_drafts import unitOutlineSchema
-from learnanything.ai.module_rules import teachingRules
-from learnanything.core.schema import validate
-from learnanything.modules.code import checkCode
-from learnanything.modules.codelines import mapCodeLines
-from learnanything.modules.common import docLabel
-from learnanything.modules.common import keyIdeaOverlap
-from learnanything.modules.expr import ExprError
-from learnanything.modules.expr import plotExprOk
-from learnanything.modules.expr import safeEval
-from learnanything.modules.numbers import fixFinalNumber
-from learnanything.modules.numbers import verifyMcqNumeric
-from learnanything.modules.numbers import verifyNumericCheck
-from learnanything.modules.numbers import verifyWorked
-from learnanything.modules.visuals import cleanVisual
-from learnanything.orchestrator.sandbox import Sandbox
+from mathbuzz.ai.module_checks import checkSection
+from mathbuzz.ai.module_checks import copiesExample
+from mathbuzz.ai.module_checks import fixOutline
+from mathbuzz.ai.module_drafts import draftBlockSchema
+from mathbuzz.ai.module_drafts import draftVisualSchema
+from mathbuzz.ai.module_drafts import outlineSectionSchema
+from mathbuzz.ai.module_drafts import sectionDraftSchema
+from mathbuzz.ai.module_drafts import unitOutlineSchema
+from mathbuzz.ai.module_rules import teachingRules
+from mathbuzz.core.schema import validate
+from mathbuzz.modules.code import checkCode
+from mathbuzz.modules.codelines import mapCodeLines
+from mathbuzz.modules.common import docLabel
+from mathbuzz.modules.common import keyIdeaOverlap
+from mathbuzz.modules.expr import ExprError
+from mathbuzz.modules.expr import plotExprOk
+from mathbuzz.modules.expr import safeEval
+from mathbuzz.modules.numbers import fixFinalNumber
+from mathbuzz.modules.numbers import verifyMcqNumeric
+from mathbuzz.modules.numbers import verifyNumericCheck
+from mathbuzz.modules.numbers import verifyWorked
+from mathbuzz.modules.visuals import cleanVisual
+from mathbuzz.orchestrator.sandbox import Sandbox
 
 
 #data checked against a draft schema with every default filled

@@ -4,8 +4,8 @@ import unittest
 
 from testing import AppTestCase
 
-from learnanything.api.work import imageBytes
-from learnanything.api.work import parseReview
+from mathbuzz.api.work import imageBytes
+from mathbuzz.api.work import parseReview
 
 pixel = "data:image/png;base64," + base64.b64encode(b"\x89PNG\r\n\x1a\n" + b"0" * 40).decode("ascii")
 

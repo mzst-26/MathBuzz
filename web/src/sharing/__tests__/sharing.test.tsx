@@ -10,7 +10,7 @@ import { clockText, countsLine, modeOf, sizeText } from "../text";
 
 const preview = (o: Partial<Preview> = {}): Preview => ({
   title: "Reinforcement learning", description: "Learn RL", level: "beginner", subject: "ai", courseId: "id1",
-  createdAt: 1, createdWith: { app: "learn-anything", version: "4.0" }, packageVersion: 1, schemaVersion: 1,
+  createdAt: 1, createdWith: { app: "mathbuzz", version: "4.0" }, packageVersion: 1, schemaVersion: 1,
   upgradedFrom: null, counts: { units: 2, sections: 3, exercises: 1 }, units: [{ title: "Rewards", sections: 2 }, { title: "Returns", sections: 1 }],
   warnings: [], fingerprint: "a".repeat(64), size: 2048,
   verification: { files: 3, hashesOk: true, schemaOk: true, linksOk: true }, conflicts: [], ...o,
@@ -19,10 +19,10 @@ function fakeApi(o: Partial<SharingApi> = {}): SharingApi & { imports: [string, 
   const imports: [string, string, boolean][] = [];
   return {
     imports,
-    exportCourse: async () => ({ blob: new Blob(["x"]), filename: "rl.lacourse" }),
+    exportCourse: async () => ({ blob: new Blob(["x"]), filename: "rl.mbcourse" }),
     inspect: async () => ({ ok: true, preview: preview(), uploadId: "u".repeat(32) } as InspectResult),
     importCourse: async (u, m, c) => { imports.push([u, m, c]); return { spaceId: "s2", title: "Reinforcement learning", mode: "copy", replacedUnits: 0, units: 2, warnings: [] } as ImportDone; },
-    lanStart: async () => ({ active: true, url: "http://192.168.1.5:5555/tok/rl.lacourse", expiresAt: Date.now() / 1000 + 900, downloads: 0 } as LanInfo),
+    lanStart: async () => ({ active: true, url: "http://192.168.1.5:5555/tok/rl.mbcourse", expiresAt: Date.now() / 1000 + 900, downloads: 0 } as LanInfo),
     lanStatus: async () => ({ active: false }),
     lanStop: async () => ({ active: false }),
     ...o,
@@ -47,7 +47,7 @@ const until = async (f: () => boolean, ms = 2000) => {
 };
 const btn = (text: string) => [...document.querySelectorAll("button")].find((b) => b.textContent?.includes(text)) as HTMLButtonElement;
 const radio = (i: number) => document.querySelectorAll<HTMLInputElement>("input[type=radio]")[i];
-async function pickFile(name = "c.lacourse") {
+async function pickFile(name = "c.mbcourse") {
   const input = document.querySelector<HTMLInputElement>("input[type=file]")!;
   const file = new File(["zip"], name);
   Object.defineProperty(input, "files", { value: [file], configurable: true });
@@ -70,9 +70,9 @@ describe("helpers", () => {
     expect(modeOf({ kind: "replace", spaceId: "", confirmed: true })).toBeNull();
   });
   it("reads a safe file name from the header", () => {
-    expect(filenameOf('attachment; filename="rl-ab12.lacourse"')).toBe("rl-ab12.lacourse");
-    expect(filenameOf('attachment; filename="../evil.exe"')).toBe("course.lacourse");
-    expect(filenameOf(null)).toBe("course.lacourse");
+    expect(filenameOf('attachment; filename="rl-ab12.mbcourse"')).toBe("rl-ab12.mbcourse");
+    expect(filenameOf('attachment; filename="../evil.exe"')).toBe("course.mbcourse");
+    expect(filenameOf(null)).toBe("course.mbcourse");
   });
 });
 
@@ -146,7 +146,7 @@ describe("ShareDialog", () => {
     expect(text).toContain("Off until you switch it on");
     expect(document.querySelector(".sh-qr")).toBeNull();
     await act(async () => btn("Save course file").click());
-    await until(() => (document.body.textContent ?? "").includes("Saved rl.lacourse"));
+    await until(() => (document.body.textContent ?? "").includes("Saved rl.mbcourse"));
     expect(created).toHaveBeenCalled();
   });
 
@@ -158,7 +158,7 @@ describe("ShareDialog", () => {
     await until(() => !!document.querySelector(".sh-qr"));
     const img = document.querySelector<HTMLImageElement>(".sh-qr")!;
     expect(img.src.startsWith("data:image/svg+xml")).toBe(true);
-    expect(document.body.textContent).toContain("http://192.168.1.5:5555/tok/rl.lacourse");
+    expect(document.body.textContent).toContain("http://192.168.1.5:5555/tok/rl.mbcourse");
     expect(document.body.textContent).toMatch(/Switches off in 1[45]:\d\d/);
     await act(async () => btn("Switch the link off").click());
     await until(() => !document.querySelector(".sh-qr"));
@@ -183,7 +183,7 @@ describe("ShareDialog", () => {
       exportCourse: async (_s, partial) => {
         calls.push(partial);
         if (!partial) throw new Error("The course is still being built (not finished: Unit 3).");
-        return { blob: new Blob(["x"]), filename: "rl.lacourse" };
+        return { blob: new Blob(["x"]), filename: "rl.mbcourse" };
       },
     });
     (URL as unknown as { createObjectURL: unknown }).createObjectURL = () => "blob:x";

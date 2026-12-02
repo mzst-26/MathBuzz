@@ -1,4 +1,4 @@
-//Subject assistants (docs/research/ASSISTANTS.md): the typed client for backend/learnanything/api/assistants.py.
+//Subject assistants (docs/research/ASSISTANTS.md): the typed client for backend/mathbuzz/api/assistants.py.
 import { req } from "../lib/api";
 
 export interface WorkflowStep { step: string; label: string; minutes: number }

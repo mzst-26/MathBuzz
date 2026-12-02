@@ -1,4 +1,4 @@
-// "What do you want to learn?": Learn Anything's own CreateForm, scoped to maths.
+// "What do you want to learn?": MathBuzz's CreateForm, scoped to maths.
 // ModuleGrid is the one module list on the home: Maths fundamentals pinned first, then every maths module.
 import { useEffect, useState } from "react";
 import type { ModuleCard, SystemInfo } from "../lib/api";

@@ -10,21 +10,21 @@ from testing import AppTestCase
 from testing import lowMemoryOff
 from testing import tempFolder
 
-from learnanything.ai.refine_schema import PatchChecker
-from learnanything.ai.refine_schema import StepView
-from learnanything.ai.refine_view import diffView
-from learnanything.ai.refine_view import sectionView
-from learnanything import db as dbPackage
-from learnanything.db import migrations as migrationsModule
-from learnanything.db import Database
-from learnanything.refine import resources
-from learnanything.refine.guard import Guard
-from learnanything.refine.judge import decide
-from learnanything.refine.settings import cleanSettings
-from learnanything.refine.settings import loadSettings
-from learnanything.refine.targets import acceptedRows
-from learnanything.refine.targets import applicableKinds
-from learnanything.refine.targets import studentKept
+from mathbuzz.ai.refine_schema import PatchChecker
+from mathbuzz.ai.refine_schema import StepView
+from mathbuzz.ai.refine_view import diffView
+from mathbuzz.ai.refine_view import sectionView
+from mathbuzz import db as dbPackage
+from mathbuzz.db import migrations as migrationsModule
+from mathbuzz.db import Database
+from mathbuzz.refine import resources
+from mathbuzz.refine.guard import Guard
+from mathbuzz.refine.judge import decide
+from mathbuzz.refine.settings import cleanSettings
+from mathbuzz.refine.settings import loadSettings
+from mathbuzz.refine.targets import acceptedRows
+from mathbuzz.refine.targets import applicableKinds
+from mathbuzz.refine.targets import studentKept
 
 gb = resources.gb
 

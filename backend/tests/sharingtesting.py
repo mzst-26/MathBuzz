@@ -6,9 +6,9 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from learnanything.core.ids import now
-from learnanything.db import Database
-from learnanything.tools.artifacts import ArtifactStore
+from mathbuzz.core.ids import now
+from mathbuzz.db import Database
+from mathbuzz.tools.artifacts import ArtifactStore
 
 #a text put into every kind of private data, it must never appear in a package
 marker = "PRIVATEMARK7731"
@@ -192,8 +192,8 @@ def exists(path):
 
 #a package written by hand from a course dict and assets (name to bytes), hashes made right unless told otherwise
 def craftPackage(path, course, assets=None, manifestExtra=None, extraFiles=None, modes=None):
-    from learnanything.sharing.common import fingerprintOf
-    from learnanything.sharing.common import sha256Bytes
+    from mathbuzz.sharing.common import fingerprintOf
+    from mathbuzz.sharing.common import sha256Bytes
     assets = assets or {}
     courseBytes = json.dumps(course).encode("utf-8")
     records = [{"path": "course.json", "sha256": sha256Bytes(courseBytes), "size": len(courseBytes),
@@ -203,7 +203,7 @@ def craftPackage(path, course, assets=None, manifestExtra=None, extraFiles=None,
         records.append({"path": name, "sha256": sha256Bytes(assets[name]), "size": len(assets[name]),
                         "kind": "asset"})
         files[name] = assets[name]
-    manifest = {"format": "learn-anything.course", "packageVersion": 1, "schemaVersion": course["schemaVersion"],
+    manifest = {"format": "mathbuzz.course", "packageVersion": 1, "schemaVersion": course["schemaVersion"],
                 "courseId": "11111111-2222-4333-8444-555555555555", "title": course["course"].get("title", "x"),
                 "createdAt": 1.0, "fingerprint": fingerprintOf(records), "files": records}
     manifest.update(manifestExtra or {})

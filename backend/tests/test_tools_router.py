@@ -6,13 +6,13 @@ from testing import tempFolder
 from toolfixtures import makeBinFolder
 from toolfixtures import makeToolsFolder
 
-from learnanything.ai.fake import FakeProvider
-from learnanything.ai.router import Router
-from learnanything.tools.detect import Detector
-from learnanything.tools.fakes import responders
-from learnanything.tools.registry import ToolRegistry
-from learnanything.tools.router import ToolRouter
-from learnanything.tools.router import words
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.ai.router import Router
+from mathbuzz.tools.detect import Detector
+from mathbuzz.tools.fakes import responders
+from mathbuzz.tools.registry import ToolRegistry
+from mathbuzz.tools.router import ToolRouter
+from mathbuzz.tools.router import words
 
 
 #copy the fake tool under another id with other keywords

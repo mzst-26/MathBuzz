@@ -1,6 +1,6 @@
 # Common brief for v4 workstream agents
 
-Project: /home/claude/learn-anything (Python venv `.venv`; backend in `backend/learnanything`, tests in
+Project: /home/claude/mathbuzz (Python venv `.venv`; backend in `backend/mathbuzz`, tests in
 `backend/tests`, run with `cd backend && ../.venv/bin/python -m unittest discover -s tests -t tests -p "test_<yours>*.py"`;
 web in `web/`: `npx tsc --noEmit`, `npx vitest run <your files>`).
 

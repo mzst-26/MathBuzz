@@ -1,7 +1,7 @@
 #the engagement api through http, feedback, profile, corrections, insights, export, delete and retention
 import unittest
 
-from learnanything import app as appModule
+from mathbuzz import app as appModule
 from testing import AppTestCase
 
 
@@ -10,7 +10,7 @@ class TestEngagementApi(AppTestCase, unittest.TestCase):
     def setUp(self):
         #the coordinator registers the area in app.py, the test adds it for itself
         shipped = appModule.apiAreas
-        appModule.apiAreas = shipped + ("learnanything.api.engagement",)
+        appModule.apiAreas = shipped + ("mathbuzz.api.engagement",)
         self.addCleanup(setattr, appModule, "apiAreas", shipped)
         self.startApp()
         space = self.client.post("/api/spaces", json={"title": "Stats", "goal": "Learn"}).json()

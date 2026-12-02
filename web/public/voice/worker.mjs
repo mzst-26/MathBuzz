@@ -1,4 +1,4 @@
-/* Ported from the Study Hub (site/assets/js/voice/worker.mjs, the user's own project), adapted for Learn Anything:
+/* Ported from the Study Hub (site/assets/js/voice/worker.mjs, the user's own project), adapted for MathBuzz:
    same-origin paths (/vendor, /models/kokoro), a 'warm' message, and timings for the main thread.
    Voice worker: runs Kokoro-82M off the main thread. Started lazily by web/src/lib/voice.ts the first time the
    student uses the natural voice, and terminated after a few idle minutes (frees the ~300 MB the session holds).

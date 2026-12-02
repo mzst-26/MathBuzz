@@ -14,9 +14,9 @@ os.environ.setdefault("LA_REFINE_IDLE_S", "1000000")
 
 from starlette.testclient import TestClient
 
-from learnanything.ai.fake import FakeProvider
-from learnanything.app import createApp
-from learnanything.config import Settings
+from mathbuzz.ai.fake import FakeProvider
+from mathbuzz.app import createApp
+from mathbuzz.config import Settings
 
 #the app token every test client sends
 token = "test-token-123"

@@ -1,10 +1,10 @@
-# Study Hub tutor and read-aloud: feature inventory and port plan for Learn Anything
+# Study Hub tutor and read-aloud: feature inventory and port plan for MathBuzz
 
 Sources read: `studyhub-ref/site/assets/js/tutor/{tutor.js,core.js,models.json}`, `learner.js` (explain-back),
 `site/assets/js/voice/voice.js`, `hub.js` read-aloud block (lines ~145-185, which holds the settings panel),
 `docs/ARCHITECTURE.md` "Local tutor", `docs/memory/{SESSION_LOG,DECISIONS,KNOWN_ISSUES}.md` (requests 8, 10, 11).
-Learn Anything (LA) side: `web/src/module/{TutorDock,VoiceSettings,Display}.tsx`, `web/src/lib/{voice,speech}.ts`,
-`backend/learnanything/orchestrator/{tutor,explain_check}.py`, `ai/{router,catalog,providers}.py`, `api/routes.py` (`/spaces/{id}/chat`, `/spaces/{id}/feedback`).
+MathBuzz (LA) side: `web/src/module/{TutorDock,VoiceSettings,Display}.tsx`, `web/src/lib/{voice,speech}.ts`,
+`backend/mathbuzz/orchestrator/{tutor,explain_check}.py`, `ai/{router,catalog,providers}.py`, `api/routes.py` (`/spaces/{id}/chat`, `/spaces/{id}/feedback`).
 Contract being served: `docs/PLAN_V3.md` section 6.
 
 Legend for "In LA": **Full** / **Partly** / **No**. "Port" = what it takes with LA's backend Ollama models (not wllama in the browser).
@@ -13,10 +13,10 @@ Legend for "In LA": **Full** / **Partly** / **No**. "Port" = what it takes with 
 
 ## 0. Architecture difference that drives every port decision
 
-| Study Hub | Learn Anything |
+| Study Hub | MathBuzz |
 |---|---|
 | wllama (llama.cpp WASM) in a browser Web Worker, max 2 engines loaded (`MAX_ENGINES=2`), raw completion with own chat templates (`chatml-think`, `chatml`, `lfm2`, `gemma`), `n_ctx` 4096, GBNF grammars | Ollama via `OllamaProvider` (native API: `num_ctx`, `think`, `keep_alive: "15m"`, JSON-schema `format`), chat messages (Ollama applies the model's own template), `num_ctx` 16384, `Router` with roles `tutor/fast/vision/embed` and `resolve_roles()` |
-| State in same-origin files: `/api/data/tutor-memory`, `/api/data/tutor-adapt`, `/api/log/tutor-feedback`, `/api/log/tutor-arena` (localStorage fallback) | SQLite (`backend/learnanything/db.py`): `messages` (meta_json holds `feedback`, `strategy`), `strategy_stats`, `misconceptions`, `events` |
+| State in same-origin files: `/api/data/tutor-memory`, `/api/data/tutor-adapt`, `/api/log/tutor-feedback`, `/api/log/tutor-arena` (localStorage fallback) | SQLite (`backend/mathbuzz/db.py`): `messages` (meta_json holds `feedback`, `strategy`), `strategy_stats`, `misconceptions`, `events` |
 | Context built in the browser from page DOM (`buildContext`) | Context sent by the client as `context` text (title + step text, sliced to 6000 chars, server fences to 4000) plus server retrieval (6 chunks, `SOURCE_TOKENS` 3500) with numbered citations |
 | No streaming server; the browser is the model host | SSE stream (`status`, `sources`, `token`, `done`, `error`) |
 
@@ -157,7 +157,7 @@ Cells (`renderBoard`):
 
 | In LA | Port |
 |---|---|
-| **No** model scoreboard. LA has: per-message 👍/👎 stored in `messages.meta_json.feedback` and a **strategy bandit** (`learning/bandit.py`, Beta(1,1) Thompson sampling over `intuition|worked_example|analogy|formal`; reward 1.0/0.0 once per message; `strategy_stats` table). | New module `backend/learnanything/learning/tutor_board.py` (pure; port `bradleyTerry`, `scoreboard`, `pickAuto`, `median` verbatim, then unit-test against the JS numbers: e.g. same vectors as `tools/test_tutor.mjs`). Data: need `model`, `tok_per_s`, `reasons`, `note`, `latency_ms`, `gen_tokens` on each rated answer: extend `messages.meta_json` at stream end (`Router.stream` currently returns no timings: add a small stats side-channel; Ollama's last chunk has `eval_count`, `eval_duration`, `prompt_eval_count`). Add `GET /tutor/board` and a Models tab in `TutorDock`. Show also on My learning (`Learning.tsx`). Tags "in use"/"auto pick" from `Router.model_for("tutor")` and the pinned model. |
+| **No** model scoreboard. LA has: per-message 👍/👎 stored in `messages.meta_json.feedback` and a **strategy bandit** (`learning/bandit.py`, Beta(1,1) Thompson sampling over `intuition|worked_example|analogy|formal`; reward 1.0/0.0 once per message; `strategy_stats` table). | New module `backend/mathbuzz/learning/tutor_board.py` (pure; port `bradleyTerry`, `scoreboard`, `pickAuto`, `median` verbatim, then unit-test against the JS numbers: e.g. same vectors as `tools/test_tutor.mjs`). Data: need `model`, `tok_per_s`, `reasons`, `note`, `latency_ms`, `gen_tokens` on each rated answer: extend `messages.meta_json` at stream end (`Router.stream` currently returns no timings: add a small stats side-channel; Ollama's last chunk has `eval_count`, `eval_duration`, `prompt_eval_count`). Add `GET /tutor/board` and a Models tab in `TutorDock`. Show also on My learning (`Learning.tsx`). Tags "in use"/"auto pick" from `Router.model_for("tutor")` and the pinned model. |
 | Thumbs 👍/👎 | **Partly**: LA has them (`rateAnswer`, `POST /spaces/{id}/feedback {message_id, value}`) but **no reasons panel**, no "Remember this", and the feedback is not tied to the model. | Add model id to the message meta at save time (`Tutor._save(... meta={"model": ...})`) so ratings count per model. |
 | Models view text and layout | **No** | Reuse the exact strings above (they are UI-neutral); replace the "get_models.sh" empty state with an Ollama one. |
 
@@ -225,7 +225,7 @@ Rules:
 
 | Piece | In LA | Port |
 |---|---|---|
-| Memory store, tab, kinds, pin/edit/delete/search/export/forget, cap 500, eviction, commands, "Remember this", good-answer from 👍 | **No** | New SQLite table `tutor_memory(id, space_id NULL, kind, text, source, page, step, used, last, pinned, created)`; scope: per module **plus** global preferences (`space_id NULL`) since LA has many modules (Study Hub had one profile). Port `core.js` memory functions to `backend/learnanything/learning/tutor_memory.py` (pure, tested with the JS vectors). Endpoints: `GET/POST /tutor/memory`, `PATCH/DELETE /tutor/memory/{id}`, `POST /tutor/memory/forget` (confirm in UI), `GET /tutor/memory/export`. Retrieval in `Tutor._system` as a fenced "ABOUT THE STUDENT (from memory)" block (use `fence`, since text is user-typed and model-derived; LA already fences profile/learner state). Retrieval by word overlap, or better: reuse LA's embeddings (`router.embed`) for similarity since Ollama has an embed role (improves on Study Hub; optional). |
+| Memory store, tab, kinds, pin/edit/delete/search/export/forget, cap 500, eviction, commands, "Remember this", good-answer from 👍 | **No** | New SQLite table `tutor_memory(id, space_id NULL, kind, text, source, page, step, used, last, pinned, created)`; scope: per module **plus** global preferences (`space_id NULL`) since LA has many modules (Study Hub had one profile). Port `core.js` memory functions to `backend/mathbuzz/learning/tutor_memory.py` (pure, tested with the JS vectors). Endpoints: `GET/POST /tutor/memory`, `PATCH/DELETE /tutor/memory/{id}`, `POST /tutor/memory/forget` (confirm in UI), `GET /tutor/memory/export`. Retrieval in `Tutor._system` as a fenced "ABOUT THE STUDENT (from memory)" block (use `fence`, since text is user-typed and model-derived; LA already fences profile/learner state). Retrieval by word overlap, or better: reuse LA's embeddings (`router.embed`) for similarity since Ollama has an embed role (improves on Study Hub; optional). |
 | Memory commands | **No** | Port regexes to Python and run in `Tutor.turn` before the model call, emitting an SSE `memory_saved` event and returning early when `only`; or run in the dock client (simpler, but server is the source of truth). |
 | `memSanitize` / answer-key exclusion | **No** | LA stores `questions` with options/answers server-side; build the secrets list from the current unit's questions (`questions` table) and apply before saving any memory. |
 | Learner-model lines ("From the learning record") | **Partly**: `Learner.summary_for_prompt(space_id, focus_id)` already puts mastery, struggles and **misconceptions** (from `observe`) into the system prompt, fenced as LEARNER data. | Show a read-only "Also used, from My learning" section in the Memory tab from the same data. Misconceptions auto-recorded by `observe` already exist in the `misconceptions` table: list them in the Memory tab as source "from My learning" (do not duplicate rows). |

@@ -1,13 +1,13 @@
 #code shown on a page, escaped newlines and long lines of many statements (DEF-03)
 import unittest
 
-from learnanything.ai.module_rules import teachingRules
-from learnanything.modules.codelines import remapLines
-from learnanything.modules.codelines import tidyCode
-from learnanything.modules.codelines import unescapeCode
-from learnanything.modules.visuals import cleanVisual
-from learnanything.ai.module_drafts import draftVisualSchema
-from learnanything.core.schema import validate
+from mathbuzz.ai.module_rules import teachingRules
+from mathbuzz.modules.codelines import remapLines
+from mathbuzz.modules.codelines import tidyCode
+from mathbuzz.modules.codelines import unescapeCode
+from mathbuzz.modules.visuals import cleanVisual
+from mathbuzz.ai.module_drafts import draftVisualSchema
+from mathbuzz.core.schema import validate
 
 
 #a draft visual with every field filled

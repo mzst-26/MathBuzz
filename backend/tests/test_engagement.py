@@ -2,19 +2,19 @@
 import json
 import unittest
 
-from learnanything.core.ids import now
-from learnanything.db import Database
-from learnanything.engagement import correctProfile
-from learnanything.engagement import deleteLearnerData
-from learnanything.engagement import exportLearnerData
-from learnanything.engagement import insights
-from learnanything.engagement import learnerProfile
-from learnanything.engagement import profileSummary
-from learnanything.engagement import pruneExpired
-from learnanything.engagement import record
-from learnanything.engagement import saveFeedback
-from learnanything.engagement import timeline
-from learnanything.engagement.store import setRetentionDays
+from mathbuzz.core.ids import now
+from mathbuzz.db import Database
+from mathbuzz.engagement import correctProfile
+from mathbuzz.engagement import deleteLearnerData
+from mathbuzz.engagement import exportLearnerData
+from mathbuzz.engagement import insights
+from mathbuzz.engagement import learnerProfile
+from mathbuzz.engagement import profileSummary
+from mathbuzz.engagement import pruneExpired
+from mathbuzz.engagement import record
+from mathbuzz.engagement import saveFeedback
+from mathbuzz.engagement import timeline
+from mathbuzz.engagement.store import setRetentionDays
 from testing import tempFolder
 
 day = 86400

@@ -16,13 +16,13 @@ from moduletesting import waitUntil
 from moduletesting import written
 from testing import AppTestCase
 
-from learnanything.ai import module_schema as ms
-from learnanything.ai.fake.module import lineAfter
-from learnanything.ai.fake.module import sectionText
-from learnanything.core.schema import validate
-from learnanything.modules.queue import sectionQueue
-from learnanything.modules.scheduler import UnitScheduler
-from learnanything.modules.sections import UnitGenerator
+from mathbuzz.ai import module_schema as ms
+from mathbuzz.ai.fake.module import lineAfter
+from mathbuzz.ai.fake.module import sectionText
+from mathbuzz.core.schema import validate
+from mathbuzz.modules.queue import sectionQueue
+from mathbuzz.modules.scheduler import UnitScheduler
+from mathbuzz.modules.sections import UnitGenerator
 
 teachKinds = ("teach", "toolkit", "code", "connections")
 

@@ -1,5 +1,5 @@
 /* Ported from the Study Hub (site/assets/js/voice/kokoro.mjs, the user's own project), with paths changed for
-   Learn Anything: the phonemizer is served from /vendor/phonemizer/.
+   MathBuzz: the phonemizer is served from /vendor/phonemizer/.
    Kokoro-82M text-to-speech, fully local. Text → normalised English → espeak-ng phonemes
    (vendor/phonemizer, Apache-2.0 wrapper) → Kokoro token ids (vocab.json) → ONNX model (vendor/ort) → 24 kHz audio.
    Normalisation and phoneme fixes are ported from kokoro-js 1.2.1 (Apache-2.0, hexgrad/kokoro).

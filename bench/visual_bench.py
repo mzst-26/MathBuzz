@@ -10,17 +10,17 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(root / "backend"))
 
-from learnanything.ai.errors import AIUnavailable
-from learnanything.ai.errors import StructuredOutputError
-from learnanything.ai.providers import OllamaProvider
-from learnanything.ai.router import Router
-from learnanything.ai.scene_roles import fillMessages
-from learnanything.ai.scene_roles import pickMessages
-from learnanything.ai.scene_roles import pickSchema
-from learnanything.modules.visuals import cleanScene
-from learnanything.orchestrator import recipes
-from learnanything.orchestrator.scenes import PickCheck
-from learnanything.orchestrator.scenes import SlotCheck
+from mathbuzz.ai.errors import AIUnavailable
+from mathbuzz.ai.errors import StructuredOutputError
+from mathbuzz.ai.providers import OllamaProvider
+from mathbuzz.ai.router import Router
+from mathbuzz.ai.scene_roles import fillMessages
+from mathbuzz.ai.scene_roles import pickMessages
+from mathbuzz.ai.scene_roles import pickSchema
+from mathbuzz.modules.visuals import cleanScene
+from mathbuzz.orchestrator import recipes
+from mathbuzz.orchestrator.scenes import PickCheck
+from mathbuzz.orchestrator.scenes import SlotCheck
 
 steps = [
     ("Straight lines", "Gradient", "Finding the gradient", "a line through two points with rise over run",

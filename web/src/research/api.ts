@@ -1,4 +1,4 @@
-// Research (backend/learnanything/api/research.py): the web setting, finding sources, answering the questions.
+// Research (backend/mathbuzz/api/research.py): the web setting, finding sources, answering the questions.
 import { req } from "../lib/api";
 
 export type SourceKind = "document" | "web" | "kiwix" | "model" | "learner";

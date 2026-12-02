@@ -13,19 +13,19 @@ from videohelp import readyUnit
 from videohelp import teach
 from videohelp import vdb
 
-from learnanything.ai.video_roles import planMessages
-from learnanything.ai.video_roles import sceneMessages
-from learnanything.orchestrator import recipes as R
-from learnanything.orchestrator.video_facts import allText
-from learnanything.orchestrator.video_facts import contentUnits
-from learnanything.orchestrator.video_facts import factText
-from learnanything.orchestrator.video_facts import sectionText
-from learnanything.orchestrator.video_numbers import Allowed
-from learnanything.orchestrator.videos import Facts
-from learnanything.orchestrator.videos import Recipes
-from learnanything.orchestrator.videos import VideoMaker
-from learnanything.orchestrator.videos import planIssues
-from learnanything.orchestrator.videos import sceneIssues
+from mathbuzz.ai.video_roles import planMessages
+from mathbuzz.ai.video_roles import sceneMessages
+from mathbuzz.orchestrator import recipes as R
+from mathbuzz.orchestrator.video_facts import allText
+from mathbuzz.orchestrator.video_facts import contentUnits
+from mathbuzz.orchestrator.video_facts import factText
+from mathbuzz.orchestrator.video_facts import sectionText
+from mathbuzz.orchestrator.video_numbers import Allowed
+from mathbuzz.orchestrator.videos import Facts
+from mathbuzz.orchestrator.videos import Recipes
+from mathbuzz.orchestrator.videos import VideoMaker
+from mathbuzz.orchestrator.videos import planIssues
+from mathbuzz.orchestrator.videos import sceneIssues
 
 root = Path(__file__).resolve().parents[2]
 
