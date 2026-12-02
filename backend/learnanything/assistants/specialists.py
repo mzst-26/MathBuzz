@@ -163,12 +163,12 @@ async def runSpecialist(ctx, moduleId, role, target, defaults, call, unitId=None
     roles = chosen.get("modelRoles")
     if roles is not None and role not in roles:
         shown = dict(chosen, model=(defaults[0] if defaults else chosen["model"]))
-        record(ctx, moduleId, shown, role, target, started, "ok", f"default model for {role}", unitId)
-        return await call(defaults)
+        return await runDefault(ctx, moduleId, shown, role, target, call, defaults, started, "ok",
+                                f"default model for {role}", unitId)
     ok, reason = guard.canRunModel()
     if not ok:
-        record(ctx, moduleId, chosen, role, target, started, "fallback", f"skipped: {reason}", unitId)
-        return await call(defaults)
+        return await runDefault(ctx, moduleId, chosen, role, target, call, defaults, started, "fallback",
+                                f"skipped: {reason}", unitId)
     note = ""
     outcome = "ok"
     route = [chosen["model"]]
@@ -187,6 +187,17 @@ async def runSpecialist(ctx, moduleId, role, target, defaults, call, unitId=None
             record(ctx, moduleId, chosen, role, target, started, "failed", str(second)[:200], unitId)
             raise
     record(ctx, moduleId, chosen, role, target, started, outcome, note, unitId)
+    return result
+
+
+#run the default models first, so the event carries the real time they took, a failure is logged and raised again
+async def runDefault(ctx, moduleId, member, role, target, call, defaults, started, outcome, note, unitId):
+    try:
+        result = await call(defaults)
+    except Exception as error:
+        record(ctx, moduleId, member, role, target, started, "failed", str(error)[:200], unitId)
+        raise
+    record(ctx, moduleId, member, role, target, started, outcome, note, unitId)
     return result
 
 

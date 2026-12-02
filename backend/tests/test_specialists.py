@@ -165,6 +165,41 @@ class TestSpecialists(AppTestCase, unittest.TestCase):
                                                       ["qwen3:1.7b"], call))
         self.assertEqual(self.events()[0]["outcome"], "failed")
 
+    def testDefaultModelEventRecordsRealTime(self):
+        self.profiles["maths"]["modelRoles"] = ["tutor", "summary"]
+
+        async def slowCall(route):
+            await asyncio.sleep(0.02)
+            return {"route": route}
+        with self.pick(fakePick("maths", None, {"maths": 20})):
+            out = asyncio.run(specialists.runSpecialist(self.ctx, "m1", "section", {"id": "u1", "title": "Algebra"},
+                                                        ["qwen3:1.7b"], slowCall, "u1"))
+        self.assertEqual(out["route"], ["qwen3:1.7b"])
+        event = self.events()[0]
+        self.assertEqual((event["outcome"], event["note"]), ("ok", "default model for section"))
+        self.assertGreaterEqual(event["ms"], 15)
+
+    def testCollapseConsecutiveRepeats(self):
+        from learnanything.api.assistants import collapseEvents
+        target = {"id": "u1/s1", "title": "Spread"}
+        other = {"id": "u1/s2", "title": "Mean"}
+        events = [
+            {"specialist": "maths", "role": "section", "target": target, "outcome": "ok", "ms": 1, "note": "a"},
+            {"specialist": "maths", "role": "section", "target": target, "outcome": "ok", "ms": 2, "note": "b"},
+            {"specialist": "maths", "role": "section", "target": target, "outcome": "ok", "ms": 3, "note": "c"},
+            {"specialist": "maths", "role": "section", "target": target, "outcome": "failed", "ms": 4, "note": "d"},
+            {"specialist": "maths", "role": "section", "target": other, "outcome": "ok", "ms": 5, "note": "e"},
+            {"specialist": "maths", "role": "section", "target": target, "outcome": "ok", "ms": 6, "note": "f"},
+        ]
+        collapsed = collapseEvents(events)
+        summary = []
+        for e in collapsed:
+            summary.append((e["target"]["id"], e["outcome"], e["count"]))
+        self.assertEqual(summary, [("u1/s1", "ok", 3), ("u1/s1", "failed", 1), ("u1/s2", "ok", 1), ("u1/s1", "ok", 1)])
+        self.assertEqual(collapsed[0]["ms"], 3)
+        self.assertEqual(collapsed[0]["note"], "c")
+        self.assertEqual(events[0].get("count"), None)
+
     def testEndpointShape(self):
         self.client.app.state.ctx.router.installed = ["mathbuzz-tiny-maths"]
         with mock.patch("learnanything.api.assistants.specialists.loadProfiles", lambda: self.profiles):

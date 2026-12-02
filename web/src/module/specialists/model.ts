@@ -3,7 +3,7 @@ export interface Specialist { id: string; name: string; model: string; installed
 export interface SpecEvent {
   at: number | string; specialist: string; model: string; role: string;
   target: { id: string; title: string; unit?: { id: string; title: string } | null };
-  ms: number; outcome: "ok" | "fallback" | "failed"; note?: string;
+  ms: number; outcome: "ok" | "fallback" | "failed"; note?: string; count?: number;
 }
 export interface SpecialistsData { specialists: Specialist[]; events: SpecEvent[] }
 export interface UnitGroup { unitId: string; title: string; events: SpecEvent[] }

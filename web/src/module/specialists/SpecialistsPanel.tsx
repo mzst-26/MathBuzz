@@ -65,6 +65,7 @@ export function SpecialistsPanel({ moduleId, unitId, client }: { moduleId: strin
                 {g.events.map((e, i) => (
                   <li key={i} data-outcome={e.outcome}>
                     {i > 0 && <span className="sp-arrow" aria-label="then">→ </span>}{describe(e)}
+                    {(e.count ?? 1) > 1 && <span className="small mute"> ×{e.count}</span>}
                   </li>
                 ))}
               </ol>

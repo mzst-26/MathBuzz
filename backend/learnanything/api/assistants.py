@@ -107,6 +107,24 @@ async def setModuleAssistant(request):
     return JSONResponse(moduleView(moduleId, pick, stored.get("override") or {}))
 
 
+#the identity of one step, the same specialist doing the same role on the same target with the same outcome
+def stepKey(event):
+    target = event.get("target") or {}
+    return (event.get("specialist"), event.get("role"), target.get("id"), event.get("outcome"))
+
+
+#consecutive repeats of one step become a single event, the last one kept with a count of how many it stands for
+def collapseEvents(events):
+    collapsed = []
+    for event in events:
+        if collapsed and stepKey(collapsed[-1]) == stepKey(event):
+            count = collapsed[-1].get("count", 1) + 1
+            collapsed[-1] = dict(event, count=count)
+        else:
+            collapsed.append(dict(event, count=1))
+    return collapsed
+
+
 #the specialist models of a module, whether each is installed, and the log of who did what
 async def getSpecialists(request):
     spaceId = request.path_params["spaceId"]
@@ -117,7 +135,8 @@ async def getSpecialists(request):
     if events is None:
         return httpError(404, "Module not found")
     installed = getattr(ctx.router, "installed", [])
-    return JSONResponse({"specialists": specialists.teamRoster(ctx.db, spaceId, installed), "events": events})
+    return JSONResponse({"specialists": specialists.teamRoster(ctx.db, spaceId, installed),
+                         "events": collapseEvents(events)})
 
 
 routes = [
