@@ -47,7 +47,7 @@ class MathsSetTest(unittest.TestCase):
         self.assertIn("manim", installSet(16))
         self.assertIn("sympy", installSet(4))
 
-    def test_on_demand_tools_are_not_installed_automatically(self):
+    def testOnDemandToolsAreNotInstalledAutomatically(self):
         for toolId in onDemandTools:
             self.assertNotIn(toolId, installSet(16))
             self.assertTrue(isMathsTool(toolId))
