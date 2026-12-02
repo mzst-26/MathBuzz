@@ -18,6 +18,7 @@ from test_refine_flow import teachSection
 from test_refine_units import macModels
 from test_refine_units import memory
 from testing import AppTestCase
+from testing import lowMemoryOff
 
 from learnanything.core.coord import activity
 from learnanything.knowledge.context import sizeOf
@@ -59,6 +60,7 @@ class TestLightPasses(AppTestCase, unittest.TestCase):
     fillers = 30
 
     def setUp(self):
+        lowMemoryOff(self)
         self.provider = PromptFake()
         self.startApp(self.provider)
         self.db = self.client.app.state.ctx.db

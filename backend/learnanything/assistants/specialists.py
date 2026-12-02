@@ -155,6 +155,9 @@ async def runSpecialist(ctx, moduleId, role, target, defaults, call, unitId=None
         log.debug("specialist choice failed", exc_info=True)
     if chosen is None:
         return await call(defaults)
+    #low memory: the default models do the work, no specialist model is loaded
+    if guard.lowMemory():
+        return await call(defaults)
     started = time.perf_counter()
     #the tiny models only know some roles, the others go to the default models and the panel still shows the owner
     roles = chosen.get("modelRoles")
@@ -204,6 +207,9 @@ def record(ctx, moduleId, member, role, target, started, outcome, note, unitId=N
 
 #the specialist that answers a tutor question, None when the module has none installed
 def pickFor(ctx, moduleId, text):
+    #low memory: no specialist answers the tutor, the default model does
+    if guard.lowMemory():
+        return None
     try:
         members = moduleTeam(ctx.db, moduleId, getattr(ctx.router, "installed", []))
         return bestMember(members, text)

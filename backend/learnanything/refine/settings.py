@@ -2,6 +2,7 @@
 import json
 import logging
 
+from ..mathbuzz.guard import lowMemory
 from . import resources
 
 log = logging.getLogger("learnanything.refine")
@@ -36,9 +37,16 @@ def readJson(text, default):
         return default
 
 
+#the defaults now: the improver is off on a low memory computer, on otherwise
+def currentDefaults():
+    out = dict(defaultSettings)
+    out["enabled"] = not lowMemory()
+    return out
+
+
 #the saved settings with the defaults for what is missing
 def loadSettings(db):
-    settings = dict(defaultSettings)
+    settings = currentDefaults()
     saved = readJson(db.getMeta(settingsKey), {})
     for key in saved:
         if key in defaultSettings:

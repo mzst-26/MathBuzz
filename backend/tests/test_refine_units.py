@@ -7,6 +7,7 @@ from unittest import mock
 
 from starlette.testclient import TestClient
 from testing import AppTestCase
+from testing import lowMemoryOff
 from testing import tempFolder
 
 from learnanything.ai.refine_schema import PatchChecker
@@ -145,6 +146,7 @@ class TestResources(unittest.TestCase):
 class TestSettings(unittest.TestCase):
 
     def setUp(self):
+        lowMemoryOff(self)
         self.db = Database(tempFolder(self) / "t.db")
         self.addCleanup(self.db.close)
 
@@ -392,6 +394,7 @@ class TestGuard(unittest.TestCase):
 class TestApiWithoutAModule(AppTestCase, unittest.TestCase):
 
     def setUp(self):
+        lowMemoryOff(self)
         self.startApp()
 
     def testStatusAndSettings(self):

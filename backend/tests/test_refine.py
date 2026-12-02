@@ -9,6 +9,7 @@ from unittest import mock
 
 from starlette.testclient import TestClient
 from testing import AppTestCase
+from testing import lowMemoryOff
 from testing import tempFolder
 
 from learnanything import db as dbPackage
@@ -148,6 +149,7 @@ def firstTarget(improver, kind):
 class RefineCase(AppTestCase, unittest.TestCase):
 
     def setUp(self):
+        lowMemoryOff(self)
         self.provider = RefineFake()
         self.startApp(self.provider)
         self.moduleId, self.unitId = readyModule(self.client)

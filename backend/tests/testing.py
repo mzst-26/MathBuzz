@@ -5,6 +5,7 @@ import shutil
 import tempfile
 import time
 from pathlib import Path
+from unittest import mock
 
 #test suite only, this container has no bubblewrap so exercises run with the in process guard alone
 os.environ["LA_TEST_UNSANDBOXED"] = "1"
@@ -39,6 +40,13 @@ def makeClient(settings, provider=None, headers=None):
     if headers is None:
         headers = {"x-la-token": token}
     return TestClient(app, base_url="http://localhost", headers=headers)
+
+
+#the background work tests expect a big computer, so the low memory switch is off until the test ends
+def lowMemoryOff(test):
+    patcher = mock.patch.dict(os.environ, {"MATHBUZZ_LOW_MEMORY": "0"})
+    patcher.start()
+    test.addCleanup(patcher.stop)
 
 
 #a temporary folder that is removed when the test ends

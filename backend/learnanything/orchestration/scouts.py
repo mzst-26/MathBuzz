@@ -8,6 +8,7 @@ from ..ai.providers import ChatMessage
 from ..assistants.prompting import moduleProfile
 from ..experiences.registry import specShapes
 from ..media.library import loadIndex
+from ..mathbuzz import guard
 from ..research.settings import webAllowed
 from .domains import cueText
 from .graph import CourseGraph
@@ -98,6 +99,9 @@ async def scout(ctx, shelfName, items, domains, text, recent, section, toolkit=N
 
 #the tiny model call, a short list in, at most two ids out
 async def askScout(ctx, shelfName, offered, most, section):
+    #low memory: the rules pick instead, so no second model is loaded
+    if guard.lowMemory():
+        return None
     ids = []
     lines = []
     for score, item in offered:

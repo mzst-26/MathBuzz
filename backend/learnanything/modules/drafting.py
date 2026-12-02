@@ -1,6 +1,7 @@
 #the model calls that draft one section, its cheat sheet or its quiz, and the sources they are grounded in
 import json
 
+from ..mathbuzz import guard
 from ..orchestration.scouts import briefText
 from ..orchestration.scouts import orchestraOf
 from ..ai.errors import AIUnavailable
@@ -90,7 +91,8 @@ class SectionDrafting:
         brief = briefText(await orchestra.brief(unit, module, outline, s, mine))
         if index + 1 < len(outline["sections"]):
             nextS = outline["sections"][index + 1]
-            if nextS["kind"] in teachingKinds:
+            #low memory: no scouts for the next section ahead of time
+            if nextS["kind"] in teachingKinds and not guard.lowMemory():
                 orchestra.prefetch(unit, module, outline, nextS, concepts[:2])
         messages = sectionMessages(module, unit, outline, s, mine, passages, before or [], index, instructions, lang,
                                    later=after or [], previousUnit=previousUnit, brief=brief)

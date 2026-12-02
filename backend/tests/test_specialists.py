@@ -7,6 +7,7 @@ from unittest import mock
 
 from test_assistants_api import addModule
 from testing import AppTestCase
+from testing import lowMemoryOff
 
 from learnanything import app as appModule
 from learnanything.ai.errors import StructuredOutputError
@@ -32,6 +33,7 @@ def fakePick(primary, secondary=None, scores=None):
 class TestSpecialists(AppTestCase, unittest.TestCase):
 
     def setUp(self):
+        lowMemoryOff(self)
         self.profiles = specialistProfiles()
         self.enterContext(mock.patch.object(specialists, "loadProfiles", lambda: self.profiles))
         self.enterContext(mock.patch.object(appModule, "apiAreas",

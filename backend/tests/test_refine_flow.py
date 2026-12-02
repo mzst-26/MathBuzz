@@ -11,6 +11,7 @@ from test_refine import pageOf
 from test_refine import sectionOf
 from test_refine import tickOf
 from testing import AppTestCase
+from testing import lowMemoryOff
 
 from learnanything.ai.fake import refine as fakeRefine
 from learnanything.refine import bridge
@@ -73,6 +74,7 @@ def teachSection():
 class TestFlowOnAHandMadePage(AppTestCase, unittest.TestCase):
 
     def setUp(self):
+        lowMemoryOff(self)
         self.provider = RefineFake()
         self.startApp(self.provider)
         self.db = self.client.app.state.ctx.db
