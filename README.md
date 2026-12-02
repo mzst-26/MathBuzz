@@ -2,12 +2,13 @@
 
 # MathBuzz 🐝
 
-**Stuck on a topic? MathBuzz finds the foundation you're missing and teaches that first.**
+**A free, local-first maths tutor that finds the gaps under your current work and teaches the missing foundations first.**
 
-Free, private and offline: a maths tutor that runs entirely on your own laptop.
+Private and offline: everything runs on your own laptop, and nothing you do leaves it.
 
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
 [![CI](https://github.com/mzst-26/MathBuzz/actions/workflows/ci.yml/badge.svg)](https://github.com/mzst-26/MathBuzz/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/mzst-26/MathBuzz)](https://github.com/mzst-26/MathBuzz/releases)
 [![Top language](https://img.shields.io/github/languages/top/mzst-26/MathBuzz)](https://github.com/mzst-26/MathBuzz)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![React + TypeScript](https://img.shields.io/badge/React-TypeScript-3178C6?logo=typescript&logoColor=white)](web/)
@@ -138,7 +139,8 @@ The interface is available in English and Spanish.
 
 ## Quick start
 
-macOS or Linux:
+Download the latest `MathBuzz-v*.zip` from [Releases](https://github.com/mzst-26/MathBuzz/releases) and unzip it,
+or clone this repository. Then, on macOS or Linux:
 
 ```bash
 cd MathBuzz

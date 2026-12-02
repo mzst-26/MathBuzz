@@ -16,9 +16,11 @@ def ollamaBinary(env):
     if found:
         return found
     names = ["ollama.exe", "ollama"]
-    folders = [env.runtimesDir() / "ollama" / "bin", Path("/Applications/Ollama.app/Contents/Resources")]
+    folders = [env.runtimesDir() / "ollama" / "bin"]
+    if env.os == "macos":
+        folders.append(Path("/Applications/Ollama.app/Contents/Resources"))
     local = os.environ.get("LOCALAPPDATA")
-    if local:
+    if local and env.os == "windows":
         folders.append(Path(local) / "Programs" / "Ollama")
     for folder in folders:
         for name in names:

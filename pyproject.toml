@@ -1,7 +1,7 @@
 [project]
 name = "learn-anything"
-version = "0.1.0"
-description = "Local-first, AI-native learning platform: learn anything from a goal, a question or your own materials."
+version = "1.0.0"
+description = "A free, local-first maths tutor that finds the gaps under your current work and teaches the missing foundations first."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "PolyForm-Noncommercial-1.0.0" }
