@@ -82,7 +82,7 @@ async def answerDiagnostic(request):
     current = session.current
     if current is None or current["id"] != body["questionId"]:
         return httpError(409, "That is not the current question")
-    correct = grade.isCorrect(body["answer"], current["answer"], current["kind"])
+    correct = grade.isCorrect(body["answer"], current["answer"], current["kind"], form=current.get("form"))
     question = session.answer(current["id"], correct)
     out = {"correct": correct, "done": question is None, "progress": session.progress()}
     if question is not None:
@@ -152,7 +152,7 @@ async def checkAnswer(request):
     q = diagnostic.questionsById().get(body["questionId"])
     if q is None:
         return httpError(404, "Unknown question")
-    correct = grade.isCorrect(body["answer"], q["answer"], q["kind"])
+    correct = grade.isCorrect(body["answer"], q["answer"], q["kind"], form=q.get("form"))
     state = store.load()
     mastery = fullMastery(state)
     direct = state.setdefault("direct", {})

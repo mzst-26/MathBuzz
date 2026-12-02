@@ -44,6 +44,28 @@ class GradeTests(unittest.TestCase):
         self.assertFalse(grade.isCorrect("4", "3", "number"))
         self.assertFalse(grade.isCorrect("5", "2*x", "expr"))
 
+    def testExpandRejectsBrackets(self):
+        self.assertFalse(grade.isCorrect("2(x+3)", "2*x+6", "expr", form="expanded"))
+        self.assertTrue(grade.isCorrect("2x+6", "2*x+6", "expr", form="expanded"))
+        self.assertTrue(grade.isCorrect("6+2x", "2*x+6", "expr", form="expanded"))
+
+    def testFactoriseNeedsBrackets(self):
+        self.assertTrue(grade.isCorrect("3(2x+3)", "3*(2*x+3)", "expr", form="factored"))
+        self.assertFalse(grade.isCorrect("6x+9", "3*(2*x+3)", "expr", form="factored"))
+
+    def testFactoriseQuadratic(self):
+        self.assertTrue(grade.isCorrect("(x+3)(x+2)", "(x+2)*(x+3)", "expr", form="factored"))
+        self.assertFalse(grade.isCorrect("x^2+5x+6", "(x+2)*(x+3)", "expr", form="factored"))
+
+    def testSimplifyMergesPowers(self):
+        self.assertTrue(grade.isCorrect("x^7", "x**7", "expr", form="simplified"))
+        self.assertFalse(grade.isCorrect("x^3*x^4", "x**7", "expr", form="simplified"))
+
+    def testNoFormKeepsOldBehaviour(self):
+        self.assertTrue(grade.isCorrect("2(x+3)", "2*x+6", "expr"))
+        self.assertTrue(grade.isCorrect("x^3*x^4", "x**7", "expr", form=None))
+        self.assertTrue(grade.isCorrect("x^2", "x^2", "expr", form="unknown"))
+
     def test_garbage_never_raises(self):
         for bad in ["", "   ", "__import__('os').system('ls')", "x" * 500, "1/0", "(((", "a.__class__", "lambda: 1",
                     "open('f')", "[1,2]", "💥", None, 5, "x=", "==", "sqrt(", "9**9**9**9"]:

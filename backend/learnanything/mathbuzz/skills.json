@@ -653,6 +653,7 @@
      },
      "answer": "6*x",
      "kind": "expr",
+     "form": "simplified",
      "hint": {
       "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
       "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
@@ -678,6 +679,7 @@
      },
      "answer": "2*x + 6",
      "kind": "expr",
+     "form": "expanded",
      "hint": {
       "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
       "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
@@ -703,6 +705,7 @@
      },
      "answer": "5*x + 2",
      "kind": "expr",
+     "form": "expanded",
      "hint": {
       "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
       "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
@@ -730,6 +733,7 @@
      },
      "answer": "x**2 + 7*x + 10",
      "kind": "expr",
+     "form": "expanded",
      "hint": {
       "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
       "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
@@ -755,6 +759,7 @@
      },
      "answer": "3*(2*x + 3)",
      "kind": "expr",
+     "form": "factored",
      "hint": {
       "en": "Only terms with the same letter and power can be combined. Multiply every term inside brackets.",
       "es": "Solo se combinan términos con la misma letra y potencia. Multiplica cada término dentro del paréntesis."
@@ -1553,6 +1558,7 @@
      },
      "answer": "(x + 2)*(x + 3)",
      "kind": "expr",
+     "form": "factored",
      "hint": {
       "en": "Look for two numbers that multiply to the constant and add to the middle coefficient.",
       "es": "Busca dos números que multipliquen al término constante y sumen el coeficiente central."
@@ -2046,6 +2052,7 @@
      },
      "answer": "x**7",
      "kind": "expr",
+     "form": "simplified",
      "hint": {
       "en": "Check the base is the same, then add or subtract the indices.",
       "es": "Comprueba que la base sea la misma y suma o resta los exponentes."

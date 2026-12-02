@@ -28,8 +28,8 @@ def clean(text):
     return text
 
 
-#parse one expression, None when it is not a safe valid expression
-def parse(text):
+#parse with the same safety checks, evaluate False keeps the typed form (2(x+3) stays a product)
+def parseWith(text, evaluate):
     try:
         text = clean(text)
         if not text or len(text) > maxLength or "__" in text:
@@ -40,14 +40,29 @@ def parse(text):
         if re.search(r"[\[\]{};:'\"\\@#`]|lambda|import|eval|exec", text):
             return None
         #the caret was already turned into ** above, convert_xor stays as a second guard
-        value = parse_expr(text, local_dict=dict(names), global_dict={"Integer": sympy.Integer, "Float": sympy.Float,
-                           "Rational": sympy.Rational, "Symbol": sympy.Symbol},
-                           transformations=transformations, evaluate=True)
+        scope = {"Integer": sympy.Integer, "Float": sympy.Float, "Rational": sympy.Rational, "Symbol": sympy.Symbol}
+        #an unevaluated tree is built with the sympy classes themselves, so they must be in scope
+        if not evaluate:
+            scope["Add"] = sympy.Add
+            scope["Mul"] = sympy.Mul
+            scope["Pow"] = sympy.Pow
+        value = parse_expr(text, local_dict=dict(names), global_dict=scope, transformations=transformations,
+                           evaluate=evaluate)
         if isinstance(value, (bool, tuple, list, dict, set)) or not isinstance(value, sympy.Basic):
             return None
         return value
     except BaseException:
         return None
+
+
+#parse one expression, None when it is not a safe valid expression
+def parse(text):
+    return parseWith(text, True)
+
+
+#parse one expression as typed, None when it is not a safe valid expression
+def parseRaw(text):
+    return parseWith(text, False)
 
 
 #an equation like x = 3 becomes its right side when one side is a lone variable
@@ -74,8 +89,8 @@ def decimalPlaces(text):
     return len(found.group(1)) if found else None
 
 
-#true when the learner answer is equivalent to the expected one, never raises
-def isCorrect(answer, expected, kind="expr"):
+#true when the learner answer has the same value as the expected one, never raises
+def sameValue(answer, expected, kind):
     try:
         given = parse(sideOf(answer, kind))
         want = parse(sideOf(expected, kind))
@@ -107,5 +122,85 @@ def isCorrect(answer, expected, kind="expr"):
             if abs(complex(sympy.N((given - want).subs(subs)))) > tolerance:
                 return False
         return True
+    except BaseException:
+        return False
+
+
+#true when one factor of a product is a sum
+def hasSumFactor(node):
+    for arg in node.args:
+        #a sum inside a product means the brackets were not multiplied out
+        if arg.is_Add:
+            return True
+    return False
+
+
+#true when a product holds two powers with the same base, like x^3 times x^4
+def hasSameBasePowers(node):
+    bases = []
+    for arg in node.args:
+        if isinstance(arg, sympy.Pow):
+            #the same base twice means the powers were not merged
+            if arg.base in bases:
+                return True
+            bases.append(arg.base)
+    return False
+
+
+#expanded means no product has a sum in it and no power is taken of a sum
+def isExpanded(raw):
+    for node in sympy.preorder_traversal(raw):
+        if isinstance(node, sympy.Mul) and hasSumFactor(node):
+            return False
+        if isinstance(node, sympy.Pow) and node.base.is_Add:
+            return False
+    return True
+
+
+#factored means the whole answer is one product or power with a sum inside
+#a leading minus is the factor -1 which is not a sum, so the same test skips it
+def isFactored(raw):
+    if isinstance(raw, sympy.Mul):
+        return hasSumFactor(raw)
+    if isinstance(raw, sympy.Pow):
+        return raw.base.is_Add
+    return False
+
+
+#simplified means no more operations than the expected answer and no powers of one base left to merge
+def isSimplified(raw, expected):
+    want = parse(sideOf(expected, "expr"))
+    #count_ops on the typed tree catches sums of like terms and unmerged products
+    if want is not None and sympy.count_ops(raw) > sympy.count_ops(want):
+        return False
+    for node in sympy.preorder_traversal(raw):
+        if isinstance(node, sympy.Mul) and hasSameBasePowers(node):
+            return False
+    return True
+
+
+#checks the typed form of an answer that is already equivalent, unknown or None form always passes
+def formOk(answer, form, expected=None):
+    if form not in ("expanded", "factored", "simplified"):
+        return True
+    #the typed tree is read before sympy evaluates it
+    raw = parseRaw(sideOf(answer, "expr"))
+    if raw is None:
+        return False
+    if form == "expanded":
+        return isExpanded(raw)
+    if form == "factored":
+        return isFactored(raw)
+    return isSimplified(raw, expected)
+
+
+#true when the learner answer is equivalent to the expected one and, when a form is asked, typed in that form
+def isCorrect(answer, expected, kind="expr", form=None):
+    try:
+        if not sameValue(answer, expected, kind):
+            return False
+        if form is None:
+            return True
+        return formOk(answer, form, expected)
     except BaseException:
         return False
