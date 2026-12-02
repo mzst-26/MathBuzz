@@ -1,6 +1,8 @@
 #picks a model for each role from what the runtime has installed, research in docs/RESEARCH.md section A
 import re
 
+import psutil
+
 #name prefixes per role, best first, tags change monthly so nothing here is required
 preferences = {
     #quality matters most, the MoE models are fast for their quality
@@ -29,6 +31,8 @@ preferences = {
 excludeGeneral = re.compile(r"(coder|code|embed|ocr|guard|reranker|math-only)", re.I)
 #very large models make every step slow on a laptop, they are only used when configured
 maxAutoParamsB = 40.0
+#a role model may take this share of the total memory, the rest is left for the system and other models
+ramShare = 0.45
 #what the launcher offers to install when a role has no model
 recommendedPulls = {
     "tutor": "qwen3.5:9b",
@@ -72,6 +76,20 @@ def paramsB(model):
     return 0.0
 
 
+#the memory a role model may take, a share of the total RAM
+def ramBudget():
+    return int(psutil.virtual_memory().total * ramShare)
+
+
+#false when a model is known to be bigger than the budget, an unknown size (0) always fits
+def fitsBudget(model, budget):
+    if budget is None:
+        return True
+    if model.sizeBytes <= 0:
+        return True
+    return model.sizeBytes <= budget
+
+
 #true when a model name belongs to a preference prefix
 def matchesPrefix(name, prefix):
     name = name.lower()
@@ -84,24 +102,25 @@ def matchesPrefix(name, prefix):
 
 
 #the installed models that can do a role at all
-def candidates(role, installed):
+def candidates(role, installed, budget=None):
     pool = []
     for model in installed:
         if role == "embed":
             if "embedding" in model.capabilities or "embed" in model.name.lower():
                 pool.append(model)
         elif role == "vision":
-            if "vision" in model.capabilities:
+            if "vision" in model.capabilities and fitsBudget(model, budget):
                 pool.append(model)
         elif "completion" in model.capabilities and "embedding" not in model.capabilities:
             if not excludeGeneral.search(model.name) and paramsB(model) <= maxAutoParamsB:
-                pool.append(model)
+                if fitsBudget(model, budget):
+                    pool.append(model)
     return pool
 
 
 #pick the best installed model for a role
-def choose(role, installed):
-    pool = candidates(role, installed)
+def choose(role, installed, budget=None):
+    pool = candidates(role, installed, budget)
     for prefix in preferences[role]:
         hits = []
         for model in pool:
@@ -126,13 +145,18 @@ def choose(role, installed):
 
 
 #pick a model for every role, a configured name wins over auto
-def resolveRoles(configured, installed):
+def resolveRoles(configured, installed, budget=None):
+    if budget is None:
+        budget = ramBudget()
     names = set()
     for model in installed:
         names.add(model.name)
     choices = {}
+    autoRoles = set()
     for role in ("tutor", "fast", "vision", "embed"):
         want = configured.get(role, "auto")
+        if not want or want == "auto":
+            autoRoles.add(role)
         if want and want != "auto":
             found = want in names
             for name in names:
@@ -143,10 +167,14 @@ def resolveRoles(configured, installed):
                 reason = "configured (not installed)"
             choices[role] = RoleChoice(role, want, reason)
         else:
-            choices[role] = choose(role, installed)
+            choices[role] = choose(role, installed, budget)
     #fast falls back to the tutor model and the tutor to the fast one
     if choices["fast"].model is None and choices["tutor"].model:
         choices["fast"] = RoleChoice("fast", choices["tutor"].model, "using the tutor model")
     if choices["tutor"].model is None and choices["fast"].model:
         choices["tutor"] = RoleChoice("tutor", choices["fast"].model, "using the fast model")
+    #below 24 GB one model does both jobs, two resident models would not fit
+    from ..mathbuzz.guard import lowMemory
+    if lowMemory() and "tutor" in autoRoles and "fast" in autoRoles and choices["tutor"].model:
+        choices["fast"] = RoleChoice("fast", choices["tutor"].model, "one model on a low-memory computer")
     return choices

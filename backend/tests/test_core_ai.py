@@ -1,5 +1,6 @@
 #tests for the router, reply parsing, fences, the model catalog, the basic roles and the fake provider
 import unittest
+from unittest import mock
 
 
 from learnanything.ai import roles
@@ -171,7 +172,9 @@ class TestCatalog(unittest.TestCase):
                      ModelInfo("qwen2.5-coder:32b", {"completion"}, parameterSize="32.8B"),
                      ModelInfo("deepseek-r1:70b", {"completion", "thinking"}, parameterSize="70.6B"),
                      ModelInfo("nomic-embed-text:latest", {"embedding"}, parameterSize="137M")]
-        choices = resolveRoles({"tutor": "auto", "fast": "auto", "vision": "auto", "embed": "auto"}, installed)
+        #the test machine may be under 24 GB, this test is about the size order only
+        with mock.patch("learnanything.mathbuzz.guard.lowMemory", return_value=False):
+            choices = resolveRoles({"tutor": "auto", "fast": "auto", "vision": "auto", "embed": "auto"}, installed)
         self.assertEqual(choices["tutor"].model, "qwen2.5:14b")
         self.assertEqual(choices["fast"].model, "qwen2.5:7b")
         self.assertEqual(choices["embed"].model, "nomic-embed-text:latest")
@@ -188,6 +191,41 @@ class TestCatalog(unittest.TestCase):
         choices = resolveRoles({"tutor": "x:1b"}, [])
         self.assertEqual(choices["tutor"].reason, "configured (not installed)")
         self.assertEqual(choices["fast"].model, "x:1b")
+
+    #a model bigger than the memory budget is skipped, the next one in the preference list is used
+    def testTooBigModelSkipped(self):
+        installed = [ModelInfo("qwen2.5:14b", {"completion"}, sizeBytes=9000000000, parameterSize="14.8B"),
+                     ModelInfo("qwen2.5:7b", {"completion"}, sizeBytes=4700000000, parameterSize="7.6B")]
+        self.assertEqual(choose("tutor", installed, 6000000000).model, "qwen2.5:7b")
+        self.assertEqual(choose("tutor", installed).model, "qwen2.5:14b")
+
+    #a model with an unknown size (0) is never skipped by the budget
+    def testUnknownSizeKept(self):
+        installed = [ModelInfo("qwen2.5:14b", {"completion"}, sizeBytes=0, parameterSize="14.8B")]
+        self.assertEqual(choose("tutor", installed, 1000).model, "qwen2.5:14b")
+
+    #a configured model is used even when it is bigger than the budget
+    def testConfiguredNeverFiltered(self):
+        installed = [ModelInfo("qwen2.5:14b", {"completion"}, sizeBytes=9000000000, parameterSize="14.8B"),
+                     ModelInfo("qwen2.5:7b", {"completion"}, sizeBytes=4700000000, parameterSize="7.6B")]
+        with mock.patch("learnanything.mathbuzz.guard.lowMemory", return_value=False):
+            choices = resolveRoles({"tutor": "qwen2.5:14b", "fast": "auto"}, installed, 1000)
+        self.assertEqual(choices["tutor"].model, "qwen2.5:14b")
+        self.assertEqual(choices["tutor"].reason, "configured")
+
+    #under 24 GB the fast role reuses the tutor model, above it the smaller model is kept
+    def testFastEqualsTutorWhenLowMemory(self):
+        installed = [ModelInfo("qwen2.5:14b", {"completion"}, sizeBytes=9000000000, parameterSize="14.8B"),
+                     ModelInfo("qwen2.5:7b", {"completion"}, sizeBytes=4700000000, parameterSize="7.6B")]
+        auto = {"tutor": "auto", "fast": "auto", "vision": "auto", "embed": "auto"}
+        with mock.patch("learnanything.mathbuzz.guard.lowMemory", return_value=True):
+            choices = resolveRoles(auto, installed, 20000000000)
+        self.assertEqual(choices["tutor"].model, "qwen2.5:14b")
+        self.assertEqual(choices["fast"].model, "qwen2.5:14b")
+        self.assertEqual(choices["fast"].reason, "one model on a low-memory computer")
+        with mock.patch("learnanything.mathbuzz.guard.lowMemory", return_value=False):
+            choices = resolveRoles(auto, installed, 20000000000)
+        self.assertEqual(choices["fast"].model, "qwen2.5:7b")
 
 
 class TestRoles(unittest.TestCase):

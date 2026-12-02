@@ -5,6 +5,7 @@ import psutil
 
 minFreeGb = 1.5
 maxLoadPerCpu = 1.5
+lowMemoryGb = 24
 
 
 #(ok, reason): False when memory is low, the machine is busy, or MATHBUZZ_AI=off
@@ -46,3 +47,14 @@ def modelOptions():
     if hw["gpu"] != "none":
         return {"num_gpu": 999, "num_thread": max(1, hw["cpuCores"] - 1), "num_ctx": sharedCtx()}
     return {"num_thread": max(1, (os.cpu_count() or 1) // 2), "num_ctx": sharedCtx()}
+
+
+#true below 24 GB of memory, MATHBUZZ_LOW_MEMORY=1 or 0 forces it
+def lowMemory():
+    forced = os.environ.get("MATHBUZZ_LOW_MEMORY", "").strip().lower()
+    if forced in ("1", "true", "on"):
+        return True
+    if forced in ("0", "false", "off"):
+        return False
+    totalGb = psutil.virtual_memory().total / 2**30
+    return totalGb < lowMemoryGb
