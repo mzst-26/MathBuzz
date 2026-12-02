@@ -196,6 +196,8 @@ if (Test-Path (Join-Path $localOllamaDir "ollama.exe")) { $env:Path = "$localOll
 if (-not $Demo) {
   $stateText = & $PyBin -m learnanything.preflight
   $state = $stateText | ConvertFrom-Json
+  # true when Ollama was already running before this script, so the limits set below are not applied to it
+  $alreadyUp = [bool]($state.reachable -and $state.provider -eq "ollama")
   if (-not $state.reachable -and $state.provider -eq "ollama") {
     $ollama = Get-Command ollama -ErrorAction SilentlyContinue
     $path = $null
@@ -216,6 +218,11 @@ if (-not $Demo) {
         if ($state.reachable) { break }
       }
     }
+  }
+  # Ollama was already running, so the memory limits above did not reach it
+  if ($alreadyUp) {
+    Note "Ollama was already running, so MathBuzz's memory limits (one model at a time, one request at a time) are not applied."
+    Note "Quit Ollama from the system tray and run start again. Or run 'setx OLLAMA_MAX_LOADED_MODELS 1' and 'setx OLLAMA_NUM_PARALLEL 1', then restart Ollama."
   }
   if (-not $state.reachable) {
     Say "No local AI runtime is running."

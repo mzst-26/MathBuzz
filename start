@@ -226,6 +226,9 @@ if [ "$DEMO" = 0 ]; then
   pf() { "$PYBIN" -m learnanything.preflight; }
   field() { "$PYBIN" -c "import json,sys; d=json.load(sys.stdin); v=d.get('$1'); print(' '.join(v) if isinstance(v,list) else ('' if v is None else v))"; }
   STATE="$(pf)"
+  # 1 when Ollama was already running before this script, so the limits below are not applied to it
+  ALREADY_UP=0
+  if [ "$(printf '%s' "$STATE" | field reachable)" = "True" ] && [ "$(printf '%s' "$STATE" | field provider)" = "ollama" ]; then ALREADY_UP=1; fi
   if [ "$(printf '%s' "$STATE" | field reachable)" != "True" ]; then
     PROVIDER="$(printf '%s' "$STATE" | field provider)"
     if [ "$PROVIDER" = "ollama" ] && command -v ollama >/dev/null 2>&1; then
@@ -237,6 +240,11 @@ if [ "$DEMO" = 0 ]; then
       STARTED_OLLAMA=$!
       for _ in $(seq 1 30); do sleep 0.5; STATE="$(pf)"; [ "$(printf '%s' "$STATE" | field reachable)" = "True" ] && break; done
     fi
+  fi
+  # Ollama was already running, so the memory limits above did not reach it
+  if [ "$ALREADY_UP" = 1 ]; then
+    note "Ollama was already running, so MathBuzz's memory limits (one model at a time, one request at a time) are not applied."
+    note "Quit the Ollama app and run ./start again. On macOS you can also run 'launchctl setenv OLLAMA_MAX_LOADED_MODELS 1' and 'launchctl setenv OLLAMA_NUM_PARALLEL 1', then restart Ollama."
   fi
   if [ "$(printf '%s' "$STATE" | field reachable)" != "True" ]; then
     say "No local AI runtime is running."
