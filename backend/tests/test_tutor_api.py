@@ -38,10 +38,18 @@ class TestTutorApi(AppTestCase, unittest.TestCase):
 
     def testStageEventsComeBeforeTheFirstToken(self):
         events = self.ask("Why does the derivative of x squared equal 2x?")
-        kinds = [event["type"] for event in events]
+        kinds = []
+        for event in events:
+            kinds.append(event["type"])
         first = kinds.index("token")
-        stages = [event for event in events[:first] if event["type"] == "stage"]
-        self.assertEqual([stage["id"] for stage in stages], ["reading", "context", "model", "writing"])
+        stages = []
+        for event in events[:first]:
+            if event["type"] == "stage":
+                stages.append(event)
+        stageIds = []
+        for stage in stages:
+            stageIds.append(stage["id"])
+        self.assertEqual(stageIds, ["reading", "context", "model", "writing"])
         self.assertNotIn("stage", kinds[first:])
         self.assertIn("is reading your question", stages[0]["text"])
         self.assertTrue(stages[2]["model"])

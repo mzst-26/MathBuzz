@@ -60,7 +60,7 @@ def stage(id, text, **more):
     return event
 
 
-#where a model runs: Ollama's own view of a loaded model when it has one, else the detected GPU
+#where a model runs: the view Ollama itself has of a loaded model when it has one, else the detected GPU
 def deviceOf(model):
     try:
         for loaded in hardware.ollamaPs():
@@ -228,7 +228,8 @@ class Tutor:
         try:
             for at in range(len(tries)):
                 try:
-                    async for piece in self.ctx.router.streamText("teach", messages, temperature=settings["temperature"],
+                    async for piece in self.ctx.router.streamText("teach", messages,
+                                                                  temperature=settings["temperature"],
                                                                   maxTokens=settings["maxTokens"], model=tries[at],
                                                                   stats=stats):
                         if not parts:

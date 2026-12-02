@@ -57,7 +57,8 @@ class TestAssistantsApi(AppTestCase, unittest.TestCase):
         ids = []
         for card in cards:
             ids.append(card["id"])
-        self.assertEqual(ids, ["maths", "algebra", "calculus", "linear-algebra", "statistics", "trigonometry", "geometry"])
+        expectedIds = ["maths", "algebra", "calculus", "linear-algebra", "statistics", "trigonometry", "geometry"]
+        self.assertEqual(ids, expectedIds)
         self.assertTrue(cards[0]["automatic"])
         for card in cards[1:]:
             self.assertEqual(card["model"], "mathbuzz-tiny-" + card["id"])

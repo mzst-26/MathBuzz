@@ -346,7 +346,11 @@ def pickProfile(request, blueprintSubject, unitTitles, docHeadings, codeLanguage
         profiles = loadProfiles()
     #a maths module only sees the maths profiles and the exam overlay, so no other subject can be picked
     if mathsOnly:
-        profiles = {k: v for k, v in profiles.items() if k in mathsProfiles or v["kind"] == "overlay"}
+        kept = {}
+        for k, v in profiles.items():
+            if k in mathsProfiles or v["kind"] == "overlay":
+                kept[k] = v
+        profiles = kept
     if now is None:
         now = time.time()
     sources = buildSources(request, blueprintSubject, unitTitles, docHeadings)

@@ -231,7 +231,8 @@ class BlueprintBuild:
         check = BlueprintCheck(len(docs), prof.get("request") or sp["goal"] or "", "\n".join(evidence),
                                prof.get("prefs", {}).get("deadline", ""))
         plan = prof.get("plan")
-        messages = blueprintMessages(scoped(request, prof.get("prefs", {})), prof.get("prefs", {}), docs, datetime.date.today().isoformat())
+        messages = blueprintMessages(scoped(request, prof.get("prefs", {})), prof.get("prefs", {}), docs,
+                                     datetime.date.today().isoformat())
         messages = withRules(messages, assistantRules(self.db, sp["id"], "blueprint"))
         messages[-1].content += unitBudgetText(plan)
         models = routeModels(self.ctx.router, plan, "blueprint", "module")

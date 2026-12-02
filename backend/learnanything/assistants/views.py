@@ -39,7 +39,8 @@ def profileCard(profile):
             "avoid": list(profile["avoid"])}
 
 
-#the maths specialists for the picker, the router first then the specialists, each with its model and whether it is trained
+#the maths specialists for the picker, the router first then the specialists,
+#each with its model and whether it is trained
 def assistantList(profiles=None, installed=None):
     if profiles is None:
         profiles = loadProfiles()

@@ -186,8 +186,11 @@ def workedIssues(s):
     results = {}
     for i in range(len(s["lines"])):
         expr = tidyExpr(s["lines"][i]["expr"])
-        #a small model reuses an earlier answer as {r1}, code puts that line's value in its place
-        expr = re.sub(r"\{r(\d)\}", lambda m: results.get(m.group(1), m.group(0)), expr)
+        #a small model reuses an earlier answer as {r1}, code puts the value of that line in its place
+        #replaces each {r1} style reference with the value of that earlier line
+        def fillRef(m):
+            return results.get(m.group(1), m.group(0))
+        expr = re.sub(r"\{r(\d)\}", fillRef, expr)
         s["lines"][i]["expr"] = expr
         value = evalExpr(expr)
         if math.isfinite(value):

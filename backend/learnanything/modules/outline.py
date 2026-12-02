@@ -72,7 +72,8 @@ class OutlineWriter:
                              (unit["space_id"], unit["goal_ids_json"])):
             goals.append(g["title"])
         module = {"title": sp["title"], "level": prof.get("level", "unknown"),
-                  "goal": scoped(prof.get("request") or sp["goal"], prof.get("prefs")), "goals": goals, "other_units": self.otherUnits(unit),
+                  "goal": scoped(prof.get("request") or sp["goal"], prof.get("prefs")), "goals": goals,
+                  "other_units": self.otherUnits(unit),
                   "plan": prof.get("plan")}
         learner = Learner(self.db)
         concepts = []

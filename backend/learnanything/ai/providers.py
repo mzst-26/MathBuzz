@@ -128,7 +128,7 @@ def keepAlive():
     return "15m"
 
 
-#GPU offload and CPU threads from the detected hardware, never fatal: Ollama's own defaults are the fallback
+#GPU offload and CPU threads from the detected hardware, never fatal: the defaults Ollama itself uses are the fallback
 def computeOptions():
     try:
         from ..mathbuzz.guard import modelOptions
