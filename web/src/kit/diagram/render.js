@@ -224,7 +224,7 @@ function svg(c, o = {}) {
       if (!r) return;
       const colr = col(s.hl && it.hlFill ? it.hlFill : it.fill), pre = (o.idPrefix || 'dg') + i + 't-';
       const cs = pal === 'css' ? ` style="color:${colr}"` : ` color="${colr}"`;
-      if (r.katex) {   // LA: KaTeX is placed into this box by SceneView (data-tex = item index); nothing model-written here
+      if (r.katex) {   // MathBuzz: KaTeX is placed into this box by SceneView (data-tex = item index); nothing model-written here
         const a = it.area || it;
         out.push(`<g${attrs}${otf}${cs}><foreignObject data-tex="${i}" x="${a.x.toFixed(1)}" y="${a.y.toFixed(1)}" width="${a.w.toFixed(1)}" height="${a.h.toFixed(1)}"></foreignObject></g>`);
         return;

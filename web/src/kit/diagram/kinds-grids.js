@@ -20,7 +20,7 @@ K.grid = (s, B) => {
     if (t.type === 'goal' || t.type === 'pit') {
       const p = at(r, c);
       B.rect(id, gx + c * side + 5, gy + r * side + 5, side - 10, side - 10, { fill: 'none', stroke: FILL[t.type], sw: 3, rx: 8 });
-      // LA: the label sits in the top part of the cell, clear of the agent when it stands there (DEF-11)
+      // MathBuzz: the label sits in the top part of the cell, clear of the agent when it stands there (DEF-11)
       if (t.label) B.text(id, p[0], p[1] - side * 0.31, [str(t.label, 6)], { size: Math.min(18, side * 0.2), weight: 750, fill: FILL[t.type] });
     } else if (t.label) { const p = at(r, c); B.text(id, p[0], p[1] - side * 0.16, [str(t.label, 6)], { size: Math.min(20, side * 0.26), weight: 650, fill: 'mute' }); }
   }

@@ -687,7 +687,7 @@ page. When one reason reaches **3** for one model (since its last Reset), that m
 listed in Models with a Reset button (`POST /api/tutor/adapt/reset {model}`): Too long = 60% of the token limit and
 "Keep every answer under 120 words."; Too hard = short sentences, every symbol explained; Off-topic = answer only the
 question; Didn't follow the page = use the step and sources' own words; Wrong = temperature -0.15 (never below 0.1)
-and admit uncertainty. LA's base is temperature 0.5 and 1500 tokens, so the word limit is 120 (Study Hub: 80 of 350
+and admit uncertainty. MathBuzz's base is temperature 0.5 and 1500 tokens, so the word limit is 120 (Study Hub: 80 of 350
 tokens). Too long or Too hard 3 times over all models also saves a memory preference (once each).
 
 **Compare** (`tutor/compare.py`). With the checkbox on (only shown with 2 or more chat models) each question (chat,

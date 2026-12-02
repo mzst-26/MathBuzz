@@ -1,7 +1,7 @@
 // @ts-nocheck
 /* Ported from the Study Hub (site/assets/js/video/diagram.js) into MathBuzz's kit. Same layout code, now a
    browser ES module (no UMD, no require): pure functions, no DOM, no network, no eval / new Function.
-   Changes from the original: ES module wrapper; icons imported from ./icons.js; lines marked "LA:" (label spacing
+   Changes from the original: ES module wrapper; icons imported from ./icons.js; lines marked "MathBuzz:" (label spacing
    fixes from docs/research/DEFECTS.md). Everything else is verbatim so the two projects lay scenes out alike. */
 //The code now lives in ./diagram/ (core, kinds-boxes, kinds-grids, kinds-maths, render, schemas), split by
 //responsibility to keep each file short; this file keeps the public API in one place.

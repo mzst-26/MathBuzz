@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Export the scene recipes for the Python backend (Node is only a build tool here; LA's runtime is Python).
+/* Export the scene recipes for the Python backend (Node is only a build tool here; MathBuzz's runtime is Python).
      node web/scripts/export-recipes.mjs            write the files
      node web/scripts/export-recipes.mjs --check    exit 1 if a written file is stale (also a vitest)
    Writes:
@@ -7,7 +7,7 @@
                                                       card text, plus the art names (pictures) and kit limits
      backend/mathbuzz/data/recipe_examples.json  the example bank (filled recipes + lesson plans), style references
    The example bank is the Study Hub's (tools/forge/recipes/examples/*.json, plans/*.json), copied into
-   web/src/kit/examples/ so LA never reads the Study Hub folder. */
+   web/src/kit/examples/ so MathBuzz never reads the Study Hub folder. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

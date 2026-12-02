@@ -2,7 +2,7 @@
 //constants, colours, text measuring and wrapping, the layout builder, edges and node boxes (split out of diagram.js, the Study Hub port; code unchanged)
 import ICONS_DATA from '../icons.js';
 const W = 1000, H = 470;
-const ICONS = Object.assign(Object.create(null), ICONS_DATA);   // LA: null prototype, so "constructor" is not an icon
+const ICONS = Object.assign(Object.create(null), ICONS_DATA);   // MathBuzz: null prototype, so "constructor" is not an icon
 const own = (o, k) => (o != null && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined);
 const ICON_NAMES = Object.keys(ICONS);
 const KINDS = ['canvas', 'plot', 'heatmap', 'network', 'space3d', 'flow', 'table', 'compare', 'grid', 'timeline', 'bars', 'scatter', 'calc', 'tree', 'equation'];

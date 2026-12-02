@@ -3,11 +3,11 @@
 Sources read: `studyhub-ref/site/assets/js/tutor/{tutor.js,core.js,models.json}`, `learner.js` (explain-back),
 `site/assets/js/voice/voice.js`, `hub.js` read-aloud block (lines ~145-185, which holds the settings panel),
 `docs/ARCHITECTURE.md` "Local tutor", `docs/memory/{SESSION_LOG,DECISIONS,KNOWN_ISSUES}.md` (requests 8, 10, 11).
-MathBuzz (LA) side: `web/src/module/{TutorDock,VoiceSettings,Display}.tsx`, `web/src/lib/{voice,speech}.ts`,
+MathBuzz side: `web/src/module/{TutorDock,VoiceSettings,Display}.tsx`, `web/src/lib/{voice,speech}.ts`,
 `backend/mathbuzz/orchestrator/{tutor,explain_check}.py`, `ai/{router,catalog,providers}.py`, `api/routes.py` (`/spaces/{id}/chat`, `/spaces/{id}/feedback`).
 Contract being served: `docs/PLAN_V3.md` section 6.
 
-Legend for "In LA": **Full** / **Partly** / **No**. "Port" = what it takes with LA's backend Ollama models (not wllama in the browser).
+Legend for "In MathBuzz": **Full** / **Partly** / **No**. "Port" = what it takes with MathBuzz's backend Ollama models (not wllama in the browser).
 
 ---
 
@@ -37,14 +37,14 @@ Exact UI text (from `tutor.js`, matches the screenshots):
 - Scope divider in the log when scope changes: "Now about <...>" (`.tt-div`).
 - Per-answer hidden labels for screen readers: "You: " / "Tutor: ". Compare answers get visible labels "Answer A" / "Answer B".
 
-| Feature | In LA | Port |
+| Feature | In MathBuzz | Port |
 |---|---|---|
-| Header "Tutor", scope chip, Close | **Full** (`TutorDock`: chip shows step title or "Ask about anything in this module"; chip text differs: LA has no "About: this page" prefix on the chip, but writes an `About: <title>` divider on each new Ask) | Cosmetic: prefix chip with "About: " and show "About: this page" when no step. |
+| Header "Tutor", scope chip, Close | **Full** (`TutorDock`: chip shows step title or "Ask about anything in this module"; chip text differs: MathBuzz has no "About: this page" prefix on the chip, but writes an `About: <title>` divider on each new Ask) | Cosmetic: prefix chip with "About: " and show "About: this page" when no step. |
 | Model select with "Auto: <name>" | **No** | Needs backend model list (see 3). |
 | Compare checkbox | **No** | See 4. |
 | Tabs Chat / Models / Memory | **No** (chat only) | Add `tt-views` group; Models and Memory panes are new React components plus endpoints. |
-| Honesty note | **Partly** (LA: "Answers come from your local model and your materials, with sources. Check anything important against the source.") | Keep LA's text. |
-| Coursework rule line / guard | **No** (LA has no "coursework" page kind; guide mode already withholds final answers, see 11) | Optional: show a rule line when module/goal marks assessed work. |
+| Honesty note | **Partly** (MathBuzz: "Answers come from your local model and your materials, with sources. Check anything important against the source.") | Keep MathBuzz's text. |
+| Coursework rule line / guard | **No** (MathBuzz has no "coursework" page kind; guide mode already withholds final answers, see 11) | Optional: show a rule line when module/goal marks assessed work. |
 | Status strip with model load progress | **Partly** (status text only: "Looking through your materials…"; no progress bar) | Ollama gives no load progress through chat; show "Loading <model>…" while first token pending, optionally poll `/api/ps`. |
 
 ---
@@ -63,15 +63,15 @@ Study Hub rules (`tutor.js` `buildContext`, `buildPrompt`; `core.js` `systemProm
 - Coursework hard guard: if page kind is coursework **or** the question matches `isCourseworkQuestion` (`/\b(task|part)\s*[34]\b|\b(coursework|assessment|assessed|assignment|set exercise|my answer to (task|part)|submi(t|ssion))\b/i`), the last user turn is prefixed with `COURSEWORK_GUARD`: "(Rule: this is assessed coursework. Do not give or compute my task answers. Explain the method on a different, made-up example, then tell me to work out my own answer.)"
 - Conversation is per scope segment (`seg.turns`), new segment on scope change; query for relevance uses the student's own last two non-chip messages (`ownQuery`).
 
-| Feature | In LA | Port |
+| Feature | In MathBuzz | Port |
 |---|---|---|
 | Step / page scope, Ask button, Tutor top-bar button | **Full** (`UnitPage` Ask button, `id="hub-tutor"` in `ModuleShell`) | None. |
 | "Ask about this" on text selection | **No** | Frontend only: port `onSelection` (selectionchange + 180 ms debounce, `.noread` exclusion, position under selection, avoid docked panel); pass `{kind:'selection', text}` as `context`. |
-| Grounded context | **Full, different**: client sends title+step text; server adds retrieval with numbered sources and citations `[n]`, `clean_citations` removes unsupported markers | Keep LA's. Optional: add neighbouring-step text and "NEARBY STEPS" lines client-side; add the "This page doesn't cover that" rule to `PEDAGOGY` (LA currently allows general knowledge with "beyond your materials"). |
+| Grounded context | **Full, different**: client sends title+step text; server adds retrieval with numbered sources and citations `[n]`, `clean_citations` removes unsupported markers | Keep MathBuzz's. Optional: add neighbouring-step text and "NEARBY STEPS" lines client-side; add the "This page doesn't cover that" rule to `PEDAGOGY` (MathBuzz currently allows general knowledge with "beyond your materials"). |
 | Quiz-answers excluded from context | **Partly** (TutorDock hint says it "never sees your answers to checks"; verify `AskContext.text` is built from step text without options/feedback) | Audit `UnitPage` `onAsk` builder. |
 | `neutral()` control-token neutralising | **Partly** (server `fence()` + `UNTRUSTED_RULE`; Ollama applies templates so token forgery is a smaller risk) | Optional: also neutralise `<|`, `</think>` etc. in `fence()`. |
 | Quiz mode wrapper turn | **Partly** (`mode="quiz"` exists server-side in `MODE_RULES`; dock chip "Quiz me on this" sends plain text, does not set `mode` or wrap the next reply) | Add `quizActive` state in dock; send `mode: "quiz"` on the chip and until another chip is pressed. |
-| Coursework guard in code | **No** | If wanted: regex above server-side in `Tutor.turn` plus `COURSEWORK_GUARD` prefix; LA `guide` mode already prevents instant answers. |
+| Coursework guard in code | **No** | If wanted: regex above server-side in `Tutor.turn` plus `COURSEWORK_GUARD` prefix; MathBuzz `guide` mode already prevents instant answers. |
 | Max input 1500 chars, Enter sends | **Partly** (Enter sends; no maxLength) | Add `maxLength={1500}`. |
 
 ---
@@ -86,20 +86,20 @@ Study Hub (`models.json`, `core.js mergeModels/templates`, `tutor.js`):
 - **Auto pick** (`pickAuto`): among installed models with `ratings >= 10` pick highest `score` (tie: more ratings); if none qualifies use default (if installed) else first installed.
 - Loading: model file fetched with progress into a Blob (cached in memory, max 2), wllama `loadModel` with `n_ctx 4096`, `n_batch 512`, threads `max(2,min(4,floor(cores/2)))` when cross-origin isolated else 1, `n_gpu_layers 0` (CPU) or 99 (WebGPU opt-in). At most `MAX_ENGINES = 2` engines; least-recently-used is evicted (Compare needs two).
 - **Unloading** (request 19): unload all engines **60 s after the panel is closed** (`CLOSE_UNLOAD_MS`) and **10 min after the last answer** while open (`IDLE_UNLOAD_MS`); postponed 30 s if busy; message "The model was unloaded to free memory. It loads again when you send a question." Timer cancelled on open/while busy.
-- GPU toggle button after "Ready": "Try the graphics card (faster, experimental)" / "Use the CPU only" (needs `navigator.gpu`, reloads model). **Does not apply to LA** (Ollama chooses GPU/CPU itself).
+- GPU toggle button after "Ready": "Try the graphics card (faster, experimental)" / "Use the CPU only" (needs `navigator.gpu`, reloads model). **Does not apply to MathBuzz** (Ollama chooses GPU/CPU itself).
 - Availability errors (do not apply): "Open the site with tools/serve.sh…", "This browser cannot run the tutor yet (it needs WebAssembly 64-bit memory)…", "Tutor model not installed. In Terminal: sh tools/get_models.sh tutor". Safari cannot run it.
 - Efficiency: `cache_prompt: true`, `return_progress: true` ("Reading the page… NN%" for >64 new prompt tokens), streaming via `onData`, requestAnimationFrame-throttled repaint.
 - Sampling is per model and adjusted by auto-adaptation (section 6): `modelSettings`: temperature = max(0.1, temp + tempDelta), `maxNew = max(100, round(base * factor))` with factor clamped 0.3-1.
 
-| Feature | In LA | Port |
+| Feature | In MathBuzz | Port |
 |---|---|---|
 | Model picker incl. "Auto: <name>" | **No** (single `tutor` role chosen by `resolve_roles`: configured model or auto-choice by `PREFERENCES`, largest within `_MAX_AUTO_PARAMS_B`) | New `GET /tutor/models` returning installed completion-capable Ollama models (`Router.installed` + `ModelInfo.capabilities`, excluding embedding/vision-only) with `in_use` and `auto_pick`. `Router.stream` currently always uses `route[0]`; add an optional `model` override argument (validated against `router.installed`) and a `model` field in `ChatIn`. Pinned choice stored client-side (`la:tt-model`) or in `meta`. |
 | Registry (names, sampling, maxNew, licence) | **No** | Do **not** copy `models.json` (GGUF/HF-specific). Use Ollama `ModelInfo` (name, size, params, context length) and optional per-model overrides in a small JSON/DB table (`tutor_model_settings`: temperature, max_tokens, extra rules). Display name = Ollama tag (e.g. `qwen3.5:0.8b`) or a prettified form. Sampling params beyond temperature (top_p, top_k, min_p, repeat penalty) need `GenOptions`/`OllamaProvider` option plumbing (`options` dict currently has only temperature, num_ctx, num_predict). |
-| Auto pick at >= 10 ratings | **No** (LA's bandit only picks a teaching *strategy*, not a model) | Port `pickAuto` unchanged, fed by the new scoreboard (4). |
+| Auto pick at >= 10 ratings | **No** (MathBuzz's bandit only picks a teaching *strategy*, not a model) | Port `pickAuto` unchanged, fed by the new scoreboard (4). |
 | In-use / auto-pick badges | **No** | Return flags from API. |
-| Chat templates, GBNF, blobs, WebGPU/CPU switch, threads, memory64, engine eviction, "not installed" get_models.sh text | **n/a** | Drop. Replace "not installed" text with LA's existing runtime-down message (`Router._why_unavailable`) and an "Install a model" hint using `ollama pull <tag>`. |
+| Chat templates, GBNF, blobs, WebGPU/CPU switch, threads, memory64, engine eviction, "not installed" get_models.sh text | **n/a** | Drop. Replace "not installed" text with MathBuzz's existing runtime-down message (`Router._why_unavailable`) and an "Install a model" hint using `ollama pull <tag>`. |
 | Unload after close (60 s) / idle (10 min) | **Partly** (backend `resources.unload(ctx, name)` posts `keep_alive: 0`; provider default `keep_alive: "15m"`; `resources.py` is built to free RAM when other apps open) | Port timers: on dock close call `POST /tutor/unload` after 60 s (frontend `setTimeout`, cancelled on reopen) or set a server-side idle timer; idle 10 min = pass `keep_alive: "10m"` for tutor chats instead of 15m. Reload is automatic on next request. |
-| Prompt cache / "Reading the page… NN%" | **No** | Ollama `/api/chat` streams prompt eval timings only at the end; show "Thinking…" (LA already shows status). Not worth porting. |
+| Prompt cache / "Reading the page… NN%" | **No** | Ollama `/api/chat` streams prompt eval timings only at the end; show "Thinking…" (MathBuzz already shows status). Not worth porting. |
 | Max concurrent two models | **n/a** | Ollama manages; Compare (4) may load two models: respect `Router._sem` (`max_parallel` 2) and `resources.py` memory policy. |
 
 ---
@@ -118,7 +118,7 @@ Rules (`tutor.js askCompare/attachVote`, `core.js`):
 - If a compare run is stopped no vote box appears. No thumbs/Remember bar on Compare answers (only `finishRun`).
 - Votes feed the scoreboard (section 5): ties count half a win each; "Both" and "Neither" are identical (`both|neither` => 0.5).
 
-| In LA | Port |
+| In MathBuzz | Port |
 |---|---|
 | **No** | Server: `POST /tutor/compare` (SSE with two labelled streams, server randomises order and keeps the mapping in a short-lived `compare_id`; client never sees model names until vote) and `POST /tutor/compare/{id}/vote` storing a row in a new `tutor_arena` table (`a_model, b_model, vote, tok_per_s, latency, gen_tokens, page/step/mode, created_at`). Measure tokens/s server-side from stream timing (Ollama final chunk gives `eval_count`, `eval_duration`). Run A then B sequentially to avoid doubling RAM (or in parallel if both fit, `Router._sem`). Needs >= 2 installed completion models. Reveal names only after vote. |
 
@@ -135,7 +135,7 @@ Cells (`renderBoard`):
 - **Score**: `pct(score)`.
 - Above table (controls mode): "Your 👍 / 👎 ratings and Compare votes decide which model the tutor uses when the menu is on Auto."
 - Below: auto-line: if pinned "You chose <name> in the menu. Choose "Auto" to let the scores decide." else "Auto uses <name>: the best score among models with 10 or more ratings." (when the pick has >= 10 ratings) or "Auto uses <default>: the default until a model has 10 ratings."
-- Empty state: "No tutor models are installed yet. In Terminal: sh tools/get_models.sh tutor (default) or sh tools/get_models.sh tutor-all (all five to compare)." (Study Hub-specific; LA equivalent: "No models found in Ollama. Run: ollama pull <model>".)
+- Empty state: "No tutor models are installed yet. In Terminal: sh tools/get_models.sh tutor (default) or sh tools/get_models.sh tutor-all (all five to compare)." (Study Hub-specific; MathBuzz equivalent: "No models found in Ollama. Run: ollama pull <model>".)
 - **Automatic adjustments** heading (`h3.tt-h3`); empty: "None yet. When the same reason (for example "Too long") is given 3 times for one model, that model's settings change and the change is listed here."; else one line per model: **<name>:** `<action> (<Reason label> × <n>); …` with a **Reset** button (aria-label "Reset the adjustments for <name>").
 - Footer (`.tt-how`) text: "How the scores work. Helpful = (👍 + 2) ÷ (ratings + 4): a prior of 2 helpful and 2 not helpful, so a few ratings cannot make a model look perfect or useless. Compare = share of votes won (ties count half) and a Bradley–Terry rating (1000 = average). Score = Helpful, averaged with the chance of beating an average model once it has 5 or more Compare votes. Speed = median tokens per second on this computer."
 - The same read-only board is shown in "My learning" via `[data-hub="tutor-models"]` placeholders (`controls:false`, no Reset button, no intro line).
@@ -155,10 +155,10 @@ Cells (`renderBoard`):
 - `reasons` per model: counts of reasons on 👎 ratings (feeds adaptation).
 - Models appearing in rows but not installed are included in stats but only installed ones are listed in the table (`catalog` filter).
 
-| In LA | Port |
+| In MathBuzz | Port |
 |---|---|
-| **No** model scoreboard. LA has: per-message 👍/👎 stored in `messages.meta_json.feedback` and a **strategy bandit** (`learning/bandit.py`, Beta(1,1) Thompson sampling over `intuition|worked_example|analogy|formal`; reward 1.0/0.0 once per message; `strategy_stats` table). | New module `backend/mathbuzz/learning/tutor_board.py` (pure; port `bradleyTerry`, `scoreboard`, `pickAuto`, `median` verbatim, then unit-test against the JS numbers: e.g. same vectors as `tools/test_tutor.mjs`). Data: need `model`, `tok_per_s`, `reasons`, `note`, `latency_ms`, `gen_tokens` on each rated answer: extend `messages.meta_json` at stream end (`Router.stream` currently returns no timings: add a small stats side-channel; Ollama's last chunk has `eval_count`, `eval_duration`, `prompt_eval_count`). Add `GET /tutor/board` and a Models tab in `TutorDock`. Show also on My learning (`Learning.tsx`). Tags "in use"/"auto pick" from `Router.model_for("tutor")` and the pinned model. |
-| Thumbs 👍/👎 | **Partly**: LA has them (`rateAnswer`, `POST /spaces/{id}/feedback {message_id, value}`) but **no reasons panel**, no "Remember this", and the feedback is not tied to the model. | Add model id to the message meta at save time (`Tutor._save(... meta={"model": ...})`) so ratings count per model. |
+| **No** model scoreboard. MathBuzz has: per-message 👍/👎 stored in `messages.meta_json.feedback` and a **strategy bandit** (`learning/bandit.py`, Beta(1,1) Thompson sampling over `intuition|worked_example|analogy|formal`; reward 1.0/0.0 once per message; `strategy_stats` table). | New module `backend/mathbuzz/learning/tutor_board.py` (pure; port `bradleyTerry`, `scoreboard`, `pickAuto`, `median` verbatim, then unit-test against the JS numbers: e.g. same vectors as `tools/test_tutor.mjs`). Data: need `model`, `tok_per_s`, `reasons`, `note`, `latency_ms`, `gen_tokens` on each rated answer: extend `messages.meta_json` at stream end (`Router.stream` currently returns no timings: add a small stats side-channel; Ollama's last chunk has `eval_count`, `eval_duration`, `prompt_eval_count`). Add `GET /tutor/board` and a Models tab in `TutorDock`. Show also on My learning (`Learning.tsx`). Tags "in use"/"auto pick" from `Router.model_for("tutor")` and the pinned model. |
+| Thumbs 👍/👎 | **Partly**: MathBuzz has them (`rateAnswer`, `POST /spaces/{id}/feedback {message_id, value}`) but **no reasons panel**, no "Remember this", and the feedback is not tied to the model. | Add model id to the message meta at save time (`Tutor._save(... meta={"model": ...})`) so ratings count per model. |
 | Models view text and layout | **No** | Reuse the exact strings above (they are UI-neutral); replace the "get_models.sh" empty state with an Ollama one. |
 
 ---
@@ -183,9 +183,9 @@ Cells (`renderBoard`):
 - **Cross-model preferences** (`feedbackPreferences`, same threshold 3, counted over **all** models): `long` >= 3 saves memory preference **"Keep answers short: about 80 words, one idea at a time."**; `hard` >= 3 saves **"Explain in simpler words with a small numeric example before any notation."** (source `feedback`, once each via `adapt.prefs` keys).
 - Display in Models: line `<b>name: </b>action (Reason × n); …` + Reset.
 
-| In LA | Port |
+| In MathBuzz | Port |
 |---|---|
-| **Partly**: thumbs only, no reasons, no per-model adaptation, no Reset. A 👎 currently only rewards the strategy bandit when a quick button was used. | Add `reasons` + `note` to `FeedbackIn` (`value`, `reasons: list[Literal[...]]`, `note: str(max 300)`), store in `messages.meta_json`; port `adapt_for` to Python (pure, tested); store per-model rules in a `tutor_adapt` table; **apply** in `Tutor.turn`: pass `temperature = max(0.1, base + tempDelta)` and `max_tokens = max(100, round(base*factor))` (LA's base is 0.5 / 1500) and append the extra lines to `extra` in `_system`; add `POST /tutor/adapt/{model}/reset`. With Ollama the settings go through `GenOptions`; the "extra" lines are plain system-prompt text so they work with every model. `feedbackPreferences` needs the Memory store (7). Note LA's default max 1500 tokens and "under 250 words" PEDAGOGY differ from the Hub's 350/120 words: scale the 60% rule and the "under 80 words" line accordingly (suggest: factor 0.6 and "Keep every answer under 120 words."). |
+| **Partly**: thumbs only, no reasons, no per-model adaptation, no Reset. A 👎 currently only rewards the strategy bandit when a quick button was used. | Add `reasons` + `note` to `FeedbackIn` (`value`, `reasons: list[Literal[...]]`, `note: str(max 300)`), store in `messages.meta_json`; port `adapt_for` to Python (pure, tested); store per-model rules in a `tutor_adapt` table; **apply** in `Tutor.turn`: pass `temperature = max(0.1, base + tempDelta)` and `max_tokens = max(100, round(base*factor))` (MathBuzz's base is 0.5 / 1500) and append the extra lines to `extra` in `_system`; add `POST /tutor/adapt/{model}/reset`. With Ollama the settings go through `GenOptions`; the "extra" lines are plain system-prompt text so they work with every model. `feedbackPreferences` needs the Memory store (7). Note MathBuzz's default max 1500 tokens and "under 250 words" PEDAGOGY differ from the Hub's 350/120 words: scale the 60% rule and the "under 80 words" line accordingly (suggest: factor 0.6 and "Keep every answer under 120 words."). |
 
 ---
 
@@ -223,13 +223,13 @@ Rules:
   - Confirmation line in the log (`.tt-saved`, `role=status`): `Saved to memory: "<text>"` or "I could not save that to memory."
 - Storage is one JSON document written whole on each change (last write wins; known issue with two tabs). Retrieval is word overlap (STOP-word list in `words`), not embeddings.
 
-| Piece | In LA | Port |
+| Piece | In MathBuzz | Port |
 |---|---|---|
-| Memory store, tab, kinds, pin/edit/delete/search/export/forget, cap 500, eviction, commands, "Remember this", good-answer from 👍 | **No** | New SQLite table `tutor_memory(id, space_id NULL, kind, text, source, page, step, used, last, pinned, created)`; scope: per module **plus** global preferences (`space_id NULL`) since LA has many modules (Study Hub had one profile). Port `core.js` memory functions to `backend/mathbuzz/learning/tutor_memory.py` (pure, tested with the JS vectors). Endpoints: `GET/POST /tutor/memory`, `PATCH/DELETE /tutor/memory/{id}`, `POST /tutor/memory/forget` (confirm in UI), `GET /tutor/memory/export`. Retrieval in `Tutor._system` as a fenced "ABOUT THE STUDENT (from memory)" block (use `fence`, since text is user-typed and model-derived; LA already fences profile/learner state). Retrieval by word overlap, or better: reuse LA's embeddings (`router.embed`) for similarity since Ollama has an embed role (improves on Study Hub; optional). |
+| Memory store, tab, kinds, pin/edit/delete/search/export/forget, cap 500, eviction, commands, "Remember this", good-answer from 👍 | **No** | New SQLite table `tutor_memory(id, space_id NULL, kind, text, source, page, step, used, last, pinned, created)`; scope: per module **plus** global preferences (`space_id NULL`) since MathBuzz has many modules (Study Hub had one profile). Port `core.js` memory functions to `backend/mathbuzz/learning/tutor_memory.py` (pure, tested with the JS vectors). Endpoints: `GET/POST /tutor/memory`, `PATCH/DELETE /tutor/memory/{id}`, `POST /tutor/memory/forget` (confirm in UI), `GET /tutor/memory/export`. Retrieval in `Tutor._system` as a fenced "ABOUT THE STUDENT (from memory)" block (use `fence`, since text is user-typed and model-derived; MathBuzz already fences profile/learner state). Retrieval by word overlap, or better: reuse MathBuzz's embeddings (`router.embed`) for similarity since Ollama has an embed role (improves on Study Hub; optional). |
 | Memory commands | **No** | Port regexes to Python and run in `Tutor.turn` before the model call, emitting an SSE `memory_saved` event and returning early when `only`; or run in the dock client (simpler, but server is the source of truth). |
-| `memSanitize` / answer-key exclusion | **No** | LA stores `questions` with options/answers server-side; build the secrets list from the current unit's questions (`questions` table) and apply before saving any memory. |
+| `memSanitize` / answer-key exclusion | **No** | MathBuzz stores `questions` with options/answers server-side; build the secrets list from the current unit's questions (`questions` table) and apply before saving any memory. |
 | Learner-model lines ("From the learning record") | **Partly**: `Learner.summary_for_prompt(space_id, focus_id)` already puts mastery, struggles and **misconceptions** (from `observe`) into the system prompt, fenced as LEARNER data. | Show a read-only "Also used, from My learning" section in the Memory tab from the same data. Misconceptions auto-recorded by `observe` already exist in the `misconceptions` table: list them in the Memory tab as source "from My learning" (do not duplicate rows). |
-| Honesty text | n/a | Reuse; change "Notes stay on this computer." only if relevant (LA is local-first: keep). |
+| Honesty text | n/a | Reuse; change "Notes stay on this computer." only if relevant (MathBuzz is local-first: keep). |
 
 ---
 
@@ -249,9 +249,9 @@ Chip turns are marked `chip:true` so they are not used as the retrieval query. L
 
 PLAN_V3 asks for "quick actions per assistant profile (Explain more simply, Give a small numeric example, Quiz me on this, Draw it, How does this connect to my goal)" (profiles carry `tutorQuickActions`).
 
-| In LA | Port |
+| In MathBuzz | Port |
 |---|---|
-| **Partly**: four chips: "Explain this more simply" (strategy `intuition`), "Give me another worked example" (`worked_example`), "Quiz me on this", "Why is this true?"; strategy bandit rewards via 👍/👎. No "Draw it", no "connect to my goal". | Replace/extend `QUICK` with the five Hub chips: keep the strategy mapping (`Explain more simply`->intuition, `Give a small numeric example`->worked_example) since LA's bandit depends on it; make the list come from the module's assistant profile (`tutorQuickActions`). "How does this connect to my goal?" = chip sending text + the space `goal` (already in `_profile`); LA has `goals` table and `Curriculum.next_step`. |
+| **Partly**: four chips: "Explain this more simply" (strategy `intuition`), "Give me another worked example" (`worked_example`), "Quiz me on this", "Why is this true?"; strategy bandit rewards via 👍/👎. No "Draw it", no "connect to my goal". | Replace/extend `QUICK` with the five Hub chips: keep the strategy mapping (`Explain more simply`->intuition, `Give a small numeric example`->worked_example) since MathBuzz's bandit depends on it; make the list come from the module's assistant profile (`tutorQuickActions`). "How does this connect to my goal?" = chip sending text + the space `goal` (already in `_profile`); MathBuzz has `goals` table and `Curriculum.next_step`. |
 
 **"Draw it"** (`drawIt`, `core.js drawSystem/DRAW_GRAMMAR/validateSpec/parseExpr`, `figure()`):
 - Focus text: the selection text, else the last non-chip user question, else the step title, else page title. Context via `buildContext(scope, focus, 3600)`. System prompt (`drawSystem`): "You draw ONE small chart as JSON to help a student understand a page. Choose the type that fits:" with four documented shapes and examples; "Use names and numbers from the PAGE TEXT. Keep labels short."; on coursework "use a made-up example, never the student's own task data or answers". User turn: "Draw a simple chart that helps me understand: <focus <=600 chars>". Temperature 0.3, `maxDraw = 1000` tokens, **GBNF grammar** forces JSON of exactly these shapes:
@@ -262,9 +262,9 @@ PLAN_V3 asks for "quick actions per assistant profile (Explain more simply, Give
 - Safety (the key point for porting): model output is **never executed**. `parseSpec` takes text between first `{` and last `}` (max 20,000 chars), `JSON.parse`, then `validateSpec` whitelists the 4 types; strings are control-char stripped, collapsed and truncated (title 80, label 40, expr 200, edge label 30); numbers must be finite and `|v| <= 1e9`; `points <= 200`, `bars <= 20`, `nodes <= 12`, `edges <= 40`, ranges clamped to +-1e6 (empty range widened by 5 each side); invalid edges (out of range / self) are dropped silently; function formulas go through a **hand-written recursive-descent parser** that only knows numbers, `x`, `+ - * / ^`, implicit multiplication (`2x`, `3(x+1)`), functions `exp log ln sqrt sin cos tan tanh abs min max` and constants `pi e` (also `π`, `**`, `×·÷−–` normalised), `MAX_EXPR 200` chars, `MAX_TOKENS 120`, `MAX_DEPTH 40`, compiled to closures, **no `eval`/`Function`**; 200 samples across x, non-finite or `|y| > 1e9` points dropped (needs >= 2). Rendering is by our own SVG code (`H.lineChart`, `drawPoints`, `drawBars`, `drawFlow` with two-line wrapped labels and arrow lanes), all text via `textContent`/`Hub.esc`. A `figure` has `aria-label "<title> (<type> chart)"`, `figcaption`, `y = <expr>` line for functions and "Arrows: A → B (label); …" text for flow charts (text alternative).
 - After success: conversation gets a user "Draw it" and assistant "I drew a <type> chart: <title>." turn; the answer gets the 👍/👎 bar; run logged as mode `draw`. Failure text: "I couldn't draw that; try describing it more simply." Progress: "Drawing…" / "Drawing… (N pieces)".
 
-| In LA | Port |
+| In MathBuzz | Port |
 |---|---|
-| **No** Draw it in the dock. LA does have a visuals kit (`web/src/kit/`: `SceneView.tsx` renders a scene spec, palette `css`, icons, speak cases; recipes in `orchestrator/recipes.py`; `ai/scene_roles.py`) used by videos. | Reuse rather than copy: ask the model for a spec via `Router.structured_json(task, json_schema, ...)` (Ollama `format` = JSON schema gives grammar-like constraint, equivalent to GBNF). Define a JSON schema for the same four shapes (or map to LA's scene spec), validate server-side with a Pydantic port of `validateSpec` (limits above) and the same safe formula parser (port to Python, e.g. `ast`-free tokenizer + recursive descent, evaluate to sample points **on the server**, send only `points`), then render in React from validated data only. Do not rely on Ollama JSON schema to constrain the `expr` grammar: validation must reject bad formulas. Chip needs ModuleShell route: `POST /spaces/{id}/draw` (SSE not needed). |
+| **No** Draw it in the dock. MathBuzz does have a visuals kit (`web/src/kit/`: `SceneView.tsx` renders a scene spec, palette `css`, icons, speak cases; recipes in `orchestrator/recipes.py`; `ai/scene_roles.py`) used by videos. | Reuse rather than copy: ask the model for a spec via `Router.structured_json(task, json_schema, ...)` (Ollama `format` = JSON schema gives grammar-like constraint, equivalent to GBNF). Define a JSON schema for the same four shapes (or map to MathBuzz's scene spec), validate server-side with a Pydantic port of `validateSpec` (limits above) and the same safe formula parser (port to Python, e.g. `ast`-free tokenizer + recursive descent, evaluate to sample points **on the server**, send only `points`), then render in React from validated data only. Do not rely on Ollama JSON schema to constrain the `expr` grammar: validation must reject bad formulas. Chip needs ModuleShell route: `POST /spaces/{id}/draw` (SSE not needed). |
 
 ---
 
@@ -276,7 +276,7 @@ Study Hub flow (`learner.js` "Explain it back" under each step -> `HubTutor.chec
 3. Deterministic **key ideas** (`keyIdeas`, <= 6; <= 3 Greek symbols, <= 2 numbers): bold/defined short terms (3-32 chars, <= 4 words, no digits/maths), Greek letters by name (γ = gamma, NFKD folding, light stemmer), title words (stem >= 4 chars, excludes step/check/part/…), numbers (decimals or |n| >= 10; whole numbers only if repeated), repeated content words (count >= 2, len >= 4). `scoreIdeas`: a phrase idea matches when `>= max(1, ceil(0.6 * needs))` of its stems are present (2/2, 2/3, 3/4), numbers match within 1e-6 relative; line "You used n of m key ideas: …. Missing: …."
 4. If a model can run: grammar-constrained JSON `{offtopic, right, missing, wrong, verdict: correct|partly|not yet, tip}` (<= 140/120 chars per field, 720 tokens, temperature 0.2), judged only against the step text; `reconcileCheck` (needs >= 3 ideas): says "The tutor isn't sure" when verdict `correct` and ratio < 0.25, or `offtopic` and ratio >= 0.5, or `not yet` (not offtopic, no `wrong`) and ratio >= 0.8. UI: verdict badge "Correct" / "Partly there" / "Not yet" / "Not sure"; lines "What's right:", "Missing:", "Not quite right:", "Try this:"; footnote "Judged against this step's text by <model>, a small model on this computer. It can be wrong."; "Not quite right" (trusted) becomes a `misconception` memory; 👍/👎 "Rate this check" (no Remember button). "Not yet" counts as a struggle like Shaky; My learning shows "Explanations checked: n correct · n partly · n not yet".
 
-| In LA | Port |
+| In MathBuzz | Port |
 |---|---|
 | **Full / separate implementation**: `unit/ExplainCheck.tsx` + `orchestrator/explain_check.py` (MIN_WORDS 4 content words, fold/stem/key ideas, `score_ideas`, `reconcile`, `compose_feedback`, model verdict, stored checks reloaded via `UnitDetail.explain_checks`, 👍/👎 "was the check fair"). Not in TutorDock. | Remaining gaps vs Study Hub: coursework "looks like a task answer" decline (no equivalent), misconception -> memory write (needs 7), and thumbs on checks counted in the model scoreboard (needs 5). Otherwise nothing to port. |
 
@@ -292,15 +292,15 @@ Study Hub rules:
 - **Phones (<= 600 px)**: Float and Dock become a bottom sheet (dock button and handles hidden); Expand full screen.
 - Persistence: `hub:tutor:mode`, `:prev`, `:float`, `:dockw`, `:open`. A tutor left open/docked **reopens on the next page without loading the model** (status "The tutor is ready to load: the model starts when you send a question."; no focus steal). Escape closes (or leaves expanded); focus returns to the opener on close. Focus: input on open (not on coarse pointers; then the heading).
 
-| Item | In LA |
+| Item | In MathBuzz |
 |---|---|
 | Three modes + buttons + icons | **Full** (`TutorDock`: float, dock, expanded; `tt-mode` buttons, default mode **dock**, saved in `la:tt-mode`/`la:tt-w`) |
 | Dock pushes page (`tt-docked`, `--tt-w`, `tt-narrow`, `tt-tight`) | **Full** (thresholds slightly different: `tt-tight` when `avail - 280 < 900` vs Hub `rest - sideW < 720`; dock width cap 0.62 x viewport vs 720 px/480 px rule) |
 | Dock resize grip | **Partly** (pointer drag + Left/Right +-24; no Home/End, no aria-value*, no persisted-min logic beyond 320) |
-| Float: move handle, header drag, clamp, keyboard nudge, persisted box, resize with edge push | **Partly/No** (LA: only a corner grip setting `--tt-x/--tt-y/--tt-fw/--tt-fh` from the initial rect, not persisted, no clamp, no move, no keyboard) |
+| Float: move handle, header drag, clamp, keyboard nudge, persisted box, resize with edge push | **Partly/No** (MathBuzz: only a corner grip setting `--tt-x/--tt-y/--tt-fw/--tt-fh` from the initial rect, not persisted, no clamp, no move, no keyboard) |
 | Expand: Esc to previous layout, `prevMode` | **Partly** (Esc closes the whole tutor instead of leaving Expand; no `prev` memory) |
 | Phone bottom-sheet/full-screen rules | **No** (dock disabled < 601 px via `innerWidth > 600`, CSS from hub.css `.tt` handles the rest; verify) |
-| Reopen on next page without loading the model | **n/a / No** (LA is a SPA: dock state lives in `ModuleShell`; open state is not persisted across reloads; nothing loads until asked anyway since Ollama loads on first request) |
+| Reopen on next page without loading the model | **n/a / No** (MathBuzz is a SPA: dock state lives in `ModuleShell`; open state is not persisted across reloads; nothing loads until asked anyway since Ollama loads on first request) |
 
 Port = frontend only: port `dragFrom`/`nudge`/`clampBox`/`sizeBox`/`applyLayout` and the `tutor:open|prev` persistence from `tutor.js` lines ~985-1088 to React hooks (same `hub.css` classes already exist in `web/src/styles/hub.css`).
 
@@ -308,11 +308,11 @@ Port = frontend only: port `dragFrom`/`nudge`/`clampBox`/`sizeBox`/`applyLayout`
 
 ## 11. Other tutor behaviours (completeness)
 
-| Behaviour (Study Hub) | In LA | Port |
+| Behaviour (Study Hub) | In MathBuzz | Port |
 |---|---|---|
 | Streaming with Stop; stopped answer keeps partial text, shows "Stopped." and a turn `(no answer)` guard | **Full** (abort; server saves partial with `*(stopped)*`) | none |
 | Per-answer bar: 👍 👎 **Remember this** + status text "Thanks. Kept as a helpful answer for this step." | **Partly** (👍/👎 only, label "Helpful?"; no Remember) | Add button once memory exists. |
-| Sources/citations | **LA better**: numbered `[n]` sources, clickable, document + page link | keep |
+| Sources/citations | **MathBuzz better**: numbered `[n]` sources, clickable, document + page link | keep |
 | Error text: "Something went wrong while answering. Try again, or ask a shorter question." | **Full** (`errText(err, "The tutor could not answer.")`) | none |
 | Learner-model read-only lines in memory block (struggles on this page) | **Partly** (via `Learner.summary_for_prompt`) | see 7 |
 | Eval harness (`tools/eval_tutor.py`, 27 fixed questions, keyword coverage; `TUTOR_EVAL.md`; "differences under ~15 points are noise") | **No** | Optional later: a script that runs each installed Ollama model on a fixed question set against the module context and records tok/s; useful to seed the Models view. |
@@ -321,7 +321,7 @@ Port = frontend only: port `dragFrom`/`nudge`/`clampBox`/`sizeBox`/`applyLayout`
 
 ---
 
-## 12. Read-aloud (Study Hub `hub.js` initTTS + `voice.js`) versus LA
+## 12. Read-aloud (Study Hub `hub.js` initTTS + `voice.js`) versus MathBuzz
 
 ### 12.1 Study Hub settings panel (opened by the top-bar **Read aloud** button `#hub-audio`, aria "Read-aloud settings"; label "Audio" on small screens)
 
@@ -342,38 +342,38 @@ Exact panel (`#hub-tts-pop`, fixed right, width min(360px, 92vw)):
 - Highlight: current block gets `.reading`; **scroll to follow** (`scrollIntoView({behavior: smooth|auto if reduced motion, block: 'start'})`) only if the setting is on.
 - Engines: neural = `HubVoice.speak` with prefetch of the next 2 chunks, audio cached in memory (300 entries) and IndexedDB (`hub-voice`, Int16 PCM, prunes 300 when > 1500); falls back to browser voice if the neural engine errors; browser = `SpeechSynthesisUtterance` (`rate`, `lang en-GB`, chosen voice). Pause/resume and previous/next block (`jump`).
 
-### 12.3 LA (`VoiceSettings.tsx` inside the Display menu, `lib/voice.ts`, `lib/speech.ts`)
+### 12.3 MathBuzz (`VoiceSettings.tsx` inside the Display menu, `lib/voice.ts`, `lib/speech.ts`)
 
-| Study Hub item | In LA | Port notes |
+| Study Hub item | In MathBuzz | Port notes |
 |---|---|---|
 | Separate "Read aloud" top-bar button + popup | **Partly**: moved into the Display menu as a **Voice** section (heading "Voice") | Add the standalone **Read aloud** button/popup if the PLAN wants parity ("read-aloud settings" is a named item in PLAN_V3 section 6); can reuse `<VoiceSettings/>` inside a second popover. |
-| Voice engine radios (Natural vs Browser) | **Full, richer**: radiogroup "Voice engine": "Best installed" (auto), Phonon ("most natural"), Pocket TTS, Kokoro, Browser voice; disabled with title "Not installed" | none; LA superset. Server engines (Phonon, Pocket) run in the backend (`voice.py`), Kokoro via worker (`workerEngine`) |
-| Natural voice select | **Full** (per engine, saved in `voices`; label "Voice"; each option has accent+gender) | none (LA label is "Voice", Hub "Natural voice") |
-| Browser voice select | **Partly**: LA shows only the browser's default voice name when the system engine is selected (`voice` select disabled, shows `info.voice || "Browser default"`) | Add browser voice list from `speechSynthesis.getVoices()` (en*), with the Hub's default-pick heuristic and persisted name; `browserSpeaker()` in `voice.ts` currently picks it internally. |
+| Voice engine radios (Natural vs Browser) | **Full, richer**: radiogroup "Voice engine": "Best installed" (auto), Phonon ("most natural"), Pocket TTS, Kokoro, Browser voice; disabled with title "Not installed" | none; MathBuzz superset. Server engines (Phonon, Pocket) run in the backend (`voice.py`), Kokoro via worker (`workerEngine`) |
+| Natural voice select | **Full** (per engine, saved in `voices`; label "Voice"; each option has accent+gender) | none (MathBuzz label is "Voice", Hub "Natural voice") |
+| Browser voice select | **Partly**: MathBuzz shows only the browser's default voice name when the system engine is selected (`voice` select disabled, shows `info.voice || "Browser default"`) | Add browser voice list from `speechSynthesis.getVoices()` (en*), with the Hub's default-pick heuristic and persisted name; `browserSpeaker()` in `voice.ts` currently picks it internally. |
 | Speed select 0.8/0.9/1/1.15/1.3 | **Full** (same `SPEEDS`; `la:voice` prefs `rate`; `setSpeechRate` allows 0.5-2 override) | none |
-| "scroll to follow" checkbox | **No**: `speech.ts highlight()` always scrolls (`block: "nearest"`, smooth unless reduced motion); no setting | Add a `follow` pref in `VoicePrefs` (v3 migration, default true) and a checkbox "scroll to follow" in `VoiceSettings`; `highlight(el)` calls `scrollIntoView` only when `follow`. Hub uses `block: 'start'`, LA `block: 'nearest'` (keep LA's). |
+| "scroll to follow" checkbox | **No**: `speech.ts highlight()` always scrolls (`block: "nearest"`, smooth unless reduced motion); no setting | Add a `follow` pref in `VoicePrefs` (v3 migration, default true) and a checkbox "scroll to follow" in `VoiceSettings`; `highlight(el)` calls `scrollIntoView` only when `follow`. Hub uses `block: 'start'`, MathBuzz `block: 'nearest'` (keep MathBuzz's). |
 | Highlight of the block being read (`.reading`) | **Full** (`highlight`) | none |
 | Status line about natural voice availability | **Full, richer** (`useVoiceInfo`: engine, detail; "Spoken with <engine> (<backend>). First sentence after N s (loading the model took N s…)") | none |
-| Test voice | LA only (not in Hub) | keep |
-| Install hints per missing engine (one Terminal command) | LA only (replaces "sh tools/get_models.sh voice") | keep |
+| Test voice | MathBuzz only (not in Hub) | keep |
+| Install hints per missing engine (one Terminal command) | MathBuzz only (replaces "sh tools/get_models.sh voice") | keep |
 | Close button | **Partly**: Display menu has one Close for the whole menu | n/a |
 | Player bar (prev/pause/next/stop, "now" text) | Not inspected in the files read; `speech.ts` exposes `pauseSpeaking/resumeSpeaking/stopSpeaking/useSpeech` (`title`, `speaking`, `paused`) but **no previous/next block** (`jump`) | Verify the player component; add `jump(±1)` over `readableBlocks` (restart `play` from the first item of the neighbouring block) if absent. |
 | Chunking (180 chars) | **Full** (`speechChunks`, also `voice.ts sentences(text, 220)` + `firstShort(…, 90)` for fast first audio) | none |
 | Symbol-to-words cleaning | **Full** (`cleanSpeech`; adds … -> "and so on") | none |
-| Audio cache (memory + IndexedDB) | **Partly** (LA streams from the server/worker; check `voice.ts` for cache; not seen) | optional |
+| Audio cache (memory + IndexedDB) | **Partly** (MathBuzz streams from the server/worker; check `voice.ts` for cache; not seen) | optional |
 
-Does not apply to LA: `HubVoice` Kokoro worker model files from `get_models.sh voice`, `tts:*` localStorage keys (LA uses `la:voice`), file:// and serve.sh messages.
+Does not apply to MathBuzz: `HubVoice` Kokoro worker model files from `get_models.sh voice`, `tts:*` localStorage keys (MathBuzz uses `la:voice`), file:// and serve.sh messages.
 
 ---
 
-## 13. Study Hub features that do not apply (or only partly) to LA
+## 13. Study Hub features that do not apply (or only partly) to MathBuzz
 
 - wllama runtime: WASM/memory64/JSPI/thread detection, blob caching, `MAX_ENGINES`, engine eviction, `setCompat(null)`, `cache_prompt`, `n_ctx`/`n_batch`, GBNF grammars, raw chat-template builders (`chatml`, `gemma`, `lfm2`), "template verified" metadata, stop tokens, token-per-character learning (`cptBy`) and `refit` retries.
 - WebGPU switch: **"Try the graphics card (faster, experimental)" / "Use the CPU only"** and `hub:tutor:gpu`. Ollama picks GPU/CPU; nothing to expose (at most a read-only "running on GPU/CPU" from `/api/ps`).
 - `models.json`/`get_models.sh tutor|tutor-all`, Hugging Face repos, SHA-256 verification, `models/llm/index.json`, "Tutor model not installed. In Terminal: sh tools/get_models.sh tutor", Safari unsupported messages, file:// message "Open the site with tools/serve.sh to use the tutor."
-- Page-DOM context builder tied to Study Hub's HTML (`.step`, `.lead`, `.check`, `.lvl`, `data-say`), registry `cwLinks` and the `coursework` page kind; LA builds context from its own units/steps and retrieval.
+- Page-DOM context builder tied to Study Hub's HTML (`.step`, `.lead`, `.check`, `.lvl`, `data-say`), registry `cwLinks` and the `coursework` page kind; MathBuzz builds context from its own units/steps and retrieval.
 - Same-origin file stores (`/api/data/*`, `/api/log/*`, localStorage fallbacks, `putChain`), single-document last-write-wins memory: replace with SQLite tables and proper transactions.
-- Sandboxed tests with tiny random GGUF (`tools/make_tiny_gguf.py`, `tutor_sandbox.py`): LA tests use the fake provider (`ai/fake*.py`).
+- Sandboxed tests with tiny random GGUF (`tools/make_tiny_gguf.py`, `tutor_sandbox.py`): MathBuzz tests use the fake provider (`ai/fake*.py`).
 
 ---
 

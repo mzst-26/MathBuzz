@@ -98,7 +98,7 @@ K.canvas = (s, B) => {
       const iy = label ? g.cy - size * 0.28 : g.cy;
       B.circle(id, g.cx, iy, size * 0.62, { fill: 'bg', stroke: 'none', sw: 0, hlFill: 'hl' });
       B.icon(id, e.icon, g.cx, iy, size, { stroke: tone === 'ink' ? 'ink' : tone });
-      let yb = iy + size * 0.62 + 4;   // LA: the label starts under the circle, not across its edge (DEF-10)
+      let yb = iy + size * 0.62 + 4;   // MathBuzz: the label starts under the circle, not across its edge (DEF-10)
       if (label) { const f = fit(label, g.W - 10, 20, 14, 2); B.text(id, g.cx, yb + f.lines.length * f.size * 0.61, f.lines, { size: f.size, weight: 650, fill: 'ink', hlFill: 'accent' }); yb += f.lines.length * f.size * 1.22; if (f.cut) B.issue(`canvas "${id}": label too long`); }
       if (sub) { const f = fit(sub, g.W - 10, 16, 13, 2); B.text(id, g.cx, yb + 2 + f.lines.length * f.size * 0.61, f.lines, { size: f.size, fill: 'mute' }); }
       boxes[id] = { x: g.cx - size * 0.62, y: iy - size * 0.62, w: size * 1.24, h: size * 1.24 + (label ? 34 : 0) };
@@ -132,8 +132,8 @@ K.canvas = (s, B) => {
         const maxW = g.W - 20, maxH = Math.min(g.H - 16, 110), sc = Math.min(maxW / r.w, maxH / r.h, 2.4);
         const w = r.w * sc, h = r.h * sc;
         B.add({ k: 'tex', own: id, key: tex, x: g.cx - w / 2, y: g.cy - h / 2, w, h, fill: 'ink', hlFill: 'accent', box: { x: g.cx - w / 2, y: g.cy - h / 2, w, h },
-          area: { x: g.cx - maxW / 2, y: g.cy - maxH / 2, w: maxW, h: maxH } });   // LA: the area KaTeX may fill (see SceneView)
-      } else if (B.texBad.includes(tex)) B.text(id, g.cx, g.cy, ['(formula not shown)'], { size: 18, fill: 'mute' });   // LA: refused TeX is never drawn raw
+          area: { x: g.cx - maxW / 2, y: g.cy - maxH / 2, w: maxW, h: maxH } });   // MathBuzz: the area KaTeX may fill (see SceneView)
+      } else if (B.texBad.includes(tex)) B.text(id, g.cx, g.cy, ['(formula not shown)'], { size: 18, fill: 'mute' });   // MathBuzz: refused TeX is never drawn raw
       else B.text(id, g.cx, g.cy, fit(tex, g.W - 16, 28, 14, 2).lines, { size: 28, font: 'math', fill: 'ink', hlFill: 'accent' });
       if (sub) B.text(id, g.cx, g.y + g.H - 14, fit(sub, g.W - 10, 16, 12, 1).lines, { size: 16, fill: 'mute' });
       boxes[id] = { x: g.x + 8, y: g.y + 8, w: g.W - 16, h: g.H - 16 };

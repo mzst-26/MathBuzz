@@ -76,7 +76,7 @@ K.heatmap = (s, B) => {
   const all = vals.flat().filter(isFinite), lo = Math.min(...all), hi = Math.max(...all), div = lo < 0 && hi > 0;
   const rw = Math.max(60, ...rows.map(r => tw(r, 18) + 20)), top = (s.colTitle ? 84 : 64), cell = Math.min(130, (H - top - 30) / R, (W - rw - 60) / C);
   const gx = (W - rw - cell * C) / 2 + rw, gy = top + (H - top - 20 - cell * R) / 2;
-  // LA: the column title sits above the tallest column header, which may wrap to two lines (DEF-12)
+  // MathBuzz: the column title sits above the tallest column header, which may wrap to two lines (DEF-12)
   const colFits = cols.map(c => fit(c, cell - 26, 17, 12, 2)), headH = Math.max(0, ...colFits.map(f => f.lines.length * f.size * 1.22));
   if (s.colTitle) B.text('_axis', gx + cell * C / 2, Math.min(gy - 64, gy - 14 - headH - 16), [str(s.colTitle, 30)], { size: 17, fill: 'mute', weight: 700 });
   if (s.rowTitle) B.text('_axis', gx - rw - 6, gy - 20, [str(s.rowTitle, 22)], { size: 16, fill: 'mute', weight: 700, anchor: 'start' });
