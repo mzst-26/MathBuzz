@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Local-first, AI-native learning platform: learn anything from a goal, a question or your own materials."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = { text = "PolyForm-Noncommercial-1.0.0" }
 dependencies = [
   "uvicorn[standard]>=0.30",
   "starlette>=0.46",

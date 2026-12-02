@@ -2,9 +2,12 @@
 
 # MathBuzz 🐝
 
-**A free, local-first maths tutor that finds the gaps under your current work and teaches the missing foundations first.**
+**Stuck on a topic? MathBuzz finds the foundation you're missing and teaches that first.**
 
-[![License: MIT](https://img.shields.io/github/license/mzst-26/MathBuzz?color=blue)](LICENSE)
+Free, private and offline: a maths tutor that runs entirely on your own laptop.
+
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
+[![CI](https://github.com/mzst-26/MathBuzz/actions/workflows/ci.yml/badge.svg)](https://github.com/mzst-26/MathBuzz/actions/workflows/ci.yml)
 [![Top language](https://img.shields.io/github/languages/top/mzst-26/MathBuzz)](https://github.com/mzst-26/MathBuzz)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![React + TypeScript](https://img.shields.io/badge/React-TypeScript-3178C6?logo=typescript&logoColor=white)](web/)
@@ -213,7 +216,11 @@ To choose a different model, set `MATHBUZZ_HINT_MODEL` before you start.
 - Under 4 GB of RAM, no model is downloaded and MathBuzz uses its built-in hints (`MATHBUZZ_AI=off`).
 - Before each hint, MathBuzz skips the model if free memory is under 1.5 GB or the 1-minute load is above 1.5 per CPU core, and uses the built-in hint instead.
 - Ollama runs one model at a time, one request at a time, and unloads the model after 2 idle minutes.
-- The model uses half your CPU cores and a 1024-token context, to keep the machine responsive.
+- Every model call uses the same 8,192-token context, so Ollama never reloads a model just because the context changed.
+- Under 24 GB of RAM, MathBuzz runs in low-memory mode: one model does every job, and the background improver, scout
+  model calls, next-section prefetching and subject specialists are off. Set `MATHBUZZ_LOW_MEMORY=0` or `1` to force it.
+- Role models are picked to fit in memory: a model bigger than about 45% of your RAM is never chosen automatically.
+- If the Ollama app was already running, `./start` warns that its memory limits are not applied and how to fix it.
 - Set `MATHBUZZ_AI=off` at any time to turn the model off.
 
 ## Privacy
@@ -315,5 +322,10 @@ Not built yet:
 
 ## Credits
 
-MathBuzz is based on Learn Anything and its contributors. It is released under the MIT licence; see
-[LICENSE](LICENSE).
+MathBuzz is based on Learn Anything and its contributors.
+
+## Licence
+
+MathBuzz is free for personal and other noncommercial use under the
+[PolyForm Noncommercial License 1.0.0](LICENSE). Any commercial use needs a separate licence from the MathBuzz team:
+[open an issue](https://github.com/mzst-26/MathBuzz/issues) to ask.
