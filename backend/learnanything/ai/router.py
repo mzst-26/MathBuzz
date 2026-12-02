@@ -340,8 +340,10 @@ class Router:
                     self.emit(addCallStats(event, opts.stats))
                     return value
                 lastError = problem
-                self.emit({"kind": "ai_call", "task": task, "model": model, "ok": False, "attempt": attempt,
-                           "error": lastError[:300], "ms": elapsedMs(started)})
+                event = {"kind": "ai_call", "task": task, "model": model, "ok": False, "attempt": attempt,
+                         "error": lastError[:300], "ms": elapsedMs(started)}
+                #failed replies keep their counts too, a huge prompt or a reload shows up here
+                self.emit(addCallStats(event, opts.stats))
                 repair = f"That output was invalid: {lastError}\nReturn the corrected JSON object only."
                 limit = repairLimit
                 if smallModel(model):
