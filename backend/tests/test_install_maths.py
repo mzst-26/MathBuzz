@@ -10,6 +10,7 @@ from learnanything.tools.mathset import droppedTools
 from learnanything.tools.mathset import installSet
 from learnanything.tools.mathset import isMathsTool
 from learnanything.tools.mathset import mathsTools
+from learnanything.tools.mathset import onDemandTools
 from learnanything.tools.registry import ToolRegistry
 from learnanything.tools.detect import Detector
 
@@ -45,6 +46,12 @@ class MathsSetTest(unittest.TestCase):
         self.assertNotIn("manim", installSet(4))
         self.assertIn("manim", installSet(16))
         self.assertIn("sympy", installSet(4))
+
+    def test_on_demand_tools_are_not_installed_automatically(self):
+        for toolId in onDemandTools:
+            self.assertNotIn(toolId, installSet(16))
+            self.assertTrue(isMathsTool(toolId))
+        self.assertIn("sympy", installSet(16))
 
     def test_commands_per_system(self):
         parts = {item["id"]: item for item in toolComponents(mathsOnly=True)}

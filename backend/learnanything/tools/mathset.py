@@ -20,6 +20,8 @@ droppedTools = ("abcjs", "blender", "kiwix", "languagetool", "leaflet", "libreof
                 "obsidian", "rdkit", "whisper")
 #tools that need a lot of memory or disk, skipped by the automatic install on a small computer
 heavyTools = ("manim", "blender", "whisper")
+#large installs that stay on the Tools page but are installed only when the student asks, never by the start script
+onDemandTools = ("jupyter", "octave", "rlang")
 #less memory than this in gigabytes is a small computer
 smallComputerGb = 8
 
@@ -33,6 +35,8 @@ def isMathsTool(toolId):
 def installSet(memoryGb):
     out = []
     for toolId in mathsTools:
+        if toolId in onDemandTools:
+            continue
         if toolId in heavyTools and 0 < memoryGb < smallComputerGb:
             continue
         out.append(toolId)

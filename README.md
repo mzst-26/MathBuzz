@@ -191,7 +191,8 @@ On Windows, `start.cmd` and `start.ps1` accept the same options.
 
 `./start` (and `start.cmd`) installs the maths tools for you, with no prompts, and skips what is already there. A tool that fails to install never stops the app; the manual command is printed. `--no-setup` and `--demo` skip this. On a computer with under 8 GB of memory the heavy ones (Manim) are left out. The list lives in `backend/learnanything/tools/mathset.py`.
 
-- SymPy, Jupyter, Graphviz, Typst, Pandoc, FFmpeg, Manim, GNU Octave, R, Anki export, Tesseract (handwritten maths photos)
+- SymPy, Graphviz, Typst, Pandoc, FFmpeg, Manim, Anki export, Tesseract (handwritten maths photos)
+- On request from the Tools page, not automatic: Jupyter, GNU Octave, R. They are large, so the start script leaves them out until you ask for them.
 - In the browser, nothing to install: JSXGraph, Mermaid, Excalidraw
 
 Dropped (not maths): LilyPond, abcjs (music), RDKit, 3Dmol (chemistry), Leaflet (maps), Obsidian, LibreOffice, Kiwix, LanguageTool, Whisper, Blender. They are hidden from the Tools page and never installed; their code is kept.
