@@ -141,3 +141,57 @@ def compactNode(node, top):
         else:
             out[key] = compactNode(value, False)
     return out
+
+
+#the constraint words of one schema node, like 2-5 items or one of a, b
+def constraintText(node):
+    parts = []
+    if "minItems" in node or "maxItems" in node:
+        low = node.get("minItems", 0)
+        high = node.get("maxItems", "")
+        parts.append(f"{low}-{high} items")
+    if "minLength" in node:
+        parts.append(f"at least {node['minLength']} characters")
+    if "minimum" in node or "maximum" in node:
+        parts.append(f"number {node.get('minimum', '')}..{node.get('maximum', '')}")
+    if "enum" in node:
+        values = []
+        for v in node["enum"]:
+            values.append(str(v))
+        parts.append("one of " + "|".join(values))
+    return parts
+
+
+#the lines of the guide for one node and everything under it
+def guideLines(node, path, lines, depth):
+    if not isinstance(node, dict) or depth > 8:
+        return
+    if path:
+        parts = constraintText(node)
+        if "description" in node:
+            parts.append(str(node["description"]))
+        if parts:
+            lines.append(f"{path}: " + "; ".join(parts))
+    properties = node.get("properties")
+    if isinstance(properties, dict):
+        for name in properties:
+            sub = name
+            if path:
+                sub = f"{path}.{name}"
+            guideLines(properties[name], sub, lines, depth + 1)
+    if "items" in node:
+        guideLines(node["items"], path + "[]", lines, depth + 1)
+    for key in ("anyOf", "oneOf"):
+        if key in node:
+            for branch in node[key]:
+                guideLines(branch, path, lines, depth + 1)
+
+
+#a short plain text field guide of a schema, one line per field with a description, choices or limits
+def schemaGuide(schema):
+    lines = []
+    required = schema.get("required") or []
+    if required:
+        lines.append("Required keys: " + ", ".join(required))
+    guideLines(schema, "", lines, 0)
+    return "\n".join(lines)

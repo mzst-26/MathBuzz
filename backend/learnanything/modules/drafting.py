@@ -8,7 +8,7 @@ from ..ai.fence import fence
 from ..ai.module_checks import checkCheatsheet
 from ..ai.module_checks import checkSection
 from ..ai.module_drafts import cheatSheetDraftSchema
-from ..ai.module_drafts import sectionDraftSchema
+from ..ai.module_drafts import sectionSchemaFor
 from ..ai.module_drafts import teachingKinds
 from ..ai.module_prompts import cheatsheetMessages
 from ..ai.module_prompts import sectionMessages
@@ -117,7 +117,7 @@ class SectionDrafting:
         scoreText = f"{unit['title']} {title}"
 
         async def call(route):
-            return await self.ctx.router.askJson("module", sectionDraftSchema, messages, check=check,
+            return await self.ctx.router.askJson("module", sectionSchemaFor(s["kind"]), messages, check=check,
                                                  maxTokens=sectionMaxTokens, temperature=0.3, models=route)
 
         d = await runSpecialist(self.ctx, unit["space_id"], "section", target, models, call, unit["id"], scoreText)
@@ -129,7 +129,7 @@ class SectionDrafting:
         repair.append(ChatMessage("user", "Checking the code found these problems:\n- " + "\n- ".join(problems)[:3000]
                                   + "\nFix them and return the whole corrected JSON object."))
         try:
-            d = await self.ctx.router.askJson("module", sectionDraftSchema, repair, check=check,
+            d = await self.ctx.router.askJson("module", sectionSchemaFor(s["kind"]), repair, check=check,
                                               maxTokens=sectionMaxTokens, temperature=0.2, models=models)
         except AIUnavailable:
             pass

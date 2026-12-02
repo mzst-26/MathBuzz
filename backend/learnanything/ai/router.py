@@ -8,6 +8,7 @@ import time
 from ..core.coord import activity
 from ..core.schema import compact
 from ..core.schema import errorText
+from ..core.schema import schemaGuide
 from ..core.schema import validate
 from ..core.text import parseJson
 from ..core.text import stripThink
@@ -57,6 +58,10 @@ repairLimit = 6000
 smallRepairLimit = 1200
 #at temperature 0 a grammar-constrained small model tends to write the same wrong reply again
 smallRepairHeat = 0.2
+
+
+#a schema longer than this many characters goes into the prompt as a short field guide
+maxHintSchema = 3000
 
 
 #reads a reply against a json schema dict
@@ -296,8 +301,12 @@ class Router:
             if self.status == "offline":
                 raise RuntimeUnavailable(self.whyUnavailable(task))
             raise AIUnavailable(self.whyUnavailable(task))
-        hint = ("Reply with one JSON object that matches this schema exactly. No prose, no code fences.\n"
-                + json.dumps(jsonSchema))
+        full = json.dumps(jsonSchema)
+        if len(full) > maxHintSchema:
+            hint = ("Reply with one JSON object. No prose, no code fences. The reply is checked against a schema, "
+                    "these are its fields:\n" + schemaGuide(jsonSchema))
+        else:
+            hint = "Reply with one JSON object that matches this schema exactly. No prose, no code fences.\n" + full
         base = withHint(messages, hint)
         if think is None:
             think = self.thinkForStructured

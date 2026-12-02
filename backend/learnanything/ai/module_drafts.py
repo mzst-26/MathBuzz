@@ -1,4 +1,6 @@
 #the draft schemas the models fill when a module is written, flat and small model friendly, no unions and no recursion
+import copy
+
 from ..core.schema import cleanValue
 from .page_schema import choice
 from .page_schema import listOf
@@ -135,7 +137,8 @@ draftStepSchema = objectOf({
     "title": told("'Step n: ...' stating what this step builds"),
     "level": choice(["simple", "building", "harder"]),
     "concept": told("key of the concept this step teaches", ""),
-    "key_ideas": listOf(text()) | {"description": "2-5 short phrases a correct explanation mentions"},
+    "key_ideas": listOf(text()) | {"minItems": 2, "maxItems": 5,
+                                   "description": "2-5 short phrases a correct explanation mentions"},
     "blocks": {"type": "array", "items": draftBlockSchema, "minItems": 1, "maxItems": 10},
     "picture": told("at most one step per section: if an animated picture would really help, one sentence saying "
                     "what it should show; else empty", ""),
@@ -146,6 +149,20 @@ sectionDraftSchema = objectOf({
     "steps": {"type": "array", "items": draftStepSchema, "minItems": 1, "maxItems": 5},
     "panel": draftVisualSchema | {"description": "the live figure or instrument beside the steps"},
 }, ["steps"], "SectionDraft")
+
+#the step counts checkSection enforces per section kind, kinds not listed keep the schema default of 1-5
+sectionStepBounds = {"teach": (2, 4), "toolkit": (2, 4)}
+
+
+#a copy of the section schema whose step count matches what the checks accept for this kind
+def sectionSchemaFor(kind):
+    schema = copy.deepcopy(sectionDraftSchema)
+    bounds = sectionStepBounds.get(kind)
+    if bounds is not None:
+        schema["properties"]["steps"]["minItems"] = bounds[0]
+        schema["properties"]["steps"]["maxItems"] = bounds[1]
+    return schema
+
 
 cheatSheetDraftSchema = objectOf({
     "columns": {"type": "array", "items": text(), "minItems": 2, "maxItems": 4,
