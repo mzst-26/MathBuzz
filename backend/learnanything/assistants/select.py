@@ -42,7 +42,8 @@ mathsWordList = ("math", "maths", "mathematics", "equation", "number", "algebra"
                  "vector", "probability", "statistics", "graph", "function", "geometry", "trigonometry", "integral",
                  "derivative", "proof", "fraction", "percentage", "ratio", "logarithm", "sequence", "series",
                  "ecuaciones", "derivadas", "integrales", "vectores", "probabilidad", "estadistica", "fracciones",
-                 "logaritmos")
+                 "logaritmos", "ecuacion", "derivada", "fraccion", "logaritmo", "matematicas", "matematica",
+                 "funcion", "funciones", "geometria", "trigonometria", "calculo", "porcentaje", "matriz")
 mathsRejection = "MathBuzz only teaches maths. Try a maths topic, for example 'eigenvalues' or 'probability'."
 
 
