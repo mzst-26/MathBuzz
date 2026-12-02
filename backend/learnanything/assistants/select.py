@@ -40,7 +40,9 @@ mathsProfiles = ("maths", "algebra", "calculus", "linear-algebra", "statistics",
 #a request with one of these words is a maths request even when no profile keyword matches
 mathsWordList = ("math", "maths", "mathematics", "equation", "number", "algebra", "calculus", "matrix", "matrices",
                  "vector", "probability", "statistics", "graph", "function", "geometry", "trigonometry", "integral",
-                 "derivative", "proof", "fraction", "percentage", "ratio", "logarithm", "sequence", "series")
+                 "derivative", "proof", "fraction", "percentage", "ratio", "logarithm", "sequence", "series",
+                 "ecuaciones", "derivadas", "integrales", "vectores", "probabilidad", "estadistica", "fracciones",
+                 "logaritmos")
 mathsRejection = "MathBuzz only teaches maths. Try a maths topic, for example 'eigenvalues' or 'probability'."
 
 
