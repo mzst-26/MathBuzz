@@ -58,7 +58,7 @@ class Settings:
         self.openaiApiKey = ""
         self.models = ModelRoles()
         #the context window asked from the runtime, bigger costs more memory
-        self.numCtx = 4096
+        self.numCtx = 8192
         #thinking traces are off for structured calls to keep them fast
         self.thinkForStructured = False
         self.maxUploadMb = 200

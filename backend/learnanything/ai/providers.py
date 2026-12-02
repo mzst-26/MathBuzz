@@ -49,7 +49,7 @@ class ModelInfo:
 #options for one model call, think None means the model default, schema is a json schema for the reply
 class GenOptions:
 
-    def __init__(self, temperature=0.3, maxTokens=2048, numCtx=4096, think=None, schema=None, topP=None, topK=None,
+    def __init__(self, temperature=0.3, maxTokens=2048, numCtx=8192, think=None, schema=None, topP=None, topK=None,
                  repeatPenalty=None, stats=None):
         self.temperature = temperature
         self.maxTokens = maxTokens

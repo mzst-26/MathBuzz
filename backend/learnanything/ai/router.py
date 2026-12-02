@@ -170,7 +170,7 @@ def finishStats(stats, model, started, firstAt, count, opts):
 #picks models for tasks and makes every call
 class Router:
 
-    def __init__(self, provider, configured, numCtx=4096, thinkForStructured=False, telemetry=None,
+    def __init__(self, provider, configured, numCtx=8192, thinkForStructured=False, telemetry=None,
                  maxParallel=2):
         self.provider = provider
         self.configured = configured

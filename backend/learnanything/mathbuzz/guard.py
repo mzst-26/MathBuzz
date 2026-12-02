@@ -26,7 +26,7 @@ def canRunModel():
 sharedCtxValue = None
 
 
-#read num_ctx from the settings once; 4096 if the settings cannot be loaded
+#read num_ctx from the settings once, 8192 if the settings cannot be loaded
 def sharedCtx():
     global sharedCtxValue
     if sharedCtxValue is None:
@@ -34,7 +34,7 @@ def sharedCtx():
             from ..config import loadSettings
             sharedCtxValue = loadSettings().numCtx
         except Exception:
-            sharedCtxValue = 4096
+            sharedCtxValue = 8192
     return sharedCtxValue
 
 
