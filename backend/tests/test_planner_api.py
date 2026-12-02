@@ -154,7 +154,7 @@ class TestPlannedBuild(PlannerCase, unittest.TestCase):
         self.assertEqual(r.status_code, 422)
 
     def testNotEnoughKnowledgeStopsWithQuestions(self):
-        mid = createModule(self.client, text="Teach me the obscure rules of a forgotten game", files=[])
+        mid = createModule(self.client, text="Teach me the obscure rules of probability", files=[])
 
         #the profile once the build waits for context, else None
         def waiting():
@@ -172,24 +172,24 @@ class TestPlannedBuild(PlannerCase, unittest.TestCase):
         self.assertEqual(len(view["questions"]), 2)
         url = f"/api/modules/{mid}/context"
         self.assertEqual(self.client.post(url, json={"text": "   "}).status_code, 422)
-        answer = self.client.post(url, json={"text": "The rules of a card game called Skat, for beginners"})
+        answer = self.client.post(url, json={"text": "The rules of rolling two dice and adding them up, for beginners"})
         self.assertEqual(answer.status_code, 200)
         self.assertEqual(answer.json()["status"], "building")
         #the fake research still finds too little, so the build may ask again, a ready module is not waiting
         other = createModule(self.client, text="Linear regression", files=[])
         self.assertEqual(self.client.post(f"/api/modules/{other}/context", json={"text": "more"}).status_code, 409)
         service = ModuleService(self.client.app.state.ctx)
-        service.provideContext(mid, "It is the card game from the 1800s, I want the rules and a sample round.")
+        service.provideContext(mid, "It is the probability of rolling two dice, I want the rules and a sample round.")
         self.assertEqual(profileOf(self.client, mid)["build"]["state"], "queued")
 
     def testMaterialsMeanNoResearchStop(self):
-        mid = createModule(self.client, text="Teach me the obscure rules of a forgotten game")
+        mid = createModule(self.client, text="Teach me the obscure rules of probability")
         m = waitReady(self.client, mid)
         self.assertTrue(len(m["units"]) >= 3)
 
     def testAMissingResearchAreaNeverBlocksTheBuild(self):
         with mock.patch.dict("sys.modules", {"learnanything.research": None}):
-            mid = createModule(self.client, text="Teach me the obscure rules of a forgotten game", files=[])
+            mid = createModule(self.client, text="Teach me the obscure rules of probability", files=[])
             m = waitReady(self.client, mid)
         self.assertEqual(len(m["units"]), 5)
 

@@ -65,16 +65,39 @@ def gammaUnits(worked=True):
     return u
 
 
+#the maths version of the gamma content: coins, a probability of each event and a worked example with numbers
+coins = ("The probability of an event is the number of outcomes we want divided by the number of equally likely "
+         "outcomes. A fair coin lands heads with probability 0.5, so heads is one outcome in two.")
+
+
+#facts for a list of units about the probability of coins
+def coinFacts(units, lead="", scope="section"):
+    src = allText(lead, units, "Probability of coins")
+    allowed = Allowed(factText(lead, units, "Probability of coins"))
+    return Facts(scope, "Probability of coins", "Probability of coins", "U", "M", lead, units, src, src, allowed, set())
+
+
+def coinUnits(worked=True):
+    u = [{"uid": "s1", "kind": "step", "title": "Counting outcomes", "text": coins, "step": "s1"},
+         {"uid": "s2", "kind": "step", "title": "Two events in a row",
+          "text": "Independent events multiply their probabilities, so two heads in a row is less likely than one.",
+          "step": "s2"}]
+    if worked:
+        work = "Two heads in a row: 0.5 × 0.5 = 0.25."
+        u.append({"uid": "s2b2", "kind": "work", "text": work, "say": "", "step": "s2"})
+    return u
+
+
 def planOf(scenes):
-    return {"learner_question": "Why do later rewards count for less?", "key_insight": "Gamma shrinks later rewards.",
-            "misconception": "", "example": "the content's own reward of 10",
-            "hook": "Why would an agent value a reward now more than a reward later?",
-            "scenes": scenes, "takeaways": ["The discount factor makes later rewards count for less.",
-                                            "A gamma near 1 makes the agent plan ahead."]}
+    return {"learner_question": "Why are two heads in a row less likely than one?",
+            "key_insight": "Independent chances multiply.", "misconception": "", "example": "the content's own coins",
+            "hook": "Why is getting two heads in a row less likely than getting one head?",
+            "scenes": scenes, "takeaways": ["Independent events multiply their probabilities.",
+                                            "Each extra event makes the chance smaller."]}
 
 
 def sc(title, recipe, uses, move="picture"):
-    return {"title": title, "move": move, "recipe": recipe, "idea": "Later rewards count for less now.", "uses": uses}
+    return {"title": title, "move": move, "recipe": recipe, "idea": "Each outcome has its own chance.", "uses": uses}
 
 
 def hasText(texts, part):
@@ -113,14 +136,14 @@ class TestPreconditions(unittest.TestCase):
 
     def testPlanUsingARecipeOutsideTheAllowedListIsSentBack(self):
         rec = Recipes()
-        f = gammaFacts(gammaUnits())
-        good = planOf([sc("Saving money now", "analogy", ["s1"]),
-                       sc("Later rewards shrink", "discounted-return", ["s2b2"], "numbers"),
-                       sc("Short or far sighted", "spectrum", ["s2"], "compare")])
+        f = coinFacts(coinUnits())
+        good = planOf([sc("Counting outcomes", "curve-walk", ["s1"]),
+                       sc("Two heads in a row", "worked-calc", ["s2b2"], "numbers"),
+                       sc("Chance of one head", "equation-parts", ["s1"], "compare")])
         self.assertEqual(planIssues(rec, f, good), [])
-        bad = planOf([sc("Saving money now", "analogy", ["s1"]),
-                      sc("Counting rewards", "count-to-prob", ["s2b2"], "numbers"),
-                      sc("Short or far sighted", "spectrum", ["s2"], "compare")])
+        bad = planOf([sc("Counting outcomes", "curve-walk", ["s1"]),
+                      sc("Counting heads", "count-to-prob", ["s2b2"], "numbers"),
+                      sc("Chance of one head", "equation-parts", ["s1"], "compare")])
         why = []
         for x in planIssues(rec, f, bad):
             if "does not fit this content" in x:
@@ -128,7 +151,7 @@ class TestPreconditions(unittest.TestCase):
         self.assertTrue(why)
         self.assertIn("count-to-prob", why[0])
         self.assertIn("use only these recipes: ", why[0])
-        self.assertIn("discounted-return", why[0])
+        self.assertIn("worked-calc", why[0])
         self.assertNotIn("count-to-prob", why[0].split("use only these recipes: ")[1])
 
 
@@ -312,14 +335,14 @@ class TestPlanQuality(unittest.TestCase):
 
     def testScenesMustCoverHalfTheStepsAndUseTheWorkedExample(self):
         rec = Recipes()
-        units = gammaUnits()
-        units.append({"uid": "s3", "kind": "step", "title": "Why discount",
-                      "text": "Discounting keeps the total of rewards finite.", "step": "s3"})
-        units.append({"uid": "s4", "kind": "step", "title": "Choosing gamma", "text": "Pick gamma for the task.",
+        units = coinUnits()
+        units.append({"uid": "s3", "kind": "step", "title": "Independent chances",
+                      "text": "Independent events do not change each other's chances.", "step": "s3"})
+        units.append({"uid": "s4", "kind": "step", "title": "Choosing a method", "text": "Pick a counting method.",
                       "step": "s4"})
-        f = gammaFacts(units)
-        oneStep = planOf([sc("Saving money now", "analogy", ["s1"]), sc("Rewards shrink", "key-point", ["s1"]),
-                          sc("Short or far", "spectrum", ["nonsense-id"], "compare")])
+        f = coinFacts(units)
+        oneStep = planOf([sc("Counting outcomes", "curve-walk", ["s1"]), sc("Chance shrinks", "equation-parts", ["s1"]),
+                          sc("Chance of one head", "formula-callouts", ["nonsense-id"], "compare")])
         why = planIssues(rec, f, oneStep)
         self.assertTrue(hasText(why, "only 1 of the content's 4 steps"))
         found = False
@@ -327,12 +350,12 @@ class TestPlanQuality(unittest.TestCase):
             if "worked example" in x and "s2b2" in x:
                 found = True
         self.assertTrue(found)
-        fixed = planOf([sc("Saving money now", "analogy", ["s1"]),
-                        sc("Later rewards shrink", "discounted-return", ["s2"], "numbers"),
-                        sc("Short or far", "spectrum", ["s3"], "compare")])
+        fixed = planOf([sc("Counting outcomes", "curve-walk", ["s1"]),
+                        sc("Two heads in a row", "worked-calc", ["s2"], "numbers"),
+                        sc("Independent chances", "formula-callouts", ["s3"], "compare")])
         #a numbers recipe on the step of the worked example counts as built on it
         self.assertEqual(planIssues(rec, f, fixed), [])
-        noExample = gammaFacts(gammaUnits(worked=False))
+        noExample = coinFacts(coinUnits(worked=False))
         self.assertFalse(hasText(planIssues(rec, noExample, oneStep), "worked example"))
 
 

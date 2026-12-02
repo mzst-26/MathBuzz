@@ -256,11 +256,11 @@ def planWith(**kw):
     p = {"learner_question": "Why add up the weighted inputs?", "key_insight": "A neuron adds weighted inputs.",
          "misconception": "", "example": "the content's own neuron",
          "hook": "Why does a bigger weight make its input count for more?",
-         "scenes": [{"title": "Weights scale inputs", "move": "picture", "recipe": "key-point",
+         "scenes": [{"title": "Weights scale inputs", "move": "picture", "recipe": "weighted-sum",
                      "idea": "Each input is multiplied by its weight.", "uses": ["s1"]},
-                    {"title": "Adding the bias", "move": "mechanism", "recipe": "weighted-sum",
+                    {"title": "Adding the bias", "move": "mechanism", "recipe": "equation-parts",
                      "idea": "The weighted inputs are added and the bias is added.", "uses": ["s1"]},
-                    {"title": "What the output means", "move": "summary", "recipe": "key-point",
+                    {"title": "What the output means", "move": "summary", "recipe": "curve-walk",
                      "idea": "With no activation the output is the sum.", "uses": ["s1"]}],
          "takeaways": ["A neuron multiplies each input by its weight.", "Then it adds the bias to the sum."]}
     p.update(kw)

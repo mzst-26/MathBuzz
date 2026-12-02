@@ -49,12 +49,18 @@ class ApiCase(AppTestCase, unittest.TestCase):
         self.db = self.client.app.state.ctx.db
         self.seed = seedCourse(self.db, self.settings.dataDir)
         self.sid = self.seed["spaceId"]
+        #the app keeps its built-in maths course too, so counts are compared with the spaces it starts with
+        self.baseSpaces = self.spaceCount()
 
     #export through the api and return the bytes
     def exportBytes(self):
         r = self.client.post(f"/api/sharing/{self.sid}/export")
         self.assertEqual(r.status_code, 200, r.text)
         return r.content
+
+    #the number of courses in the database
+    def spaceCount(self):
+        return self.db.one("SELECT COUNT(*) n FROM spaces")["n"]
 
     #upload bytes to inspect
     def inspect(self, data, name="c.lacourse"):
@@ -89,12 +95,12 @@ class TestSharingApi(ApiCase):
         found = self.inspect(data).json()
         self.assertTrue(found["ok"])
         self.assertEqual(found["preview"]["conflicts"][0]["spaceId"], self.sid)
-        self.assertEqual(self.db.one("SELECT COUNT(*) n FROM spaces")["n"], 1)
+        self.assertEqual(self.spaceCount(), self.baseSpaces)
         r = self.client.post("/api/sharing/import", json={"uploadId": found["uploadId"], "mode": "copy"})
         self.assertEqual(r.status_code, 200, r.text)
         done = r.json()
         self.assertEqual(done["mode"], "copy")
-        self.assertEqual(self.db.one("SELECT COUNT(*) n FROM spaces")["n"], 2)
+        self.assertEqual(self.spaceCount(), self.baseSpaces + 1)
         #the upload is used up
         again = self.client.post("/api/sharing/import", json={"uploadId": found["uploadId"], "mode": "copy"})
         self.assertEqual(again.status_code, 404)
@@ -127,7 +133,7 @@ class TestSharingApi(ApiCase):
         found = self.inspect(self.exportBytes()).json()
         r = self.client.post("/api/sharing/import", json={"uploadId": found["uploadId"], "mode": "overwrite"})
         self.assertEqual(r.status_code, 422)
-        self.assertEqual(self.db.one("SELECT COUNT(*) n FROM spaces")["n"], 1)
+        self.assertEqual(self.spaceCount(), self.baseSpaces)
 
     def testTamperedUploadReportsProblemsAndImportsNothing(self):
         files = readZipBytes(self.exportBytes())
