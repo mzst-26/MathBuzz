@@ -7,8 +7,13 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![CI](https://github.com/mzst-26/MathBuzz/actions/workflows/ci.yml/badge.svg)](https://github.com/mzst-26/MathBuzz/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/mzst-26/MathBuzz)](https://github.com/mzst-26/MathBuzz/releases)
+[![Top language](https://img.shields.io/github/languages/top/mzst-26/MathBuzz)](https://github.com/mzst-26/MathBuzz)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![React + TypeScript](https://img.shields.io/badge/React-TypeScript-3178C6?logo=typescript&logoColor=white)](web/)
 [![Runs on Ollama](https://img.shields.io/badge/models-Ollama%2C%20local-000000?logo=ollama&logoColor=white)](https://ollama.com)
+[![Offline](https://img.shields.io/badge/works-offline-2ea44f)](#privacy)
+[![Stars](https://img.shields.io/github/stars/mzst-26/MathBuzz?style=social)](https://github.com/mzst-26/MathBuzz/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/mzst-26/MathBuzz)](https://github.com/mzst-26/MathBuzz/commits/main)
 
 </div>
 
