@@ -4,8 +4,6 @@
 
 **Turn any maths topic into an interactive course that runs on your own computer.**
 
-🏆 1st place at the Build-a-thon, UoP Computer Society
-
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![CI](https://github.com/mzst-26/MathBuzz/actions/workflows/ci.yml/badge.svg)](https://github.com/mzst-26/MathBuzz/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/mzst-26/MathBuzz)](https://github.com/mzst-26/MathBuzz/releases)
