@@ -6,7 +6,7 @@
 
 Private and offline: everything runs on your own laptop, and nothing you do leaves it.
 
-[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![CI](https://github.com/mzst-26/MathBuzz/actions/workflows/ci.yml/badge.svg)](https://github.com/mzst-26/MathBuzz/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/mzst-26/MathBuzz)](https://github.com/mzst-26/MathBuzz/releases)
 [![Top language](https://img.shields.io/github/languages/top/mzst-26/MathBuzz)](https://github.com/mzst-26/MathBuzz)
@@ -324,6 +324,16 @@ Not built yet:
 
 ## Licence
 
-MathBuzz is free for personal and other noncommercial use under the
-[PolyForm Noncommercial License 1.0.0](LICENSE). Any commercial use needs a separate licence from the MathBuzz team:
-[open an issue](https://github.com/mzst-26/MathBuzz/issues) to ask.
+MathBuzz is open source under the [MIT License](LICENSE). You may use, copy, change and share it, including
+for commercial use, as long as you keep the copyright and licence notice.
+
+Third-party files keep their own licences:
+
+- Bundled in this repository: three.js, onnxruntime-web and the Fluent Emoji art (MIT), Lucide icons (ISC),
+  and the Excalidraw fonts (SIL Open Font License 1.1). Their licence files sit next to them.
+- `web/public/vendor/phonemizer/phonemizer.js` (and its copy in `web/dist/`) is an Apache-2.0 wrapper that embeds
+  a WebAssembly build of espeak-ng, which is GPL-3.0-or-later. That one file is under the GPL, not MIT; see
+  [web/public/vendor/README.md](web/public/vendor/README.md).
+- Models, voices and tools that MathBuzz downloads on your computer (Qwen models, Piper and Kitten voices,
+  Ollama, Pandoc, FFmpeg and others) are not part of this repository and come under their own licences.
+  The optional `pymupdf` extra is AGPL-3.0.

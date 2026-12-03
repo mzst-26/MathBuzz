@@ -4,7 +4,8 @@ version = "1.0.0"
 description = "A free, local-first maths tutor that finds the gaps under your current work and teaches the missing foundations first."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "PolyForm-Noncommercial-1.0.0" }
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
   "uvicorn[standard]>=0.30",
   "starlette>=0.46",
@@ -35,7 +36,7 @@ tools = ["sympy>=1.14"]
 mathbuzz = "mathbuzz.app:run"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
