@@ -20,6 +20,7 @@
   "runsIn": "browser",
   "browser": {
     "package": "@excalidraw/excalidraw",
+    "built": "excalidraw",
     "files": [
       "node_modules/@excalidraw/excalidraw/package.json",
       "node_modules/@excalidraw/excalidraw/dist/prod/index.js",

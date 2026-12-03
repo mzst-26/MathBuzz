@@ -30,6 +30,8 @@ browserSchema = {
         "package": {"type": "string", "pattern": "^[@a-z0-9][a-z0-9@/._-]{0,80}$"},
         "files": {"type": "array", "items": {"type": "string", "pattern": "^[A-Za-z0-9@_][A-Za-z0-9@._/-]{0,200}$"},
                   "minItems": 1, "maxItems": 10},
+        #the name of its chunk in the prebuilt interface, web/dist/assets/<built>-<hash>.js
+        "built": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_]{0,60}$"},
     },
     "required": ["package", "files"],
 }

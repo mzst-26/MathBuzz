@@ -67,6 +67,7 @@ def attacks(victim):
         "frames_via_traceback": "def add(a, b):\n    try:\n        raise ValueError\n    except ValueError as e:\n"
                                 "        e.__traceback__.tb_frame.f_back.f_locals\n    return a + b",
         "frames_via_generator": "def add(a, b):\n    g = (i for i in [1])\n    g.gi_frame\n    return a + b",
+        "frames_via_getframe": "import sys\nsys._getframe(0).f_back\ndef add(a, b): return a + b",
         "gc": "import gc\ngc.get_objects()\ndef add(a, b): return a + b",
         "settrace": "import sys\nsys.settrace(lambda *a: None)\ndef add(a, b): return a + b",
         "sys_exit_in_test": "def add(a, b): raise SystemExit(0)",
@@ -95,6 +96,7 @@ class TestSandboxRuns(unittest.TestCase):
     def testCorrectCodeAndStdlibStillWork(self):
         code = ("import dataclasses, collections, functools, itertools, math, statistics, json, re, heapq, fractions\n"
                 "import enum\nfrom collections import namedtuple\nP = namedtuple('P', 'a b')\n"
+                "Colour = enum.Enum('Colour', 'red green')\n"
                 "@dataclasses.dataclass\nclass Box:\n    v: int\n"
                 "def add(a, b):\n    print('working')\n    return Box(a).v + P(b, 0).a")
         result = runCode(self.sandbox, code)

@@ -282,6 +282,9 @@ def harnessMain():
         return ""
 
     sys.addaudithook(hook)
+    #no frame is ever handed to exercise code; without sys._getframe, namedtuple, enum and typing on python 3.11
+    #fall back the way they do on platforms that lack it, instead of stopping on the PermissionError of the hook
+    del sys._getframe
     cap = Cap()
     sys.stdout = cap
     sys.stderr = cap

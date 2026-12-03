@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+import sysconfig
 import time
 import unittest
 from pathlib import Path
@@ -109,9 +110,12 @@ def makePiper(dataDir):
 #the kitten engine with the fake package on its path and a call log
 class SpyKittenEngine(KittenEngine):
 
+    #the fake runtime python is a link to the test python, outside its virtual environment, so it gets the
+    #packages of the test environment the way a real kitten runtime has numpy in its own
     def environment(self):
         env = processEnv(self.dir)
-        env["PYTHONPATH"] = str(self.dir / "fakepkg")
+        paths = [str(self.dir / "fakepkg"), sysconfig.get_paths()["purelib"], sysconfig.get_paths()["platlib"]]
+        env["PYTHONPATH"] = os.pathsep.join(paths)
         env["FAKE_KITTEN_LOG"] = str(self.dir / "calls.jsonl")
         if os.environ.get("FAKE_KITTEN_FAIL_LOAD"):
             env["FAKE_KITTEN_FAIL_LOAD"] = "1"

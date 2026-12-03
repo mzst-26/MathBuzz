@@ -20,6 +20,7 @@
   "runsIn": "browser",
   "browser": {
     "package": "abcjs",
+    "built": "abcjs",
     "files": [
       "node_modules/abcjs/package.json",
       "node_modules/abcjs/index.js",

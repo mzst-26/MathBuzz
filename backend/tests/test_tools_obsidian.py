@@ -139,7 +139,8 @@ class TestObsidianTemplates(ToolCase):
         self.assertEqual(job["status"], "done", job.get("error"))
         target = self.dataDir / "export" / "Uni" / "Biology" / "Biology 101" / "Units" / "Cells.md"
         self.assertTrue(target.is_file())
-        self.assertEqual(job["artifact"]["result"]["exportedTo"], str(target.parents[2]))
+        #the worker reports the real path, on macos the temp folder is behind the /var to /private/var link
+        self.assertEqual(job["artifact"]["result"]["exportedTo"], str(target.parents[2].resolve()))
 
     async def testExportPathsThatEscapeAreRefused(self):
         for bad in ("../outside", "/etc", "a/../../b", ".hidden", "a//b", "a/b/c/d/e"):

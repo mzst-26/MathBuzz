@@ -20,6 +20,7 @@
   "runsIn": "browser",
   "browser": {
     "package": "leaflet",
+    "built": "leaflet",
     "files": [
       "node_modules/leaflet/package.json",
       "node_modules/leaflet/dist/leaflet-src.esm.js",

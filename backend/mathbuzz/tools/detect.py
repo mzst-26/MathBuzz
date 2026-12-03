@@ -86,7 +86,35 @@ class Detector:
             return ""
         return version
 
-    #a browser tool is installed when every file of its vendored bundle is inside the web folder
+    #the version of an npm package in the lock file the prebuilt interface was built from, or an empty text
+    def lockedVersion(self, package):
+        try:
+            data = json.loads((self.webDir / "package-lock.json").read_text("utf-8"))
+        except (OSError, ValueError):
+            return ""
+        packages = data.get("packages") if isinstance(data, dict) else None
+        if not isinstance(packages, dict):
+            return ""
+        entry = packages.get("node_modules/" + package)
+        if not isinstance(entry, dict) or not isinstance(entry.get("version"), str):
+            return ""
+        return entry["version"]
+
+    #true when the prebuilt interface in web/dist has the chunk of a browser tool, as a release ships it
+    def builtChunk(self, name):
+        if not name:
+            return False
+        assets = self.webDir / "dist" / "assets"
+        try:
+            for path in assets.glob(name + "-*.js"):
+                if path.is_file():
+                    return True
+        except OSError:
+            return False
+        return False
+
+    #a browser tool is installed when every file of its vendored bundle is inside the web folder, or when the
+    #prebuilt interface already holds its chunk, so a download without node_modules has it too
     def checkBrowser(self, manifest):
         browser = manifest.get("browser", {})
         missing = []
@@ -99,6 +127,9 @@ class Detector:
         version = ""
         if not missing:
             version = self.bundleVersion(browser.get("package", ""))
+        elif self.builtChunk(browser.get("built", "")):
+            missing = []
+            version = self.lockedVersion(browser.get("package", ""))
         status = {"installed": len(missing) == 0, "version": version, "commands": {}, "missing": missing,
                   "checkedAt": time.time()}
         self.results[manifest["id"]] = status

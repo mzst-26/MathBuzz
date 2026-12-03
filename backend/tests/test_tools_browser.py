@@ -4,6 +4,7 @@ import unittest
 from unittest import mock
 
 from browserfixtures import makeBrowserToolsFolder
+from browserfixtures import makeBuiltWebFolder
 from browserfixtures import makeWebFolder
 from testing import tempFolder
 from toolfixtures import Holder
@@ -81,6 +82,34 @@ class TestBrowserRegistry(BrowserCase):
                                                                       {"values": [1]})
         self.assertEqual(job["status"], "rejected")
         self.assertEqual(job["httpStatus"], 409)
+
+    async def testInstalledFromThePrebuiltInterfaceWithoutNodeModules(self):
+        webDir = makeBuiltWebFolder(self.folder / "release")
+        toolsDir = makeBrowserToolsFolder(self.folder / "built", built="fakechart")
+        registry = ToolRegistry(toolsDir, Detector(searchPath="", webDir=webDir))
+        self.assertEqual(registry.load(), [])
+        await registry.detect()
+        self.assertTrue(registry.installed("fakechart"), registry.status("fakechart")["missing"])
+        self.assertEqual(registry.status("fakechart")["version"], "4.5.6")
+        job = await ToolRunner(registry, self.store, Holder()).submit("fakechart", "chart", "bars",
+                                                                      {"values": [1]})
+        self.assertEqual(job["status"], "done", job.get("error"))
+
+    async def testAPrebuiltInterfaceWithoutTheChunkOfTheToolIsNotEnough(self):
+        webDir = makeBuiltWebFolder(self.folder / "release", chunk=False)
+        toolsDir = makeBrowserToolsFolder(self.folder / "built", built="fakechart")
+        registry = ToolRegistry(toolsDir, Detector(searchPath="", webDir=webDir))
+        registry.load()
+        await registry.detect()
+        self.assertFalse(registry.installed("fakechart"))
+        self.assertEqual(registry.status("fakechart")["missing"], ["node_modules/fakechart/dist/fakechart.js"])
+
+    async def testABuiltChunkNameCannotBeAPath(self):
+        toolsDir = makeBrowserToolsFolder(self.folder / "badchunk", built="../../secret")
+        registry = ToolRegistry(toolsDir, Detector(searchPath="", webDir=self.webDir))
+        problems = registry.load()
+        self.assertNotIn("fakechart", registry.tools)
+        self.assertIn("built", " ".join(problems))
 
     async def testABundlePathCannotLeaveTheWebFolder(self):
         outside = self.folder / "secret.js"

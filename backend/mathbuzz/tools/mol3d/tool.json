@@ -20,6 +20,7 @@
   "runsIn": "browser",
   "browser": {
     "package": "3dmol",
+    "built": "3Dmol",
     "files": [
       "node_modules/3dmol/package.json",
       "node_modules/3dmol/build/3Dmol.es6-min.js",

@@ -50,16 +50,19 @@ Do not give more than five numbers.
 
 
 #the tool.json of the fake browser tool
-def fakeBrowserManifest(files=None):
+def fakeBrowserManifest(files=None, built=None):
     if files is None:
         files = ["node_modules/fakechart/dist/fakechart.js"]
+    browser = {"package": "fakechart", "files": files}
+    if built:
+        browser["built"] = built
     return {
         "id": "fakechart", "name": "Fakechart", "licence": "MIT", "homepage": "https://example.org/fakechart",
         "summary": "draws bar charts in the browser for tests", "adds": "A test tool that draws bars.",
         "detect": {"commands": [], "python": []},
         "install": {"mac": "bundled", "linux": "bundled", "notes": ""},
         "cost": "fast", "sandbox": "none", "runsIn": "browser",
-        "browser": {"package": "fakechart", "files": files},
+        "browser": browser,
         "subjects": ["statistics"], "keywords": ["bars", "chart"], "outputs": ["interactive", "chart"],
         "actions": [{"id": "chart", "summary": "draw a chart", "keywords": ["chart", "bars"],
                      "outputs": ["interactive"], "templates": ["bars", "line"]}],
@@ -74,12 +77,12 @@ def fakeBrowserCard(templateId):
 
 
 #make a tools folder with the fake browser tool, skeletons can be replaced to test broken ones
-def makeBrowserToolsFolder(root, skeletons=None, files=None):
+def makeBrowserToolsFolder(root, skeletons=None, files=None, built=None):
     toolsDir = Path(root) / "browsertools"
     tool = toolsDir / "fakechart"
     templates = tool / "templates"
     templates.mkdir(parents=True)
-    (tool / "tool.json").write_text(json.dumps(fakeBrowserManifest(files)), "utf-8")
+    (tool / "tool.json").write_text(json.dumps(fakeBrowserManifest(files, built)), "utf-8")
     (tool / "guide.md").write_text(fakeBrowserGuide, "utf-8")
     (tool / "run.py").write_text(fakeBrowserRun, "utf-8")
     if skeletons is None:
@@ -102,4 +105,19 @@ def makeWebFolder(root, version="4.5.6"):
     (package / "dist").mkdir(parents=True)
     (package / "dist" / "fakechart.js").write_text("export default 1;", "utf-8")
     (package / "package.json").write_text(json.dumps({"name": "fakechart", "version": version}), "utf-8")
+    return webDir
+
+
+#a fake web folder as a release ships it, the prebuilt interface and the lock file but no node_modules
+def makeBuiltWebFolder(root, chunk=True, version="4.5.6"):
+    webDir = Path(root) / "web"
+    assets = webDir / "dist" / "assets"
+    assets.mkdir(parents=True)
+    (webDir / "dist" / "index.html").write_text("<!doctype html>", "utf-8")
+    (assets / "index-a1b2c3.js").write_text("export default 1;", "utf-8")
+    if chunk:
+        (assets / "fakechart-d4e5f6.js").write_text("export default 1;", "utf-8")
+    lock = {"name": "web", "lockfileVersion": 3,
+            "packages": {"": {"name": "web"}, "node_modules/fakechart": {"version": version}}}
+    (webDir / "package-lock.json").write_text(json.dumps(lock), "utf-8")
     return webDir
