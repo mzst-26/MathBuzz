@@ -39,3 +39,11 @@ distill/mathbuzz-subj-reports/
 distill/mathbuzz-data-old/
 distill/mathbuzz-subj-raw/
 AGENTS.md
+
+# internal docs stay local; only what the app, CI or README needs is tracked
+/docs/*
+!/docs/STYLE_PROGRESS.md
+!/docs/screenshots/
+/docs/screenshots/*
+!/docs/screenshots/home.png
+!/docs/screenshots/lesson-2d.png

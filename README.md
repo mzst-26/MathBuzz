@@ -124,9 +124,7 @@ more reliable. Useful places to start:
 - more interactive visuals for school maths.
 
 The backend is Python (Starlette) in `backend/mathbuzz/`, and the interface is React and TypeScript in `web/`.
-Run `./start --test` before opening a pull request, and `tools/check_all.sh --style` for the Python style check
-described in [docs/CODE_STYLE.md](docs/CODE_STYLE.md). [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and
-[docs/MODULE_SYSTEM.md](docs/MODULE_SYSTEM.md) explain how the pieces fit together.
+Run `./start --test` before opening a pull request, and `tools/check_all.sh --style` for the Python style check.
 
 ## Privacy
 
